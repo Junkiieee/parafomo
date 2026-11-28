@@ -26,9 +26,15 @@ spec["data"] = {
      "vs": {"sol": {"k": "altin", "etiket": "Altın", "deger": "+%5"}, "sag": {"k": "yuzluk", "etiket": "Dolar", "deger": "+%17"}},
      "cubuk": {"a": {"etiket": "2016", "deger": 600}, "b": {"etiket": "Bugün", "deger": 248}, "birim": "simit", "not": "2,4 kat az"},
      "gosterge": {"bas": 0, "son": 7, "birim": "atm", "not": "×3 araba lastiği", "kelime": "..."},
-     "soru": true                                  # kapanış: yorum balonu + soru vurgusu
+     "soru": true,                                 # kapanış: yorum balonu + soru vurgusu
+     "gorsel": "g01", "kadraj": "yakın"            # isteğe bağlı: tam ekran sahne görseli (aşağıya bak)
   }]
 }
+
+Sahne görseli (2026-11-28, Pararix tarzı resimli hikâye): görseller dışarıda üretilir (Cowork + Google Flow) ve
+spec["data"]["gorsel_dizin"] klasörüne <ad>.png/.jpg/.webp olarak konur. "gorsel" alanı olan sahnede görsel tam ekran,
+yavaş yakınlaştırmayla (Ken Burns) oynar; üst/alt gölge altyazıyı ve etiketi okunur tutar, rakam kartı koyu zemin alır.
+"kadraj": "yakın" aynı görselin ikinci kullanımında daha sıkı kadraj verir. Rakamlar görsele çizdirilmez, kartla gelir.
 """
 import html as H_
 import json
@@ -207,7 +213,8 @@ class Sahne:
                 self.js.append(f"tl.to('#s{self.i}d{n}_{k}', {{ opacity: 0.12, scale: 0.8, duration: 0.2 }}, {t + (k - int(kalan)) * 0.04:.3f});")
 
     def sayi(self, sy):
-        y = int(sy.get("y", 470))
+        # Görselli sahnede yüzler üst yarıda (prompt kuralı) → kart altyazının hemen üstüne iner
+        y = int(sy.get("y", 990 if self.sc.get("gorsel") else 470))
         v = float(sy["deger"])
         d = 0 if abs(v - round(v)) < 1e-9 else (1 if abs(v * 10 - round(v * 10)) < 1e-9 else 2)   # 7,75 → 7,75 (7,8 değil)
         t = self.at(_t(self.line, sy.get("kelime"), 0.2))
@@ -374,8 +381,26 @@ class Sahne:
         self.js.append(f"(() => {{ const o = {{ v: {bas} }}; tl.to(o, {{ v: {son}, duration: 1.1, ease: 'power2.out', onUpdate: () => {{ "
                        f"document.getElementById('s{self.i}gv').textContent = fmtN(o.v, 0); }} }}, {t:.3f}); }})();")
 
+    # Ken Burns kalıpları: (ölçek baş, son, x baş, son, y baş, son). Ölçek ≥1,05 ve kayma ≤20 px → kenar boşluğu görünmez
+    # (1,05'te yatay pay 27 px, dikeyde üst 38 / alt 57 px; dönüşüm merkezi %50 %40).
+    KB = ((1.05, 1.15, 0, 0, 0, -20), (1.15, 1.05, -20, 0, 0, 0), (1.06, 1.14, 0, -20, 0, 0), (1.14, 1.06, 0, 0, -20, 0))
+
+    def gorsel(self, sc):
+        ad = gorsel_adi(sc["gorsel"])
+        s0, s1, x0, x1, y0, y1 = self.KB[self.i % len(self.KB)]
+        if sc.get("kadraj") in ("yakın", "yakin"):   # aynı görselin ikinci kullanımı: daha sıkı kadraj (merkez %40'ta: yüzler yerinde kalır)
+            s0, s1 = s0 * 1.25, s1 * 1.25
+        gid = f"s{self.i}gi"
+        self.parca.append(f'<div class="gorsel"><img id="{gid}" src="assets/gorsel/{ad}.jpg" alt="">'
+                          f'<i class="ust"></i><i class="alt"></i></div>')
+        d = max(0.5, self.e - self.s)
+        self.js.append(f"tl.fromTo('#{gid}', {{ scale: {s0:.3f}, x: {x0}, y: {y0} }}, {{ scale: {s1:.3f}, x: {x1}, y: {y1}, "
+                       f"duration: {d:.3f}, ease: 'none' }}, {self.s:.3f});")
+
     def build(self):
         sc = self.sc
+        if sc.get("gorsel"):   # en alttaki katman: önce eklenir
+            self.gorsel(sc)
         if sc.get("baslik"):
             satirlar = sc["baslik"] if isinstance(sc["baslik"], list) else [sc["baslik"]]
             self.parca.append(f'<div class="baslik" id="s{self.i}b">' + "<br>".join(_vurgula(x) for x in satirlar[:2]) + "</div>")
@@ -413,7 +438,8 @@ class Sahne:
                               f'a10 10 0 0 1 10 -10z" fill="#5fd39b"/><circle cx="38" cy="43" r="7" fill="#0b1512"/><circle cx="60" '
                               f'cy="43" r="7" fill="#0b1512"/><circle cx="82" cy="43" r="7" fill="#0b1512"/></svg></div>')
             self.js.append(f"tl.fromTo('#s{self.i}q', {{ scale: 0 }}, {{ scale: 1, duration: 0.3, ease: 'back.out(2.5)' }}, {self.s + 0.4:.3f});")
-        return (f'<div id="sc{self.i}" class="clip sahne" data-start="{self.s:.3f}" data-duration="{self.e - self.s:.3f}" '
+        return (f'<div id="sc{self.i}" class="clip sahne{" gorselli" if sc.get("gorsel") else ""}" data-start="{self.s:.3f}" '
+                f'data-duration="{self.e - self.s:.3f}" '
                 f'data-track-index="5">{"".join(self.parca)}</div>')
 
 
@@ -497,6 +523,13 @@ body { font-family: 'InterP', system-ui, sans-serif; color: #fff; }
 .cubuk .ce { font-weight: 700; font-size: 40px; margin-top: 14px; color: #f4c26b; }
 .cnot { position: absolute; top: 1172px; left: 0; right: 0; text-align: center; }
 .balon { position: absolute; top: 1060px; left: 465px; }
+.gorsel { position: absolute; inset: 0; overflow: hidden; background: #0b0d10; }
+.gorsel img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 40%; }
+.gorsel .ust { position: absolute; left: 0; right: 0; top: 0; height: 460px; background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,0)); }
+.gorsel .alt { position: absolute; left: 0; right: 0; bottom: 0; height: 820px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.38) 45%, rgba(0,0,0,.72) 100%); }
+.gorselli .sayi { left: 80px; right: 80px; padding: 34px 24px 30px; background: rgba(12,14,18,.68); border-radius: 36px; }
+.gorselli .hap { font-size: 46px; padding: 10px 34px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 .kaynak { position: absolute; left: 60px; right: 60px; top: 1490px; text-align: center; font-weight: 600; font-size: 30px;
   color: rgba(255,255,255,.88); text-shadow: 0 2px 8px rgba(0,0,0,.6); }
 #marka { position: absolute; right: 44px; bottom: 300px; font-family: 'AntonP', sans-serif; font-size: 34px; letter-spacing: 3px;
@@ -522,7 +555,9 @@ def compose(spec, lines, dur):
         s = Sahne(i, sc, ln, starts[i], e, kanca=bool(data.get("kanca")))
         html_sc.append(s.build())
         js += s.js
-        if i > 0:   # sahne geçişi: kısa beyaz parlama yerine yumuşak kayma (vuruş değişimi görünür olsun)
+        if i > 0 and sc.get("gorsel"):   # resimli sahne: kaydırma kenar boşluğu gösterirdi → hızlı geçiş
+            js.append(f"tl.fromTo('#sc{i}', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12, ease: 'none' }}, {starts[i]:.3f});")
+        elif i > 0:   # sahne geçişi: kısa beyaz parlama yerine yumuşak kayma (vuruş değişimi görünür olsun)
             js.append(f"tl.fromTo('#sc{i}', {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }}, {starts[i]:.3f});")
     # kanca kartı: t=0'da hazır, ~2,2 sn sonra kalkar
     kanca = data.get("kanca") or []
@@ -576,6 +611,39 @@ def compose(spec, lines, dur):
 """
 
 
+def gorsel_adi(ad):
+    return re.sub(r"[^\w-]", "", str(ad))
+
+
+def gorselleri_hazirla(dizin, adlar, hedef):
+    """Dış görselleri (Flow çıktısı; png/jpg/webp, oran ne olursa olsun) 9:16'ya kırpar ve 1242x2208 JPEG yazar
+    (1080 genişlik × en çok 1,15 yakınlaştırma = 1242: büyütme bulanıklığı olmaz). Uzun görselde yüzler üst yarıda
+    olduğu için kırpma üstten az, alttan çok yapılır."""
+    from PIL import Image
+    if not dizin or not os.path.isdir(dizin):
+        raise ValueError(f"hikaye: gorsel_dizin bulunamadı: {dizin}")
+    os.makedirs(hedef, exist_ok=True)
+    eksik = []
+    for ad in adlar:
+        yol = next((os.path.join(dizin, ad + u) for u in (".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG", ".WEBP")
+                    if os.path.exists(os.path.join(dizin, ad + u))), None)
+        if not yol:
+            eksik.append(ad)
+            continue
+        im = Image.open(yol).convert("RGB")
+        w, h = im.size
+        if w / h > 9 / 16:
+            nw = round(h * 9 / 16)
+            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        else:
+            nh = round(w * 16 / 9)
+            y0 = round((h - nh) * 0.35)
+            im = im.crop((0, y0, w, y0 + nh))
+        im.resize((1242, 2208), Image.LANCZOS).save(os.path.join(hedef, ad + ".jpg"), quality=92)
+    if eksik:
+        raise ValueError("hikaye: sahne görseli eksik: " + ", ".join(eksik))
+
+
 def project(spec, lines, dur, wd):
     proj = os.path.join(wd, "hikaye")
     if os.path.isdir(proj):
@@ -583,6 +651,10 @@ def project(spec, lines, dur, wd):
     os.makedirs(os.path.join(proj, "assets", "fonts"))
     for name, src in FONTS.items():
         shutil.copy(src, os.path.join(proj, "assets", "fonts", name))
+    data = spec.get("data") or {}
+    adlar = sorted({gorsel_adi(sc["gorsel"]) for sc in data.get("scenes", []) if sc.get("gorsel")})
+    if adlar:
+        gorselleri_hazirla(data.get("gorsel_dizin"), adlar, os.path.join(proj, "assets", "gorsel"))
     json.dump({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
                "media": {"autoProxy": False}}, open(os.path.join(proj, "hyperframes.json"), "w"), indent=2)
     json.dump({"id": spec["slug"][:60], "name": spec["slug"][:60]}, open(os.path.join(proj, "meta.json"), "w"))
