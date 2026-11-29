@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-11-28T08:52:53Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-11-29T08:54:46Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -19,19 +19,19 @@
 
 ### Viral format — **explore** (kollar berabere — fark anlamlı değil, rotasyon sürüyor)
 
-- `shock_number` — skor 534.018, örnek 6
-- `single_concept` — skor 342.43, örnek 5
+- `shock_number` — skor 638.266, örnek 5
+- `single_concept` — skor 414.601, örnek 4
 - `event_result` — skor 299.568, örnek 1
-- `news_reaction` — skor 143.209, örnek 7
+- `news_reaction` — skor 162.89, örnek 6
 - `myth` — skor 45.722, örnek 5
 
 ### Viral yayın slotu — **explore** (yeterli veri yok, rotasyon sürüyor)
 
-- `5` — skor 557.116, örnek 3
+- `5` — skor 808.799, örnek 2
 - `1` — skor 481.019, örnek 3
 - `2` — skor 360.668, örnek 3
-- `0` — skor 187.286, örnek 3
-- `manual` — skor 162.754, örnek 8
+- `0` — skor 274.539, örnek 2
+- `manual` — skor 182.415, örnek 7
 - `4` — skor 146.726, örnek 1
 - `3` — skor 79.96, örnek 3
 
@@ -46,10 +46,11 @@
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 209, sıra 10.0
-- `tefas` — gös 199, sıra 15.4
+- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 208, sıra 10.0
+- `tefas` — gös 207, sıra 15.0
+- `dolar mı euro mu daha çok kazandırır` — gös 168, sıra 7.4
 - `evde bakım maaşı ne kadar oldu 2027` — gös 150, sıra 8.4
-- `dolar mı euro mu daha çok kazandırır` — gös 149, sıra 7.5
-- `2027 evde bakım maaşı ne kadar olacak` — gös 113, sıra 12.7
-- `euro mu dolar mı daha çok kazandırır` — gös 92, sıra 7.2
-- `evde bakım maaşı 2027` — gös 25, sıra 10.2
+- `2027 evde bakım maaşı ne kadar olacak` — gös 116, sıra 12.7
+- `euro mu dolar mı daha çok kazandırır` — gös 107, sıra 6.9
+- `uzun vadede euro mu dolar mı` — gös 44, sıra 8.0
+- `evde bakım maaşı 2027` — gös 26, sıra 10.5
