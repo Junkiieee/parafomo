@@ -1,9 +1,98 @@
 {
-  "updated": "2026-11-27T18:15+00:00",
+  "updated": "2026-11-29T00:15+00:00",
   "source": "halkarz.com",
   "source_url": "https://halkarz.com",
   "count": 70,
   "items": [
+    {
+      "company": "Rem Girişim Sermayesi Yatırım Ortaklığı A.Ş.",
+      "bist_code": "",
+      "slug": "rem-girisim-sermayesi-yatirim-ortakligi-a-s",
+      "link": "https://halkarz.com/rem-girisim-sermayesi-yatirim-ortakligi-a-s/",
+      "date_text": "",
+      "start": null,
+      "end": null,
+      "status": "Tarih Bekleniyor",
+      "price": "",
+      "distribution": "Eşit Dağıtım **",
+      "lot": "133.500.000 Lot",
+      "broker": "İntegral Yatırım Menkul Değerler A.Ş.",
+      "market": "",
+      "first_trade": "",
+      "float_lot": "",
+      "float_pct": "",
+      "updated_src": "28.11.2026 21:19",
+      "details": {
+        "sekil": {
+          "items": [
+            "Sermaye Artırımı : 133.500.000 Lot"
+          ],
+          "source": "Taslak İzahname, Sayfa 2."
+        },
+        "fon_kullanim": {
+          "items": [
+            "%100 Yatırımların finansmanı"
+          ],
+          "source": "Taslak İzahname, Sayfa 145."
+        },
+        "satis_yontemi": {
+          "items": [
+            "Borsa'da Satış - Sabit Fiyatla Talep Toplama"
+          ],
+          "source": "T1-T2 Uygun."
+        },
+        "tahsisat": {
+          "items": [
+            "Yoktur"
+          ],
+          "source": "Tamamen Eşit Dağıtım."
+        },
+        "fiyat_istikrari": {
+          "items": [
+            "30 gün"
+          ],
+          "source": "Taslak İzahname, Sayfa 144."
+        },
+        "satmama": {
+          "items": [
+            "1 Yıl, İhraççı",
+            "1 Yıl, Ortaklar"
+          ],
+          "source": "Taslak İzahname, Sayfa 145."
+        },
+        "halka_aciklik": {
+          "items": [
+            "%25,02"
+          ],
+          "source": "Taslak İzahname, Sayfa 134."
+        },
+        "finansal": {
+          "periods": [
+            "2026/6",
+            "2025",
+            "2024"
+          ],
+          "rows": [
+            {
+              "label": "Hasılat",
+              "values": [
+                "TL",
+                "TL",
+                "TL"
+              ]
+            },
+            {
+              "label": "Brüt Kâr",
+              "values": [
+                "TL",
+                "TL",
+                "TL"
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "company": "Saytek Enerji Geri Dönüşüm Sağlık San. ve Tic. A.Ş.",
       "bist_code": "",
@@ -2386,66 +2475,6 @@
               ]
             }
           ]
-        }
-      }
-    },
-    {
-      "company": "(Ankara Sigorta) Ankara Anonim Türk Sigorta Şirketi",
-      "bist_code": "",
-      "slug": "ankara-anonim-turk-sigorta-sirketi",
-      "link": "https://halkarz.com/ankara-anonim-turk-sigorta-sirketi/",
-      "date_text": "",
-      "start": null,
-      "end": null,
-      "status": "Tarih Bekleniyor",
-      "price": "",
-      "distribution": "Eşit Dağıtım **",
-      "lot": "77.000.000 Lot",
-      "broker": "İş Yatırım Menkul Değerler A.Ş. Ziraat Yatırım Menkul Değerler A.Ş.",
-      "market": "",
-      "first_trade": "",
-      "float_lot": "",
-      "float_pct": "",
-      "updated_src": "15.09.2026 09:34",
-      "details": {
-        "sekil": {
-          "items": [
-            "Sermaye Artırımı : 24.500.000 Lot",
-            "Ortak Satışı : 52.500.000 Lot (Polis Bakım ve Yardım Sandığı)"
-          ],
-          "source": "Taslak İzahname, Sayfa 1."
-        },
-        "fon_kullanim": {
-          "items": [
-            "%100 Özkaynağın güçlendirilmesi"
-          ],
-          "source": "Taslak İzahname, Sayfa 261."
-        },
-        "satis_yontemi": {
-          "items": [
-            "Sabit Fiyatla Talep Toplama",
-            "En İyi Gayret Aracılığı"
-          ],
-          "source": ""
-        },
-        "fiyat_istikrari": {
-          "items": [
-            "(İş Yatırım Menkul Değerler A.Ş.)"
-          ],
-          "source": "Taslak İzahname, Sayfa 257."
-        },
-        "satmama": {
-          "items": [
-            "1 Yıl, İhraççı",
-            "1 Yıl, Ortaklar"
-          ],
-          "source": "Taslak İzahname, Sayfa 259."
-        },
-        "halka_aciklik": {
-          "items": [
-            "%20,56"
-          ],
-          "source": "Taslak İzahname, Sayfa 230."
         }
       }
     },
