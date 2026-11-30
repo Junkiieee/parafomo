@@ -16,7 +16,7 @@ faq:
   - q: "Kasım'da yıllık enflasyon artar mı?"
     a: "Büyük ihtimalle evet. Kasım 2025'te aylık enflasyon yalnızca %0,87'ydi; Kasım 2026'nın aylık rakamı bunun üstünde gelirse yıllık oran Ekim'deki %29,77'nin üstüne çıkar. Anketteki %1,09 gerçekleşirse yıllık enflasyon yaklaşık %30,05 olur."
   - q: "Kasım enflasyonu emekli zammını nasıl etkiler?"
-    a: "Ocak 2027 SSK ve Bağ-Kur zammı Temmuz-Aralık 2026 birikimli enflasyonla belirlenir. Dört aylık birikim %8,28; Kasım'da %1,09 gelirse beş aylık birikim yaklaşık %9,46'ya çıkar. Kesin oran Aralık verisiyle 4 Ocak 2027'de belli olur."
+    a: "Ocak 2027 SSK ve Bağ-Kur zammı Temmuz-Aralık 2026 birikimli enflasyonla belirlenir. Dört aylık birikim %8,28; Kasım'da %1,09 gelirse beş aylık birikim yaklaşık %9,46'ya çıkar. Kesin oran Aralık verisiyle Ocak 2027'nin ilk iş günlerinde belli olur."
   - q: "Aralık 2026 kira artış oranı ne olur?"
     a: "Aralık'ta yenilenen kiralar için tavan, 3 Aralık'ta açıklanacak 12 aylık TÜFE ortalamasıdır. Kasım'daki tavan %31,23'tü; Kasım enflasyonu beklentiye yakın gelirse yeni tavan yaklaşık %31,1-31,2 bandında olur."
 ---
@@ -77,7 +77,7 @@ Aşağıdaki tablo üç farklı aylık sonuç için yıllık enflasyonu ve zam h
 | **%1,09 (anket)** | **~%30,05** | **~%9,46** | **~%10,34** |
 | %1,50 (sürpriz yukarı) | ~%30,58 | ~%9,91 | ~%10,79 |
 
-Tablodaki son sütun bir tahmin; Aralık'ın gerçek rakamı 4 Ocak 2027'de açıklanacak.
+Tablodaki son sütun bir tahmin; Aralık'ın gerçek rakamı Ocak 2027'nin ilk iş günlerinde açıklanacak.
 
 ## Emekli zammına etkisi
 
@@ -111,7 +111,7 @@ Konut ve iş yeri kira artışı, **12 aylık TÜFE ortalamasını** aşamaz (TB
 2. **Kira sözleşmen Aralık'ta yenileniyorsa** yeni 12 aylık ortalamayı not al; ev sahibi bu oranın üstünde artış isteyemez.
 3. **Emekliysen** Temmuz-Kasım birikimini kontrol et; Ocak zammının yalnızca Aralık ayı belirsiz kalmış olacak.
 4. **Birikimin varsa** paranın reel olarak eriyip erimediğine bak: yıllık %30'luk enflasyonda faiz getirin bunun altındaysa satın alma gücü kaybediyorsun. [Enflasyon hesaplama](/enflasyon-hesaplama) aracı bu karşılaştırmayı kolaylaştırır.
-5. **2027 zamlarını takip et:** MTV, harçlar ve birçok vergi tutarı Ekim'de belli olan yeniden değerleme oranıyla artıyor; ayrıntılar [2027 zamları ve yeniden değerleme oranı](/blog/2027-zamlari-yeniden-degerleme-orani-rehberi) rehberinde.
+5. **2027 zamlarını takip et:** MTV, harçlar ve birçok vergi tutarı Ekim Yİ-ÜFE verisiyle kesinleşen yeniden değerleme oranıyla (Cumhurbaşkanı kararıyla daha düşük uygulanabilir) güncelleniyor; ayrıntılar [2027 zamları ve yeniden değerleme oranı](/blog/2027-zamlari-yeniden-degerleme-orani-rehberi) rehberinde.
 
 ## Veri sonrası piyasalar neye bakar?
 
