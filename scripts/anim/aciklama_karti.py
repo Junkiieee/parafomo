@@ -114,7 +114,7 @@ def senaryo(h):
     emk = lambda ifade, y=1085, olcek=0.6, giris="yok": [{"id": "a", "k": "emekli", "ifade": ifade, "x": 540, "y": y, "olcek": olcek, "giris": giris}]
     scenes = [
         {"line": "s0", "etiket": f"{ay_ad} {h['ay'][:4]} · TÜİK", "sayi": {"deger": h["aylik"], "bas": 0, "birim": "%", "kelime": "aylık",
-                                                                         "y": 520, "not": f"yıllık %{virgul(h['yillik'])}", "say": True},
+                                                                         "y": 620, "not": f"yıllık %{virgul(h['yillik'])}", "say": True},
          "oyuncular": emk("saskin", giris="zipla"), "kaynak": "Kaynak: TÜİK"},
         {"line": "s1", "etiket": "SSK ve Bağ-Kur", "sayi": {"deger": round(ssk_p, 2), "bas": 0, "birim": "%", "kelime": et if not h["kesin"] else "kesin",
                                                            "y": 520, "not": "Temmuz–Aralık enflasyonu" + ("" if h["kesin"] else " (tahmin)"), "say": True},
@@ -139,7 +139,8 @@ def senaryo(h):
             "comment": "Senin maaşın tabloda hangi satırda? Kaynak: TÜİK TÜFE, 8. Dönem Toplu Sözleşme. Kendi aylığınla hesapla: parafomo.com/emekli-zammi-hesaplama/",
             "link": "/emekli-zammi-hesaplama/", "format": "para_hikayesi", "style": "isometric", "scene": "generic.js",
             "short": True, "engine": "hikaye", "lead": 0.05, "series": "Para Hikâyeleri", "skin": "iso",
-            "data": {"tema": "gece", "kanca": [f"{ay_ad.upper()} ENFLASYONU", "AÇIKLANDI"],
+            # Kanca: sonuç + rakam, en çok 2 kısa satır (3 satır s0 sayısının üstüne biniyordu, 30.11 kare kontrolü)
+            "data": {"tema": "gece", "kanca": ["EMEKLİ ZAMMI", f"%{virgul(ssk_p)} {'KESİN' if h['kesin'] else 'TAHMİN'}"],
                      "vurgu": ["emekli", "zammı", "Memur", "tablo", et], "scenes": scenes}}
 
 
