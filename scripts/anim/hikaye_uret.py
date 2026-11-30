@@ -423,6 +423,9 @@ SAHNE = f"""Sahne alanları (hepsi isteğe bağlı, sahne başına 1-3 öğe; sa
 - "sohbet": {{"baslik": "EV ARKADAŞLARI", "uyeler": "Elif, Mert, sen", "y": 260, "mesajlar": [{{"kim": "Mert", "metin": "Kira *26.246 TL* oldu", "saat": "21:04", "kelime": "kira"}}, {{"ben": true, "metin": "Maaş?", "saat": "21:05"}}]}}
    (grup mesajı kartı; 2-4 kısa mesaj, her biri en çok 28 harf; "ben": true = izleyicinin kendisi, sağda; "kelime" o kelimede düşer — kelimeleri satırın İLK YARISINDAN seç, son mesaj satır bitmeden ekranda olmalı (son kelimeye bağlanan mesaj sahne kapanırken görünmez);
    rakam mesajda da VERİ PAKETİNDEN; marka adı yok; karakter koyacaksan kartın altında y 1150, olcek 0.5; hikâyeyi bir sohbetle açarken ya da tartışmayı gösterirken kullan, videoda en çok 1 sahne)
+- "adimlar": {{"baslik": "30.000 TL ÖRNEĞİ: 3 ADIM", "adimlar": [{{"etiket": "6 aylık enflasyon", "islem": "Temmuz–Aralık", "sonuc": "%12,86", "kelime": "…"}}, …]}}
+   (adım adım hesap kartı; 2-4 adım, etiket en çok 22 harf, işlem en çok 26 harf, sonuç kısa rakam; son adım = cevap, vurgulanır;
+   rakamlar VERİ PAKETİNDEN; "kelime" o adımın söylendiği kelime (satırın ilk yarısından); hesabı adım adım gösterirken kullan, videoda en çok 1 sahne, karakter yok)
 - "dekor": [{{"d": DEKOR, "adet": 1-24, "kalan": sayı (isteğe bağlı, kelimede soluklaşır), "kelime": "…", "x": 540, "y": 1000-1150, "olcek": 0.3-2}}]
 - "kaynak": "Kaynak: … (rakamlı sahnelerde ZORUNLU)"
 - "soru": true (yalnız soru satırında: yorum balonu)
@@ -678,6 +681,13 @@ def yerlesim_duzelt(spec):
             sc.pop("baslik", None)
         if sc.get("cubuk") and sc.get("vs"):
             sc.pop("vs")
+        if sc.get("adimlar"):   # adım adım hesap kartı tek başına (katalog #3, 2026-11-30)
+            for k in ("oyuncular", "dekor", "sayi", "soru", "vs", "cubuk", "baslik", "tablo", "liste", "sohbet"):
+                sc.pop(k, None)
+            ad = sc["adimlar"]
+            ad["adimlar"] = (ad.get("adimlar") or [])[:4]
+            ad["y"] = 560 if (i == 0 and d.get("kanca")) else 300
+            continue
         if sc.get("tablo"):   # tablo kartı tek başına (2026-11-17)
             for k in ("oyuncular", "dekor", "sayi", "soru", "vs", "cubuk", "baslik"):
                 sc.pop(k, None)
