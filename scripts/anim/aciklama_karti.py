@@ -88,6 +88,7 @@ def senaryo(h):
     ay_ad = AYLAR[int(h["ay"][5:]) - 1]
     et = "kesin" if h["kesin"] else "tahmini"
     ssk_p, mem_p = h["ssk"] * 100, h["memur"] * 100
+    fark_p = max(0.0, (1 + h["ssk"]) / (1 + TS_H2_2026) - 1) * 100   # enflasyon farkı (memur hesabının 2. adımı)
     taban = json.load(open(os.path.join(ROOT, "data", "emekli-memur.json")))["enDusukEmekliAyligi"]["tutar"]
     satir = [[nokta(b), nokta(b * (1 + h["ssk"])), nokta(b * (1 + h["memur"]))] for b in range(25000, 55000, 5000)]
     ornek_s, ornek_m = 30000 * (1 + h["ssk"]), 30000 * (1 + h["memur"])
@@ -102,7 +103,9 @@ def senaryo(h):
          "cap": f"{ay_ad} enflasyonu açıklandı: aylık %{virgul(h['aylik'])}."},
         {"id": "s1", "say": f"Bu yüzden SSK ve Bağ-Kur emekli zammı {et} {tr_yuzde_oku(ssk_p)}.",
          "cap": f"Bu yüzden SSK ve Bağ-Kur emekli zammı {et} %{virgul(ssk_p)}."},
-        {"id": "s2", "say": f"Memur emeklisinde {tr_yuzde_oku(mem_p)}.", "cap": f"Memur emeklisinde %{virgul(mem_p)}."},
+        {"id": "s2", "say": f"Memur emeklisinde üç adım var: enflasyondan Temmuz'daki yüzde yedi düşülür, Ocak'ın yüzde beşi eklenir. "
+                            f"Sonuç {tr_yuzde_oku(mem_p)}.",
+         "cap": f"Memur emeklisinde üç adım var: enflasyondan Temmuz'daki %7 düşülür, Ocak'ın %5'i eklenir. Sonuç %{virgul(mem_p)}."},
         {"id": "s3", "say": f"Örneğin otuz bin lira alan SSK emeklisi, yaklaşık {tr_oku(ornek_s)} lira alır. "
                             f"Memur emeklisiyse {tr_oku(ornek_m)}.",
          "cap": f"Örneğin 30.000 TL alan SSK emeklisi, yaklaşık {nokta(ornek_s)} TL alır. Memur emeklisiyse {nokta(ornek_m)} TL."},
@@ -119,9 +122,15 @@ def senaryo(h):
         {"line": "s1", "etiket": "SSK ve Bağ-Kur", "sayi": {"deger": round(ssk_p, 2), "bas": 0, "birim": "%", "kelime": et if not h["kesin"] else "kesin",
                                                            "y": 520, "not": "Temmuz–Aralık enflasyonu" + ("" if h["kesin"] else " (tahmin)"), "say": True},
          "oyuncular": emk("mutlu"), "kaynak": kaynak},
-        {"line": "s2", "etiket": "Memur emeklisi", "sayi": {"deger": round(mem_p, 2), "bas": 0, "birim": "%", "kelime": "Memur", "y": 520,
-                                                           "not": "toplu sözleşme %5 + enflasyon farkı", "say": True},
-         "oyuncular": emk("normal"), "kaynak": kaynak},
+        # Adım adım hesap kartı (biçim kataloğu #3, 30 Kas): memur emeklisi zammının 3 adımı
+        {"line": "s2", "etiket": "Memur emeklisi", "kaynak": kaynak,
+         "adimlar": {"baslik": "MEMUR EMEKLİSİ: 3 ADIM", "y": 300, "adimlar": [
+             {"etiket": "6 aylık enflasyon", "islem": "Temmuz–Aralık" + (" (tahmin)" if not h["kesin"] else ""), "sonuc": f"%{virgul(ssk_p)}",
+              "kelime": "adım"},
+             {"etiket": "Temmuz'daki %7 düşülür", "islem": "enflasyon farkı: ÷ 1,07", "sonuc": f"%{virgul(fark_p)}",
+              "kelime": "düşülür"},
+             {"etiket": "Ocak'ın %5'i eklenir", "islem": "toplu sözleşme: × 1,05", "sonuc": f"%{virgul(mem_p)}",
+              "kelime": "eklenir"}]}},
         {"line": "s3", "etiket": "Tablo", "tablo": tablo, "kaynak": kaynak},
         {"line": "s4", "etiket": f"En düşük aylık: {nokta(taban)} TL", "oyuncular": emk("endiseli", y=1000, olcek=0.8)},
         {"line": "s5", "tablo": dict(tablo, hemen=True), "kaynak": kaynak, "soru": True},

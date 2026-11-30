@@ -359,6 +359,38 @@ class Sahne:
         self.parca.append("".join(h))
         self.js.append(f"tl.fromTo('#{sid}', {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }}, {self.s + 0.05:.3f});")
 
+    def adimlar(self, ad):
+        """Adım adım hesap kartı (biçim kataloğu #3; 30 Kas kapak sayfası: Şebnem Arda Boğa "Önce enflasyon sonra ilave
+        zam — 30 bin örneği" 312K, "Prim gününe göre fark" 387K; geçen sezon "Emekli maaşına 26 formülü" 2,8M).
+        {"baslik": "MEMUR EMEKLİSİ HESABI", "y": 300, "not": "…",
+         "adimlar": [{"etiket": "Temmuz–Aralık enflasyonu", "islem": "", "sonuc": "%12,86", "kelime": "…"}, …]}
+        En çok 4 adım; numaralı yuvarlak + etiket + (varsa) işlem satırı + sağda sonuç. Adım "kelime" anında düşer,
+        yoksa sırayla. Son adımın sonucu vurgulanır (cevap)."""
+        y = int(ad.get("y", 300))
+        aa = (ad.get("adimlar") or [])[:4]
+        aid = f"s{self.i}ad"
+        h = [f'<div class="adim" id="{aid}" style="top:{y}px">']
+        if ad.get("baslik"):
+            h.append(f'<div class="ab">{E(ad["baslik"])}</div>')
+        t_prev = self.s + 0.25
+        for n, a in enumerate(aa):
+            rid = f"{aid}{n}"
+            son = n == len(aa) - 1
+            h.append(f'<div class="ar{" son" if son else ""}" id="{rid}"><span class="an">{n + 1}</span><div class="am">'
+                     f'<b>{E(str(a.get("etiket", "")))}</b>'
+                     + (f'<small>{E(str(a["islem"]))}</small>' if a.get("islem") else "")
+                     + f'</div><span class="av" id="{rid}v">{E(str(a.get("sonuc", "")))}</span></div>')
+            t = self.at(_t(self.line, a.get("kelime"), 0.1)) if a.get("kelime") else t_prev + (0.0 if n == 0 else 0.8)
+            t = max(t, t_prev + (0.0 if n == 0 else 0.4))
+            self.js.append(f"tl.fromTo('#{rid}', {{ opacity: 0, x: -50 }}, {{ opacity: 1, x: 0, duration: 0.28, ease: 'power2.out' }}, {t:.3f});")
+            self.js.append(f"tl.fromTo('#{rid}v', {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.25, "
+                           f"ease: 'back.out(2.5)' }}, {t + 0.3:.3f});")
+            t_prev = t
+        h.append("</div>")
+        if ad.get("not"):
+            h.append(f'<div class="anot" style="top:{y + 140 + 190 * len(aa)}px">{_vurgula(ad["not"])}</div>')
+        self.parca.append("".join(h))
+
     def gosterge(self, g):
         bas, son = float(g.get("bas", 0)), float(g["son"])
         t = self.at(_t(self.line, g.get("kelime"), 0.25))
@@ -428,6 +460,8 @@ class Sahne:
             self.liste(sc["liste"])
         if sc.get("sohbet"):
             self.sohbet(sc["sohbet"])
+        if sc.get("adimlar"):
+            self.adimlar(sc["adimlar"])
         if sc.get("kaynak"):
             self.parca.append(f'<div class="kaynak">{E(sc["kaynak"])}</div>')
         if sc.get("zemin"):
@@ -487,6 +521,20 @@ body { font-family: 'InterP', system-ui, sans-serif; color: #fff; }
 .tablo tr td:first-child { border-radius: 14px 0 0 14px; }
 .tablo tr td:last-child { border-radius: 0 14px 14px 0; }
 .tablo tr.vurgu td { background: #f4c26b; color: #3a2606; }
+.adim { position: absolute; left: 60px; right: 60px; }
+.adim .ab { font-family: 'AntonP', sans-serif; font-size: 64px; letter-spacing: 1px; text-align: center; color: #f4c26b; margin-bottom: 26px; }
+.adim .ar { display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,.09); border-radius: 22px; padding: 26px 30px;
+  margin-bottom: 22px; height: 168px; }
+.adim .an { flex: 0 0 84px; height: 84px; border-radius: 50%; background: #f4c26b; color: #3a2606; font-family: 'AntonP', sans-serif;
+  font-size: 56px; line-height: 84px; text-align: center; }
+.adim .am { flex: 1; min-width: 0; }
+.adim .am b { display: block; font-size: 44px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adim .am small { display: block; font-size: 34px; color: #cfe3da; margin-top: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adim .av { font-family: 'AntonP', sans-serif; font-size: 72px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adim .ar.son { background: #f4c26b; color: #3a2606; }
+.adim .ar.son .an { background: #3a2606; color: #f4c26b; }
+.adim .ar.son .am small { color: #5a4220; }
+.anot { position: absolute; left: 80px; right: 80px; font-size: 34px; color: #e9f1ed; text-align: center; line-height: 1.3; }
 .liste { position: absolute; left: 70px; right: 70px; }
 .liste .lk { display: grid; grid-template-columns: 1fr 1fr; background: #fbf7ec; color: #23303a; border-radius: 10px; padding: 26px 0 18px;
   box-shadow: 0 18px 40px rgba(0,0,0,.35); background-image: repeating-linear-gradient(#fbf7ec 0 88px, #c9d8e8 88px 90px); }
