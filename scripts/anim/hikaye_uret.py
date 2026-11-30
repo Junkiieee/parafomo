@@ -539,8 +539,11 @@ def kontrol(spec, p):
             hata.append("ilk 'Ama…' satırı s1-s3 arasında olmalı")
         if not any("?" in l.get("say", "") for l in L[-3:]):
             hata.append("son 3 satırda açık uçlu soru yok")
-        ilk = {w for w in re.findall(r"\w+", _norm(s0)) if len(w) > 3}
-        son = {w for w in re.findall(r"\w+", _norm(L[-1].get("say", ""))) if len(w) > 3}
+        # Kök eşleşmesi (ilk 5 harf) + rakamlar: Türkçe ekler ("altın"/"altına", "lira"/"lirayı") tam kelime
+        # eşleşmesini bozuyordu → 30.11 gecesi on-yil-10-bin 3 turda da düştü.
+        def _kok(s):
+            return {w[:5] for w in re.findall(r"\w+", _norm(s)) if len(w) > 3 or (w.isdigit() and len(w) > 1)}
+        ilk, son = _kok(s0), _kok(L[-1].get("say", ""))
         if len(ilk & son) < 1:
             hata.append("son satır ilk satıra bağlanmıyor (döngü)")
     if any("~" in l.get("cap", "") for l in L):
