@@ -1,0 +1,332 @@
+{
+  "title": "Para gününde son sırada olmak 8.900 TL'ye patladı #Shorts",
+  "description": "Para gününde son sırada olmak Nermin teyzeye yaklaşık 8.900 TL'ye mal oldu. 10 ay boyunca 5.000'er TL verdi; sıra en son ona geldi. Ocak–Ekim 2026'da fiyatlar ortalama %21,6 arttı, bu yüzden ekimde aldığı 50.000 TL, ocak parasıyla yaklaşık 41.100 TL etti. İlk sıradaki faizsiz kredi almış olur; son sıradaki herkese faizsiz borç verir. Bu bir örnektir; 5.000 TL örnek tutardır.\nKaynak: TÜİK Tüketici Fiyat Endeksi, aylık değişimler Şubat–Ekim 2026 (TCMB).\nKendi hesabını yap: parafomo.com/enflasyon-hesaplama/",
+  "tags": [
+    "para günü",
+    "altın günü",
+    "enflasyon",
+    "TÜFE",
+    "faizsiz kredi",
+    "kişisel finans",
+    "para hikayeleri"
+  ],
+  "file": "/root/parafomo/public/social/short-para-gununde-sirasi-en-son-gelen-kadin.mp4",
+  "slug": "para-gununde-sirasi-en-son-gelen-kadin",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 4.898,
+      "cap": "Para gününde son sırada olmak, Nermin teyzeye 8.900 TL'ye patladı.",
+      "words": [
+        0.05,
+        0.51,
+        0.91,
+        1.11,
+        1.43,
+        2.15,
+        2.51,
+        2.99,
+        3.63,
+        4.27
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 5.178,
+      "t1": 9.282,
+      "cap": "10 ay boyunca para gününe 5.000'er TL ödedi, sıra en son ona geldi.",
+      "words": [
+        5.178,
+        5.558,
+        5.678,
+        6.018,
+        6.218,
+        6.558,
+        6.888,
+        7.218,
+        7.918,
+        8.098,
+        8.258,
+        8.458,
+        8.698
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 9.562,
+      "t1": 11.53,
+      "cap": "Zarfta tam 50.000 TL vardı.",
+      "words": [
+        9.562,
+        10.182,
+        10.422,
+        10.902,
+        11.042
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 11.81,
+      "t1": 14.714,
+      "cap": "Peki aradaki 8.900 TL nereye gitti?",
+      "words": [
+        11.81,
+        12.23,
+        12.65,
+        13.45,
+        13.83,
+        14.17
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 14.994,
+      "t1": 18.738,
+      "cap": "Hikâye ocakta başladı. 10 komşu, her ay 5.000'er TL.",
+      "words": [
+        14.994,
+        15.674,
+        16.094,
+        16.794,
+        16.974,
+        17.534,
+        17.654,
+        17.814,
+        18.204
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 19.018,
+      "t1": 21.922,
+      "cap": "Toplanan 50.000 TL'yi ilk ay Selma aldı.",
+      "words": [
+        19.018,
+        19.818,
+        20.218,
+        20.618,
+        20.818,
+        20.998,
+        21.398
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 22.202,
+      "t1": 25.394,
+      "cap": "Selma parayı hemen harcadı, ocak fiyatlarıyla.",
+      "words": [
+        22.202,
+        22.822,
+        23.182,
+        23.482,
+        24.322,
+        24.582
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 25.674,
+      "t1": 29.298,
+      "cap": "Sonra aylar geçti. Fiyatlar her ay biraz daha arttı.",
+      "words": [
+        25.674,
+        26.334,
+        26.674,
+        27.594,
+        27.994,
+        28.174,
+        28.374,
+        28.554,
+        28.854
+      ]
+    },
+    {
+      "id": "s8",
+      "t0": 29.578,
+      "t1": 32.65,
+      "cap": "Nermin teyze ise her ay 5.000 TL'sini düzenli ödedi.",
+      "words": [
+        29.578,
+        30.218,
+        30.538,
+        30.778,
+        31.058,
+        31.238,
+        31.508,
+        31.778,
+        32.178
+      ]
+    },
+    {
+      "id": "s9",
+      "t0": 32.93,
+      "t1": 36.362,
+      "cap": "Ekim geldi, sıra ona geldi. Zarf yine 50.000 TL'ydi.",
+      "words": [
+        32.93,
+        33.25,
+        33.75,
+        33.97,
+        34.13,
+        34.81,
+        35.15,
+        35.33,
+        35.83
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 36.642,
+      "t1": 41.802,
+      "cap": "Ama ocakta 50.000 TL'ye alınan alışveriş, ekimde ortalama 60.800 TL'ydi.",
+      "words": [
+        36.642,
+        37.082,
+        37.522,
+        37.882,
+        38.242,
+        38.622,
+        39.402,
+        39.702,
+        40.142,
+        40.882
+      ]
+    },
+    {
+      "id": "s11",
+      "t0": 42.082,
+      "t1": 45.514,
+      "cap": "Çünkü ocaktan ekime fiyatlar %21,6 arttı.",
+      "words": [
+        42.082,
+        42.522,
+        43.062,
+        43.302,
+        43.762,
+        44.862
+      ]
+    },
+    {
+      "id": "s12",
+      "t0": 45.794,
+      "t1": 50.642,
+      "cap": "Yani Nermin teyzenin 50.000 TL'si, ocak parasıyla yaklaşık 41.100 TL etti.",
+      "words": [
+        45.794,
+        46.354,
+        46.834,
+        47.354,
+        47.644,
+        48.054,
+        48.394,
+        48.914,
+        49.474,
+        50.054,
+        50.174
+      ]
+    },
+    {
+      "id": "s13",
+      "t0": 50.922,
+      "t1": 55.818,
+      "cap": "Aradaki fark ilk sıradakilere gitti: Selma aslında faizsiz kredi almış oldu.",
+      "words": [
+        50.922,
+        51.542,
+        51.822,
+        52.082,
+        52.702,
+        53.422,
+        53.702,
+        54.122,
+        54.782,
+        55.102,
+        55.402
+      ]
+    },
+    {
+      "id": "s14",
+      "t0": 56.098,
+      "t1": 60.946,
+      "cap": "Son sıradaki Nermin teyze ise 10 ay boyunca herkese faizsiz borç verdi.",
+      "words": [
+        56.098,
+        56.538,
+        56.938,
+        57.358,
+        57.718,
+        57.998,
+        58.398,
+        58.558,
+        58.958,
+        59.458,
+        60.078,
+        60.378
+      ]
+    },
+    {
+      "id": "s15",
+      "t0": 61.226,
+      "t1": 67.85,
+      "cap": "Bu yüzden bazı günler gram altınla yapılır: herkes aynı gramı alır. Ama altının fiyatı da iner, çıkar.",
+      "words": [
+        61.226,
+        61.986,
+        62.266,
+        62.826,
+        63.166,
+        63.386,
+        63.886,
+        64.406,
+        64.646,
+        65.006,
+        65.386,
+        65.866,
+        66.046,
+        66.466,
+        66.846,
+        66.926,
+        67.366
+      ]
+    },
+    {
+      "id": "s16",
+      "t0": 68.13,
+      "t1": 71.826,
+      "cap": "Sen olsan kaçıncı sırayı seçerdin: ilk mi, son mu?",
+      "words": [
+        68.13,
+        68.57,
+        68.97,
+        69.55,
+        69.89,
+        70.61,
+        70.75,
+        71.21,
+        71.43
+      ]
+    }
+  ],
+  "link": "/enflasyon-hesaplama/",
+  "comment": "Sen olsan kaçıncı sırayı seçerdin: ilk mi, son mu? Örnek hesap: 10 komşu, ayda 5.000'er TL. Ocak→Ekim 2026'da fiyatlar ortalama %21,6 arttı (TÜİK TÜFE); ekimde alınan 50.000 TL, ocak parasıyla yaklaşık 41.100 TL. Kendi hesabını yap: parafomo.com/enflasyon-hesaplama/",
+  "series": "Para Hikâyeleri",
+  "video_id": "ryFc0RL2BQM",
+  "youtube_url": "https://youtube.com/shorts/ryFc0RL2BQM",
+  "yt_extras": {
+    "video_id": "ryFc0RL2BQM",
+    "playlist": "PLCFQ2zukGZY8",
+    "comment": "UgywGSGGbzhVdiki7u14AaABAg",
+    "ts": "2026-11-29T16:00:11+00:00"
+  },
+  "ig_reel_id": "18103141145669972",
+  "ig_reel_permalink": "https://www.instagram.com/reel/DgVNfLDBJXQ/",
+  "fb_reel_id": "3998582613617384",
+  "fb_reel_url": "https://www.facebook.com/reel/3998582613617384",
+  "fb_reel_status": "published",
+  "fb_reel_post_id": "122129007027372466"
+}

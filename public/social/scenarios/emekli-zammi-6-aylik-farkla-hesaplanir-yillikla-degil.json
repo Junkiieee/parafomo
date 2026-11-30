@@ -1,0 +1,59 @@
+{
+  "slug": "emekli-zammi-6-aylik-farkla-hesaplanir-yillikla-degil",
+  "title": "Emekli zammı 6 aylık farkla hesaplanır, yıllıkla değil",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Emekli zammı yıllık enflasyona göre değil, son 6 aylık TÜFE farkına göre belirlenir. Ocak zammının Temmuz-Aralık enflasyonuna bağlı olduğunu ve Aralık TÜFE'siyle nasıl kesinleştiğini anlatıyor.",
+  "tags": [
+    "emekli zammı",
+    "6 aylık enflasyon farkı",
+    "TÜFE",
+    "emekli maaşı",
+    "enflasyon",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Emekli zammı yıllık enflasyonla hesaplanmaz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Zam, yalnızca son altı ayın enflasyon farkıyla belirlenir: Ocak zammı Temmuz'dan Aralık'a kadar olan artıştır.",
+      "visual": {
+        "type": "object",
+        "query": "wall calendar"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama yıllık enflasyon %29,77 olsa da zam o rakam değil; yalnız altı ayı sayılır.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Aralık TÜFE'si Ocak başında açıklanınca oran kesinleşir; Ekim'deki aylık %2,58 gibi her ay hesaba girer.",
+      "visual": {
+        "type": "place",
+        "query": "Turkish Statistical Institute"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Sence bu Ocak zammın enflasyonun gerisinde mi kalacak? Abone ol, her gün kısa ve net tek bir hesap göstereyim.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins"
+      }
+    }
+  ]
+}

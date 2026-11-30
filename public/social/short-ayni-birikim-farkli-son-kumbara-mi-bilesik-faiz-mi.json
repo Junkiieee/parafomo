@@ -1,0 +1,182 @@
+{
+  "title": "Aynı birikim, farklı son: kumbara mı bileşik faiz mi? 34.426 TL #Shorts",
+  "description": "İki kardeş her ay aynı parayı biriktiriyor. Biri kumbarada bekletiyor, diğeri parasını aylık getiriyle büyütüyor. İkinci yılın sonunda fark, sürenin iki katından fazla büyüyor. Bu bir örnek hesaptır; gerçek getiri ürüne ve döneme göre değişir, yatırım tavsiyesi değildir.\nKaynak: Örnek hesap (aylık bileşik); gerçek ürün getirisi değildir",
+  "tags": [
+    "bileşik faiz",
+    "birikim",
+    "kumbara",
+    "para biriktirme",
+    "aylık getiri",
+    "kişisel finans",
+    "para hikayeleri"
+  ],
+  "file": "/root/parafomo/public/social/short-ayni-birikim-farkli-son-kumbara-mi-bilesik-faiz-mi.mp4",
+  "slug": "ayni-birikim-farkli-son-kumbara-mi-bilesik-faiz-mi",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 4.154,
+      "cap": "Aynı 24.000 TL'yi biriktirdiler, birinde 34.426 TL çıktı.",
+      "words": [
+        0.05,
+        0.59,
+        1.05,
+        1.51,
+        2.43,
+        2.75,
+        3.49,
+        3.63
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.434,
+      "t1": 6.666,
+      "cap": "İkisi de her ay tam 1.000 TL attı.",
+      "words": [
+        4.434,
+        4.994,
+        5.134,
+        5.314,
+        5.474,
+        5.714,
+        6.034,
+        6.154
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 6.946,
+      "t1": 10.09,
+      "cap": "Mert parasını kumbarada bekletti, Elif getiriye koydu.",
+      "words": [
+        6.946,
+        7.426,
+        7.866,
+        8.286,
+        8.946,
+        9.146,
+        9.546
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 10.37,
+      "t1": 13.442,
+      "cap": "Örnek hesapta Elif'in parası her ay %3 büyüdü.",
+      "words": [
+        10.37,
+        10.89,
+        11.35,
+        11.73,
+        12.09,
+        12.25,
+        12.41,
+        12.91
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 13.722,
+      "t1": 18.258,
+      "cap": "Bu yüzden bir yılın sonunda yaklaşık 14.192 TL'si oldu.",
+      "words": [
+        13.722,
+        14.162,
+        14.402,
+        14.642,
+        14.982,
+        15.422,
+        15.962,
+        17.302,
+        17.702
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 18.538,
+      "t1": 21.73,
+      "cap": "Ama Mert'in kumbarasında yalnız 12.000 TL vardı.",
+      "words": [
+        18.538,
+        19.018,
+        19.418,
+        19.998,
+        20.398,
+        20.978,
+        21.158
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 22.01,
+      "t1": 25.394,
+      "cap": "Asıl şaşırtıcı olan: süre iki katı, para daha fazlası.",
+      "words": [
+        22.01,
+        22.59,
+        23.13,
+        23.53,
+        23.79,
+        23.97,
+        24.35,
+        24.51,
+        24.67
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 25.674,
+      "t1": 30.042,
+      "cap": "İkinci yılın sonunda Elif'te yaklaşık 34.426 TL birikti.",
+      "words": [
+        25.674,
+        26.254,
+        26.474,
+        26.874,
+        27.294,
+        27.774,
+        29.034,
+        29.394
+      ]
+    },
+    {
+      "id": "s8",
+      "t0": 30.322,
+      "t1": 34.498,
+      "cap": "Sen hangisisin: kumbarada bekleten mi, zamanı çalıştıran mı?",
+      "words": [
+        30.322,
+        30.842,
+        31.822,
+        32.262,
+        32.842,
+        33.142,
+        33.602,
+        34.162
+      ]
+    },
+    {
+      "id": "s9",
+      "t0": 34.778,
+      "t1": 37.97,
+      "cap": "Aynı parayla öne geçmenin sırrı, sabırla geçen zaman.",
+      "words": [
+        34.778,
+        35.238,
+        35.698,
+        35.898,
+        36.378,
+        36.818,
+        37.198,
+        37.498
+      ]
+    }
+  ],
+  "comment": "Sen hangisisin: kumbarada bekleten mi, zamanı çalıştıran mı? Yorumlara yaz.\nKaynak: Örnek hesap (aylık bileşik); gerçek ürün getirisi değildir. Gerçek getiri ürüne ve döneme göre değişir.",
+  "series": "Para Hikâyeleri"
+}

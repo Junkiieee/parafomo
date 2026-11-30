@@ -1,0 +1,64 @@
+{
+  "slug": "memur-maasi-enflasyon-farki-cebinden-nasil-gidiyor",
+  "title": "Memur maaşı: enflasyon farkı cebinden nasıl gidiyor",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "Yıllık TÜFE %29,77 iken 100 bin TL'lik maaşın alım gücünü korumak için 129.770 TL olması gerekir. Toplu sözleşme zammını bu çıtayla kıyaslamanın sade yolu.\nKaynak/hesap: 100.000 x 1,2977 = 129.770 · senaryodaki hesap; TÜİK TÜFE Ekim 2026 yıllık %29,77",
+  "tags": [
+    "memur zammı",
+    "toplu sözleşme",
+    "enflasyon farkı",
+    "TÜFE",
+    "maaş",
+    "alım gücü",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "100 bin TL maaş, 129.770 TL olmalı.",
+      "visual": {
+        "type": "object",
+        "query": "salary envelope with cash"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yıllık enflasyon yüzde 29,77; geçen yıl 100 bin liralık sepet bugün yaklaşık 129 bin 770 lira.",
+      "visual": {
+        "type": "object",
+        "query": "shopping cart groceries"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama toplu sözleşmeyle gelen zam bu çıtanın altında kalırsa, aradaki fark doğrudan senin cebinden gider.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Maaşını yaklaşık 1,3 ile çarp; zammın altında kalan kısım, sessizce kaybettiğin alım gücüdür.",
+      "visual": {
+        "type": "concept",
+        "query": "loss of purchasing power"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin zammın bu çıtanın üstünde mi altında mı? Abone ol, her gün 60 saniyede tek net hesap.",
+      "visual": {
+        "type": "object",
+        "query": "salary envelope with cash"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "129.770 TL",
+    "calc": "100.000 x 1,2977 = 129.770",
+    "source": "senaryodaki hesap; TÜİK TÜFE Ekim 2026 yıllık %29,77"
+  }
+}
