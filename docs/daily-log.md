@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-11-30
+**Yayınlanan yazı:** [Kasım 2026 Enflasyon Beklentisi: 3 Aralık'ta Ne Açıklanacak?](/blog/kasim-2026-enflasyon-beklentisi-3-aralik)
+Seçim kaynağı: takvim (🔴 TÜİK Kasım TÜFE 3 Aralık 10:00; kuyruk boş; beklenti TCMB Piyasa Katılımcıları Anketi 13 Kas: aylık %1,09, yıl sonu %30,04; AA Finans Kasım anketi henüz yok; sonuc: tufe:2026-11)
+
 ## 2026-11-27
 **Yayınlanan yazı:** [IMEI Kayıt Ücreti 2027: Ne Kadar Olacak, Nasıl Ödenir?](/blog/imei-kayit-ucreti-2027-yurt-disi-telefon-kayit-rehberi)
 Seçim kaynağı: fırsat motoru / mevsimsel zam takvimi (kuyruk+backlog boş, takvimde 1-3 gün içinde 🔴 yok (TÜFE 3 Ara), GSC fırsatları mevcut sayfalarca karşılanıyor; Aralık zam sezonu sorgusu "imei kayıt ücreti 2027", sitede özel yazı yoktu)
