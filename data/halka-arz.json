@@ -1,9 +1,95 @@
 {
-  "updated": "2026-12-01T06:00+00:00",
+  "updated": "2026-12-01T12:15+00:00",
   "source": "halkarz.com",
   "source_url": "https://halkarz.com",
   "count": 70,
   "items": [
+    {
+      "company": "Etap Holding A.Ş.",
+      "bist_code": "",
+      "slug": "etap-holding-a-s",
+      "link": "https://halkarz.com/etap-holding-a-s/",
+      "date_text": "",
+      "start": null,
+      "end": null,
+      "status": "Tarih Bekleniyor",
+      "price": "",
+      "distribution": "Eşit Dağıtım **",
+      "lot": "476.000.000 Lot",
+      "broker": "İntegral Yatırım Menkul Değerler A.Ş.",
+      "market": "",
+      "first_trade": "",
+      "float_lot": "",
+      "float_pct": "",
+      "updated_src": "01.12.2026 11:57",
+      "details": {
+        "sekil": {
+          "items": [
+            "Sermaye Artırımı : 476.000.000 Lot"
+          ],
+          "source": "Taslak İzahname, Sayfa 1."
+        },
+        "fon_kullanim": {
+          "items": [
+            "%20 İşletme sermayesi",
+            "%70 Planlanan yeni yatırımlar",
+            "%10 Borçların ödenmesi"
+          ],
+          "source": "Taslak İzahname, Sayfa 232."
+        },
+        "satis_yontemi": {
+          "items": [
+            "Sabit Fiyatla Talep Toplama",
+            "En İyi Gayret Aracılığı"
+          ],
+          "source": ""
+        },
+        "fiyat_istikrari": {
+          "items": [
+            "30 gün"
+          ],
+          "source": "Taslak İzahname, Sayfa 229."
+        },
+        "satmama": {
+          "items": [
+            "1 Yıl, İhraççı",
+            "1 Yıl, Ortaklar"
+          ],
+          "source": "Taslak İzahname, Sayfa 230."
+        },
+        "halka_aciklik": {
+          "items": [
+            "%33,33"
+          ],
+          "source": "Taslak İzahname, Sayfa 207."
+        },
+        "finansal": {
+          "periods": [
+            "2026/6",
+            "2025",
+            "2024"
+          ],
+          "rows": [
+            {
+              "label": "Hasılat",
+              "values": [
+                "2,7 Milyar TL",
+                "4,0 Milyar TL",
+                "4,1 Milyar TL"
+              ]
+            },
+            {
+              "label": "Brüt Kâr",
+              "values": [
+                "512,1 Milyon TL",
+                "335,5 Milyon TL",
+                "449,0 Milyon TL"
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "company": "Rem Girişim Sermayesi Yatırım Ortaklığı A.Ş.",
       "bist_code": "",
@@ -2386,92 +2472,6 @@
                 "2,4 Milyar TL",
                 "1,5 Milyar TL",
                 "1,0 Milyar TL"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "company": "Volta Motor San. ve Tic. A.Ş.",
-      "bist_code": "",
-      "slug": "volta-motor-san-ve-tic-a-s",
-      "link": "https://halkarz.com/volta-motor-san-ve-tic-a-s/",
-      "date_text": "",
-      "start": null,
-      "end": null,
-      "status": "Tarih Bekleniyor",
-      "price": "",
-      "distribution": "Eşit Dağıtım **",
-      "lot": "63.500.000 Lot",
-      "broker": "İnfo Yatırım Menkul Değerler A.Ş.",
-      "market": "Ana Pazar",
-      "first_trade": "",
-      "float_lot": "",
-      "float_pct": "",
-      "updated_src": "15.09.2026 09:24",
-      "details": {
-        "sekil": {
-          "items": [
-            "Sermaye Artırımı : 63.500.000 Lot"
-          ],
-          "source": "Taslak İzahname, Sayfa 1."
-        },
-        "fon_kullanim": {
-          "items": [
-            "%40 Yatırım harcamaları",
-            "%40 İşletme sermayesi",
-            "%20 Finansal borç anapara ve faiz ödemeleri"
-          ],
-          "source": "Taslak İzahname, Sayfa 212."
-        },
-        "satis_yontemi": {
-          "items": [
-            "Sabit Fiyatla Talep Toplama",
-            "En İyi Gayret Aracılığı"
-          ],
-          "source": ""
-        },
-        "fiyat_istikrari": {
-          "items": [
-            "Planlanmamaktadır"
-          ],
-          "source": "Taslak İzahname, Sayfa 210."
-        },
-        "satmama": {
-          "items": [
-            "1 Yıl, İhraççı",
-            "1 Yıl, Ortaklar"
-          ],
-          "source": "Taslak İzahname, Sayfa 210."
-        },
-        "halka_aciklik": {
-          "items": [
-            "%10,01"
-          ],
-          "source": "Taslak İzahname, Sayfa 192."
-        },
-        "finansal": {
-          "periods": [
-            "2025",
-            "2024",
-            "2023"
-          ],
-          "rows": [
-            {
-              "label": "Hasılat",
-              "values": [
-                "6,4 Milyar TL",
-                "4,8 Milyar TL",
-                "3,9 Milyar TL"
-              ]
-            },
-            {
-              "label": "Brüt Kâr",
-              "values": [
-                "1,8 Milyar TL",
-                "1,7 Milyar TL",
-                "1,1 Milyar TL"
               ]
             }
           ]

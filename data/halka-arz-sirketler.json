@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:00+00:00",
+ "updated": "2026-12-01T12:15+00:00",
  "source": "halkarz.com",
  "items": {
   "pronet-guvenlik-hizmetleri-a-s": {
@@ -9071,6 +9071,93 @@
     }
    },
    "first_seen": "2026-11-29"
+  },
+  "etap-holding-a-s": {
+   "company": "Etap Holding A.Ş.",
+   "bist_code": "",
+   "slug": "etap-holding-a-s",
+   "link": "https://halkarz.com/etap-holding-a-s/",
+   "date_text": "",
+   "start": null,
+   "end": null,
+   "status": "Tarih Bekleniyor",
+   "price": "",
+   "distribution": "Eşit Dağıtım **",
+   "lot": "476.000.000 Lot",
+   "broker": "İntegral Yatırım Menkul Değerler A.Ş.",
+   "market": "",
+   "first_trade": "",
+   "float_lot": "",
+   "float_pct": "",
+   "updated_src": "01.12.2026 11:57",
+   "details": {
+    "sekil": {
+     "items": [
+      "Sermaye Artırımı : 476.000.000 Lot"
+     ],
+     "source": "Taslak İzahname, Sayfa 1."
+    },
+    "fon_kullanim": {
+     "items": [
+      "%20 İşletme sermayesi",
+      "%70 Planlanan yeni yatırımlar",
+      "%10 Borçların ödenmesi"
+     ],
+     "source": "Taslak İzahname, Sayfa 232."
+    },
+    "satis_yontemi": {
+     "items": [
+      "Sabit Fiyatla Talep Toplama",
+      "En İyi Gayret Aracılığı"
+     ],
+     "source": ""
+    },
+    "fiyat_istikrari": {
+     "items": [
+      "30 gün"
+     ],
+     "source": "Taslak İzahname, Sayfa 229."
+    },
+    "satmama": {
+     "items": [
+      "1 Yıl, İhraççı",
+      "1 Yıl, Ortaklar"
+     ],
+     "source": "Taslak İzahname, Sayfa 230."
+    },
+    "halka_aciklik": {
+     "items": [
+      "%33,33"
+     ],
+     "source": "Taslak İzahname, Sayfa 207."
+    },
+    "finansal": {
+     "periods": [
+      "2026/6",
+      "2025",
+      "2024"
+     ],
+     "rows": [
+      {
+       "label": "Hasılat",
+       "values": [
+        "2,7 Milyar TL",
+        "4,0 Milyar TL",
+        "4,1 Milyar TL"
+       ]
+      },
+      {
+       "label": "Brüt Kâr",
+       "values": [
+        "512,1 Milyon TL",
+        "335,5 Milyon TL",
+        "449,0 Milyon TL"
+       ]
+      }
+     ]
+    }
+   },
+   "first_seen": "2026-12-01"
   }
  }
 }
