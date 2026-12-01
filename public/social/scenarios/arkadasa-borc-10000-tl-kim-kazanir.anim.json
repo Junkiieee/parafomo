@@ -1,0 +1,407 @@
+{
+ "slug": "arkadasa-borc-10000-tl-kim-kazanir",
+ "title": "Arkadaşa 10.000 TL borç: kim kazanır? Cevap 2.294 TL",
+ "description": "Arkadaşına 10.000 TL borç verdin, bir yıl sonra kuruşu kuruşuna geri aldın. Ödeştiniz mi? Bu örnekte 12 ayda fiyatlar %29,77 arttı, geri dönen paranın alım gücü yaklaşık 7.706 TL. Kendi tutarını hesaplayıp gör.\nKaynak: TÜİK TÜFE (Ekim 2025 → Ekim 2026), örnek hesap\nKendi hesabını yap: parafomo.com/enflasyon-hesaplama/",
+ "tags": [
+  "borç verme",
+  "enflasyon hesaplama",
+  "alım gücü",
+  "TÜFE 2026",
+  "para hikayeleri",
+  "arkadaşa borç",
+  "paranın değeri"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Mert borcunu kuruşu kuruşuna ödedi, sen yine kaybettin.",
+   "cap": "Mert borcunu kuruşu kuruşuna ödedi, sen yine kaybettin."
+  },
+  {
+   "id": "s1",
+   "say": "Ama nasıl? Diyelim ki geçen Ekim ona 10.000 lira verdin.",
+   "cap": "Ama nasıl? Diyelim ki geçen Ekim ona 10.000 TL verdin."
+  },
+  {
+   "id": "s2",
+   "say": "Bu Ekim aynısı döndü. Ama fiyatlar yüzde 29,77 arttı.",
+   "cap": "Bu Ekim aynısı döndü. Ama fiyatlar %29,77 arttı."
+  },
+  {
+   "id": "s3",
+   "say": "Bu yüzden o paranın gücü yaklaşık 7.706 lira.",
+   "cap": "Bu yüzden o paranın gücü yaklaşık 7.706 TL."
+  },
+  {
+   "id": "s4",
+   "say": "Yani sen yaklaşık 2.294 lira kaybettin.",
+   "cap": "Yani sen yaklaşık 2.294 TL kaybettin."
+  },
+  {
+   "id": "s5",
+   "say": "Ama Mert de haklı: aldığını verdi, ödeştik diyor.",
+   "cap": "Ama Mert de haklı: aldığını verdi, \"ödeştik\" diyor."
+  },
+  {
+   "id": "s6",
+   "say": "Sen de haklısın, ama istemeye utanıyorsun.",
+   "cap": "Sen de haklısın, ama istemeye utanıyorsun."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: tam ödemek yaklaşık 12.977 liraydı.",
+   "cap": "Asıl şaşırtıcı olan: tam ödemek yaklaşık 12.977 TL'ydi."
+  },
+  {
+   "id": "s8",
+   "say": "Sen olsan Mert'ten kaç lira isterdin?",
+   "cap": "Sen olsan Mert'ten kaç lira isterdin?"
+  },
+  {
+   "id": "s9",
+   "say": "Kendi tutarını hesapla, borç kuruşu kuruşuna dönsün.",
+   "cap": "Kendi tutarını hesapla, borç kuruşu kuruşuna dönsün."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "MERT ÖDEDİ,",
+   "SEN KAYBETTİN"
+  ],
+  "vurgu": [
+   "kuruşu kuruşuna",
+   "kaybettin",
+   "fiyatlar",
+   "gücü",
+   "haklı",
+   "ödeştik",
+   "utanıyorsun",
+   "şaşırtıcı",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Ekim 2026",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "ödedi",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "kaybettin",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "deste",
+      "adet": 1,
+      "kelime": "ödedi",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.6
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "etiket": "Örnek · Ekim 2025",
+    "sohbet": {
+     "baslik": "MERT",
+     "uyeler": "Mert, sen",
+     "y": 260,
+     "mesajlar": [
+      {
+       "kim": "Mert",
+       "metin": "Acil *10.000 TL* lazım 🙏",
+       "saat": "23:12",
+       "kelime": "Diyelim"
+      },
+      {
+       "ben": true,
+       "metin": "Tamam, gönderdim",
+       "saat": "23:14",
+       "kelime": "Ekim"
+      }
+     ]
+    },
+    "kaynak": "Kaynak: Örnek hesap"
+   },
+   {
+    "line": "s2",
+    "etiket": "Ekim 2025 → Ekim 2026",
+    "sayi": {
+     "deger": 29.77,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "12 ayda fiyat artışı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "enflasyon",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "arttı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE, Ekim 2026 yıllık"
+   },
+   {
+    "line": "s3",
+    "etiket": "Örnek",
+    "cubuk": {
+     "a": {
+      "etiket": "Geri dönen",
+      "deger": 10000
+     },
+     "b": {
+      "etiket": "Bugünkü gücü",
+      "deger": 7706
+     },
+     "birim": "₺",
+     "not": "yaklaşık alım gücü"
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE (2025-10 → 2026-10), örnek hesap"
+   },
+   {
+    "line": "s4",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 2294,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "yaklaşık",
+     "y": 520,
+     "not": "kaybolan alım gücü",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "kaybettin",
+        "ifade": "endiseli",
+        "eylem": "kucul",
+        "deger": 0.8
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE (2025-10 → 2026-10), örnek hesap"
+   },
+   {
+    "line": "s5",
+    "baslik": [
+     "ALDIM, VERDİM",
+     "ÖDEŞTİK"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "ödeştik",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1100,
+      "olcek": 0.5
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "İSTESEM Mİ?"
+    ],
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "utanıyorsun",
+        "ifade": "endiseli",
+        "eylem": "kucul",
+        "deger": 0.75
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "etiket": "Örnek",
+    "adimlar": {
+     "baslik": "10.000 TL ÖRNEĞİ: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Verdiğin borç",
+       "islem": "Ekim 2025",
+       "sonuc": "10.000 TL",
+       "kelime": "Asıl"
+      },
+      {
+       "etiket": "12 ayda fiyat artışı",
+       "islem": "TÜFE, Ekim 2026 yıllık",
+       "sonuc": "%29,77",
+       "kelime": "şaşırtıcı"
+      },
+      {
+       "etiket": "Aynı alım gücü",
+       "islem": "10.000 TL + %29,77",
+       "sonuc": "12.977 TL",
+       "kelime": "tam"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE (2025-10 → 2026-10), örnek hesap"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "baslik": [
+     "KAÇ LİRA",
+     "İSTERDİN?"
+    ],
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "saskin",
+      "x": 780,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "etiket": "parafomo.com",
+    "baslik": [
+     "ENFLASYON",
+     "HESAPLAYICI"
+    ],
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "deste",
+      "adet": 1,
+      "kelime": "kuruşuna",
+      "x": 300,
+      "y": 1120,
+      "olcek": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen olsan Mert'ten kaç lira isterdin: 10.000 TL mi, daha fazlası mı? Kaynak: TÜİK TÜFE (Ekim 2025 → Ekim 2026), örnek hesap. Kendi tutarını hesapla: parafomo.com/enflasyon-hesaplama/",
+ "link": "/enflasyon-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

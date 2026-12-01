@@ -1,0 +1,59 @@
+{
+  "slug": "emekli-zammi-ssk-ile-bag-kur-un-farki-nerede-basliyor",
+  "title": "Emekli zammı: SSK ile Bağ-Kur'un farkı nerede başlıyor",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Zam yüzdesi SSK ve Bağ-Kur emeklisinde aynı olabilir ama cebe giren lira, aylığın dayandığı tabana göre değişir. Pizza metaforuyla sade anlatım.",
+  "tags": [
+    "emekli zammı",
+    "SSK",
+    "Bağ-Kur",
+    "emekli maaşı",
+    "enflasyon",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Aynı zam, farklı emeklinin cebine düşer.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Zam, iki pizzaya aynı oranda dilim kesmek gibi: oran aynı, dilimin lirası pizzanın boyuna bağlı.",
+      "visual": {
+        "type": "object",
+        "query": "pizza slices"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama Bağ-Kur'lu kendi seçtiği basamaktan prim öder, SSK'lı gerçek kazancından; taban baştan ayrışır.",
+      "visual": {
+        "type": "concept",
+        "query": "two different paths"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Sonuç: zam haberinde yüzdeye değil, kendi aylığına çarp; cebine giren lira senin tabanına göre çıkar.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin aylığın hangi tabandan başlıyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "emekli-zammi-ssk-ile-bag-kur-un-farki-nerede-basliyor",
+ "title": "Emekli zammı: SSK ile Bağ-Kur'un farkı nerede başlıyor",
+ "description": "Zam yüzdesi SSK ve Bağ-Kur emeklisinde aynı olabilir ama cebe giren lira, aylığın dayandığı tabana göre değişir. Pizza metaforuyla sade anlatım.",
+ "tags": [
+  "emekli zammı",
+  "SSK",
+  "Bağ-Kur",
+  "emekli maaşı",
+  "enflasyon",
+  "ParaFOMO",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "EMEKLİ ZAMMI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Aynı zam, farklı cep",
+    "data": {
+     "icon": "cash",
+     "text": "Aynı *zam*, farklı *emekli*"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Pizza mantığı",
+    "data": {
+     "items": [
+      "Oran aynı",
+      "Taban farklı",
+      "Lira farklı"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Taban baştan ayrışır",
+    "data": {
+     "icon": "bank",
+     "text": "*Bağ-Kur* seçer, *SSK* kazancı öder"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Zam haberini böyle oku",
+    "data": {
+     "items": [
+      "Yüzdeye bakma",
+      "Aylığınla çarp",
+      "Tabanını bil"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Senin tabanın ne?",
+    "data": {
+     "l1": "HANGİ TABAN?",
+     "l2": "ABONE OL",
+     "sub": "HER GÜN 60 SN · NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Aynı zam, farklı emeklinin cebine düşer.",
+   "cap": "Aynı zam, farklı emeklinin cebine düşer."
+  },
+  {
+   "id": "s1",
+   "say": "Zam, iki pizzaya aynı oranda dilim kesmek gibi: oran aynı, dilimin lirası pizzanın boyuna bağlı.",
+   "cap": "Zam, iki pizzaya aynı oranda dilim kesmek gibi: oran aynı, dilimin lirası pizzanın boyuna bağlı."
+  },
+  {
+   "id": "s2",
+   "say": "Ama Bağ-Kur'lu kendi seçtiği basamaktan prim öder, SSK'lı gerçek kazancından; taban baştan ayrışır.",
+   "cap": "Ama Bağ-Kur'lu kendi seçtiği basamaktan prim öder, SSK'lı gerçek kazancından; taban baştan ayrışır."
+  },
+  {
+   "id": "s3",
+   "say": "Sonuç: zam haberinde yüzdeye değil, kendi aylığına çarp; cebine giren lira senin tabanına göre çıkar.",
+   "cap": "Sonuç: zam haberinde yüzdeye değil, kendi aylığına çarp; cebine giren lira senin tabanına göre çıkar."
+  },
+  {
+   "id": "s4",
+   "say": "Senin aylığın hangi tabandan başlıyor? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin aylığın hangi tabandan başlıyor? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "hf"
+}
