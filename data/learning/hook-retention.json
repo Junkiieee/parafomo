@@ -1,31 +1,31 @@
 {
-  "fetched_utc": "2026-11-30T08:46:23Z",
+  "fetched_utc": "2026-12-01T08:46:26Z",
   "hold_sec": 3.0,
-  "n": 2,
-  "median_hold_3s": 1.25,
+  "n": 3,
+  "median_hold_3s": 1.0,
   "avd_gate_pct": 65.0,
-  "median_avg_view_pct": 75.8,
-  "gate_pass_share": 0.5,
+  "median_avg_view_pct": 38.5,
+  "gate_pass_share": 0.333,
   "gate_pass_n": 1,
-  "gate_breakdown_n": 31,
+  "gate_breakdown_n": 32,
   "gate_by_format": {
-    "myth": {
-      "n": 4,
-      "median_avd": 26.8,
-      "gate_pass_n": 1,
-      "gate_pass_share": 0.25
-    },
-    "para_hikayesi": {
-      "n": 10,
-      "median_avd": 45.2,
-      "gate_pass_n": 3,
-      "gate_pass_share": 0.3
-    },
     "shock_number": {
       "n": 6,
       "median_avd": 38.5,
       "gate_pass_n": 1,
       "gate_pass_share": 0.167
+    },
+    "para_hikayesi": {
+      "n": 10,
+      "median_avd": 51.5,
+      "gate_pass_n": 4,
+      "gate_pass_share": 0.4
+    },
+    "myth": {
+      "n": 5,
+      "median_avd": 0.0,
+      "gate_pass_n": 0,
+      "gate_pass_share": 0.0
     },
     "single_concept": {
       "n": 4,
@@ -35,25 +35,34 @@
     },
     "ekonomi_defteri": {
       "n": 4,
-      "median_avd": 34.9,
+      "median_avd": 38.4,
       "gate_pass_n": 1,
       "gate_pass_share": 0.25
     },
     "daily-short": {
       "n": 3,
-      "median_avd": 47.1,
-      "gate_pass_n": 1,
-      "gate_pass_share": 0.333
+      "median_avd": 27.0,
+      "gate_pass_n": 0,
+      "gate_pass_share": 0.0
     }
   },
   "videos": [
     {
+      "id": "youtube:qIfbFHnVM_w",
+      "video_id": "qIfbFHnVM_w",
+      "duration_sec": 35,
+      "hold_3s": 0.993,
+      "rel_perf_3s": 0.102,
+      "avg_view_pct": 29.0,
+      "published_utc": "2026-11-28T18:00:37Z"
+    },
+    {
       "id": "youtube:3uMiRkGPCQM",
       "video_id": "3uMiRkGPCQM",
       "duration_sec": 40,
-      "hold_3s": 1.25,
-      "rel_perf_3s": 0.544,
-      "avg_view_pct": 75.8,
+      "hold_3s": 1.231,
+      "rel_perf_3s": 0.575,
+      "avg_view_pct": 78.4,
       "published_utc": "2026-11-24T16:01:43Z"
     },
     {

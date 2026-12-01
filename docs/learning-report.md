@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-11-30T08:53:10Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-01T08:53:18Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -41,16 +41,16 @@
 - abd-ekim-2026-ppi-uretici-enflasyonu-fed-dolar-altin — skor 35
 - abd-kasim-2026-cpi-verisi-fed-dolar-altin — skor 30
 - abd-ekim-2026-perakende-satislar-fed-dolar-altin — skor 25
-- kredi-yapilandirma-2026-kredi-karti-borcu-nasil-yapilandirilir — skor 10
 - tefas-nedir-fon-nasil-alinir — skor 5
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
+- vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `tefas` — gös 215, sıra 15.0
-- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 208, sıra 10.0
-- `dolar mı euro mu daha çok kazandırır` — gös 190, sıra 7.5
-- `evde bakım maaşı ne kadar oldu 2027` — gös 150, sıra 8.4
-- `euro mu dolar mı daha çok kazandırır` — gös 122, sıra 6.8
-- `2027 evde bakım maaşı ne kadar olacak` — gös 116, sıra 12.7
-- `uzun vadede euro mu dolar mı` — gös 43, sıra 8.0
-- `evde bakım maaşı 2027` — gös 26, sıra 10.5
+- `tefas` — gös 222, sıra 14.6
+- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 207, sıra 10.0
+- `dolar mı euro mu daha çok kazandırır` — gös 205, sıra 7.5
+- `evde bakım maaşı ne kadar oldu 2027` — gös 151, sıra 8.3
+- `euro mu dolar mı daha çok kazandırır` — gös 130, sıra 6.8
+- `2027 evde bakım maaşı ne kadar olacak` — gös 117, sıra 12.6
+- `uzun vadede euro mu dolar mı` — gös 40, sıra 7.8
+- `evde bakım parası ne kadar olacak` — gös 27, sıra 10.0
