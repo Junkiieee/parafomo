@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-01
+**Yayınlanan yazı:** [Asgari Ücret 2027 Ne Zaman Açıklanacak? Komisyon Takvimi](/blog/asgari-ucret-2027-ne-zaman-aciklanacak-komisyon-takvimi)
+Seçim kaynağı: fırsat motoru / mevsimsel zam takvimi (kuyruk+backlog boş, TÜFE 3 Ara önizlemesi 30 Kas'ta yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor; "brüt asgari ücret" hacim 80 YENI_YAZI + Aralık sorgusu "asgari ücret komisyonu ne zaman toplanacak"; ilk toplantı tarihi resmî değil — Işıkhan 3 Kas 'Aralık'ta' dedi, uydurulmadı)
+
 ## 2026-11-30
 **Yayınlanan yazı:** [Kasım 2026 Enflasyon Beklentisi: 3 Aralık'ta Ne Açıklanacak?](/blog/kasim-2026-enflasyon-beklentisi-3-aralik)
 Seçim kaynağı: takvim (🔴 TÜİK Kasım TÜFE 3 Aralık 10:00; kuyruk boş; beklenti TCMB Piyasa Katılımcıları Anketi 13 Kas: aylık %1,09, yıl sonu %30,04; AA Finans Kasım anketi henüz yok; sonuc: tufe:2026-11)
