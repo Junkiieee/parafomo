@@ -1,6 +1,6 @@
 ---
-title: "3600 Ek Gösterge Nedir? Maaşa Brüt 5.671 TL Ekler (2026 Hesap)"
-description: "3600 ek gösterge nedir, kimleri kapsıyor? Temmuz 2026 katsayısıyla (1,575512) brüt 5.671,84 TL eder. Ek gösterge hesabı, emekli maaşı ve ikramiyeye etkisi tek rehberde."
+title: "Ek Gösterge Nedir? 3600 Ek Gösterge Maaşa Brüt 5.671 TL Ekler (2026)"
+description: "Ek gösterge nedir, 3600 ek gösterge kimleri kapsıyor? Temmuz 2026 katsayısıyla (1,575512) brüt 5.671,84 TL eder. Ek gösterge hesabı, emekli maaşı ve ikramiyeye etkisi tek rehberde."
 pubDate: 2026-10-29
 category: "Emeklilik"
 tags: ["ek gösterge", "3600 ek gösterge", "memur maaşı", "memur katsayısı", "emekli ikramiyesi", "657 sayılı kanun"]
