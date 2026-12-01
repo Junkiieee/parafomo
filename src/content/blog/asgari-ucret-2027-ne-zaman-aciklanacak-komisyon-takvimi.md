@@ -10,7 +10,7 @@ faq:
   - q: "Asgari ücret 2027 ne zaman açıklanacak?"
     a: "Kesin tarih henüz ilan edilmedi. Çalışma Bakanı Vedat Işıkhan 3 Kasım 2026'da komisyonun Aralık'ta toplanacağını söyledi. Son dört yılda yeni tutar 22-27 Aralık arasında açıklandı; 2027 tutarının da Aralık'ın son iki haftasında belli olması ve 1 Ocak 2027'de yürürlüğe girmesi bekleniyor."
   - q: "Asgari Ücret Tespit Komisyonu ne zaman toplanacak?"
-    a: "Bakanlık Aralık 2026'yı işaret etti ama ilk toplantının günü resmî olarak duyurulmadı. Önceki yıllarda ilk toplantı Aralık'ın ilk yarısında yapıldı (2024'te 10 Aralık, 2025'te 12 Aralık) ve genellikle 3-4 toplantıdan sonra karar açıklandı."
+    a: "Bakanlık Aralık 2026'yı işaret etti ama ilk toplantının günü resmî olarak duyurulmadı. Basına yansıyan bilgilere göre önceki yıllarda ilk toplantı Aralık'ın ilk yarısında yapıldı (2024'te 10 Aralık, 2025'te 12 Aralık) ve karar genellikle birkaç toplantının ardından açıklandı."
   - q: "2026 brüt ve net asgari ücret ne kadar?"
     a: "2026 yılında asgari ücret aylık brüt 33.030 TL, net 28.075,50 TL'dir. Brütten yalnızca %14 SGK işçi payı ve %1 işsizlik sigortası işçi payı kesilir; asgari ücret gelir ve damga vergisinden istisnadır."
   - q: "Asgari ücrete yüzde 25 zam gelirse ne kadar olur?"
@@ -65,15 +65,15 @@ Komisyon en az 10 üyeyle toplanır ve **oy çokluğuyla** karar verir. Oylar e�
 1. **Bakanlık çağrısı:** Komisyon, Bakanlığın çağrısıyla toplanır; ilk toplantının tarihi Bakanlıkça duyurulur.
 2. **Veri toplantıları:** TÜİK'in hane halkı ve geçim verileri, enflasyon, büyüme ve işgücü maliyetleri masaya gelir.
 3. **Tarafların teklifleri:** İşçi tarafı genellikle açlık sınırı ve refah payına, işveren tarafı maliyete ve verimliliğe dayalı teklif sunar.
-4. **Uzlaşma ya da oylama:** Genellikle 3-4 toplantıdan sonra karar çıkar.
-5. **Açıklama:** Tutar Bakan tarafından basın toplantısıyla duyurulur.
+4. **Uzlaşma ya da oylama:** Karar genellikle birkaç toplantının (son yıllarda çoğunlukla 3-4) ardından çıkar.
+5. **Açıklama:** Tutar genellikle Bakan tarafından basın toplantısıyla duyurulur.
 6. **Resmî Gazete:** Karar yayımlanır ve 1 Ocak'tan itibaren uygulanır.
 
 ## Komisyon neye bakarak karar verir?
 
 Yönetmelik, komisyonun ülkenin ekonomik ve sosyal koşullarını, ücretlilerin geçim şartlarını ve fiyat düzeyini dikkate almasını ister. Pratikte üç veri öne çıkıyor:
 
-- **Enflasyon:** Ekim 2026 yıllık TÜFE **%29,77**. TCMB Piyasa Katılımcıları Anketi'nde (13 Kasım) 2026 yıl sonu beklentisi **%30,04**. Kasım verisi 3 Aralık'ta açıklanacak; ayrıntılar [Kasım 2026 enflasyon beklentisi yazımızda](/blog/kasim-2026-enflasyon-beklentisi-3-aralik).
+- **Enflasyon:** Ekim 2026 yıllık TÜFE **%29,77**. TCMB Piyasa Katılımcıları Anketi'nde (13 Kasım) 2026 yıl sonu beklentisi **%30,04**. Kasım verisi 3 Aralık'ta açıklanacak ([enflasyon takvimi](/enflasyon-takvimi)); ayrıntılar [Kasım 2026 enflasyon beklentisi yazımızda](/blog/kasim-2026-enflasyon-beklentisi-3-aralik).
 - **Hedef enflasyon:** Hükümet son yıllarda zammı yalnız geçmiş enflasyona değil, gelecek yılın hedef enflasyonuna da bağlıyor. 2026 zammı (%27), 2025 yıllık enflasyonunun altında kaldı.
 - **İşveren maliyeti:** Brüt ücret üstüne işveren SGK ve işsizlik primi eklenir. 2026'da teşviksiz işveren maliyeti aylık **40.874,63 TL**.
 
