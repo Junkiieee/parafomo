@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-02
+**Yayınlanan yazı:** [ABD Kasım İstihdam Verisi 4 Aralık: NFP, Fed ve Altın](/blog/abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin)
+Seçim kaynağı: takvim (🔴 ABD NFP/işsizlik 4 Aralık 16:30 TSİ; kuyruk boş, TÜFE 3 Ara 30 Kas'ta yazıldı; Ekim verisi BLS, Ekim CPI %0,4 aylık BLS; Kasım konsensüsü bulunamadı, uydurulmadı)
+
 ## 2026-12-01
 **Yayınlanan yazı:** [Asgari Ücret 2027 Ne Zaman Açıklanacak? Komisyon Takvimi](/blog/asgari-ucret-2027-ne-zaman-aciklanacak-komisyon-takvimi)
 Seçim kaynağı: fırsat motoru / mevsimsel zam takvimi (kuyruk+backlog boş, TÜFE 3 Ara önizlemesi 30 Kas'ta yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor; "brüt asgari ücret" hacim 80 YENI_YAZI + Aralık sorgusu "asgari ücret komisyonu ne zaman toplanacak"; ilk toplantı tarihi resmî değil — Işıkhan 3 Kas 'Aralık'ta' dedi, uydurulmadı)
