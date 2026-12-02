@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-01T06:00+00:00",
+  "updated": "2026-12-02T06:01+00:00",
   "source": "Yahoo Finance (EURTRY=X ve USDTRY=X kur, aylık kapanış); EUR/USD = EURTRY ÷ USDTRY",
-  "eurtry_now": 55.3466,
-  "usdtry_now": 50.824,
-  "eurusd_now": 1.089,
+  "eurtry_now": 55.3641,
+  "usdtry_now": 50.8289,
+  "eurusd_now": 1.0892,
   "ytd": {
     "label": "Yıl başından beri",
     "eurtry_then": 50.6006,
-    "eurtry_now": 55.3466,
+    "eurtry_now": 55.3641,
     "return_tl_pct": 9.4,
     "usdtry_then": 42.952,
     "usd_return_tl_pct": 18.3,
     "eurusd_then": 1.1781,
-    "eurusd_change_pct": -7.6
+    "eurusd_change_pct": -7.5
   },
   "periods": [
     {
       "label": "1 yıl",
       "eurtry_then": 49.0763,
-      "eurtry_now": 55.3466,
+      "eurtry_now": 55.3641,
       "return_tl_pct": 12.8,
       "usdtry_then": 42.493,
       "usd_return_tl_pct": 19.6,
@@ -29,21 +29,21 @@
     {
       "label": "3 yıl",
       "eurtry_then": 31.7557,
-      "eurtry_now": 55.3466,
+      "eurtry_now": 55.3641,
       "return_tl_pct": 74.3,
       "usdtry_then": 28.9409,
       "usd_return_tl_pct": 75.6,
       "eurusd_then": 1.0973,
-      "eurusd_change_pct": -0.8,
+      "eurusd_change_pct": -0.7,
       "years": 3
     },
     {
       "label": "5 yıl",
       "eurtry_then": 14.347,
-      "eurtry_now": 55.3466,
-      "return_tl_pct": 285.8,
+      "eurtry_now": 55.3641,
+      "return_tl_pct": 285.9,
       "usdtry_then": 12.699,
-      "usd_return_tl_pct": 300.2,
+      "usd_return_tl_pct": 300.3,
       "eurusd_then": 1.1298,
       "eurusd_change_pct": -3.6,
       "years": 5
@@ -51,15 +51,15 @@
     {
       "label": "10 yıl",
       "eurtry_then": 3.6299,
-      "eurtry_now": 55.3466,
-      "return_tl_pct": 1424.7,
+      "eurtry_now": 55.3641,
+      "return_tl_pct": 1425.2,
       "usdtry_then": 3.4094,
-      "usd_return_tl_pct": 1390.7,
+      "usd_return_tl_pct": 1390.8,
       "eurusd_then": 1.0647,
       "eurusd_change_pct": 2.3,
       "years": 10
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 1424.7
+  "headline_return_tl_pct": 1425.2
 }

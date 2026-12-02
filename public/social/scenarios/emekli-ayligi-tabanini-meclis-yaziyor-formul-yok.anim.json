@@ -1,0 +1,107 @@
+{
+ "slug": "emekli-ayligi-tabanini-meclis-yaziyor-formul-yok",
+ "title": "Emekli aylığı tabanını Meclis yazıyor, formül yok",
+ "description": "En düşük emekli aylığı kendiliğinden artan bir hesap değil, kanunla belirlenen bir taban. Altında kalan aylığın farkı tamamlanır, ama artış bir karardır.",
+ "tags": [
+  "en düşük emekli aylığı",
+  "emekli maaşı",
+  "emekli zammı",
+  "enflasyon",
+  "SSK",
+  "Bağ-Kur",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "EMEKLİ AYLIĞI TABANI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Taban kendiliğinden artmaz",
+    "data": {
+     "icon": "bank",
+     "text": "En düşük emekli aylığı *kendiliğinden* artmıyor"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Tabanı kim belirler?",
+    "data": {
+     "items": [
+      "Meclis kanunla belirler",
+      "Formül yok",
+      "Fark devletçe tamamlanır"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Enflasyon tabanı eritir",
+    "data": {
+     "icon": "percent",
+     "value": 29.77,
+     "unit": "%",
+     "suffix": "",
+     "label": "Yıllık enflasyon"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Taban karar işi",
+    "data": {
+     "items": [
+      "Resmî duyuruyu takip et",
+      "Aylığını tabanla kıyasla",
+      "Farkı kontrol et"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sence yetiyor mu?",
+    "data": {
+     "l1": "Taban yetiyor mu?",
+     "l2": "Abone ol",
+     "sub": "HER GÜN 60 SANİYEDE TEK NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "En düşük emekli aylığı kendiliğinden artmıyor.",
+   "cap": "En düşük emekli aylığı kendiliğinden artmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Taban tutarı formül değil, Meclis kanunla belirler; aylığın tabanın altındaysa fark devletçe tamamlanır.",
+   "cap": "Taban tutarı formül değil, Meclis kanunla belirler; aylığın tabanın altındaysa fark devletçe tamamlanır."
+  },
+  {
+   "id": "s2",
+   "say": "Ama yıllık enflasyon yüzde 29,77; Meclis rakamı artırmazsa, tabandaki emeklinin market sepeti sessizce küçülür.",
+   "cap": "Ama yıllık enflasyon yüzde 29,77; Meclis rakamı artırmazsa, tabandaki emeklinin market sepeti sessizce küçülür."
+  },
+  {
+   "id": "s3",
+   "say": "Yani taban otomatik değil, karar işi. Resmî duyuruyu takip et, aylığını tabanla karşılaştır.",
+   "cap": "Yani taban otomatik değil, karar işi. Resmî duyuruyu takip et, aylığını tabanla karşılaştır."
+  },
+  {
+   "id": "s4",
+   "say": "Sence bu taban, market sepetine yetiyor mu? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Sence bu taban, market sepetine yetiyor mu? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}

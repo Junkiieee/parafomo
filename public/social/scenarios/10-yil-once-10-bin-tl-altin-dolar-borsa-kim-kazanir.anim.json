@@ -1,0 +1,472 @@
+{
+ "slug": "10-yil-once-10-bin-tl-altin-dolar-borsa-kim-kazanir",
+ "title": "10 yıl önce 10 bin TL: altın mı, dolar mı, borsa mı? Cevap 466.124 TL",
+ "description": "Üç komşu, 10 yıl önce aynı 10 bin lirayı dolara, borsaya ve gram altına koydu. 1 Aralık 2026'da hesaplar açıldı: biri açık ara önde, ikisi neredeyse başa baş. Rakamlar nominal TL karşılığıdır, enflasyon hesaba katılmadı. Bu bir örnek hesaptır, yatırım tavsiyesi değildir; geçmiş, geleceğin garantisi değildir.\nKaynak: Yahoo Finance aylık kapanış verileri, nominal TL\nKendi hesabını yap: parafomo.com/altin-getiri/",
+ "tags": [
+  "altın getirisi",
+  "10 yıl önce altın",
+  "dolar mı altın mı",
+  "borsa getirisi",
+  "gram altın",
+  "para hikâyeleri",
+  "bist 100"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "On yıl önce aynı on bin lira: biri dört yüz altmış altı bin oldu, ikisi yüz elli bini bile görmedi.",
+   "cap": "On yıl önce aynı 10.000 TL: biri 466.124 TL oldu, ikisi 150 bini bile görmedi."
+  },
+  {
+   "id": "s1",
+   "say": "Ama üç komşu, on yıl önce farklı kapı seçti.",
+   "cap": "Ama üç komşu, on yıl önce farklı kapı seçti."
+  },
+  {
+   "id": "s2",
+   "say": "Mert dolara, Hasan amca borsaya, Elif gram altına koydu.",
+   "cap": "Mert dolara, Hasan amca borsaya, Elif gram altına koydu."
+  },
+  {
+   "id": "s3",
+   "say": "Sonuç ise bir Aralık iki bin yirmi altıda belli oldu.",
+   "cap": "Sonuç ise 1 Aralık 2026'da belli oldu."
+  },
+  {
+   "id": "s4",
+   "say": "Elif'in altını yaklaşık dört yüz altmış altı bin liraya çıktı.",
+   "cap": "Elif'in altını yaklaşık 466.124 TL'ye çıktı."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden yarışı açık ara Elif kazandı.",
+   "cap": "Bu yüzden yarışı açık ara Elif kazandı."
+  },
+  {
+   "id": "s6",
+   "say": "Ama asıl şaşırtıcı olan, Mert'le Hasan amcanın başa baş gitmesi.",
+   "cap": "Ama asıl şaşırtıcı olan, Mert'le Hasan amcanın başa baş gitmesi."
+  },
+  {
+   "id": "s7",
+   "say": "Dolar yaklaşık yüz kırk dokuz bin etti, borsa da neredeyse aynı.",
+   "cap": "Dolar yaklaşık 149.095 TL etti, borsa da neredeyse aynı."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: Mert mi, Hasan amca mı, Elif mi?",
+   "cap": "Sen hangisisin: Mert mi, Hasan amca mı, Elif mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Geçmiş geleceğin garantisi değil; aynı on bin liranın yolunu sen seçersin.",
+   "cap": "Geçmiş geleceğin garantisi değil; aynı 10.000 TL'nin yolunu sen seçersin."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "10 BİN → 466 BİN"
+  ],
+  "vurgu": [
+   "biri",
+   "görmedi",
+   "dolara",
+   "borsaya",
+   "gram altına",
+   "açık ara",
+   "başa baş",
+   "garantisi",
+   "seçersin"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 220,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "sol"
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "alt"
+     },
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 860,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "biri",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 10000,
+     "birim": "₺",
+     "kelime": "lira",
+     "y": 520,
+     "not": "10 yıl önce, her birinin elinde"
+    },
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Yahoo Finance aylık kapanış, nominal TL"
+   },
+   {
+    "line": "s1",
+    "etiket": "10 yıl önce",
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 220,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok"
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok"
+     },
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 860,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "farklı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Aynı para,",
+     "üç farklı kapı"
+    ]
+   },
+   {
+    "line": "s2",
+    "baslik": [
+     "DOLAR · BORSA · ALTIN"
+    ],
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 220,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "dolara",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "borsaya",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 860,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "altına",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "etiket": "1 Aralık 2026",
+    "baslik": [
+     "HESAP GÜNÜ"
+    ],
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.8,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "belli",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s4",
+    "sayi": {
+     "deger": 466124,
+     "bas": 10000,
+     "birim": "₺",
+     "kelime": "altını",
+     "y": 520,
+     "not": "46,6 katı · nominal TL",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "çıktı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "g",
+      "k": "altin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "zipla"
+     }
+    ],
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Yahoo Finance aylık kapanış, gram altın, nominal TL"
+   },
+   {
+    "line": "s5",
+    "vs": {
+     "sol": {
+      "k": "kadin",
+      "etiket": "Elif · Altın",
+      "deger": "466.124 ₺"
+     },
+     "sag": {
+      "k": "erkek",
+      "etiket": "Mert · Dolar",
+      "deger": "149.095 ₺"
+     }
+    },
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Yahoo Finance aylık kapanış, nominal TL"
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "Asıl şaşırtıcı olan…"
+    ],
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "başa",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "başa",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "cubuk": {
+     "a": {
+      "etiket": "Dolar",
+      "deger": 149095
+     },
+     "b": {
+      "etiket": "BIST 100",
+      "deger": 148348
+     },
+     "birim": "₺",
+     "not": "1 Aralık 2026 · nominal TL"
+    },
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Yahoo Finance aylık kapanış, nominal TL"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "Mert",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "Elif",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "Aynı 10 bin,",
+     "yolu sen seçersin"
+    ],
+    "oyuncular": [
+     {
+      "id": "m",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 220,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok"
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok"
+     },
+     {
+      "id": "e",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 860,
+      "y": 1020,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "seçersin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Yahoo Finance aylık kapanış, nominal TL · Yatırım tavsiyesi değildir"
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Mert mi (dolar), Hasan amca mı (borsa), Elif mi (gram altın)? Rakamlar nominal TL karşılığıdır, enflasyon dahil değildir; örnek hesaptır, yatırım tavsiyesi değildir. Kaynak: Yahoo Finance aylık kapanış. Kendi hesabını yap: parafomo.com/altin-getiri/",
+ "link": "/altin-getiri/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "emekli-ayligi-tabanini-meclis-yaziyor-formul-yok",
+  "title": "Emekli aylığı tabanını Meclis yazıyor, formül yok",
+  "category": "MİT",
+  "format": "myth",
+  "description": "En düşük emekli aylığı kendiliğinden artan bir hesap değil, kanunla belirlenen bir taban. Altında kalan aylığın farkı tamamlanır, ama artış bir karardır.",
+  "tags": [
+    "en düşük emekli aylığı",
+    "emekli maaşı",
+    "emekli zammı",
+    "enflasyon",
+    "SSK",
+    "Bağ-Kur",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "En düşük emekli aylığı kendiliğinden artmıyor.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Taban tutarı formül değil, Meclis kanunla belirler; aylığın tabanın altındaysa fark devletçe tamamlanır.",
+      "visual": {
+        "type": "place",
+        "query": "Grand National Assembly of Turkey"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama yıllık enflasyon yüzde 29,77; Meclis rakamı artırmazsa, tabandaki emeklinin market sepeti sessizce küçülür.",
+      "visual": {
+        "type": "object",
+        "query": "shopping cart groceries"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani taban otomatik değil, karar işi. Resmî duyuruyu takip et, aylığını tabanla karşılaştır.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Sence bu taban, market sepetine yetiyor mu? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    }
+  ]
+}
