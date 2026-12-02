@@ -17,7 +17,7 @@ faq:
     a: "Gram altın yaklaşık olarak ons altın ile dolar/TL kurunun çarpımının 31,1'e bölünmesiyle bulunur. NFP, ons altını ve doları küresel olarak hareket ettirdiği için gram altına aynı gün yansır. Dolar/TL'nin kademeli yükselişi ise ayrı bir etkendir."
 ---
 
-**ABD Kasım istihdam verisi (NFP)** 4 Aralık 2026 Cuma günü Türkiye saatiyle **16:30**'da açıklanıyor. Bu rapor normalde de önemlidir, ama bu ay ağırlığı daha fazla: Fed'in 9 Aralık kararından önce gelecek **son büyük veri** bu. Ekim'de beklentinin neredeyse üç katı iş eklenmesi piyasanın havasını değiştirmişti. Bu yazıda Kasım verisinde nelere bakman gerektiğini, son bir ayda dolar ve altında ne olduğunu ve üç olası senaryoyu anlatıyoruz.
+**ABD Kasım istihdam verisi (NFP)** 4 Aralık 2026 Cuma günü Türkiye saatiyle **16:30**'da açıklanıyor. Bu rapor normalde de önemlidir, ama bu ay ağırlığı daha fazla: Fed'in 9 Aralık kararından önce gelecek **son büyük veri** bu. Ekim'de beklentinin yaklaşık iki buçuk katı iş eklenmesi piyasanın havasını değiştirmişti. Bu yazıda Kasım verisinde nelere bakman gerektiğini, son bir ayda dolar ve altında ne olduğunu ve üç olası senaryoyu anlatıyoruz.
 
 > **Saat notu:** BLS raporu ABD saatiyle 08:30'da yayımlanıyor. ABD kış saatinde olduğu için bu Türkiye'de **16:30** demek. Güncel saatleri [ekonomik takvim](/ekonomik-takvim) sayfamızda görebilirsin.
 
@@ -52,7 +52,7 @@ Enflasyon tarafında da tablo rahat değil. 10 Kasım'da açıklanan Ekim CPI ay
 
 ## Son Bir Ayda Dolar, Tahvil ve Altında Ne Oldu?
 
-Ekim raporunun açıklandığı günden bu yana piyasalardaki değişim şöyle:
+Ekim raporundan bir gün önceki sabahtan (5 Kasım) bu yana piyasalardaki değişim şöyle:
 
 | Gösterge | 5 Kasım, 09:00 | 2 Aralık, 09:00 | Değişim |
 |----------|----------------|-----------------|---------|
