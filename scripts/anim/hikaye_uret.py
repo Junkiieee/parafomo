@@ -383,6 +383,25 @@ def paketler():
                              "Ahlak dersi verme, siyaset ve faiz/dini tartışmaya girme; sonda izleyiciye sor: 'sen olsan kaç lira isterdin?'",
                              "Kendi tutarını sitedeki enflasyon hesaplayıcısında hesaplayabilirsin"],
                     "kaynak": f"TÜİK TÜFE (sitedeki aylık TÜFE verisi, {y_once} → {son_ay}); ÖRNEK hesap"})
+    # 12) "Çocuğuna para biriktirme" (YT radarı 2026-12-02: küçük kanalda 328 B izlenme; ebeveyn ikilemi). Bizim verimizle:
+    #     çocuk doğduğundan beri her doğum gününde (yıl sonu) 1 gram altın vs aynı lirayı kumbarada tutmak. ÖRNEK hesap.
+    cy = [y for y in range(int(tarih[:4]) - 10, int(tarih[:4])) if y in gram_yil]
+    if len(cy) >= 8:
+        kumbara = sum(gram_yil[y] for y in cy)
+        altin_deger = len(cy) * gram_simdi
+        out.append({"id": "cocuk-birikim", "aile": "cocuk", "link": "/altin-getiri/",
+                    "konu": "Çocuğu doğduğunda iki ebeveyn karar verdi: biri her doğum gününde kumbaraya para attı, diğeri 1 gram altın aldı",
+                    "kalip": "vs", "tema": "gece",
+                    "veri": [f"ÖRNEK: çocuk {cy[0]} sonunda doğdu; {cy[0]}–{cy[-1]} arası her yıl sonunda ({len(cy)} doğum günü) 1 gram altın alındı",
+                             *[f"{y} yıl sonu gram altın {fmt(gram_yil[y])} TL" for y in (cy[0], cy[len(cy) // 2], cy[-1])],
+                             f"Kumbaracı ebeveyn her yıl aynı lirayı nakit sakladı: toplam yaklaşık {fmt(kumbara)} TL",
+                             f"Altın alan ebeveynin {len(cy)} gramı {int(tarih[8:10])} {AYLAR_TR[int(tarih[5:7]) - 1]} {tarih[:4]} fiyatıyla ({fmt(gram_simdi, 1)} TL) yaklaşık {fmt(altin_deger)} TL "
+                             "(video günler sonra yayınlanır: 'bugün' deme, bu tarihi söyle)",
+                             f"Aradaki fark yaklaşık {fmt(altin_deger - kumbara)} TL (nominal; enflasyon hesaba katılmadı)",
+                             ters,
+                             "Karakterler: iki ebeveyn (kadin, erkek) ve çocuk büyüyor; sonda izleyiciye sor: 'sen çocuğun için hangisini seçerdin?'",
+                             "Yatırım tavsiyesi verme, altın tahmini yapma; kendi hesabını sitedeki altın getiri hesaplayıcısında yapabilirsin"],
+                    "kaynak": "Gram altın: ons × USDTRY (Yahoo), yıl sonu; ÖRNEK hesap, yatırım tavsiyesi değildir"})
     out.append({"id": "kissa-bilesik", "aile": "kissa", "link": "",
                 "konu": "Bileşik faizin gücü: iki kardeşin kumbarası (kıssa)", "kalip": "kissa", "tema": "alacakaranlik",
                 "veri": ["ÖRNEK HESAP: her ay 1.000 TL, aylık %3 getiri: 12 ayda yaklaşık 14.192 TL (12.000 TL yatırım)",
@@ -655,7 +674,7 @@ def calistir(cmd, timeout):
 
 # 2026-11-28: izlenme kanıtıyla yeniden sıralandı — emekli (#46 3.047, #40 990) ve sosyal/evde bakım (#49 154) en çok
 # izlenen hikâyeler; 3 Aralık TÜFE'si birden çok aileyi tetikleyince önce bunlar çıksın.
-ONCELIK = ["emekli", "sosyal", "meslek", "altin-enflasyon", "ayni-maas", "kredi-karti", "kira", "dolar-altin", "kissa", "asgari-altin", "yuzluk"]
+ONCELIK = ["emekli", "sosyal", "meslek", "altin-enflasyon", "ayni-maas", "cocuk", "kredi-karti", "kira", "dolar-altin", "kissa", "asgari-altin", "yuzluk"]
 
 
 def sec(P, gecmis):
