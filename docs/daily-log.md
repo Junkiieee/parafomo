@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-03
+**Yayınlanan yazı:** [Kıdem Tazminatı Tavanı 2027: Ocak'ta Ne Kadar Olacak?](/blog/kidem-tazminati-tavani-2027-ocak-ne-kadar-olacak)
+Seçim kaynağı: fırsat motoru (kuyruk+backlog boş; 1-3 gün içi 🔴 TÜFE 3 Ara + NFP 4 Ara zaten yazıldı, TCMB 10 Ara pencere dışı; GSC fırsatları mevcut sayfalarca karşılanıyor; "kıdem tazminatı tavanı" hacim 62,5 YENI_YAZI; tahmin zam2027 modeliyle aynı: %10,75 → ~81.654 TL, Kasım TÜFE yazım anında açıklanmamıştı)
+
 ## 2026-12-02
 **Yayınlanan yazı:** [ABD Kasım İstihdam Verisi 4 Aralık: NFP, Fed ve Altın](/blog/abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin)
 Seçim kaynağı: takvim (🔴 ABD NFP/işsizlik 4 Aralık 16:30 TSİ; kuyruk boş, TÜFE 3 Ara 30 Kas'ta yazıldı; Ekim verisi BLS, Ekim CPI %0,4 aylık BLS; Kasım konsensüsü bulunamadı, uydurulmadı)
