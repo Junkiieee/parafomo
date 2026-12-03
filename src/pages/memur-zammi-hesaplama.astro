@@ -44,6 +44,14 @@ const faq = [
       ? `Ocak 2027 memur zammı %${nf(zam * 100)} olarak kesinleşti: 2027 ilk yarısı toplu sözleşme zammı %${TS_H1_2027} ve 2026 ikinci yarısının enflasyon farkı %${nf(memurProj.fark * 100)}.`
       : `Memurlar Ocak 2027'de toplu sözleşmedeki %${TS_H1_2027} zam ile 2026 ikinci yarısının enflasyon farkını alır. Temmuz–${sonBilinen} döneminde birikimli enflasyon %${nf(cumKnown * 100)}; kalan ${remaining} ayda aylık enflasyonun son 3 ay ortalaması olan %${nf(ASSUME)} seyrederse enflasyon farkı %${nf(memurProj.fark * 100)}, toplam memur zammı yaklaşık %${nf(zam * 100)} olur. Bu bir tahmindir; kesin oran Aralık 2026 enflasyonu açıklanınca belli olur.`,
   },
+  ...(!final && known.length ? [
+  {
+    q: 'Memur zammı enflasyon farkı şu ana kadar kaç oldu?',
+    a: nowFark > 0
+      ? `Temmuz–${sonBilinen} 2026 birikimli enflasyon %${nf(cumKnown * 100)} ve memurlara bu dönem için %${TS_H2_2026} toplu sözleşme zammı verildi. Şu ana kadar kesinleşen enflasyon farkı %${nf(nowFark * 100)}. Kalan ${remaining} ayın enflasyonu eklenince fark büyür; tahminimizle Ocak'taki enflasyon farkı %${nf(memurProj.fark * 100)} olur. Kesin fark Aralık 2026 enflasyonu açıklanınca (Ocak 2027'nin ilk günlerinde) belli olur.`
+      : `Temmuz–${sonBilinen} 2026 birikimli enflasyon %${nf(cumKnown * 100)}; bu, memurlara verilen %${TS_H2_2026} toplu sözleşme zammını henüz aşmadığı için şu ana kadar kesinleşen enflasyon farkı yok. Kalan ${remaining} ayın enflasyonuyla tahminimiz %${nf(memurProj.fark * 100)}; kesin fark Aralık 2026 enflasyonu açıklanınca belli olur.`,
+  },
+  ] : []),
   {
     q: 'Memur enflasyon farkı nasıl hesaplanır?',
     a: `Temmuz–Aralık 2026 birikimli enflasyon, aynı dönem için verilen %${TS_H2_2026} toplu sözleşme zammını aşarsa aşan kısım enflasyon farkı olarak Ocak'ta maaşa eklenir: fark = (1 + 6 aylık enflasyon) ÷ (1 + %${TS_H2_2026}) − 1. Ocak zammı bu farkla yeni dönemin toplu sözleşme oranının bileşiğidir: (1 + fark) × (1 + %${TS_H1_2027}) − 1.`,
@@ -85,7 +93,7 @@ const breadcrumbs = [
 <BaseLayout
   title={final
     ? `Ocak 2027 Memur Zammı Belli Oldu: %${nf(zam * 100)} — Yeni Maaş Hesaplama`
-    : `Memur Zammı Hesaplama Ocak 2027: Tahmini %${nf(zam * 100)} ve Yeni Maaş`}
+    : `Memur Zammı Hesaplama 2027: Tahmini %${nf(zam * 100)}, Enflasyon Farkı %${nf(memurProj.fark * 100)}`}
   description={final
     ? `Ocak 2027 memur zammı kesinleşti: %${nf(zam * 100)} (toplu sözleşme %${TS_H1_2027} + enflasyon farkı %${nf(memurProj.fark * 100)}). Maaşını gir, yeni maaşını gör; memur emeklisi de aynı oranda artar.`
     : `Ocak 2027 memur zammı tahmini %${nf(zam * 100)} (toplu sözleşme %${TS_H1_2027} + enflasyon farkı %${nf(memurProj.fark * 100)}). Maaşını gir, yeni maaşını gör; katsayılar ve en düşük memur emeklisi aylığı.`}
