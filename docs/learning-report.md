@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-02T08:55:13Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-03T08:53:15Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -17,9 +17,9 @@
 ### Shorts motoru (google/edge) — **explore** (yeterli veri yok, rotasyon sürüyor)
 
 
-### Viral format — **exploit** → seçim: `shock_number`
+### Viral format — **explore** (yeterli veri yok, rotasyon sürüyor)
 
-- `shock_number` — skor 638.266, örnek 5
+- `shock_number` — skor 778.892, örnek 4
 - `single_concept` — skor 529.742, örnek 3
 - `event_result` — skor 299.568, örnek 1
 - `news_reaction` — skor 190.501, örnek 5
@@ -33,7 +33,7 @@
 - `0` — skor 274.539, örnek 2
 - `manual` — skor 208.679, örnek 6
 - `4` — skor 146.726, örnek 1
-- `3` — skor 79.96, örnek 3
+- `3` — skor 82.06, örnek 2
 
 ## Konu sinyalleri
 
@@ -46,11 +46,11 @@
 - vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `tefas` — gös 231, sıra 14.1
-- `dolar mı euro mu daha çok kazandırır` — gös 229, sıra 7.5
+- `dolar mı euro mu daha çok kazandırır` — gös 246, sıra 7.5
+- `tefas` — gös 243, sıra 14.1
 - `ocak ayında evde bakım maaşı ne kadar olacak` — gös 207, sıra 10.0
+- `euro mu dolar mı daha çok kazandırır` — gös 155, sıra 6.7
 - `evde bakım maaşı ne kadar oldu 2027` — gös 151, sıra 8.3
-- `euro mu dolar mı daha çok kazandırır` — gös 144, sıra 6.8
-- `2027 evde bakım maaşı ne kadar olacak` — gös 115, sıra 12.3
-- `uzun vadede euro mu dolar mı` — gös 39, sıra 7.7
-- `evde bakım maaşı 2027` — gös 26, sıra 10.5
+- `2027 evde bakım maaşı ne kadar olacak` — gös 116, sıra 12.4
+- `2027 noter ücreti` — gös 50, sıra 5.8
+- `uzun vadede euro mu dolar mı` — gös 37, sıra 7.6
