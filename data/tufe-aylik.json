@@ -1,8 +1,13 @@
 {
  "_aciklama": "TÜİK TÜFE aylık ve yıllık % değişim (2025=100). ay = YYYY-AA, en yeni başta.",
  "_kaynak": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari",
- "updated": "2026-11-03",
+ "updated": "2026-12-03",
  "months": [
+  {
+   "ay": "2026-11",
+   "yillik": 30.08,
+   "aylik": 1.11
+  },
   {
    "ay": "2026-10",
    "yillik": 29.77,
@@ -357,11 +362,6 @@
    "ay": "2020-12",
    "yillik": 14.6,
    "aylik": 1.25
-  },
-  {
-   "ay": "2020-11",
-   "yillik": 14.03,
-   "aylik": 2.3
   }
  ]
 }

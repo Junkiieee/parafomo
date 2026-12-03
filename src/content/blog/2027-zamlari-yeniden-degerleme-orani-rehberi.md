@@ -5,7 +5,7 @@
 title: "2027 Zam Listesi: MTV, Harç, Pasaport ve Cezalar Kalem Kalem"
 description: "2027 yeniden değerleme oranı VUK tebliğiyle %27,83 ilan edildi. MTV, pasaport-ehliyet harcı, IMEI, trafik cezası ve emlak vergisinin 2027 tutarları."
 pubDate: 2026-10-13
-updatedDate: 2026-11-24
+updatedDate: 2026-12-03
 category: "Kişisel Finans"
 tags: ["2027 zamları", "yeniden değerleme oranı 2027", "MTV 2027", "harçlar", "trafik cezaları", "emlak vergisi 2027", "vergi dilimleri"]
 readingTime: 8
@@ -67,11 +67,11 @@ Oranı belirleyen son aylık Yİ-ÜFE değişimleri:
 
 | Ay | Aylık Yİ-ÜFE | Yıllık Yİ-ÜFE |
 |----|--------------|---------------|
-| Haziran 2026 | %1,80 | %28,09 |
 | Temmuz 2026 | %1,52 | %27,83 |
 | Ağustos 2026 | %2,57 | %27,95 |
 | Eylül 2026 | %2,07 | %27,38 |
 | Ekim 2026 | %1,65 | %27,41 |
+| Kasım 2026 | %1,31 | %28,00 |
 
 Ekim 2026 itibarıyla 12 aylık ortalamalara göre artış **%27,83** — 2027 yeniden değerleme oranı budur (2026 için uygulanan oran %25,49 idi).
 

@@ -5,9 +5,9 @@
  "updated": "2026-12-03",
  "hesapKaynagi": "evds-endeks",
  "sonAy": "2026-10",
- "veriSonAy": "2026-10",
- "yiufeYillik": 27.41,
- "yiufeAylik": 1.65,
+ "veriSonAy": "2026-11",
+ "yiufeYillik": 28.0,
+ "yiufeAylik": 1.31,
  "onikiAyOrt": 27.83,
  "hedefYil": 2027,
  "ekimVerisiGeldi": true,
@@ -47,6 +47,11 @@
   }
  ],
  "months": [
+  {
+   "ay": "2026-11",
+   "yillik": 28.0,
+   "aylik": 1.31
+  },
   {
    "ay": "2026-10",
    "yillik": 27.41,
@@ -281,11 +286,6 @@
    "ay": "2022-12",
    "yillik": 97.72,
    "aylik": -0.24
-  },
-  {
-   "ay": "2022-11",
-   "yillik": 136.02,
-   "aylik": 0.74
   }
  ]
 }
