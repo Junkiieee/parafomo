@@ -47,7 +47,7 @@ Son üç dönemin tavanları (resmî katsayı genelgeleri, birden fazla kaynakla
 | 1 Temmuz – 31 Aralık 2026 | 73.729,87 TL | %13,52 |
 | 1 Ocak – 30 Haziran 2027 | **~81.654 TL (tahmin)** | **~%10,75** |
 
-Temmuz 2026'daki %13,52'lik artış, aynı dönemde memur maaş katsayısına yapılan %13,52'lik zamla birebir aynı. Bu nedenle Ocak 2027 tavanını tahmin etmenin en sağlam yolu, Ocak 2027 memur zammını tahmin etmek.
+Temmuz 2026'daki %13,52'lik tavan artışı, aynı dönemde memur maaşlarına yapılan %13,51'lik zamla neredeyse birebir aynı (fark yalnızca yuvarlamadan). Bu nedenle Ocak 2027 tavanını tahmin etmenin en sağlam yolu, Ocak 2027 memur zammını tahmin etmek.
 
 ## Kıdem tazminatı tavanı 2027: Ocak'ta ne kadar olacak?
 
@@ -56,7 +56,7 @@ Ocak 2027 memur zammı iki parçadan oluşur:
 1. **Toplu sözleşme zammı:** 8. Dönem Toplu Sözleşme'ye göre 2027'nin ilk yarısı için **%5**.
 2. **Enflasyon farkı:** Temmuz–Aralık 2026 birikimli enflasyon, aynı dönem için verilen %7'lik toplu sözleşme zammını aşarsa aşan kısım Ocak'ta eklenir.
 
-TÜİK verilerine göre aylık enflasyon Temmuz'da %1,78, Ağustos'ta %1,84, Eylül'de %1,84, Ekim'de %2,58 oldu. Bu dört ayın birikimli enflasyonu **%8,28**; yani şimdiden %7'lik zammı aşmış durumda ve kesinleşen enflasyon farkı yaklaşık %1,20. Kasım verisi 3 Aralık'ta, Aralık verisi ise Ocak 2027'nin ilk iş günlerinde açıklanacak. Kalan iki ayın seyrine göre senaryolar:
+TÜİK verilerine göre aylık enflasyon Temmuz'da %1,78, Ağustos'ta %1,84, Eylül'de %1,84, Ekim'de %2,58 oldu. Bu dört ayın birikimli enflasyonu **%8,28**; yani şimdiden %7'lik zammı aşmış durumda ve kesinleşen enflasyon farkı yaklaşık %1,20. Kasım verisi 3 Aralık'ta (bu tahmine henüz dahil değil), Aralık verisi ise Ocak 2027'nin ilk iş günlerinde açıklanıyor; tarihler için [enflasyon takvimi](/enflasyon-takvimi) sayfamıza bakabilirsiniz. Kalan iki ayın seyrine göre senaryolar:
 
 | Kasım ve Aralık aylık TÜFE | 6 aylık enflasyon | Enflasyon farkı | Ocak 2027 memur zammı | Tahmini kıdem tavanı |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ TÜİK verilerine göre aylık enflasyon Temmuz'da %1,78, Ağustos'ta %1,84, Eyl
 | %2,09 (son 3 ay ortalaması) | %12,86 | %5,47 | %10,75 | 81.653,97 TL |
 | %2,50 | %13,77 | %6,32 | %11,64 | 82.311,14 TL |
 
-Hesap şöyle: Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1; memur zammı = (1 + enflasyon farkı) × 1,05 − 1; yeni tavan = 73.729,87 TL × (1 + memur zammı). Tabloya göre Ocak 2027 tavanı büyük olasılıkla **80.000–82.500 TL** bandında olacak.
+Hesap şöyle: Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1; memur zammı = (1 + enflasyon farkı) × 1,05 − 1; yeni tavan = 73.729,87 TL × (1 + memur zammı). Tablodaki senaryolara göre Ocak 2027 tavanı yaklaşık **80.000–82.500 TL** bandında oluşur.
 
 Önemli not: Bu rakamlar **tahmindir**. Ek gösterge düzenlemesi ya da katsayı hesaplamasındaki küçük farklar nedeniyle resmî tavan birkaç lira sapabilir. Kesin tutar, Hazine ve Maliye Bakanlığı'nın Ocak 2027 başında yayımlayacağı katsayı genelgesiyle netleşir. Memur zammının ayrıntıları için [memur zammı hesaplama](/memur-zammi-hesaplama) sayfamıza, enflasyon beklentisi için [Kasım 2026 enflasyon beklentisi](/blog/kasim-2026-enflasyon-beklentisi-3-aralik) yazımıza bakabilirsiniz.
 
@@ -126,7 +126,7 @@ Kıdem tavanı, yılbaşında güncellenen pek çok kalemden yalnızca biri. Oca
 ## Özet
 
 - Kıdem tazminatı tavanı **1 Temmuz – 31 Aralık 2026** döneminde **73.729,87 TL**.
-- Tavan Ocak ve Temmuz'da **memur maaş katsayılarıyla** birlikte güncellenir; Temmuz 2026 artışı memur zammıyla aynı (%13,52) oldu.
+- Tavan Ocak ve Temmuz'da **memur maaş katsayılarıyla** birlikte güncellenir; Temmuz 2026 artışı (%13,52) memur zammıyla (%13,51) neredeyse aynı oldu.
 - Temmuz–Ekim enflasyonu (%8,28 birikimli) ve kalan iki ay için aylık %2,09 varsayımıyla **Ocak 2027 tavanı yaklaşık 81.654 TL** olur; makul senaryo bandı 80.000–82.500 TL.
 - Tazminatta **fesih tarihindeki** tavan esas alınır; ücreti tavanın üstünde olanlar için 31 Aralık ile 1 Ocak arasındaki fark on binlerce lirayı bulabilir.
 - Tavan içindeki tazminattan yalnızca **binde 7,59 damga vergisi** kesilir.
