@@ -1,0 +1,128 @@
+{
+  "title": "Emekli promosyonu: yüzde 1 sana, gerisi bankaya #Shorts",
+  "description": "Emekli promosyonunun bankanın maaş hesabından kazandığına göre ne kadar küçük kaldığını sade bir örnek hesapla gösteriyor. Teklifi nasıl değerlendireceğini de anlatıyor.\nKaynak/hesap: Örnek: 20.000 TL x 36 ay = 720.000 TL; 7.200 / 720.000 = %1 (promosyon tutarı varsayımsal örnektir) · senaryodaki hesap",
+  "tags": [
+    "emekli promosyonu",
+    "banka promosyonu",
+    "emekli maaşı",
+    "SSK Bağ-Kur emeklisi",
+    "maaş hesabı",
+    "kişisel finans",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-emekli-promosyonu-yuzde-1-sana-gerisi-bankaya.mp4",
+  "slug": "emekli-promosyonu-yuzde-1-sana-gerisi-bankaya",
+  "format": "shock_number",
+  "engine": "anim",
+  "teknik": "news",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 2.75,
+      "cap": "Banka maaşının yüzde birini sana veriyor.",
+      "words": [
+        0.35,
+        0.95,
+        1.37,
+        1.71,
+        1.97,
+        2.19
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.03,
+      "t1": 9.942,
+      "cap": "Örnek: 20 bin liralık maaş, 36 ay bankada, toplam 720 bin lira; promosyon 7.200 lira.",
+      "words": [
+        3.03,
+        3.81,
+        4.13,
+        4.27,
+        4.65,
+        5.21,
+        5.43,
+        5.85,
+        6.57,
+        6.83,
+        7.23,
+        7.77,
+        8.27,
+        8.73,
+        9.51
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 10.222,
+      "t1": 16.534,
+      "cap": "Ama maaş hesapta dururken banka onu kredi vermekte kullanır; promosyon bir kez, kazancı her ay.",
+      "words": [
+        10.222,
+        10.802,
+        11.142,
+        11.522,
+        11.942,
+        12.582,
+        12.662,
+        13.022,
+        13.482,
+        14.282,
+        14.722,
+        14.942,
+        15.522,
+        16.042,
+        16.162
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 16.814,
+      "t1": 23.246,
+      "cap": "Teklifi görünce tutarı toplam maaşa böl; yüzde bir civarıysa pazarlık et, süre bitince yeniden sor.",
+      "words": [
+        16.814,
+        17.454,
+        17.894,
+        18.274,
+        18.664,
+        19.054,
+        19.534,
+        19.834,
+        19.954,
+        20.614,
+        21.154,
+        21.534,
+        21.794,
+        22.214,
+        22.674
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 23.526,
+      "t1": 29.718,
+      "cap": "Maaşın bankada kaç ay kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "words": [
+        23.526,
+        24.346,
+        24.746,
+        24.946,
+        25.146,
+        25.666,
+        25.806,
+        26.386,
+        26.786,
+        27.046,
+        27.586,
+        27.726,
+        27.866,
+        28.106,
+        28.666,
+        28.906,
+        29.106
+      ]
+    }
+  ]
+}

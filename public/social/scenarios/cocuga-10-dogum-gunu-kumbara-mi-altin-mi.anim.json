@@ -1,0 +1,403 @@
+{
+ "slug": "cocuga-10-dogum-gunu-kumbara-mi-altin-mi",
+ "title": "Çocuğa 10 doğum günü: kumbara mı altın mı kazanır? 45.200 TL fark",
+ "description": "Kızları doğunca baba her doğum gününde kumbaraya para attı, anne aynı parayla her yıl 1 gram altın aldı. 2 Aralık 2026 fiyatıyla aradaki fark yaklaşık 45.200 TL (nominal, enflasyon hariç). Ama 2022'de altın enflasyona yenildi; geçmiş, geleceğin garantisi değildir. Örnek hesaptır, yatırım tavsiyesi değildir.\nKaynak: Gram altın: ons × USDTRY (Yahoo), yıl sonu; Aralık yıllık TÜFE (2022)\nKendi hesabını yap: parafomo.com/altin-getiri/",
+ "tags": [
+  "gram altın",
+  "kumbara",
+  "altın mı nakit mi",
+  "çocuk için birikim",
+  "enflasyon",
+  "para hikayeleri",
+  "altın getiri hesaplama"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Aynı doğum günü parası; kumbarada on dört bin, altında elli dokuz bin lira.",
+   "cap": "Aynı doğum günü parası; kumbarada 14 bin, altında 59 bin lira."
+  },
+  {
+   "id": "s1",
+   "say": "Kızları doğunca baba her doğum gününde kumbaraya para attı.",
+   "cap": "Kızları doğunca baba her doğum gününde kumbaraya para attı."
+  },
+  {
+   "id": "s2",
+   "say": "Ama anne aynı parayla her yıl altın aldı.",
+   "cap": "Ama anne aynı parayla her yıl altın aldı."
+  },
+  {
+   "id": "s3",
+   "say": "Yıllar sonra kumbarada yaklaşık on dört bin lira var.",
+   "cap": "Yıllar sonra kumbarada yaklaşık 14.084 TL var."
+  },
+  {
+   "id": "s4",
+   "say": "Ama anne kutuyu 2 Aralık 2026 fiyatıyla açtı.",
+   "cap": "Ama anne kutuyu 2 Aralık 2026 fiyatıyla açtı."
+  },
+  {
+   "id": "s5",
+   "say": "İçinden yaklaşık elli dokuz bin lira çıktı.",
+   "cap": "İçinden yaklaşık 59.283 TL çıktı."
+  },
+  {
+   "id": "s6",
+   "say": "Bu yüzden fark yaklaşık kırk beş bin lira; enflasyon hariç.",
+   "cap": "Bu yüzden fark yaklaşık 45.200 TL; enflasyon hariç."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: 2022'de altın yüzde 40 virgül 5 arttı.",
+   "cap": "Asıl şaşırtıcı olan: 2022'de altın %40,5 arttı."
+  },
+  {
+   "id": "s8",
+   "say": "Ama fiyatlar yüzde 64 virgül 3 arttı; altın o yıl yenildi.",
+   "cap": "Ama fiyatlar %64,3 arttı; altın o yıl yenildi."
+  },
+  {
+   "id": "s9",
+   "say": "Sen çocuğun için hangisini seçerdin: kumbara mı, altın mı?",
+   "cap": "Sen çocuğun için hangisini seçerdin: kumbara mı, altın mı?"
+  },
+  {
+   "id": "s10",
+   "say": "Geçmiş garanti değil; aynı para, farkı senin hesabın yapar.",
+   "cap": "Geçmiş garanti değil; aynı para, farkı senin hesabın yapar."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "*45.200 TL* FARK"
+  ],
+  "vurgu": [
+   "doğum günü",
+   "aynı para",
+   "kumbara",
+   "altın",
+   "fark",
+   "enflasyon",
+   "yenildi",
+   "garanti",
+   "hesabın"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "vs": {
+     "sol": {
+      "k": "kumbara",
+      "etiket": "BABA",
+      "deger": "Nakit"
+     },
+     "sag": {
+      "k": "altin",
+      "etiket": "ANNE",
+      "deger": "Altın"
+     }
+    }
+   },
+   {
+    "line": "s1",
+    "etiket": "Her doğum günü",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sol"
+     },
+     {
+      "id": "b",
+      "k": "kumbara",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "kumbaraya",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "etiket": "Her yıl 1 gram",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag"
+     },
+     {
+      "id": "b",
+      "k": "altin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "altın",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 14084,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "yaklaşık",
+     "y": 520,
+     "not": "10 doğum günü, nakit",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kumbara",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Gram altın: ons × USDTRY (Yahoo), yıl sonu; örnek hesap"
+   },
+   {
+    "line": "s4",
+    "etiket": "2 Aralık 2026",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "altin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "açtı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: 2 Aralık 2026 gram altın 5.928,3 TL; ons × USDTRY (Yahoo)"
+   },
+   {
+    "line": "s5",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 59283,
+     "bas": 14084,
+     "birim": "₺",
+     "kelime": "yaklaşık",
+     "y": 520,
+     "not": "10 gram, 2 Aralık 2026 fiyatı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "altin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: Gram altın: ons × USDTRY (Yahoo); örnek hesap"
+   },
+   {
+    "line": "s6",
+    "etiket": "Örnek",
+    "cubuk": {
+     "a": {
+      "etiket": "Kumbara",
+      "deger": 14084
+     },
+     "b": {
+      "etiket": "Altın",
+      "deger": 59283
+     },
+     "birim": "₺",
+     "not": "Fark yaklaşık 45.200 TL (nominal)"
+    },
+    "kaynak": "Kaynak: Gram altın: ons × USDTRY (Yahoo), yıl sonu; enflasyon hesaba katılmadı"
+   },
+   {
+    "line": "s7",
+    "etiket": "2022",
+    "sayi": {
+     "deger": 40.5,
+     "birim": "%",
+     "kelime": "altın",
+     "y": 520,
+     "not": "gram altın, yıllık",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "altin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "arttı",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Gram altın: ons × USDTRY (Yahoo), yıl sonu"
+   },
+   {
+    "line": "s8",
+    "etiket": "2022",
+    "sayi": {
+     "deger": 64.3,
+     "birim": "%",
+     "kelime": "fiyatlar",
+     "y": 480,
+     "not": "Aralık yıllık TÜFE",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sol"
+     },
+     {
+      "id": "b",
+      "k": "altin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "yenildi",
+        "ifade": "endiseli",
+        "eylem": "kucul",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Aralık yıllık TÜFE (2022); gram altın: ons × USDTRY (Yahoo)"
+   },
+   {
+    "line": "s9",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s10",
+    "baslik": [
+     "AYNI PARA",
+     "SENİN HESABIN"
+    ],
+    "etiket": "Örnek",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kumbara",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "altin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "yok"
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen çocuğun için hangisini seçerdin: her doğum gününde kumbara mı, 1 gram altın mı? Örnek hesaptır, yatırım tavsiyesi değildir; geçmiş, geleceğin garantisi değildir. Kaynak: Gram altın: ons × USDTRY (Yahoo), yıl sonu; Aralık yıllık TÜFE (2022). Kendi hesabını yap: parafomo.com/altin-getiri/",
+ "link": "/altin-getiri/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

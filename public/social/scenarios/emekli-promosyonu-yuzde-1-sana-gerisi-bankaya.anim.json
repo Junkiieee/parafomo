@@ -1,0 +1,112 @@
+{
+ "slug": "emekli-promosyonu-yuzde-1-sana-gerisi-bankaya",
+ "title": "Emekli promosyonu: yüzde 1 sana, gerisi bankaya",
+ "description": "Emekli promosyonunun bankanın maaş hesabından kazandığına göre ne kadar küçük kaldığını sade bir örnek hesapla gösteriyor. Teklifi nasıl değerlendireceğini de anlatıyor.\nKaynak/hesap: Örnek: 20.000 TL x 36 ay = 720.000 TL; 7.200 / 720.000 = %1 (promosyon tutarı varsayımsal örnektir) · senaryodaki hesap",
+ "tags": [
+  "emekli promosyonu",
+  "banka promosyonu",
+  "emekli maaşı",
+  "SSK Bağ-Kur emeklisi",
+  "maaş hesabı",
+  "kişisel finans",
+  "parafomo"
+ ],
+ "format": "shock_number",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "MAAŞ PROMOSYONU",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Bankanın cömertliği",
+    "data": {
+     "icon": "bank",
+     "value": 1,
+     "unit": "%",
+     "suffix": "",
+     "label": "Promosyon maaşın yüzde biri"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "compare",
+    "head": "20 bin liralık maaş, 36 ay",
+    "data": {
+     "a": {
+      "label": "Toplam maaş",
+      "value": 720000
+     },
+     "b": {
+      "label": "Promosyon",
+      "value": 7200
+     },
+     "unit": "₺",
+     "note": "YÜZDE 1"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Asıl kazanan kim?",
+    "data": {
+     "icon": "bank",
+     "text": "Promosyon *bir kez*, kazanç *her ay*"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Teklifi görünce",
+    "data": {
+     "items": [
+      "Tutarı maaşa böl",
+      "Pazarlık et",
+      "Süre bitince sor"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Maaşın kaç ay",
+     "l2": "bankada kalıyor?",
+     "sub": "ABONE OL · HER GÜN 60 SANİYE"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Banka maaşının yüzde birini sana veriyor.",
+   "cap": "Banka maaşının yüzde birini sana veriyor."
+  },
+  {
+   "id": "s1",
+   "say": "Örnek: 20 bin liralık maaş, 36 ay bankada, toplam 720 bin lira; promosyon 7.200 lira.",
+   "cap": "Örnek: 20 bin liralık maaş, 36 ay bankada, toplam 720 bin lira; promosyon 7.200 lira."
+  },
+  {
+   "id": "s2",
+   "say": "Ama maaş hesapta dururken banka onu kredi vermekte kullanır; promosyon bir kez, kazancı her ay.",
+   "cap": "Ama maaş hesapta dururken banka onu kredi vermekte kullanır; promosyon bir kez, kazancı her ay."
+  },
+  {
+   "id": "s3",
+   "say": "Teklifi görünce tutarı toplam maaşa böl; yüzde bir civarıysa pazarlık et, süre bitince yeniden sor.",
+   "cap": "Teklifi görünce tutarı toplam maaşa böl; yüzde bir civarıysa pazarlık et, süre bitince yeniden sor."
+  },
+  {
+   "id": "s4",
+   "say": "Maaşın bankada kaç ay kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Maaşın bankada kaç ay kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}
