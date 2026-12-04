@@ -171,7 +171,7 @@ def deploy(msg, subject, body, dry, alarm=None):
                      "_", msg], cwd=REPO)
     if sh("bash scripts/deploy-push.sh") == 0:
         sh('python3 scripts/wait-live.py "https://parafomo.com/asgari-ucret-hesaplama/" --timeout 600 && '
-           'python3 scripts/indexnow.py https://parafomo.com/asgari-ucret-hesaplama/; '
+           'python3 scripts/indexnow.py https://parafomo.com/asgari-ucret-hesaplama/ https://parafomo.com/issizlik-maasi-hesaplama/ https://parafomo.com/evde-bakim-maasi/ https://parafomo.com/engelli-maasi/ https://parafomo.com/bagkur-primi-hesaplama/ https://parafomo.com/gss-primi-hesaplama/; '   # 2026-12-04: asgari ücretle aynı deploy'da değişen sayfalar
            '/root/.venvs/parafomo/bin/python scripts/gsc-sitemap.py --force')
         if alarm:  # yalnız yayın başarılıysa (e-postadaki bağlantı yeni rakamlı sayfaya gitsin)
             ozet = zam_alarm(alarm, dry)
