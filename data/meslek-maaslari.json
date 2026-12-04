@@ -1,0 +1,88 @@
+{
+ "_aciklama": "Meslek maaşları ve ek ders kuralları — /polis-maasi ve /ogretmen-maasi ortak kaynağı (2026-12-04). Kural data/emekli-memur.json → ogretmen14 ile aynı: tutar ancak ≥2 bağımsız kaynak AYNI rakamı veriyorsa yazılır; kaynaklar çelişirse tutar null kalır ve sayfa rakam yerine hesaplayıcı sunar. Tutarlar `donem` ayının net görev aylığıdır; Ocak 2027 tahmini sayfada tutar × (1 + memurProj.zam) ile hesaplanır (src/data/zam2027.ts). Yeni dönemde (Ocak/Temmuz) tutarlar ≥2 kaynakla yeniden doğrulanıp `donem` ilerletilmeli.",
+ "dogrulandi": "2026-12-04",
+ "polis": {
+  "donem": "2026-07",
+  "not": "Net görev aylığı. Haber tablolarının varsayımı (Türkgün 03.07.2026): çalışmayan eş ve iki çocuk için aile yardımı dahil; bölgesel ödeme, ek ders, döner sermaye ve yabancı dil tazminatı hariç. Fazla mesai, nöbet ve vergi dilimi kişiye göre değişir.",
+  "baslangicDerece": "657 sayılı DMK md. 36 Ortak Hükümler A/8-a (mevzuat.gov.tr güncel metin, 2026-12-04): emniyet hizmetleri sınıfına girenlerden yükseköğrenim bitirenler, aynı öğrenimin giriş derecesine bir derece eklenerek alınır. 4 yıllık lisans girişi 9/1 (Ortak Hükümler A tablosu) → polis memuru 8/1.",
+  "rutbeler": [
+   {
+    "id": "polis-memuru",
+    "ad": "Polis memuru",
+    "derece": "8/1",
+    "kisa": "4 yıllık lisans mezununun başlangıç derecesi",
+    "onceki": 81617,
+    "tutar": 92618,
+    "kaynak": "Temmuz 2026: CNBC-e (03.07.2026, 'kesinleşen oran %13,52' sütunu), Türkgün (03.07.2026), Hesapkurdu (20.11.2026, 'Temmuz–Aralık 2026 net görev aylığı'), Sözcü (03.12.2026), Milli Gazete (10.11.2026) aynı 92.618 TL. Ocak 2026 81.617 TL bütün kaynaklarda aynı. Farklı: BirGün ve Uzmanpara (03.07.2026), Politikam (08.07.2026) 92.651 TL = 81.617 × 1,1352 basit çarpımı; Fotomaç 92.652. Bordro hesabı veren kaynaklar 33 TL düşük; öğretmen 1/4'te de aynı 33 TL fark var (83.287 / 83.254) ve site ogretmen14'te 83.254'ü kullanıyor → aynı hesap ailesi seçildi.",
+    "dogrulama": "2026-12-04"
+   },
+   {
+    "id": "komiser-yardimcisi",
+    "ad": "Komiser yardımcısı",
+    "tutar": null,
+    "neden": "Haber tablolarında yok; yalnız hukuk bürosu siteleri 'yaklaşık' tutar veriyor ve birbirini tutmuyor (≈84.698 ile ≈96.900 arası). ≥2 kaynakta aynı rakam yok.",
+    "dogrulama": "2026-12-04"
+   },
+   {
+    "id": "komiser",
+    "ad": "Komiser",
+    "tutar": null,
+    "neden": "Haber tablolarında güvenilir satır yok; hukuk bürosu ve yerel haber sitelerinde farklı 'yaklaşık' tutarlar. Fotomaç'ın 'komiser' satırı (73.368 → 83.287) öğretmen 1/4 rakamıyla aynı, hatalı.",
+    "dogrulama": "2026-12-04"
+   },
+   {
+    "id": "baskomiser",
+    "ad": "Başkomiser",
+    "derece": "3/1",
+    "onceki": 89214,
+    "tutar": 101242,
+    "kaynak": "Temmuz 2026: CNBC-e (03.07.2026), Türkgün (03.07.2026), Hesapkurdu (20.11.2026), Sözcü (03.12.2026), Milli Gazete (10.11.2026) aynı 101.242 TL; Ocak 2026 89.214 TL. Farklı: BirGün ve Uzmanpara (03.07.2026) 101.275 TL (basit çarpım), Fotomaç 101.276.",
+    "dogrulama": "2026-12-04"
+   },
+   {
+    "id": "emniyet-amiri",
+    "ad": "Emniyet amiri ve müdürü",
+    "tutar": null,
+    "neden": "Güvenilir haber tablosunda yok; ≥2 kaynakta aynı rakam bulunamadı.",
+    "dogrulama": "2026-12-04"
+   }
+  ],
+  "emekli": [
+   {
+    "id": "emekli-polis-memuru",
+    "ad": "Emekli polis memuru",
+    "derece": "1/4",
+    "tutar": 47093,
+    "kaynak": "GZT (08.11.2026, '1/4 derece emekli polis memuru') ve Milli Gazete (08.11.2026, '2027 Emekli Polis Maaş Tablosu') aynı 47.093 TL güncel aylık; Uzmanpara'nın emekli tablosu (17.11.2026) %8,37 senaryosunda 51.035 TL = 47.093 × 1,0837. Hizmet süresi kaynaklarda belirtilmemiş. Milli Gazete'nin sonraki bir haberinde 47.092 TL (1 TL yuvarlama). Yeni Asır'daki aynı rakamlı liste 'emekli' diye etiketlenmediği için kaynak sayılmadı.",
+    "dogrulama": "2026-12-04"
+   },
+   {
+    "id": "emekli-baskomiser",
+    "ad": "Emekli başkomiser",
+    "derece": "1/4",
+    "tutar": null,
+    "neden": "47.877 TL'yi açıkça yalnız Milli Gazete (08.11.2026) veriyor; Uzmanpara yalnız Ocak 2027 senaryosunu (51.884) yazıyor. ≥2 kaynakta aynı güncel rakam yok.",
+    "dogrulama": "2026-12-04"
+   }
+  ]
+ },
+ "ogretmen": {
+  "yeniAtanan": {
+   "derece": "9/1",
+   "tutar": null,
+   "baslangicDerece": "657 sayılı DMK md. 36 Ortak Hükümler A tablosu (mevzuat.gov.tr): 4 yıl süreli yükseköğrenim bitirenler 9. derecenin 1. kademesinden başlar.",
+   "neden": "Temmuz 2026 9/1 net tutarı kaynaklarda 63.998–72.797 TL arası (Harbiye Hukuk 63.998–68.236, Saffet Çelik 70.250,88, Personel.com 71.528, Kadim Hukuk 72.123, Ayboga 72.797); aynı rakamı veren iki bağımsız kaynak yok. Kamuajans ve Türkiye Eğitim'in 72.578'i aynı tablo ve zam öncesi %14,07 tahmininin %13,52'ye ölçeklenmiş hali (bağımsız değil).",
+   "dogrulama": "2026-12-04"
+  }
+ },
+ "ekDers": {
+  "gosterge": { "gunduz": 140, "gece": 150 },
+  "artirim": { "ozelEgitim": 25, "dyk": 100, "ucretli": 25 },
+  "kaynak": "657 sayılı DMK md. 176 (mevzuat.gov.tr güncel metin, 2026-12-04): ders saati başına gündüz 140; yarıyıl ve yaz tatili, cumartesi-pazar ve 18.00'den sonra başlayan öğretim için 150 gösterge × aylık katsayı; özel eğitim kurumları ve özel sınıflar ile cezaevlerindeki öğretmenlere %25, Destekleme ve Yetiştirme Kursları (DYK) yönetici ve öğretmenlerine %100 fazlası. Ücretli öğretmen ve usta öğretici %25 fazla: MEB duyurusu (11.11.2023) ve Cumhurbaşkanı Kararı 7769 (RG 11.11.2023, sayı 32366). Kontrol: 140 × 1,575512 = 220,57 TL; Milli Gazete (Eylül 2026) ve MEB okul sitesi aysenuman.meb.k12.tr (04.07.2026) aynı 220,57 / 236,33 / 441,14 TL. Lisansüstü artırımı (oranı kaynaklarda farklı) tabloya alınmadı.",
+  "dogrulama": "2026-12-04"
+ },
+ "maasFarki14": {
+  "kaynak": "3472 sayılı Kanun md. 1: memur aylıkları her ayın 15'inde ödenir; md. 3 '15 Aralık/14 Ocak dönemleri' (mevzuat.gov.tr). 657 sayılı DMK md. 164: aylıklar peşin ödenir. HMB KBS 2025 Personel Ödemeleri Yeni Yıl İşlemleri Kılavuzu A.10: 'Katsayı artışından kaynaklanan 14 günlük fark maaş hesaplama işlemi Ocak ayının 15'inden sonra harcama birimlerinin kullanımına açılacaktır'; hesap 1–14 Ocak dönemi eski katsayıyla ödenen personel için yapılır. HMB Mali ve Sosyal Haklar Genelgesi Sıra No 1 (06.01.2026): '1/1/2026-14/1/2026 tarihleri arasındaki fark tutarları ise hesaplanmalarını müteakiben ödenecektir'.",
+  "dogrulama": "2026-12-04"
+ }
+}

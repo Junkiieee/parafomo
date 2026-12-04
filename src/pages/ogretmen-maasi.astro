@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import em from '../../data/emekli-memur.json';
+import ms from '../../data/meslek-maaslari.json';
 // Ocak zammı /memur-zammi-hesaplama ile ORTAK modülde (aynı TÜFE, aynı toplu sözleşme) — burada tekrar hesaplanmaz.
 import { memurProj, remaining, cumKnown, knownKeys, PERIOD, TS_H2_2026, TS_H1_2027 } from '../data/zam2027';
 
@@ -13,6 +15,10 @@ import { memurProj, remaining, cumKnown, knownKeys, PERIOD, TS_H2_2026, TS_H1_20
 // Rakam yalnız ≥2 kaynakta aynı olan 1/4 kadrolu öğretmen tutarı (data/emekli-memur.json → ogretmen14). Uzman öğretmen ve
 // başöğretmen için kaynaklar zam öncesi tahminden öteye geçmediği için sabit rakam YAZILMAZ; hesaplayıcı kişinin kendi
 // bordrosuyla çalışır (kariyer tazminatı da aylık katsayıyla hesaplandığı için aynı oranda artar).
+// 2026-12-04 (zam sezonu; otomatik tamamlama "öğretmen maaşı 2027 hesaplama", "yeni atanan öğretmen maaşı", "14 günlük maaş
+// farkı", "ek ders ücreti 2027"): başlığa "Hesaplama", yeni atanan (9/1 rakamı kaynaklarda çelişiyor → rakamsız, 657 md. 36),
+// 14 günlük fark (3472 sayılı Kanun + HMB) ve ek ders tablosu (657 md. 176 göstergeleri × aylık katsayı). Kaynaklar
+// data/meslek-maaslari.json'da.
 const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -31,19 +37,47 @@ const kalanAd = kalan.length <= 2 ? kalan.join(' ve ') : `${kalan[0]}–${kalan[
 const aciklananAd = knownKeys.length ? `${ayAd(PERIOD[0])}–${ayAd(knownKeys[knownKeys.length - 1])} ${PERIOD[0].slice(0, 4)}` : '';
 // Örnek tablo: bordroların sık görülen aralıkları — "örnek" etiketli, unvan rakamı değildir.
 const ORNEK = [70000, 80000, 90000, 100000, 110000];
+// Ek ders saat ücreti = gösterge × memur aylık katsayısı (657 sayılı Kanun md. 176; göstergeler ve artırımlar
+// data/meslek-maaslari.json → ekDers). Ocak 2027 sütunu yalnız yürürlükteki katsayı dönemi zam modülünün başlangıcıyla
+// eşleşirken (memur-zammi-hesaplama kuralı): emekli-memur.json Ocak 2027 katsayısına geçince katsayı × (1 + zam) çift zam olur.
+const G = ms.ekDers.gosterge;
+const A = ms.ekDers.artirim;
+const EK_TAHMIN = PERIOD[0] === em.donem;
+const KAT_DONEM = ayYil(em.donem);
+const ekSaat = (g: number, artis = 0) => g * K.aylikKatsayi * (1 + artis / 100);
+const EK_SATIR = [
+  { ad: 'Gündüz', g: G.gunduz, a: 0 },
+  { ad: 'Akşam (18.00 sonrası), hafta sonu, yarıyıl ve yaz tatili', g: G.gece, a: 0 },
+  { ad: 'Özel eğitim ve cezaevi öğretmeni, gündüz', g: G.gunduz, a: A.ozelEgitim },
+  { ad: 'Özel eğitim ve cezaevi öğretmeni, akşam ve hafta sonu', g: G.gece, a: A.ozelEgitim },
+  { ad: 'Destekleme ve yetiştirme kursu (DYK), gündüz', g: G.gunduz, a: A.dyk },
+  { ad: 'DYK, akşam ve hafta sonu', g: G.gece, a: A.dyk },
+  { ad: 'Ücretli öğretmen, gündüz', g: G.gunduz, a: A.ucretli },
+  { ad: 'Ücretli öğretmen, akşam ve hafta sonu', g: G.gece, a: A.ucretli },
+];
+const EK_GUNDUZ = ekSaat(G.gunduz);
+const EK_UCRETLI = ekSaat(G.gunduz, A.ucretli);
 
 const faq = [
   {
-    q: 'Öğretmen maaşı Ocak 2027’de ne kadar olacak?',
-    a: `Öğretmen maaşları memur maaş katsayılarıyla hesaplanır ve Ocak 2027’de tüm memurlarla aynı oranda artar: ${zEt} zam %${nf(ZAM * 100)}. Temmuz 2026’da ${fmt(O.tutar)} TL alan 1/4 dereceli kadrolu öğretmenin maaşı Ocak 2027’de ${yak}${fmt(OCAK)} TL olur.${final ? '' : ' Kesin oran Aralık enflasyonu açıklanınca (Ocak 2027 başı) belli olur.'}`,
+    q: final ? 'Öğretmen maaşı Ocak 2027’de ne kadar oldu?' : 'Öğretmen maaşı Ocak 2027’de ne kadar olacak?',
+    a: `Öğretmen maaşları memur maaş katsayılarıyla hesaplanır ve Ocak 2027’de tüm memurlarla aynı oranda artar: ${zEt} zam %${nf(ZAM * 100)}. Temmuz 2026’da ${fmt(O.tutar)} TL alan 1/4 dereceli kadrolu öğretmenin maaşı Ocak 2027’de ${final ? `${fmt(OCAK)} TL oldu` : `yaklaşık ${fmt(OCAK)} TL olur`}.${final ? '' : ' Kesin oran Aralık enflasyonu açıklanınca (Ocak 2027 başı) belli olur.'}`,
   },
   {
-    q: 'Uzman öğretmen ve başöğretmen maaşı 2027’de ne kadar olacak?',
-    a: `Uzman öğretmen ve başöğretmenin kariyer basamağı tazminatı da aylık katsayıyla hesaplandığı için maaşın tamamı aynı oranda, ${yak}%${nf(ZAM * 100)} artar. Bugünkü net maaşınızı bu sayfadaki hesaplayıcıya girerek Ocak 2027 tutarınızı görebilirsiniz; derece, kademe ve aile yardımı kişiden kişiye değiştiği için tek bir rakam herkese uymaz.`,
+    q: final ? 'Uzman öğretmen ve başöğretmen maaşı Ocak 2027’de ne kadar oldu?' : 'Uzman öğretmen ve başöğretmen maaşı 2027’de ne kadar olacak?',
+    a: `Uzman öğretmen ve başöğretmenin kariyer basamağı tazminatı da aylık katsayıyla hesaplandığı için maaşın tamamı aynı oranda, ${yak}%${nf(ZAM * 100)} ${final ? 'arttı' : 'artar'}. Bugünkü net maaşınızı bu sayfadaki hesaplayıcıya girerek Ocak 2027 tutarınızı görebilirsiniz; derece, kademe ve aile yardımı kişiden kişiye değiştiği için tek bir rakam herkese uymaz.`,
   },
   {
-    q: 'Ücretli öğretmen ve ek ders ücreti 2027’de ne kadar artar?',
-    a: `Ek ders ücreti, ek ders göstergesi ile memur aylık katsayısının çarpımıdır. Aylık katsayı Ocak 2027’de memur zammı oranında artacağı için ücretli öğretmenin saat ücreti ve kadrolu öğretmenin ek ders ücreti de ${yak}%${nf(ZAM * 100)} yükselir.`,
+    q: 'Yeni atanan öğretmen maaşı ne kadar?',
+    a: `Dört yıllık lisans mezunu yeni atanan öğretmen 9. derecenin 1. kademesinden başlar (657 sayılı Kanun md. 36). Kaynakların verdiği 9/1 net tutarlar vergi dilimi, aile durumu ve bireysel emeklilik varsayımına göre birbirini tutmadığı için tek bir rakam yazmıyoruz. İlk bordronuzdaki net tutarı hesaplayıcıya girin; maaşınız Ocak 2027’de ${yak}%${nf(ZAM * 100)} ${final ? 'arttı' : 'artar'}.`,
+  },
+  {
+    q: `Ek ders ücreti ve ücretli öğretmen saat ücreti 2027’de ne kadar ${final ? 'oldu' : 'olacak'}?`,
+    a: `Ek ders saat ücreti, gösterge rakamının memur aylık katsayısıyla çarpımıdır (657 sayılı Kanun md. 176): gündüz ${G.gunduz}, akşam ve hafta sonu ${G.gece} gösterge. ${KAT_DONEM} katsayısıyla gündüz saat ücreti brüt ${nf(EK_GUNDUZ)} TL${EK_TAHMIN ? `; Ocak 2027’de ${zEt} %${nf(ZAM * 100)} zamla ${yak}${nf(EK_GUNDUZ * (1 + ZAM))} TL ${final ? 'oldu' : 'olur'}` : ''}. Ücretli öğretmene %${A.ucretli} fazlası ödenir: gündüz brüt ${nf(EK_UCRETLI)} TL${EK_TAHMIN ? `, Ocak 2027’de ${yak}${nf(EK_UCRETLI * (1 + ZAM))} TL` : ''}. Tutarlardan gelir vergisi ve damga vergisi kesilir.`,
+  },
+  {
+    q: '14 günlük maaş farkı nedir, ne zaman yatar?',
+    a: 'Memur maaşı her ayın 15’inde peşin ödenir (3472 sayılı Kanun). 15 Aralık’ta yatan maaşın 1–14 Ocak kısmı eski katsayıyla ödenir, zam ise 1 Ocak’tan geçerlidir. Bu 14 günün zam farkı sonradan ayrıca ödenir. Hazine ve Maliye Bakanlığı’nın bordro kılavuzunda bu hesap Ocak’ın 15’inden sonra kurumlara açılıyor; yani fark 15 Ocak maaşıyla birlikte değil, kurumunuz hesapladıktan sonra yatar.',
   },
   {
     q: 'Öğretmen maaş zammı nasıl hesaplanır?',
@@ -67,18 +101,25 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title={`Öğretmen Maaşı 2027: Ocak'ta Ne Kadar Olacak? ${final ? '' : 'Tahmini '}${fmt(OCAK)} TL`}
-  description={`Öğretmen maaşı Ocak 2027'de %${nf(ZAM * 100)} ${final ? 'zamla' : 'tahmini zamla'} ne kadar olacak? 1/4 öğretmen ${fmt(O.tutar)} TL → ${yak}${fmt(OCAK)} TL. Uzman öğretmen, başöğretmen ve ücretli öğretmen için hesapla.`}
+  title={final
+    ? `Öğretmen Maaşı 2027 Hesaplama: Ocak'ta Ne Kadar Oldu? ${fmt(OCAK)} TL`
+    : `Öğretmen Maaşı 2027 Hesaplama: Ocak'ta Ne Kadar? Tahmini ${fmt(OCAK)} TL`}
+  description={final
+    ? `Öğretmen maaşı Ocak 2027'de %${nf(ZAM * 100)} zamla ne kadar oldu? 1/4 öğretmen ${fmt(O.tutar)} TL → ${fmt(OCAK)} TL oldu. Ek ders, yeni atanan ve uzman öğretmen hesabı.`
+    : `Öğretmen maaşı Ocak 2027'de tahmini %${nf(ZAM * 100)} zamla ne kadar olacak? 1/4 öğretmen ${fmt(O.tutar)} TL → yaklaşık ${fmt(OCAK)} TL. Ek ders, yeni atanan ve uzman öğretmen hesabı.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
 >
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Memur · Ocak 2027</p>
-      <h1>Öğretmen Maaşı 2027: Ocak'ta Ne Kadar Olacak?</h1>
+      <h1>Öğretmen Maaşı 2027: Ocak'ta Ne Kadar {final ? 'Oldu' : 'Olacak'}?</h1>
+      <GuncellemeSatiri kaynak="TÜİK, Hazine ve Maliye Bakanlığı, 657 sayılı Kanun" />
       <p class="lede">
         Öğretmen maaşları memur katsayılarıyla belirlenir; Ocak 2027 için <strong>{zEt} zam %{nf(ZAM * 100)}</strong>.
-        Temmuz 2026'da {fmt(O.tutar)} TL alan 1/4 dereceli öğretmen Ocak'ta {yak}<strong>{fmt(OCAK)} TL</strong> alır.
+        {final
+          ? <>Temmuz 2026'da {fmt(O.tutar)} TL alan 1/4 dereceli öğretmenin maaşı Ocak'ta <strong>{fmt(OCAK)} TL</strong> oldu.</>
+          : <>Temmuz 2026'da {fmt(O.tutar)} TL alan 1/4 dereceli öğretmen Ocak'ta yaklaşık <strong>{fmt(OCAK)} TL</strong> alır.</>}
       </p>
     </header>
     <ZamAlarmiKisa />
@@ -89,7 +130,7 @@ const breadcrumbs = [
       <div class="stat"><span class="k">1/4 öğretmen, Ocak 2027 ({final ? 'kesin' : 'tahmin'})</span><span class="v">₺{fmt(OCAK)}</span><span class="s">aylık +₺{fmt(OCAK - O.tutar)}</span></div>
     </div>
 
-    <section class="table-block">
+    <section class="table-block" id="hesapla">
       <h2>Öğretmen maaşımı hesapla</h2>
       <div class="calc-grid">
         <form class="calc-inputs" autocomplete="off">
@@ -97,6 +138,7 @@ const breadcrumbs = [
             <span>Unvan</span>
             <select id="in-unvan">
               <option value="ogretmen">Öğretmen (kadrolu / sözleşmeli)</option>
+              <option value="yeni">Yeni atanan öğretmen (9/1)</option>
               <option value="uzman">Uzman öğretmen</option>
               <option value="bas">Başöğretmen</option>
               <option value="emekli">Emekli öğretmen</option>
@@ -148,6 +190,33 @@ const breadcrumbs = [
       </p>
     </section>
 
+    <section class="table-block" id="ek-ders">
+      <h2>Ek ders ücreti 2027: saat ücreti ne kadar?</h2>
+      <p class="block-lede">
+        Ek ders saat ücreti, gösterge rakamının memur aylık katsayısıyla çarpımıdır (657 sayılı Kanun md. 176). Gösterge
+        gündüz {G.gunduz}; akşam 18.00'den sonra, hafta sonu, yarıyıl ve yaz tatilinde {G.gece}. {KAT_DONEM} aylık katsayısı
+        {nf(K.aylikKatsayi, 6)}{EK_TAHMIN && `; Ocak 2027'de katsayı memur zammı kadar, ${yak}%${nf(ZAM * 100)} ${final ? 'arttı' : 'artar'}`}.
+      </p>
+      <table class="rate-table">
+        <thead><tr><th>Ek ders türü</th><th>Gösterge</th><th>{KAT_DONEM}</th>{EK_TAHMIN && <th>Ocak 2027 ({final ? 'kesin oranla' : 'tahmin'})</th>}</tr></thead>
+        <tbody>
+          {EK_SATIR.map((s) => (
+            <tr>
+              <td>{s.ad}</td>
+              <td>{s.g}{s.a ? ` +%${s.a}` : ''}</td>
+              <td>₺{nf(ekSaat(s.g, s.a))}</td>
+              {EK_TAHMIN && <td class={final ? '' : 'tahmin'}>{final ? '' : '≈ '}₺{nf(ekSaat(s.g, s.a) * (1 + ZAM))}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="table-note">
+        Saat başına brüt tutar; gelir vergisi ve damga vergisi kesilir. Özel eğitim ve cezaevi öğretmenlerine %{A.ozelEgitim},
+        DYK kurslarında %{A.dyk} fazlası ödenir (657 sayılı Kanun md. 176). Ücretli öğretmen ve usta öğreticilere %{A.ucretli}
+        fazlası ödenir (Cumhurbaşkanı Kararı, Resmî Gazete 11.11.2023). Yüksek lisans ve doktora için ayrıca artırım uygulanır; tabloda yoktur.
+      </p>
+    </section>
+
     <section class="table-block">
       <h2>Örnek: bugünkü maaşa göre Ocak 2027</h2>
       <table class="rate-table">
@@ -172,14 +241,32 @@ const breadcrumbs = [
           ? ` Altı ayın enflasyonu açıklandı: Ocak 2027 zammı %${nf(ZAM * 100)} olarak kesinleşti.`
           : <> {aciklananAd ? `${aciklananAd} enflasyonu %${nf(cumKnown * 100)} oldu; ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Bu yüzden oran şimdilik tahmindir.</>}
       </p>
+      <h2 id="yeni-atanan">Yeni atanan öğretmen maaşı</h2>
+      <p>
+        Dört yıllık lisans mezunu yeni atanan öğretmen 9. derecenin 1. kademesinden başlar (657 sayılı Kanun md. 36).
+        Haber ve hukuk sitelerinin Temmuz 2026 için verdiği 9/1 net tutarlar birbirini tutmuyor; fark vergi dilimi, aile
+        yardımı ve bireysel emeklilik kesintisi varsayımından geliyor. Bu yüzden tek bir rakam yazmıyoruz. İlk bordronuzdaki
+        net tutarı <a href="#hesapla">hesaplayıcıya</a> girin: yeni atanan öğretmenin maaşı da Ocak 2027'de {yak}%{nf(ZAM * 100)} {final ? 'arttı' : 'artar'}.
+      </p>
+      <h2 id="14-gunluk-fark">14 günlük maaş farkı nedir?</h2>
+      <p>
+        Memur maaşı her ayın 15'inde peşin ödenir (3472 sayılı Kanun md. 1). 15 Aralık'ta yatan maaş 15 Aralık–14 Ocak
+        dönemini kapsar ve eski katsayıyla hesaplanır. Ocak zammı ise 1 Ocak'tan geçerlidir. Bu yüzden 1–14 Ocak arasındaki
+        14 günün zam farkı sonradan ayrıca ödenir. Hazine ve Maliye Bakanlığı'nın bordro kılavuzunda bu hesap Ocak'ın
+        15'inden sonra kurumlara açılıyor; Ocak 2026 genelgesi de farkların hesaplandıktan sonra ödeneceğini yazdı. Yani
+        14 günlük fark 15 Ocak maaşıyla birlikte değil, kurumunuz hesapladıktan sonra yatar.
+      </p>
       <h2>Uzman öğretmen, başöğretmen ve ücretli öğretmen</h2>
       <p>
         Uzman öğretmen ve başöğretmenlik kariyer basamağı tazminatı, ek ders ücreti ve ücretli öğretmenin saat ücreti de
         memur aylık katsayısına bağlıdır. Bu yüzden Ocak 2027'de hepsi aynı oranda artar. Ücretli öğretmenler toplu
         sözleşme kapsamında maaş almaz; ek ders saat ücretiyle çalışır ve katsayı artınca saat ücretleri yükselir.
+        Saat ücretleri → <a href="#ek-ders">ek ders ücreti tablosu</a>.
       </p>
       <p class="cta-line">
         Tüm memurlar için → <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a>.
+        Emekli, asgari ücret ve kira artışı birlikte → <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a>.
+        Polisler için → <a href="/polis-maasi/">polis maaşı 2027 (rütbe tablosu)</a>.
         Emekli öğretmenler → <a href="/memur-zammi-hesaplama/">memur emeklisi zammı</a> ve <a href="/en-dusuk-emekli-maasi/">en düşük emekli maaşı</a>.
         Brüt-net farkı ve vergi dilimi → <a href="/vergi-dilimi-hesaplama/">vergi dilimi hesaplama</a>.
       </p>
@@ -193,13 +280,14 @@ const breadcrumbs = [
     {!ZAM_SEZONU && <Newsletter />}
   </div>
 
-  <script is:inline define:vars={{ Z: ZAM, FINAL: final }}>
+  <script is:inline define:vars={{ Z: ZAM, FINAL: final, VARSAYILAN: O.tutar }}>
     (function () {
       const $ = (id) => document.getElementById(id);
       const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
       const p2 = (x) => (x * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const NOT = {
         ogretmen: 'Kadrolu ve sözleşmeli öğretmen aynı katsayılarla, aynı oranda zam alır.',
+        yeni: 'Yeni atanan öğretmen 9/1 derecesinden başlar. İlk bordronuzdaki net tutarı yazın; zam oranı aynıdır.',
         uzman: 'Uzman öğretmenlik tazminatı da aylık katsayıyla hesaplanır; maaşın tamamı aynı oranda artar.',
         bas: 'Başöğretmenlik tazminatı da aylık katsayıyla hesaplanır; maaşın tamamı aynı oranda artar.',
         emekli: 'Emekli öğretmen memur emeklisidir; çalışan öğretmenle aynı oranda zam alır.',
@@ -207,14 +295,23 @@ const breadcrumbs = [
       function update() {
         const m = Math.max(0, +$('in-maas').value || 0);
         const ek = Math.max(0, +$('in-ek').value || 0);
+        $('out-zam').textContent = '%' + p2(Z);
+        $('out-note').textContent = NOT[$('in-unvan').value] || '';
+        if (!m) { ['out-new', 'out-fark', 'out-top'].forEach((id) => { $(id).textContent = '—'; }); return; }
         const yeni = m * (1 + Z);
         $('out-new').textContent = (FINAL ? '' : '≈ ') + '₺' + nf0.format(Math.round(yeni));
-        $('out-zam').textContent = '%' + p2(Z);
         $('out-fark').textContent = '+₺' + nf0.format(Math.round(yeni - m));
         $('out-top').textContent = '₺' + nf0.format(Math.round((m + ek) * (1 + Z)));
-        $('out-note').textContent = NOT[$('in-unvan').value] || '';
       }
-      ['in-unvan', 'in-maas', 'in-ek'].forEach((id) => $(id).addEventListener('input', update));
+      // Yeni atanan seçilince kutudaki 1/4 örnek tutarı (kişinin kendi maaşı değil) boşalır; geri dönünce yeniden dolar.
+      $('in-unvan').addEventListener('change', () => {
+        const kutu = $('in-maas');
+        const u = $('in-unvan').value;
+        if (u === 'yeni' && +kutu.value === VARSAYILAN) kutu.value = '';
+        else if (u === 'ogretmen' && !kutu.value) kutu.value = String(VARSAYILAN);
+        update();
+      });
+      ['in-maas', 'in-ek'].forEach((id) => $(id).addEventListener('input', update));
       update();
     })();
   </script>
@@ -251,7 +348,8 @@ const breadcrumbs = [
     .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
     .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); }
     .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-    .rate-table tr.tahmin td { color: var(--text-muted); font-style: italic; }
+    .rate-table tr.tahmin td, .rate-table td.tahmin { color: var(--text-muted); font-style: italic; }
+    .block-lede { color: var(--text-soft); line-height: 1.6; margin: 0 0 0.9rem; }
     .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
     .prose-block, .faq-block { margin-top: 2.5rem; }
     .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }

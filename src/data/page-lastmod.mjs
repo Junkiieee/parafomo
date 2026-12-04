@@ -76,7 +76,9 @@ export const DATA_PAGES = {
   'enflasyon-farki-hesaplama': ['tufe-aylik.json', 'emekli-memur.json'],
   'emekli-refah-payi-seyyanen-zam': ['tufe-aylik.json', 'emekli-memur.json'],
   'dul-ve-yetim-maasi': ['tufe-aylik.json', 'emekli-memur.json', ...yillik('tuik-enflasyon')],
-  'ogretmen-maasi': ['tufe-aylik.json', 'emekli-memur.json'],
+  // Meslek sayfaları: ek ders göstergeleri ve rütbe tutarları data/meslek-maaslari.json'dan (2026-12-04).
+  'ogretmen-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
+  'polis-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
   'bedelli-askerlik-ucreti': ['tufe-aylik.json', 'emekli-memur.json'],
   'zam-alarmi': TUFE,
   'bayram-ikramiyesi': ['emekli-memur.json'],

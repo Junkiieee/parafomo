@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import em from '../../data/emekli-memur.json';
+import ms from '../../data/meslek-maaslari.json';
+import { yilDa } from '../data/yil';
+// Ocak zammı /memur-zammi-hesaplama ile ORTAK modülde (aynı TÜFE, aynı toplu sözleşme) — burada tekrar hesaplanmaz.
+import { memurProj, remaining, cumKnown, knownKeys, PERIOD, TS_H2_2026, TS_H1_2027 } from '../data/zam2027';
+
+// Polis maaşı (2026-12-04, zam sezonu; talep: Google Trends "polis maaşı" geçen sezon 5 Ocak'ta zirve, otomatik tamamlama
+// rütbe tabloları ve emekli polis; sitede karşılığı yoktu). /ogretmen-maasi ile aynı kural: rütbe tutarı yalnız ≥2 bağımsız
+// kaynak AYNI Temmuz 2026 net rakamını veriyorsa yazılır (data/meslek-maaslari.json → polis; kaynaklar ve elenen rakamlar
+// orada). Kaynakları çelişen rütbelerde (komiser yardımcısı, komiser, emniyet amiri/müdürü) rakam yazılmaz; hesaplayıcı
+// kişinin kendi net maaşıyla çalışır. Ocak 2027 = Temmuz 2026 tutarı × (1 + memur zammı) — tutarlar PERIOD'un ilk ayına ait
+// olmalı; PERIOD sonraki döneme geçince meslek-maaslari.json da yeni dönemin ≥2 kaynaklı tutarlarıyla güncellenmeli.
+type Kalem = { id: string; ad: string; derece?: string; kisa?: string; onceki?: number; tutar: number | null; kaynak?: string; neden?: string };
+const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const ayAd = (k: string) => AYLAR[+k.slice(5) - 1];
+const ayYil = (k: string) => `${ayAd(k)} ${k.slice(0, 4)}`;
+
+const P = ms.polis;
+if (P.donem !== PERIOD[0]) console.warn(`[polis-maasi] tutar dönemi ${P.donem}, zam dönemi ${PERIOD[0]}: Ocak tahmini yanlış döneme uygulanıyor — data/meslek-maaslari.json'u güncelle`);
+const RUTBE = P.rutbeler as Kalem[];
+const PM = RUTBE.find((r) => r.id === 'polis-memuru' && r.tutar != null);
+const EP = (P.emekli as Kalem[]).find((r) => r.id === 'emekli-polis-memuru' && r.tutar != null);
+const ME = em.enDusukMemurEmeklisi;
+const ZAM = memurProj.zam;
+const final = remaining === 0;
+const zEt = final ? 'kesinleşen' : 'tahmini';
+const yak = final ? '' : 'yaklaşık ';
+const ocak = (t: number) => t * (1 + ZAM);
+const DONEM = ayYil(P.donem);
+const DONEM_DA = DONEM + yilDa(P.donem.slice(0, 4));       // "Temmuz 2026'da" (2027'de ek değişir)
+const ME_DA = ayYil(ME.baslangic) + yilDa(ME.baslangic.slice(0, 4));
+const kalan = PERIOD.slice(knownKeys.length).map(ayAd);
+const kalanAd = kalan.length <= 2 ? kalan.join(' ve ') : `${kalan[0]}–${kalan[kalan.length - 1]}`;
+const aciklananAd = knownKeys.length ? `${ayAd(PERIOD[0])}–${ayAd(knownKeys[knownKeys.length - 1])} ${PERIOD[0].slice(0, 4)}` : '';
+const etiket = (r: Kalem) => (r.derece ? `${r.ad} (${r.derece})` : r.ad);
+// Hesaplayıcı: rakamı doğrulanmış rütbede kutu o tutarla dolar; diğerlerinde boşalır (kişi kendi bordrosunu yazar).
+const PRESET: Record<string, number> = Object.fromEntries(RUTBE.filter((r) => r.tutar != null).map((r) => [r.id, r.tutar as number]));
+if (EP) PRESET.emekli = EP.tutar as number;
+const NOT: Record<string, string> = Object.fromEntries(RUTBE.map((r) => [r.id, r.tutar != null
+  ? `Kutudaki ${fmt(r.tutar)} TL ${r.derece} derecenin tablo tutarıdır; kendi bordronuzdaki net maaşı yazabilirsiniz.`
+  : 'Bu rütbe için kaynaklar farklı tutar veriyor. Bordronuzdaki net maaşı yazın; zam oranı bütün rütbelerde aynıdır.']));
+NOT.emekli = EP
+  ? `Emekli polis memur emeklisidir (4/c), aynı oranda zam alır. ${fmt(EP.tutar as number)} TL haber tablolarındaki 1/4 örneğidir; kendi aylığınızı yazın.`
+  : 'Emekli polis memur emeklisidir (4/c), aynı oranda zam alır. Kendi aylığınızı yazın.';
+// Örnek tablo: bordroların sık görülen aralıkları — "örnek" etiketli, rütbe rakamı değildir.
+const ORNEK = [80000, 90000, 100000, 110000, 120000];
+
+const faq = [
+  {
+    q: final ? 'Polis maaşı Ocak 2027’de ne kadar oldu?' : 'Polis maaşı Ocak 2027’de ne kadar olacak?',
+    a: `Polis maaşları memur katsayılarıyla hesaplanır ve Ocak 2027’de bütün memurlarla aynı oranda artar: ${zEt} zam %${nf(ZAM * 100)}.${PM ? ` ${DONEM_DA} ${fmt(PM.tutar as number)} TL alan 8/1 derecedeki polis memurunun maaşı Ocak 2027’de ${final ? `${fmt(ocak(PM.tutar as number))} TL oldu` : `yaklaşık ${fmt(ocak(PM.tutar as number))} TL olur`}.` : ''}${final ? '' : ' Kesin oran Aralık enflasyonu açıklanınca (Ocak 2027 başı) belli olur.'}`,
+  },
+  {
+    q: 'Yeni başlayan polis memuru maaşı ne kadar?',
+    a: `Dört yıllık lisans mezunu polis memuru 8. derecenin 1. kademesinden, iki yıllık önlisans mezunu 9. derecenin 2. kademesinden başlar (657 sayılı Kanun md. 36).${PM ? ` 8/1 derecede net maaş ${DONEM_DA} ${fmt(PM.tutar as number)} TL; Ocak 2027’de ${yak}${fmt(ocak(PM.tutar as number))} TL ${final ? 'oldu' : 'olur'}.` : ''}`,
+  },
+  ...RUTBE.filter((r) => r.id === 'baskomiser' && r.tutar != null).map((r) => ({
+    q: final ? 'Başkomiser maaşı Ocak 2027’de ne kadar oldu?' : 'Başkomiser maaşı 2027’de ne kadar olacak?',
+    a: `Haber tablolarında ${r.derece} derecedeki başkomiserin net maaşı ${DONEM_DA} ${fmt(r.tutar as number)} TL. Ocak 2027’de ${zEt} %${nf(ZAM * 100)} zamla ${yak}${fmt(ocak(r.tutar as number))} TL ${final ? 'oldu' : 'olur'}.`,
+  })),
+  {
+    q: 'Komiser yardımcısı ve komiser maaşı ne kadar?',
+    a: 'Bu rütbeler için kaynaklar birbirinden farklı tutarlar veriyor; aynı rakamı veren iki bağımsız kaynak bulamadık. Bu yüzden tablo rakamı yazmıyoruz. Zam oranı bütün rütbelerde aynıdır: bordronuzdaki net maaşı bu sayfadaki hesaplayıcıya girin, Ocak 2027 tutarınızı görün.',
+  },
+  {
+    q: 'Emekli polis maaşı Ocak 2027’de ne kadar artar?',
+    a: `Emekli polisler Emekli Sandığı (4/c) emeklisidir ve memur emeklileriyle aynı oranda, ${yak}%${nf(ZAM * 100)} zam alır.${EP ? ` Haber tablolarında 1/4 dereceden emekli polis memurunun aylığı ${fmt(EP.tutar as number)} TL; Ocak 2027’de ${yak}${fmt(ocak(EP.tutar as number))} TL ${final ? 'oldu' : 'olur'}.` : ''} Hizmet süresi kişiden kişiye değiştiği için kendi aylığınızı hesaplayıcıya girin.`,
+  },
+  {
+    q: 'Polis maaş zammı nasıl hesaplanır?',
+    a: `İki parçadan oluşur: toplu sözleşme zammı ve enflasyon farkı. 8. Dönem Toplu Sözleşme’de 2026’nın ikinci yarısı için %${TS_H2_2026}, 2027’nin ilk yarısı için %${TS_H1_2027} zam var. Temmuz–Aralık 2026 enflasyonu %${TS_H2_2026}’yi aşarsa aşan kısım Ocak’ta enflasyon farkı olarak eklenir. İki oran çarpılır: Ocak zammı = (1 + fark) × ${nf(1 + TS_H1_2027 / 100)} − 1.`,
+  },
+  {
+    q: 'Polislere 14 günlük maaş farkı ödenir mi?',
+    a: 'Evet. Memur maaşları her ayın 15’inde peşin ödenir (3472 sayılı Kanun). 15 Aralık’ta yatan maaşın 1–14 Ocak kısmı eski katsayıyla ödenmiş olur. Bu 14 günün zam farkı sonradan ayrıca ödenir; Hazine ve Maliye Bakanlığı’nın Ocak 2026 genelgesi farkların hesaplandıktan sonra ödeneceğini yazdı.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Ana Sayfa', url: '/' },
+  { name: 'Memur Zammı Hesaplama', url: '/memur-zammi-hesaplama/' },
+  { name: 'Polis Maaşı 2027', url: '/polis-maasi/' },
+];
+---
+
+<BaseLayout
+  title={`Polis Maaşı Ocak 2027: Ne Kadar ${final ? 'Oldu' : 'Olacak'}? (Rütbe Tablosu, Hesaplama)`}
+  description={`Polis maaşı Ocak 2027'de ${final ? '' : 'tahmini '}%${nf(ZAM * 100)} zamla ne kadar ${final ? 'oldu' : 'olacak'}?${PM ? ` 8/1 polis memuru ${fmt(PM.tutar as number)} TL → ${yak}${fmt(ocak(PM.tutar as number))} TL.` : ''} Başkomiser, emekli polis ve rütbe hesaplama.`}
+  faq={faq}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <p class="eyebrow">Memur · Ocak 2027</p>
+      <h1>Polis Maaşı Ocak 2027: Ne Kadar {final ? 'Oldu' : 'Olacak'}?</h1>
+      <GuncellemeSatiri kaynak="TÜİK, Hazine ve Maliye Bakanlığı, haber maaş tabloları" />
+      <p class="lede">
+        Polis maaşı memur katsayılarıyla hesaplanır; Ocak 2027 için <strong>{zEt} zam %{nf(ZAM * 100)}</strong>.
+        {PM && (final
+          ? <>{`${DONEM_DA} ${fmt(PM.tutar as number)}`} TL alan 8/1 polis memurunun maaşı Ocak'ta <strong>{fmt(ocak(PM.tutar as number))} TL</strong> oldu.</>
+          : <>{`${DONEM_DA} ${fmt(PM.tutar as number)}`} TL alan 8/1 polis memuru Ocak'ta yaklaşık <strong>{fmt(ocak(PM.tutar as number))} TL</strong> alır.</>)}
+      </p>
+    </header>
+    <ZamAlarmiKisa />
+
+    <div class="stats">
+      <div class="stat"><span class="k">Ocak 2027 zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(ZAM * 100)}</span><span class="s">toplu sözleşme %{TS_H1_2027} + enflasyon farkı</span></div>
+      {PM && <div class="stat"><span class="k">Polis memuru 8/1, {DONEM}</span><span class="v">₺{fmt(PM.tutar as number)}</span><span class="s">net, aile yardımı dahil</span></div>}
+      {PM && <div class="stat"><span class="k">Polis memuru 8/1, Ocak 2027 ({final ? 'kesin' : 'tahmin'})</span><span class="v">₺{fmt(ocak(PM.tutar as number))}</span><span class="s">aylık +₺{fmt(ocak(PM.tutar as number) - (PM.tutar as number))}</span></div>}
+    </div>
+
+    <section class="table-block" id="hesapla">
+      <h2>Polis maaşımı hesapla</h2>
+      <div class="calc-grid">
+        <form class="calc-inputs" autocomplete="off">
+          <label>
+            <span>Rütbe</span>
+            <select id="in-rutbe">
+              {RUTBE.map((r) => <option value={r.id}>{r.ad}</option>)}
+              <option value="emekli">Emekli polis</option>
+            </select>
+          </label>
+          <label>
+            <span>Bugünkü net maaşınız (₺)</span>
+            <input type="number" id="in-maas" value={PM ? PM.tutar : ''} min="0" step="100" inputmode="numeric" placeholder="ör. 95000" />
+          </label>
+          <p class="hint">Net tutarı son maaş bordronuzda görebilirsiniz. Bütün rütbeler aynı oranda zam alır; fark yalnız bugünkü tutardadır.</p>
+        </form>
+        <div class="calc-results" aria-live="polite">
+          <div class="result-main">
+            <span class="result-label">Ocak 2027 {final ? 'yeni' : 'tahmini'} maaş</span>
+            <span class="result-value" id="out-new">—</span>
+          </div>
+          <div class="result-split">
+            <div class="split-item"><span class="split-label">Zam ({final ? 'kesin' : 'tahmin'})</span><span class="split-val" id="out-zam">—</span></div>
+            <div class="split-item"><span class="split-label">Aylık artış</span><span class="split-val" id="out-fark">—</span></div>
+          </div>
+          <p class="result-note" id="out-note"></p>
+        </div>
+      </div>
+      <p class="table-note">
+        {final ? 'Zam oranı' : 'Zam tahmini'} <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a> sayfasıyla aynı veriden gelir.
+        {!final && <>{aciklananAd ? `${aciklananAd} enflasyonu açıklandı (%${nf(cumKnown * 100)}); ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Kesin oran Ocak 2027 başında belli olur.</>}
+        Ocak'ta vergi dilimi başa döndüğü için ilk aylarda net maaş bu hesaptan biraz yüksek olabilir.
+      </p>
+    </section>
+
+    <section class="table-block">
+      <h2>Rütbeye göre polis maaşı: {DONEM} → Ocak 2027</h2>
+      <table class="rate-table">
+        <thead><tr><th>Rütbe (derece)</th><th>Ocak 2026</th><th>{DONEM}</th><th>Ocak 2027 ({final ? 'kesin oranla' : 'tahmin'})</th></tr></thead>
+        <tbody>
+          {RUTBE.map((r) => r.tutar != null
+            ? <tr><td>{etiket(r)}{r.kisa && <span class="alt">{r.kisa}</span>}</td><td>{r.onceki ? `₺${fmt(r.onceki)}` : '—'}</td><td>₺{fmt(r.tutar)}</td><td class={final ? '' : 'tahmin'}>{final ? '' : '≈ '}₺{fmt(ocak(r.tutar))}</td></tr>
+            : <tr><td>{r.ad}</td><td>—</td><td>—</td><td><a href="#hesapla">kendi maaşınızla hesaplayın</a></td></tr>)}
+        </tbody>
+      </table>
+      <p class="table-note">
+        Net görev aylığı; haber tablolarının varsayımıyla çalışmayan eş ve iki çocuk için aile yardımı dahil, bölge ödemesi,
+        fazla mesai ve ek ödemeler hariç. Rakam yalnız en az iki bağımsız kaynağın aynı tutarı verdiği rütbelerde var
+        (CNBC-e, Türkgün, Hesapkurdu, Sözcü, Milli Gazete). Komiser yardımcısı, komiser ve emniyet amiri için kaynaklar farklı
+        tutar veriyor; kendi net maaşınızı hesaplayıcıya girin. Ocak 2027 sütunu {final ? 'kesinleşen' : 'tahmini'} %{nf(ZAM * 100)} zamla hesaplandı.
+      </p>
+    </section>
+
+    <section class="table-block">
+      <h2>Örnek: bugünkü maaşa göre Ocak 2027</h2>
+      <table class="rate-table">
+        <thead><tr><th>Bugünkü net maaş (örnek)</th><th>Ocak 2027 ({final ? 'kesin' : 'tahmin'})</th><th>Aylık artış</th></tr></thead>
+        <tbody>
+          {ORNEK.map((m) => (<tr><td>₺{fmt(m)}</td><td>{final ? '' : '≈ '}₺{fmt(ocak(m))}</td><td>+₺{fmt(m * ZAM)}</td></tr>))}
+        </tbody>
+      </table>
+      <p class="table-note">Tutarlar örnektir, rütbe maaşı değildir. Kendi maaşınız için yukarıdaki hesaplayıcıyı kullanın.</p>
+    </section>
+
+    <ZamAlarmi konu="polis maaşı" />
+
+    <section class="prose-block">
+      <h2>Polis maaşına Ocak zammı nasıl yapılır?</h2>
+      <p>
+        Polisler 657 sayılı Devlet Memurları Kanunu'nda emniyet hizmetleri sınıfındadır. Maaşları aylık, taban aylık ve
+        yan ödeme katsayılarıyla hesaplanır. Hazine ve Maliye Bakanlığı her Ocak ve Temmuz'da bu katsayıları zam oranında
+        artırır. Ocak 2027 zammı toplu sözleşmedeki <strong>%{TS_H1_2027}</strong> ile Temmuz–Aralık 2026 enflasyonunun
+        %{TS_H2_2026}'yi aşan kısmının (enflasyon farkı) çarpımıdır.
+        {final
+          ? ` Altı ayın enflasyonu açıklandı: Ocak 2027 zammı %${nf(ZAM * 100)} olarak kesinleşti.`
+          : <> {aciklananAd ? `${aciklananAd} enflasyonu %${nf(cumKnown * 100)} oldu; ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Bu yüzden oran şimdilik tahmindir.</>}
+      </p>
+      <h2>Polis memuru hangi dereceden başlar?</h2>
+      <p>
+        Emniyet hizmetleri sınıfına girenlere öğrenimlerinin giriş derecesine bir derece eklenir (657 sayılı Kanun md. 36).
+        Bu yüzden dört yıllık lisans mezunu polis memuru 8. derecenin 1. kademesinden, iki yıllık önlisans mezunu
+        9. derecenin 2. kademesinden başlar. Rütbe ve derece yükseldikçe maaş artar; Ocak zammı ise bütün rütbelerde aynı orandır.
+      </p>
+      <h2 id="emekli-polis">Emekli polis maaşı Ocak 2027</h2>
+      <p>
+        Emekli polisler Emekli Sandığı (4/c) emeklisidir ve memur emeklileriyle aynı oranda, {yak}<strong>%{nf(ZAM * 100)}</strong> zam alır.
+        {EP && <>Haber tablolarında 1/4 dereceden emekli polis memurunun aylığı {fmt(EP.tutar as number)} TL olarak geçiyor; bu tutar
+        Ocak 2027'de {yak}<strong>{fmt(ocak(EP.tutar as number))} TL</strong> {final ? 'oldu' : 'olur'}. Kaynaklar hizmet süresini belirtmiyor; </>}
+        kendi aylığınız için hesaplayıcıda “Emekli polis”i seçin. En düşük memur emeklisi aylığı {ME_DA} {fmt(ME.tutar)} TL'dir
+        (→ <a href="/en-dusuk-emekli-maasi/">en düşük emekli maaşı</a>).
+      </p>
+      <p class="cta-line">
+        Tüm memurlar için → <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a>.
+        Emekli, asgari ücret ve kira artışı birlikte → <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a>.
+        Öğretmenler için → <a href="/ogretmen-maasi/">öğretmen maaşı 2027</a>.
+        Zam farkının ne zaman yattığı → <a href="/ogretmen-maasi/#14-gunluk-fark">14 günlük maaş farkı</a>.
+        Brüt-net farkı ve vergi dilimi → <a href="/vergi-dilimi-hesaplama/">vergi dilimi hesaplama</a>.
+      </p>
+    </section>
+
+    <section class="faq-block">
+      <h2>Sıkça Sorulan Sorular</h2>
+      {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+
+    {!ZAM_SEZONU && <Newsletter />}
+  </div>
+
+  <script is:inline define:vars={{ Z: ZAM, FINAL: final, PRESET, NOT }}>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+      const p2 = (x) => (x * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const hazir = Object.values(PRESET);
+      function update() {
+        const ham = $('in-maas').value;
+        const m = Math.max(0, +ham || 0);
+        $('out-zam').textContent = '%' + p2(Z);
+        $('out-note').textContent = NOT[$('in-rutbe').value] || '';
+        if (!m) { $('out-new').textContent = '—'; $('out-fark').textContent = '—'; return; }
+        const yeni = m * (1 + Z);
+        $('out-new').textContent = (FINAL ? '' : '≈ ') + '₺' + nf0.format(Math.round(yeni));
+        $('out-fark').textContent = '+₺' + nf0.format(Math.round(yeni - m));
+      }
+      // Rütbe değişince: kutu boşsa ya da başka rütbenin tablo tutarını taşıyorsa yeni rütbenin tutarıyla dolar (yoksa boşalır);
+      // kişinin kendi yazdığı tutar korunur.
+      $('in-rutbe').addEventListener('change', () => {
+        const kutu = $('in-maas');
+        if (!kutu.value || hazir.includes(+kutu.value)) kutu.value = PRESET[$('in-rutbe').value] ?? '';
+        update();
+      });
+      $('in-maas').addEventListener('input', update);
+      update();
+    })();
+  </script>
+
+  <style>
+    .calc-wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    .calc-head { text-align: center; margin-bottom: 1.6rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
+    .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+    .stat .v { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat .s { font-size: 0.78rem; color: var(--text-muted); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; box-shadow: var(--shadow-soft); }
+    .calc-inputs { display: flex; flex-direction: column; gap: 0.9rem; margin: 0; }
+    .calc-inputs label { display: flex; flex-direction: column; gap: 0.35rem; }
+    .calc-inputs span { font-size: 0.85rem; font-weight: 600; color: var(--text-soft); }
+    .calc-inputs input, .calc-inputs select { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--text); padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); width: 100%; max-width: 100%; }
+    .calc-inputs input:focus, .calc-inputs select:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .hint { font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; }
+    .calc-results { display: flex; flex-direction: column; justify-content: center; gap: 1rem; background: var(--brand-tint); border-radius: var(--radius); padding: 1.2rem; }
+    .result-main { display: flex; flex-direction: column; gap: 0.2rem; }
+    .result-label { font-size: 0.85rem; color: var(--text-soft); font-weight: 600; }
+    .result-value { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem); font-weight: 600; color: var(--brand-ink); line-height: 1.05; }
+    .result-split { display: flex; flex-direction: column; gap: 0.5rem; }
+    .split-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem; }
+    .split-label { font-size: 0.85rem; color: var(--text-soft); }
+    .split-val { font-weight: 700; font-size: 0.98rem; }
+    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
+    .table-block { margin-top: 2.5rem; overflow-x: auto; }
+    .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .rate-table td.tahmin { color: var(--text-muted); font-style: italic; }
+    .rate-table .alt { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
+    .prose-block, .faq-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block p { color: var(--text-soft); line-height: 1.7; }
+    .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
+    .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+    .faq-block summary { font-weight: 600; cursor: pointer; color: var(--text); list-style: none; }
+    .faq-block summary::-webkit-details-marker { display: none; }
+    .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
+    .faq-block details[open] summary::after { content: '−'; }
+    .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
+    @media (max-width: 680px) { .stats, .calc-grid { grid-template-columns: 1fr; } }
+  </style>
+</BaseLayout>
