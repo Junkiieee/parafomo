@@ -9,11 +9,13 @@ import { join as __join } from 'node:path';
 // Engelli maaşı sayfası paralel geliştiriliyordu: dosyası yoksa link verilmez
 const hasEngelli = __exists(__join(process.cwd(), 'src', 'pages', 'engelli-maasi.astro'));
 import Newsletter from '../components/Newsletter.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import au from '../../data/asgari-ucret.json';
 import em from '../../data/emekli-memur.json';
 // Ocak zammı tahmini /memur-zammi-hesaplama ile ORTAK modülde (aynı TÜFE, aynı varsayım) — burada tekrar hesaplanmaz.
 import { PERIOD, TS_H2_2026, TS_H1_2027, byMonth, knownKeys, cumKnown, remaining, ASSUME, project, memurFrom, memurProj } from '../data/zam2027';
+import { releaseOf } from '../data/tuik';
 
 // Evde bakım yardımı ("evde bakım maaşı") — doğrulama 2026-10-18:
 // • TUTAR = (10.000) gösterge × memur aylık katsayısı: 2828 s. Sosyal Hizmetler K. ek md. 7/2 (mevzuat.gov.tr metni,
@@ -87,6 +89,28 @@ const SCEN = TAHMIN_VAR && !KESIN_ZAM
     })
   : [];
 
+// Kesinleşen alt sınır (2026-12-04, SERP araştırması: haber siteleri Kasım enflasyonunu henüz işlemedi; "en az + tahmin"
+// çifti yalnız bizde). Toplu sözleşmedeki %5 kesin, enflasyon farkının açıklanan ayları da belli: kalan ay(lar) %0 olsa
+// (aylık enflasyon eksiye dönmezse) zam en az memurFrom(project(0)) — ortak modülün formülü, burada tekrar yazılmaz.
+// TL alt sınırı 10 liraya AŞAĞI yuvarlanır: resmî altı aylık oran TÜFE endeksinden hesaplanır ve aylık oranların
+// bileşiğinden ±0,01 puan sapabilir (≈ ±1,5 TL). "En az" iddiası bu sapmada da doğru kalsın.
+const TABAN = TAHMIN_VAR && !KESIN_ZAM ? memurFrom(project(0)) : null;
+const TUTAR_TABAN = TABAN ? Math.floor((TUTAR * (1 + TABAN.zam)) / 10) * 10 : 0;
+const SON_AY = knownKeys.length ? ayAdi(knownKeys[knownKeys.length - 1]) : '';   // 'Kasım' (son açıklanan TÜFE)
+// "Aralık’ta" — bulunma eki ay adına göre (Ocak…Aralık)
+const BULUNMA = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’ta', '’de', '’de', '’da', '’ta'];
+const KOSUL = remaining === 1
+  ? `${KALAN_AD}${BULUNMA[+KALAN[0].slice(5) - 1]} aylık enflasyon eksiye dönmezse`
+  : `${KALAN_AD} aylarında aylık enflasyon eksiye dönmezse`;
+// Aralık TÜFE'sinin açıklanacağı gün (src/data/tuik.ts: takvimde yoksa TÜİK'in olağan kuralı, "tahmini")
+const SON_ACIKLAMA = (() => {
+  const r = releaseOf(PERIOD[PERIOD.length - 1]);
+  return r.tahmini ? `TÜİK’in olağan takvimine göre ${gun(r.date)}` : `TÜİK takvimine göre ${gun(r.date)}`;
+})();
+// ASHB 15.10.2026 duyurusu: "hak sahibi başına aylık 15 bin 755 lira", 492 bin hak sahibi (doğrulama 2026-12-04).
+// 16.07 ve 15.08.2026 duyurularında "15 bin 775" yazıyordu (formülle uyuşmayan yazım; bazı haber siteleri onu kullanıyor).
+const ASHB_EKIM = 'https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hesaplara-yatirilmaya-baslandi/';
+
 // ── Gelir şartı (net asgari ücretin 2/3’ü) ────────────────────────────────────────────
 const R = au.oranlar;
 // /asgari-ucret-hesaplama ile aynı: net = brüt − yuvarla(brüt×%14) − yuvarla(brüt×%1) (yalnız brüt açıklandıysa)
@@ -126,28 +150,36 @@ const D_Y = Y ? testEt(Y.net, D.gelir, D_N, Y.yil) : null;
 let title: string, h1: string, description: string;
 const sinirMetin = Y ? `${Y.yil} gelir sınırı kişi başı ${fmt0(SINIR_Y)} TL` : `Gelir sınırı kişi başı ${fmt0(SINIR)} TL`;
 if (OCAK_HEDEF && !KESIN_ZAM) {
-  // 2026-11-23: GSC "ocak ayında evde bakım maaşı ne kadar olacak" 77 gösterim, sıra 10 → başlıkta dönem adı (Ocak/Temmuz) geçsin
+  // 2026-11-23: GSC "ocak ayında evde bakım maaşı ne kadar olacak" 77 gösterim, sıra 10 → başlıkta dönem adı (Ocak/Temmuz) geçsin.
+  // 2026-12-04: title sıralanıyor, aynen kalır; H1'e "Ocak" eklendi, açıklamaya "en az + tahmin" çifti (SERP'te tek bizde).
   title = `Evde Bakım Maaşı ${HEDEF_AD}: Ne Kadar Olacak? Tahmini ${fmt0(TUTAR_HEDEF)} TL`;
-  h1 = `Evde Bakım Maaşı ${HEDEF_YIL}: Ne Kadar Olacak?`;
-  description = `Evde bakım maaşı ${donemAd(DONEM)} döneminde ${fmt0(TUTAR)} TL; ${HEDEF_AD} tahmini ${fmt0(TUTAR_HEDEF)} TL. ${sinirMetin}: uygunluk testi, şartlar, başvuru.`;
+  h1 = `Evde Bakım Maaşı ${HEDEF_AD}: Ne Kadar Olacak?`;
+  description = `Evde bakım maaşı bugün ${fmt2(TUTAR)} TL. ${HEDEF_AD}: ${KOSUL} en az ${fmt0(TUTAR_TABAN)} TL, ${SON_AY ? `${SON_AY} verisiyle ` : ''}tahmin ${fmt0(TUTAR_HEDEF)} TL. Şartlar, gelir sınırı.`;
 } else if (OCAK_HEDEF) {
-  title = `Evde Bakım Maaşı ${HEDEF_YIL}: ${fmt0(TUTAR_HEDEF)} TL Oluyor | Şartlar ve Gelir Sınırı`;
-  h1 = `Evde Bakım Maaşı ${HEDEF_YIL}: ${fmt0(TUTAR_HEDEF)} TL Oluyor`;
-  description = `Evde bakım maaşı ${HEDEF_AD} itibarıyla ${fmt0(TUTAR_HEDEF)} TL (memur zammı %${nf(ZAM * 100)}). ${sinirMetin}: uygunluk testi, şartlar, başvuru.`;
+  // 2026-12-04: Aralık TÜFE'si açıklanınca (≈4 Ocak) zam oranı kesin; otomatik tamamlama "evde bakım maaşı ne kadar oldu 2027"
+  // ile açılıyor (GSC: bu sorgu daha Aralık başında 151 gösterim, sıra 8,3) → "Belli Oldu" + "ne kadar oldu" dili.
+  title = `Evde Bakım Maaşı ${HEDEF_AD} Belli Oldu: ${fmt0(TUTAR_HEDEF)} TL`;
+  h1 = `Evde Bakım Maaşı ${HEDEF_AD} Belli Oldu: ${fmt0(TUTAR_HEDEF)} TL`;
+  description = `Evde bakım maaşı ${HEDEF_AD} itibarıyla ${fmt0(TUTAR_HEDEF)} TL oldu: memur zammı %${nf(ZAM * 100)} kesinleşti (önce ${fmt2(TUTAR)} TL). Ne zaman yatar, gelir sınırı, şartlar.`;
 } else {
-  title = `Evde Bakım Maaşı ${DONEM_YIL}: ${fmt2(TUTAR)} TL | Şartlar ve Gelir Sınırı`;
-  h1 = `Evde Bakım Maaşı ${DONEM_YIL}: ${fmt2(TUTAR)} TL`;
+  // Katsayı genelgesi işlendi (DONEM yeni dönem): dönem adı başlıkta ("Ocak 2027"), aramalar "ocak 2027" diye geliyor.
+  title = `Evde Bakım Maaşı ${ayYil(DONEM)}: ${fmt2(TUTAR)} TL | Şartlar ve Gelir Sınırı`;
+  h1 = `Evde Bakım Maaşı ${ayYil(DONEM)}: ${fmt2(TUTAR)} TL`;
   description = `Evde bakım maaşı ${donemAd(DONEM)} döneminde ${fmt2(TUTAR)} TL (10.000 × memur katsayısı). ${sinirMetin}: uygunluk testi, şartlar, başvuru.`;
 }
 
 const faq = [
   OCAK_HEDEF
-    ? {
-        q: `Evde bakım maaşı ${HEDEF_YIL} yılında ne kadar olacak?`,
-        a: KESIN_ZAM
-          ? `Evde bakım maaşı memur maaş katsayısına bağlıdır. ${HEDEF_AD} memur zammı %${nf(ZAM * 100)} olarak kesinleşti; aylık tutar ${fmt2(TUTAR)} TL’den yaklaşık ${fmt0(TUTAR_HEDEF)} TL’ye çıkar. Kuruşu kesin tutar, Hazine ve Maliye Bakanlığı’nın Ocak katsayı genelgesiyle belli olur.`
-          : `Evde bakım maaşı memur maaş katsayısına bağlıdır ve ${HEDEF_AD} itibarıyla memur zammı oranında artar. ${BILINEN_METIN}${KALAN_AD} için aylık %${nf(ASSUME)} (son 3 ay ortalaması) varsayımıyla memur zammı yaklaşık %${nf(ZAM * 100)}, evde bakım maaşı yaklaşık ${fmt0(TUTAR_HEDEF)} TL olur (bugün ${fmt2(TUTAR)} TL). Bu bir tahmindir; kesin tutar Aralık enflasyonu açıklanıp Ocak katsayısı ilan edilince belli olur.`,
-      }
+    ? KESIN_ZAM
+      ? {
+          q: `${HEDEF_AD} evde bakım maaşı ne kadar oldu?`,
+          a: `Evde bakım maaşı memur maaş katsayısına bağlıdır. ${HEDEF_AD} memur zammı %${nf(ZAM * 100)} olarak kesinleşti; aylık tutar ${fmt2(TUTAR)} TL’den yaklaşık ${fmt0(TUTAR_HEDEF)} TL’ye çıktı. Kuruşu kesin tutar, Hazine ve Maliye Bakanlığı’nın Ocak katsayı genelgesiyle belli olur. 2026 uygulamasına göre Ocak artışı Şubat ödemesiyle hesaplara geçer.`,
+        }
+      : {
+          // Soru metni 2026-12-04: GSC'de en çok gösterim "ocak ayında evde bakım maaşı ne kadar olacak" (eskisi: "… 2027 yılında …")
+          q: `${HEDEF_AD} evde bakım maaşı ne kadar olacak?`,
+          a: `Evde bakım maaşı memur maaş katsayısına bağlıdır ve ${HEDEF_AD} itibarıyla memur zammı oranında artar. ${BILINEN_METIN}${KOSUL} evde bakım maaşı en az ${fmt0(TUTAR_TABAN)} TL olur. ${KALAN_AD} için aylık %${nf(ASSUME)} (son 3 ay ortalaması) varsayımıyla memur zammı yaklaşık %${nf(ZAM * 100)}, evde bakım maaşı yaklaşık ${fmt0(TUTAR_HEDEF)} TL olur (bugün ${fmt2(TUTAR)} TL). Bu bir tahmindir; kesin oran Aralık enflasyonu açıklanınca (${SON_ACIKLAMA}) belli olur.`,
+        }
     : {
         q: `Evde bakım maaşı ${DONEM_YIL} yılında ne kadar?`,
         a: `${donemAd(DONEM)} döneminde evde bakım maaşı aylık ${fmt2(TUTAR)} TL’dir: 10.000 gösterge × memur aylık katsayısı (${nf(K.aylikKatsayi, 6)}).${ONCEKI ? ` Bir önceki dönemde ${fmt2(ONCEKI.tutar)} TL idi.` : ''} Tutar her Ocak ve Temmuz’da memur zammı oranında artar.`,
@@ -172,6 +204,17 @@ const faq = [
     q: 'Evde bakım maaşı ile engelli maaşı aynı şey mi?',
     a: `Hayır. Evde bakım yardımı 2828 sayılı Kanun’a dayanır, engelliye bakan yakına ödenir ve gelir sınırı net asgari ücretin 2/3’üdür. Engelli aylığı ise 2022 sayılı Kanun’a göre 18 yaşını doldurmuş engellinin kendisine (18 yaşından küçük engellilerde bakımını üstlenen yakınına) bağlanır, başvurusu Sosyal Yardımlaşma ve Dayanışma Vakfı’na yapılır ve gelir sınırı net asgari ücretin 1/3’üdür (${G.yil} yılında kişi başı ${fmt2(SINIR_2022)} TL).`,
   },
+  {
+    // 2026-12-04: GSC'de "bakıcı maaşı 2027" ve "evde bakım parası" sorguları bu sayfaya ~9. sırada geliyor.
+    q: `${HEDEF_YIL} bakıcı maaşı ne kadar?`,
+    a: `Halk arasında bakıcı maaşı ya da evde bakım parası denen ödeme, devletin evde bakım yardımıdır: bakıma muhtaç engelliye bakan yakına her ay ödenir. ${
+      TABAN
+        ? `Bugün aylık ${fmt2(TUTAR)} TL. ${HEDEF_AD} itibarıyla ${KOSUL} en az ${fmt0(TUTAR_TABAN)} TL, tahminen ${fmt0(TUTAR_HEDEF)} TL olur.`
+        : KESIN_ZAM && OCAK_HEDEF
+          ? `${HEDEF_AD} itibarıyla ${fmt2(TUTAR)} TL’den yaklaşık ${fmt0(TUTAR_HEDEF)} TL’ye çıktı (memur zammı %${nf(ZAM * 100)}).`
+          : `${donemAd(DONEM)} döneminde aylık ${fmt2(TUTAR)} TL.`
+    } Özel olarak tutulan bir bakıcının ücreti bu yardımdan bağımsızdır.`,
+  },
 ];
 
 const breadcrumbs = [
@@ -186,20 +229,22 @@ const breadcrumbs = [
     <header class="calc-head">
       <p class="eyebrow">Sosyal Yardım · Güncel Tutar</p>
       <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="Aile ve Sosyal Hizmetler Bakanlığı, TÜİK" />
       <p class="lede">
         {OCAK_HEDEF && !KESIN_ZAM && (
-          <>Evde bakım maaşı (resmî adıyla <strong>evde bakım yardımı</strong>) {donemAd(DONEM)} döneminde aylık
-          <strong>{fmt2(TUTAR)} TL</strong>. Tutar memur maaş katsayısına bağlı olduğu için {HEDEF_AD} itibarıyla memur
-          zammı kadar artacak; bugünkü enflasyon verisiyle tahmin <strong>≈ {fmt0(TUTAR_HEDEF)} TL</strong>.</>
+          <>Evde bakım maaşı (resmî adıyla <strong>evde bakım yardımı</strong>) bugün aylık <strong>{fmt2(TUTAR)} TL</strong>.
+          {HEDEF_AD} itibarıyla memur zammı kadar artacak. {KOSUL}{' '}<strong>en az {fmt0(TUTAR_TABAN)} TL</strong> olur;
+          {SON_AY && <>{SON_AY} verisiyle </>}tahminimiz <strong>≈ {fmt0(TUTAR_HEDEF)} TL</strong>.</>
         )}
         {OCAK_HEDEF && KESIN_ZAM && (
-          <>{HEDEF_AD} memur zammı %{nf(ZAM * 100)} olarak kesinleşti; evde bakım maaşı {fmt2(TUTAR)} TL’den yaklaşık
-          <strong>{fmt0(TUTAR_HEDEF)} TL</strong>’ye çıkıyor. Kuruşu kesin tutar Hazine ve Maliye Bakanlığı’nın katsayı
-          genelgesiyle belli olur.</>
+          <>{HEDEF_AD} memur zammı %{nf(ZAM * 100)} olarak kesinleşti. Evde bakım maaşı {fmt2(TUTAR)} TL’den yaklaşık
+          <strong>{fmt0(TUTAR_HEDEF)} TL</strong>’ye çıktı. Kuruşu kesin tutar Hazine ve Maliye Bakanlığı’nın katsayı
+          genelgesiyle belli olur; artış Şubat ödemesiyle hesaplara geçer (2026 uygulaması).</>
         )}
         {!OCAK_HEDEF && (
           <>Evde bakım maaşı (resmî adıyla <strong>evde bakım yardımı</strong>) {donemAd(DONEM)} döneminde aylık
-          <strong>{fmt2(TUTAR)} TL</strong>: 10.000 gösterge × memur aylık katsayısı ({nf(K.aylikKatsayi, 6)}).</>
+          <strong>{fmt2(TUTAR)} TL</strong>: 10.000 gösterge × memur aylık katsayısı ({nf(K.aylikKatsayi, 6)}).{ONCEKI &&
+          ` Önceki dönemde ${fmt2(ONCEKI.tutar)} TL idi.`}</>
         )}
         {' '}Hanenizin gelir şartını aşağıda sınayın.
       </p>
@@ -214,17 +259,25 @@ const breadcrumbs = [
       </p>
     )}
 
-    <div class="stats">
+    {/* Tahmin döneminde 4 kutu (2×2): bugün → en az → tahmin → gelir sınırı; okuma sırası = tutar sırası */}
+    <div class:list={['stats', { dort: !!TABAN }]}>
       <div class="stat">
-        <span class="k">Evde bakım maaşı (aylık)</span>
+        <span class="k">Evde bakım maaşı ({TAHMIN_VAR ? 'bugün' : 'aylık'})</span>
         <span class="v">₺{fmt2(TUTAR)}</span>
         <span class="s">{donemAd(DONEM)} · 10.000 × {nf(K.aylikKatsayi, 6)}</span>
       </div>
+      {TABAN && (
+        <div class="stat">
+          <span class="k">{HEDEF_AD} en az</span>
+          <span class="v">₺{fmt0(TUTAR_TABAN)}</span>
+          <span class="s">{KOSUL}</span>
+        </div>
+      )}
       {TAHMIN_VAR ? (
         <div class="stat">
           <span class="k">{HEDEF_AD} {KESIN_ZAM ? '(kesinleşen zamla)' : 'tahmini'}</span>
           <span class="v">≈ ₺{fmt0(TUTAR_HEDEF)}</span>
-          <span class="s">memur zammı {KESIN_ZAM ? '' : '≈'}%{nf(ZAM * 100)} ile{KESIN_ZAM ? '' : ' · tahmin'}</span>
+          <span class="s">memur zammı {KESIN_ZAM ? '' : '≈'}%{nf(ZAM * 100)} ile{KESIN_ZAM ? '' : SON_AY ? ` · ${SON_AY} verisiyle` : ' · tahmin'}</span>
         </div>
       ) : ONCEKI && (
         <div class="stat">
@@ -239,6 +292,19 @@ const breadcrumbs = [
         <span class="s">{Y ? `1 Ocak ${Y.yil} itibarıyla · ${G.yil}: ₺${fmt0(SINIR)}` : `${G.yil} · net asgari ücretin 2/3’ü`}</span>
       </div>
     </div>
+    {DONEM === '2026-07' && (
+      <p class="stats-note">
+        Bugünkü tutar, Aile ve Sosyal Hizmetler Bakanlığı’nın
+        <a href={ASHB_EKIM} target="_blank" rel="noopener">15 Ekim 2026 duyurusundaki</a> “hak sahibi başına aylık 15 bin
+        755 lira” ile aynı. {TAHMIN_VAR && <>{HEDEF_AD} rakamları TÜİK enflasyonu ve toplu sözleşme oranlarıyla hesaplandı.</>}
+      </p>
+    )}
+    {hasEngelli && (
+      <p class="yonlendirme">
+        Aradığınız engelli aylığıysa o ayrı bir ödemedir: %40–69 ve %70+ engelli tutarları →
+        <a href="/engelli-maasi/">engelli maaşı {HEDEF_YIL}</a>
+      </p>
+    )}
 
     {TAHMIN_VAR && !KESIN_ZAM && (
       <KisaVideo
@@ -254,13 +320,15 @@ const breadcrumbs = [
 
     {TAHMIN_VAR && (
       <section class="table-block" id="tahmin">
-        <h2>{HEDEF_AD} evde bakım maaşı ne kadar olacak?</h2>
+        <h2>{HEDEF_AD} evde bakım maaşı ne kadar {KESIN_ZAM ? 'oldu' : 'olacak'}?</h2>
         {!KESIN_ZAM ? (
           <p class="table-intro">
-            Evde bakım maaşı her Ocak ve Temmuz’da memur maaş zammıyla aynı oranda artar. {HEDEF_AD} memur zammı,
-            8. Dönem Toplu Sözleşme’deki %{TS_H1_2027} zam ile {PERIOD_AD} enflasyonunun %{TS_H2_2026} toplu sözleşme
-            zammını aşan kısmının (enflasyon farkı) bileşiğidir.
-            {knownKeys.length > 0 && <>{BILINEN_AD} enflasyonu <strong>%{nf(cumKnown * 100)}</strong> olarak kesinleşti; </>}
+            Evde bakım maaşı her Ocak ve Temmuz’da memur maaş zammıyla aynı oranda artar. {HEDEF_AD} memur zammının iki
+            parçası var: 8. Dönem Toplu Sözleşme’deki <strong>%{TS_H1_2027}</strong> zam (kesin) ve {PERIOD_AD} enflasyonunun
+            %{TS_H2_2026} toplu sözleşme zammını aşan kısmı (enflasyon farkı).
+            {knownKeys.length > 0 && <>{BILINEN_AD} enflasyonu <strong>%{nf(cumKnown * 100)}</strong> olarak açıklandı. </>}
+            {TABAN && <>{`${KALAN_AD} ${remaining === 1 ? 'ayında' : 'aylarında'}`} aylık enflasyon %0 olsa memur zammı
+            %{nf(TABAN.zam * 100)} olur. Yani {KOSUL} evde bakım maaşı <strong>en az {fmt0(TUTAR_TABAN)} TL</strong>. </>}
             {KALAN_AD} için aylık %{nf(ASSUME)} (son 3 ayın ortalaması) varsayılırsa memur zammı yaklaşık
             <strong>%{nf(ZAM * 100)}</strong>, evde bakım maaşı yaklaşık <strong>{fmt0(TUTAR_HEDEF)} TL</strong> olur.
           </p>
@@ -268,7 +336,7 @@ const breadcrumbs = [
           <p class="table-intro">
             {PERIOD_AD} enflasyonu açıklandı ve {HEDEF_AD} memur zammı <strong>%{nf(ZAM * 100)}</strong> olarak kesinleşti
             (toplu sözleşme %{TS_H1_2027} + enflasyon farkı %{nf(memurProj.fark * 100)}). Evde bakım maaşı {fmt2(TUTAR)} TL’den
-            yaklaşık <strong>{fmt0(TUTAR_HEDEF)} TL</strong>’ye çıkar. Katsayı altı haneye yuvarlandığı için genelgedeki kesin
+            yaklaşık <strong>{fmt0(TUTAR_HEDEF)} TL</strong>’ye çıktı. Katsayı altı haneye yuvarlandığı için genelgedeki kesin
             tutar birkaç kuruş farklı olabilir.
           </p>
         )}
@@ -289,10 +357,13 @@ const breadcrumbs = [
           </div>
         )}
         <p class="table-note">
-          Tahmin, <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a> sayfasıyla aynı veri ve yöntemle yapılır (TÜİK aylık
-          TÜFE + toplu sözleşme oranları); yeni enflasyon verisi geldikçe kendiliğinden güncellenir. Kesin tutar, Aralık enflasyonu
-          açıklanıp Hazine ve Maliye Bakanlığı Ocak katsayısını genelgeyle ilan edince belli olur. 2026 uygulamasına göre Ocak artışı
-          Şubat ödemesiyle hesaplara yansır.
+          {KESIN_ZAM ? 'Hesap' : 'Tahmin'}, <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a> sayfasıyla aynı veri ve
+          yöntemle yapılır (TÜİK aylık TÜFE + toplu sözleşme oranları); yeni enflasyon verisi geldikçe kendiliğinden güncellenir.
+          {TABAN && <>“En az” tutarı, {KALAN_AD} %0 hesabının 10 liraya aşağı yuvarlanmış hâlidir: resmî oran TÜFE endeksinden
+          hesaplandığı için aylık oranların bileşiğinden çok az sapabilir. </>}
+          {!KESIN_ZAM && <>Zam oranı {ayAdi(PERIOD[PERIOD.length - 1])} enflasyonu açıklanınca kesinleşir ({SON_ACIKLAMA}). </>}Kuruşu
+          kesin tutar, Hazine ve Maliye Bakanlığı {ayAdi(HEDEF)} katsayısını genelgeyle ilan edince belli olur. 2026 uygulamasına
+          göre Ocak artışı Şubat ödemesiyle hesaplara yansır.
         </p>
       </section>
     )}
@@ -385,11 +456,12 @@ const breadcrumbs = [
       <h2>Evde bakım maaşı nasıl hesaplanır?</h2>
       <p class="table-intro">
         Tutar Kanun’da formüle bağlıdır (2828 sayılı Kanun ek madde 7; Evde Bakım Yardımı Yönetmeliği madde 5):
-        <strong>10.000 gösterge × memur aylık katsayısı</strong>. Yardım her ay engelliye bakan yakına (bakım verene) ödenir.
+        <strong>10.000 gösterge × memur aylık katsayısı</strong>. Yardım her ay engelliye bakan yakına (bakım verene) ödenir;
+        bu yüzden halk arasında <strong>bakıcı maaşı</strong> ya da evde bakım parası da denir.
         Katsayı her Ocak ve Temmuz’da memur zammı oranında güncellendiği için yardım da yılda iki kez artar (aynı katsayı
         <a href="/bedelli-askerlik-ucreti/">bedelli askerlik ücretini</a> de belirler).
-        <strong>Asgari ücret tutarı belirlemez</strong>, yalnızca gelir şartında kullanılır. Bakanlık verisine göre Temmuz 2026
-        itibarıyla yaklaşık 516 bin kişi evde bakım yardımı alıyor.
+        <strong>Asgari ücret tutarı belirlemez</strong>, yalnızca gelir şartında kullanılır. Bakanlığın
+        <a href={ASHB_EKIM} target="_blank" rel="noopener">15 Ekim 2026 duyurusuna</a> göre 492 bin kişi evde bakım yardımı alıyor.
       </p>
       <p class="formula">10.000 × {nf(K.aylikKatsayi, 6)} = <strong>{fmt2(TUTAR)} TL</strong> <span>({donemAd(DONEM)})</span></p>
       <div class="table-scroll">
@@ -410,7 +482,7 @@ const breadcrumbs = [
       <p class="table-note">
         Katsayılar Hazine ve Maliye Bakanlığı’nın Ocak ve Temmuz genelgelerinden. Bakanlığın açıkladığı dönem tutarları
         (10.125, 11.702 ve 13.878 TL) bu formülle birebir aynıdır.
-        {DONEM === '2026-07' && ' Bakanlığın 16 Temmuz 2026 duyurusunda Temmuz tutarı “15 bin 775 lira” diye geçse de formül 10.000 × 1,575512 = 15.755,12 TL verir; hesabınıza yatan kesin tutarı e-Devlet’te görebilirsiniz.'}
+        {DONEM === '2026-07' && ' Bakanlığın 16 Temmuz ve 15 Ağustos 2026 duyurularında Temmuz tutarı “15 bin 775 lira” diye geçiyordu; 15 Ekim 2026 duyurusu formülle aynı tutarı veriyor: “15 bin 755 lira” (10.000 × 1,575512 = 15.755,12 TL). Hesabınıza yatan kesin tutarı e-Devlet’te görebilirsiniz.'}
       </p>
     </section>
 
@@ -491,8 +563,8 @@ const breadcrumbs = [
 
       <h2>Evde bakım maaşı ile engelli maaşı arasındaki fark</h2>
       <p>
-        İkisi sıkça karıştırılır ama farklı kanunlara dayanan ayrı ödemelerdir. Engelli aylığının güncel tutarları için
-        ve 2027'de ne kadar olacağı için → {hasEngelli ? <a href="/engelli-maasi/">engelli maaşı 2027 sayfası</a> : 'engelli maaşı'}.
+        İkisi sıkça karıştırılır ama farklı kanunlara dayanan ayrı ödemelerdir. Engelli aylığının bugünkü tutarları ve
+        Ocak zammı → {hasEngelli ? <a href="/engelli-maasi/">engelli maaşı {HEDEF_YIL}</a> : 'engelli maaşı'}.
       </p>
       <div class="table-scroll">
         <table class="rate-table compare">
@@ -528,7 +600,7 @@ const breadcrumbs = [
         <li><a href="https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/evde-bakim-yardimi-yonetmeligi-1/" target="_blank" rel="noopener">Evde Bakım Yardımı Yönetmeliği</a> — RG 26.05.2023/32202, değişiklik RG 16.01.2026/33139 (md. 4, 5, 6, 7, 10, 13, 14, 15, 16, 18, 20)</li>
         <li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2022.pdf" target="_blank" rel="noopener">2022 sayılı Kanun</a> — md. 2 ve 3 (engelli aylığı, 1/3 gelir ölçütü, SYDV başvurusu)</li>
         <li>Memur aylık katsayıları: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar genelgeleri ({donemAd(DONEM)}: {nf(K.aylikKatsayi, 6)}); net asgari ücret {G.yil}: {fmt2(G.net)} TL (Asgari Ücret Tespit Komisyonu kararı, Resmî Gazete)</li>
-        <li>Aile ve Sosyal Hizmetler Bakanlığı duyuruları: <a href="https://aile.gov.tr/eyhgm/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi/" target="_blank" rel="noopener">15.08.2025</a> (her ayın 15’inde ödeme; 10.125 → 11.702 TL) ve <a href="https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirildi/" target="_blank" rel="noopener">16.07.2026</a> (Ocak–Temmuz 2026: 13.878 TL; 516 bin hak sahibi)</li>
+        <li>Aile ve Sosyal Hizmetler Bakanlığı duyuruları: <a href="https://aile.gov.tr/eyhgm/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi/" target="_blank" rel="noopener">15.08.2025</a> (her ayın 15’inde ödeme; 10.125 → 11.702 TL), <a href="https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirildi/" target="_blank" rel="noopener">16.07.2026</a> (Ocak–Temmuz 2026: 13.878 TL; 516 bin hak sahibi) ve <a href={ASHB_EKIM} target="_blank" rel="noopener">15.10.2026</a> (hak sahibi başına aylık 15.755 TL; 492 bin hak sahibi)</li>
       </ul>
       <p class="table-note">Bu sayfa bilgilendirme amaçlıdır; hak sahipliğine Bakanlığın heyeti karar verir. Rakamlar Ekim 2026’da resmî metinlerden kontrol edildi; tahminler TÜİK verisiyle her güncellemede yeniden hesaplanır.</p>
     </section>
@@ -590,6 +662,11 @@ const breadcrumbs = [
     .notice strong { color: var(--brand-ink); }
 
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .stats.dort { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.7rem 0 0; line-height: 1.5; }
+    .stats-note a, .yonlendirme a { color: var(--brand-deep); }
+    .yonlendirme { font-size: 0.9rem; color: var(--text-soft); margin: 0.6rem 0 0; line-height: 1.5; }
+    .yonlendirme a { font-weight: 600; }
     .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
     .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
     .stat .v { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -654,7 +731,7 @@ const breadcrumbs = [
     .source-block li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 0.35rem; }
 
     @media (max-width: 680px) {
-      .stats, .calc-grid { grid-template-columns: 1fr; }
+      .stats, .stats.dort, .calc-grid { grid-template-columns: 1fr; }
       .rate-table { font-size: 0.86rem; }
     }
   </style>

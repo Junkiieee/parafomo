@@ -4,12 +4,14 @@ import ZamAlarmi from '../components/ZamAlarmi.astro';
 import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import ZamHubLink from '../components/ZamHubLink.astro';
 import Newsletter from '../components/Newsletter.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import em from '../../data/emekli-memur.json';
 import au from '../../data/asgari-ucret.json';
 import sa from '../../data/sosyal-aylik-2026.json';
 // Ocak 2027 memur zammı tahmini /memur-zammi-hesaplama ile ORTAK modülde (aynı TÜFE, aynı varsayım).
-import { memurProj, remaining, knownKeys } from '../data/zam2027';
+import { PERIOD, memurProj, remaining, knownKeys, cumKnown, project, memurFrom } from '../data/zam2027';
+import { releaseOf } from '../data/tuik';
 
 // 2022 sayılı Kanun aylıkları (yaşlı/65 yaş, engelli, 18 yaş altı engelli yakını). Kural ve güncelleme adımları
 // data/sosyal-aylik-2026.json → _aciklama. Özet: aylık = Y(G × K) + Y(%5 × Y(G × K)), Y = kuruşa yarım-yukarı.
@@ -19,11 +21,13 @@ import { memurProj, remaining, knownKeys } from '../data/zam2027';
 // ×1,05 yapmak %40–69’da 5.793,32 verip 1 kuruş sapıyor. Hesap tamsayı kuruşla yapılır (kayan nokta hatası yok).
 
 type Tur = 'engelli' | 'agirEngelli' | 'yasli' | 'engelliYakini';
+// Sıra 2026-12-04: sayfa engelli maaşına odaklandı (SERP araştırması: 65 yaş talebi engellininkinin ~15/100'ü;
+// ayrı sayfa açmaya yetmiyor, burada kendi H2 + şartlar + SSS ile kalıyor) → 65 yaş en sonda.
 const TURLER: { key: Tur; label: string }[] = [
   { key: 'engelli', label: 'Engelli aylığı (%40–69)' },
   { key: 'agirEngelli', label: 'Engelli aylığı (%70 ve üzeri)' },
-  { key: 'yasli', label: '65 yaş (yaşlı) aylığı' },
   { key: 'engelliYakini', label: '18 yaş altı engelli yakını aylığı' },
+  { key: 'yasli', label: '65 yaş (yaşlı) aylığı' },
 ];
 type Butce = { durum: string; ad: string; agirEngelli: number; engelli: number; kaynak: string };
 const BUTCE = sa.butce as Record<string, Butce>;
@@ -130,20 +134,45 @@ const yilDan = (y: number | string) => yilDa(y).replace(/’([dt])([ae])$/, '’
 const BULUNMA = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’ta', '’de', '’de', '’da', '’ta'];
 const odemeGun = (iso: string) => `${+iso.slice(8, 10)} ${AYLAR[+iso.slice(5, 7) - 1]}${BULUNMA[+iso.slice(5, 7) - 1]}`;
 
+// --- Kesinleşen alt sınır (2026-12-04; /evde-bakim-maasi ile aynı yaklaşım) ---------------------------------------
+// Toplu sözleşmedeki %5 kesin, enflasyon farkının açıklanan ayları belli: kalan ay(lar) %0 olsa (aylık enflasyon eksiye
+// dönmezse) zam en az memurFrom(project(0)).zam. Tutarlar sayfanın kuruşu kuruşuna formülüyle (hesapla) bulunur;
+// gösterimde 10 liraya AŞAĞI yuvarlanır (resmî oran TÜFE endeksinden, aylık oranların bileşiğinden ±0,01 puan sapabilir).
+const tabanZam = mod === 'tahmin' ? memurFrom(project(0)).zam : null;
+const TABAN = tabanZam != null ? hesapla(2027, Math.round(K6(kNow) * (1 + tabanZam))) : null;
+const enAz = (t: Tur) => (TABAN ? Math.floor(TABAN[t].toplam / 1000) * 1000 : 0); // kuruş, 10 TL'ye aşağı
+const KALAN = PERIOD.filter((k) => !knownKeys.includes(k));
+const kalanAy = (k: string) => AYLAR[+k.slice(5, 7) - 1];
+const kosul = remaining === 1
+  ? `${kalanAy(KALAN[0])}${BULUNMA[+KALAN[0].slice(5, 7) - 1]} aylık enflasyon eksiye dönmezse`
+  : 'kalan aylarda aylık enflasyon eksiye dönmezse';
+const Kosul = kosul.charAt(0).toLocaleUpperCase('tr-TR') + kosul.slice(1);
+const bilinenAd = knownKeys.length ? `${kalanAy(knownKeys[0])}–${sonAy}` : '';  // 'Temmuz–Kasım'
+// Aralık TÜFE'sinin açıklanacağı gün (src/data/tuik.ts: takvimde yoksa TÜİK'in olağan kuralı)
+const sonAciklama = (() => {
+  const r = releaseOf(PERIOD[PERIOD.length - 1]);
+  const t = `${+r.date.slice(8, 10)} ${AYLAR[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`;
+  return r.tahmini ? `TÜİK’in olağan takvimine göre ${t}` : `TÜİK takvimine göre ${t}`;
+})();
+// ASHB 05.10.2026 duyurusu (doğrulama 2026-12-04): Ekim'de 553.890 kişiye engelli aylığı, 736.596 kişiye yaşlı aylığı.
+// Duyuru ödeme kanalını (PTT/banka) yazmıyor — doğrulanmadığı için sayfada PTT iddiası yok.
+const ASHB_EKIM = 'https://aile.gov.tr/haberler/ekim-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/';
+
 const faq = [
   {
-    q: 'Ocak 2027’de engelli maaşı ne kadar olacak?',
+    // 2026-12-04: Aralık TÜFE'si açıklanınca soru "ne kadar oldu"ya döner (otomatik tamamlama o kalıpla açılıyor).
+    q: mod === 'tahmin' ? 'Ocak 2027’de engelli maaşı ne kadar olacak?' : `${yeniAy} engelli maaşı ne kadar oldu?`,
     a:
       mod === 'tahmin'
-        ? `Engelli aylıkları Ocak’ta memur aylık zammı oranında artar. Temmuz–${sonAy} enflasyonuyla Ocak 2027 memur zammı tahmini ${zamTxt}; bu oranla %40–69 engelli aylığı ${tl2(ESKI.engelli)} liradan ${yeniLira('engelli')} liraya, %70 ve üzeri engelli aylığı ${tl2(ESKI.agirEngelli)} liradan ${yeniLira('agirEngelli')} liraya çıkar. Kesin tutar, Aralık enflasyonu açıklanıp Hazine ve Maliye Bakanlığı Ocak katsayısını genelgeyle duyurunca belli olur.`
+        ? `Engelli aylıkları Ocak’ta memur aylık zammı oranında artar. Temmuz–${sonAy} enflasyonuyla Ocak 2027 memur zammı tahmini ${zamTxt}; bu oranla %40–69 engelli aylığı ${tl2(ESKI.engelli)} liradan ${yeniLira('engelli')} liraya, %70 ve üzeri engelli aylığı ${tl2(ESKI.agirEngelli)} liradan ${yeniLira('agirEngelli')} liraya çıkar. ${Kosul} en az ${tl0(enAz('engelli'))} ve ${tl0(enAz('agirEngelli'))} lira olur. Kesin oran Aralık enflasyonu açıklanınca (${sonAciklama}) belli olur; kuruşu kuruşuna tutar Hazine ve Maliye Bakanlığı’nın Ocak katsayı genelgesiyle hesaplanır.`
         : mod === 'kesin-zam'
-          ? `Ocak 2027 memur zammı ${zamTxt} olarak kesinleşti; engelli aylıkları da bu oranda artar. %40–69 engelli aylığı ${tl2(ESKI.engelli)} liradan ${yeniLira('engelli')} liraya, %70 ve üzeri engelli aylığı ${tl2(ESKI.agirEngelli)} liradan ${yeniLira('agirEngelli')} liraya çıkar. Kuruşu kuruşuna tutar, Hazine ve Maliye Bakanlığı’nın Ocak başında genelgeyle açıklayacağı memur aylık katsayısıyla hesaplanır.`
+          ? `Ocak 2027 memur zammı ${zamTxt} olarak kesinleşti; engelli aylıkları da bu oranda artar. %40–69 engelli aylığı ${tl2(ESKI.engelli)} liradan ${yeniLira('engelli')} liraya, %70 ve üzeri engelli aylığı ${tl2(ESKI.agirEngelli)} liradan ${yeniLira('agirEngelli')} liraya çıktı. Kuruşu kuruşuna tutar, Hazine ve Maliye Bakanlığı’nın Ocak başında genelgeyle açıklayacağı memur aylık katsayısıyla hesaplanır.`
           : `${yeniAy} itibarıyla %40–69 engelli aylığı ${yeniLira('engelli')} lira, %70 ve üzeri engelli aylığı ${yeniLira('agirEngelli')} lira (${eskiAd}: ${tl2(ESKI.engelli)} ve ${tl2(ESKI.agirEngelli)} lira). Tutarlar ${mod === 'katsayi' ? 'Hazine ve Maliye Bakanlığı’nın yeni memur aylık katsayısıyla, Bakanlığın uyguladığı yöntemle hesaplandı' : 'Aile ve Sosyal Hizmetler Bakanlığı’nın açıkladığı tutarlardır'}.`,
   },
   {
-    q: '65 yaş aylığı 2027’de ne kadar olacak?',
+    q: mod === 'tahmin' ? '65 yaş aylığı 2027’de ne kadar olacak?' : '65 yaş aylığı 2027’de ne kadar oldu?',
     a: tahminModu
-      ? `65 yaş aylığı (yaşlı aylığı) ${eskiAd} döneminde aylık ${tl2(ESKI.yasli)} lira. Ocak 2027’de memur zammı oranında artar; ${mod === 'tahmin' ? 'tahmini' : 'kesinleşen'} ${zamTxt} zamla ${yeniLira('yasli')} liraya çıkar. 2026’da Ocak artışı Şubat ödemesine yansımıştı; Ocak 2027 artışının da Şubat ödemesiyle hesaplara geçmesi beklenir.`
+      ? `65 yaş aylığı (yaşlı aylığı) ${eskiAd} döneminde aylık ${tl2(ESKI.yasli)} lira. Ocak 2027’de memur zammı oranında artar; ${mod === 'tahmin' ? 'tahmini' : 'kesinleşen'} ${zamTxt} zamla ${yeniLira('yasli')} liraya çıkar.${mod === 'tahmin' ? ` ${Kosul} en az ${tl0(enAz('yasli'))} lira olur.` : ''} 2026’da Ocak artışı Şubat ödemesine yansımıştı; Ocak 2027 artışının da Şubat ödemesiyle hesaplara geçmesi beklenir.`
       : `65 yaş aylığı ${yeniAy} itibarıyla ${yeniLira('yasli')} lira (${eskiAd}: ${tl2(ESKI.yasli)} lira). Aylık her Ocak ve Temmuz’da memur aylık zammı oranında artar.`,
   },
   {
@@ -162,25 +191,73 @@ const faq = [
     q: 'Engelli maaşı ve 65 yaş aylığı ne zaman yatar?',
     a: `Aylıklar her ay peşin ödenir. Aile ve Sosyal Hizmetler Bakanlığı ödemeleri ayın ilk günlerinde hesaplara yatırmaya başlar; örneğin Ocak 2026 ödemesi ${odemeGun(sa.odeme.ocak2026)}, Ağustos 2026 ödemesi ${odemeGun(sa.odeme.agustos2026)} başladı. Ocak ve Temmuz’daki katsayı artışı sonraki ayın ödemesine yansır: Temmuz 2026 farkı Ağustos aylıklarıyla birlikte ödendi.`,
   },
+  {
+    // 2026-12-04: 65 yaş ayrı sayfa açmıyor (talep engellinin ~15/100'ü); şartlar burada H2 + SSS olarak duruyor.
+    q: '65 yaş aylığı almanın şartları nelerdir?',
+    a: `65 yaşını doldurmuş Türk vatandaşı olmak gerekir; 65 yaşın hesabında doğum tarihine yapılan düzeltmeler dikkate alınmaz. Sizin ve eşinizin gelirleri toplamından kişi başına düşen tutar net asgari ücretin üçte birinden (${yilDa(SINIR_YIL)} ${tl2(SINIR)} lira) az olmalıdır. Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak da şarttır. Başvuru ikamet edilen yerdeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır; aylık, başvuruyu izleyen aybaşından itibaren başlar.`,
+  },
+  {
+    q: '18 yaş altı engelli yakını aylığı ne kadar?',
+    a: `18 yaşından küçük engelli yakınının bakımını fiilen üstlenen kişiye bağlanan aylık, %40–69 engelli aylığıyla aynı tutardadır: ${eskiAd} döneminde ${tl2(ESKI.engelliYakini)} lira. ${yeniAy} için ${yeniEtiket} tutar ${yeniLira('engelliYakini')} lira. Çocuğa bakmakla yükümlü yakını sosyal güvenlik kurumundan aylık alıyor ya da sigortalı çalışıyorsa bu aylık bağlanmaz.`,
+  },
+];
+
+// Tür bölümleri: başlıkta rakam (tahminde ≈ lira, katsayı/resmîde kuruş), altında bugün → en az → tahmin.
+const baslikTutar = (t: Tur) => (yeniKesin ? `${tl2(YENI[t])} TL` : `≈ ${tl0(YENI[t])} TL`);
+const tutarCumle = (t: Tur) =>
+  mod === 'tahmin'
+    ? `Bugün aylık ₺${tl2(ESKI[t])} (${eskiAd}). Ocak 2027 tahmini ≈ ₺${tl0(YENI[t])}; ${kosul} en az ₺${tl0(enAz(t))}.`
+    : mod === 'kesin-zam'
+      ? `Kesinleşen ${zamTxt} zamla Ocak 2027’de ≈ ₺${tl0(YENI[t])} (önce ₺${tl2(ESKI[t])}). Kuruşu Ocak katsayı genelgesiyle netleşir.`
+      : `${yilDan(yeniAy)} itibaren aylık ₺${tl2(YENI[t])} (${eskiAd}: ₺${tl2(ESKI[t])}).`;
+const BOLUMLER: { key: Tur; id: string; h2: string; tutar: string; kim?: string }[] = [
+  {
+    key: 'engelli', id: 'yuzde-40-69',
+    h2: `%40–69 engelli maaşı ${yeniAy}: ${baslikTutar('engelli')}`,
+    tutar: tutarCumle('engelli'),
+    kim: '18 yaşını doldurmuş, %40–69 engelli olduğunu sağlık kurulu raporuyla belgeleyen ve talebine rağmen İŞKUR tarafından işe yerleştirilememiş olanlar.',
+  },
+  {
+    key: 'agirEngelli', id: 'yuzde-70',
+    h2: `%70 ve üzeri engelli maaşı ${yeniAy}: ${baslikTutar('agirEngelli')}`,
+    tutar: tutarCumle('agirEngelli'),
+    kim: '18 yaşını doldurmuş, en az %70 engelli olduğunu ve başkasının yardımı olmadan hayatını sürdüremeyeceğini sağlık kurulu raporuyla belgeleyenler.',
+  },
+  {
+    key: 'engelliYakini', id: 'engelli-yakini',
+    h2: `18 yaş altı engelli yakını aylığı ${yeniAy}: ${baslikTutar('engelliYakini')}`,
+    tutar: `Tutarı %40–69 engelli aylığıyla aynıdır. ${tutarCumle('engelliYakini')}`,
+    kim: 'En az %40 engelli (çocuklar için raporda özel gereksinim düzeyi en az “hafif” olan) 18 yaşından küçük yakınının bakımını fiilen üstlenen Türk vatandaşları. Çocuğa bakmakla yükümlü yakını sosyal güvenlik kurumundan aylık alıyor ya da sigortalı çalışıyorsa bu aylık bağlanmaz.',
+  },
+  {
+    key: 'yasli', id: '65-yas',
+    h2: `65 yaş aylığı ${yeniAy}: ${baslikTutar('yasli')}`,
+    tutar: tutarCumle('yasli'),
+  },
 ];
 
 const breadcrumbs = [
   { name: 'Ana Sayfa', url: '/' },
   { name: 'Hesaplama Araçları', url: '/hesaplama-araclari/' },
-  { name: 'Engelli Maaşı ve 65 Yaş Aylığı', url: '/engelli-maasi/' },
+  { name: 'Engelli Maaşı', url: '/engelli-maasi/' },
 ];
 
+// Başlık 2026-12-04: tek konu (engelli maaşı) + rakam. Eskisi "Engelli Maaşı ve 65 Yaş Aylığı Ocak 2027: Ne Kadar Olacak?"
+// rakamsızdı ve konuyu bölüyordu; engelli sorgularında sıra 24–74. Görünür ~60–65 karakter; rakam "65 yaş"tan önemli.
 const title =
   mod === 'tahmin'
-    ? 'Engelli Maaşı ve 65 Yaş Aylığı Ocak 2027: Ne Kadar Olacak?'
+    ? `Engelli Maaşı Ocak 2027: %40–69 ≈ ${tl0(YENI.engelli)} TL, %70+ ≈ ${tl0(YENI.agirEngelli)} TL`
     : mod === 'kesin-zam'
-      ? 'Engelli Maaşı ve 65 Yaş Aylığı Ocak 2027: Kesinleşen Zamla Yeni Tutarlar'
-      : `Engelli Maaşı ve 65 Yaş Aylığı ${yeniAy}: Zamlı Tutarlar`;
-const h1 = tahminModu ? 'Engelli Maaşı ve 65 Yaş Aylığı (Ocak 2027)' : `Engelli Maaşı ve 65 Yaş Aylığı ${yeniAy}`;
-const descUzun = tahminModu
-  ? `Engelli maaşı ${eskiAd}: %40–69 ₺${tl2(ESKI.engelli)}, %70+ ₺${tl2(ESKI.agirEngelli)}; 65 yaş aylığı ₺${tl2(ESKI.yasli)}. Ocak 2027 ${yeniEtiket} tutarlar, hesaplama ve gelir şartı.`
-  : `Engelli maaşı ${yeniAy}: %40–69 ₺${tl2(YENI.engelli)}, %70+ ₺${tl2(YENI.agirEngelli)}; 65 yaş aylığı ₺${tl2(YENI.yasli)}. Hesaplama yöntemi, gelir şartı ve ödeme günleri.`;
-const description = descUzun.length <= 158 ? descUzun : descUzun.replace(/, hesaplama.*$|\. Hesaplama.*$/, '.');
+      ? `Engelli Maaşı Ocak 2027 Belli Oldu: %40–69 ${tl0(YENI.engelli)}, %70+ ${tl0(YENI.agirEngelli)} TL`
+      : `Engelli Maaşı ${yeniAy}: %40–69 ${tl2(YENI.engelli)} TL, %70+ ${tl2(YENI.agirEngelli)} TL`;
+const h1 = mod === 'tahmin' ? 'Engelli Maaşı Ocak 2027: Ne Kadar Olacak?' : `Engelli Maaşı ${yeniAy}: Ne Kadar Oldu?`;
+const descUzun =
+  mod === 'tahmin'
+    ? `Engelli maaşı Ocak 2027 tahmini: %40–69 ≈ ${tl0(YENI.engelli)} TL, %70+ ≈ ${tl0(YENI.agirEngelli)} TL (bugün ${tl2(ESKI.engelli)} ve ${tl2(ESKI.agirEngelli)} TL). 65 yaş aylığı ≈ ${tl0(YENI.yasli)} TL. Şartlar, ödeme günü.`
+    : mod === 'kesin-zam'
+      ? `Ocak 2027 engelli maaşı belli oldu: %40–69 ≈ ${tl0(YENI.engelli)} TL, %70+ ≈ ${tl0(YENI.agirEngelli)} TL (zam ${zamTxt}). 65 yaş aylığı ≈ ${tl0(YENI.yasli)} TL. Şartlar, gelir sınırı, ödeme günü.`
+      : `Engelli maaşı ${yeniAy}: %40–69 ₺${tl2(YENI.engelli)}, %70+ ₺${tl2(YENI.agirEngelli)}; 65 yaş aylığı ₺${tl2(YENI.yasli)}. Hesaplama yöntemi, gelir şartı ve ödeme günleri.`;
+const description = descUzun.length <= 158 ? descUzun : descUzun.replace(/\. (Şartlar|Hesaplama).*$/, '.');
 
 const guncel = sa.dogrulama > em.dogrulandi ? sa.dogrulama : em.dogrulandi;
 const dataset = {
@@ -212,14 +289,23 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
     <header class="calc-head">
       <p class="eyebrow">Sosyal Yardım · 2022 Sayılı Kanun Aylıkları</p>
       <h1>{h1}</h1>
-      {tahminModu ? (
+      <GuncellemeSatiri kaynak="Aile ve Sosyal Hizmetler Bakanlığı, TÜİK" />
+      {mod === 'tahmin' && (
         <p class="lede">
-          Engelli aylığı %40–69 engellilerde <strong>₺{tl2(ESKI.engelli)}</strong>, %70 ve üzeri engellilerde
-          <strong> ₺{tl2(ESKI.agirEngelli)}</strong>; 65 yaş aylığı <strong>₺{tl2(ESKI.yasli)}</strong> ({eskiAd}, Aile ve
-          Sosyal Hizmetler Bakanlığı). Ocak 2027’de memur zammı kadar artacak: {mod === 'tahmin' ? 'tahmini' : 'kesinleşen'} zam
-          <strong> {zamTxt}</strong>.
+          Engelli maaşı bugün %40–69 engellilerde <strong>₺{tl2(ESKI.engelli)}</strong>, %70 ve üzeri engellilerde
+          <strong>₺{tl2(ESKI.agirEngelli)}</strong> ({eskiAd}, Aile ve Sosyal Hizmetler Bakanlığı). Ocak 2027’de memur zammı
+          kadar artacak. {sonAy} verisiyle tahmin: <strong>≈ ₺{tl0(YENI.engelli)}</strong> ve
+          <strong>≈ ₺{tl0(YENI.agirEngelli)}</strong>. {Kosul} en az ₺{tl0(enAz('engelli'))} ve ₺{tl0(enAz('agirEngelli'))} olur.
         </p>
-      ) : (
+      )}
+      {mod === 'kesin-zam' && (
+        <p class="lede">
+          Ocak 2027 memur zammı <strong>{zamTxt}</strong> olarak kesinleşti. Engelli maaşı %40–69 engellilerde
+          <strong>≈ ₺{tl0(YENI.engelli)}</strong>, %70 ve üzeri engellilerde <strong>≈ ₺{tl0(YENI.agirEngelli)}</strong> oluyor
+          (önce ₺{tl2(ESKI.engelli)} ve ₺{tl2(ESKI.agirEngelli)}). Kuruşu kuruşuna tutar Ocak katsayı genelgesiyle belli olur.
+        </p>
+      )}
+      {!tahminModu && (
         <p class="lede">
           {yeniAy} itibarıyla engelli aylığı %40–69 engellilerde <strong>₺{tl2(YENI.engelli)}</strong>, %70 ve üzeri
           engellilerde <strong>₺{tl2(YENI.agirEngelli)}</strong>; 65 yaş aylığı <strong>₺{tl2(YENI.yasli)}</strong>
@@ -242,7 +328,9 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
     </div>
 
     <section class="table-block" id="ocak-2027">
-      <h2>{tahminModu ? 'Ocak 2027’de engelli maaşı ve 65 yaş aylığı ne kadar olacak?' : `${yeniAy} zamlı tutarlar`}</h2>
+      <h2>{mod === 'tahmin'
+        ? 'Ocak 2027’de engelli maaşı ve 65 yaş aylığı ne kadar olacak?'
+        : mod === 'kesin-zam' ? 'Ocak 2027’de engelli maaşı ve 65 yaş aylığı ne kadar oldu?' : `${yeniAy} zamlı tutarlar`}</h2>
       <p class="table-intro">
         {mod === 'tahmin' && (
           <>
@@ -292,7 +380,35 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
     </section>
 
     <ZamHubLink giris="Engelli ve 65 yaş aylığının yanında emekli, memur, asgari ücret ve kira zamlarını da görmek için" />
-    <ZamAlarmi konu="engelli ve 65 yaş aylığı" />
+    <ZamAlarmi konu="engelli maaşı ve 65 yaş aylığı" />
+
+    {/* Tür başına bölüm (2026-12-04): her aylık kendi H2'sinde rakamıyla — "%70 engelli maaşı 2027" gibi aramalar doğrudan
+        cevap bulsun. Şart metinleri eski "Kimler alabilir?" listesinden taşındı (yeni hüküm yok). */}
+    <section class="prose-block turler" id="turler">
+      {BOLUMLER.map((b) => (
+        <div class="tur" id={b.id}>
+          <h2>{b.h2}</h2>
+          <p class="tur-tutar">{b.tutar}</p>
+          {b.kim && <p><strong>Kimler alır:</strong> {b.kim}</p>}
+          {b.key === 'yasli' && (
+            <>
+              <h3>65 yaş aylığı şartları</h3>
+              <ul>
+                <li>65 yaşını doldurmuş Türk vatandaşı olmak. 65 yaşın hesabında doğum tarihine yapılan düzeltmeler dikkate alınmaz.</li>
+                <li>
+                  Sizin ve eşinizin gelirleri toplamından kişi başına düşen tutarın net asgari ücretin üçte birinden az olması
+                  ({yilDa(SINIR_YIL)} ₺{tl2(SINIR)}). Hane geliri değil, yalnız sizin ve eşinizin geliri sayılır.
+                </li>
+                <li>Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak, nafaka bağlanmamış olmak.</li>
+                <li>Başvuru: ikamet edilen il veya ilçedeki Sosyal Yardımlaşma ve Dayanışma Vakfı ya da e-Devlet. Aylık, başvuruyu izleyen aybaşından başlar.</li>
+                <li>65 yaş aylığı alan biri ağır engelli olduğunu raporla belgelerse daha yüksek olan %70 ve üzeri engelli aylığına geçirilir; iki aylık birlikte alınmaz.</li>
+              </ul>
+            </>
+          )}
+        </div>
+      ))}
+    </section>
+
     <section class="table-block" id="gelir-sarti">
       <h2>Gelir şartını kontrol et: bu aylığı alabilir misiniz?</h2>
       <p class="table-intro">
@@ -398,29 +514,10 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
     </section>
 
     <section class="prose-block">
-      <h2>Kimler alabilir?</h2>
-      <ul>
-        <li>
-          <strong>65 yaş aylığı:</strong> 65 yaşını doldurmuş Türk vatandaşları. Sizin ve eşinizin gelirleri toplamından
-          kişi başına düşen tutar net asgari ücretin üçte birinden az olmalı. 65 yaşın hesabında doğum tarihine yapılan
-          düzeltmeler dikkate alınmaz.
-        </li>
-        <li>
-          <strong>Engelli aylığı (%70 ve üzeri):</strong> 18 yaşını doldurmuş, en az %70 engelli olduğunu ve başkasının
-          yardımı olmadan hayatını sürdüremeyeceğini sağlık kurulu raporuyla belgeleyenler.
-        </li>
-        <li>
-          <strong>Engelli aylığı (%40–69):</strong> 18 yaşını doldurmuş, %40–69 engelli olduğunu raporla belgeleyen ve
-          talebine rağmen İŞKUR tarafından işe yerleştirilememiş olanlar.
-        </li>
-        <li>
-          <strong>18 yaş altı engelli yakını aylığı:</strong> en az %40 engelli (çocuklar için raporda özel gereksinim düzeyi
-          en az “hafif” olan) 18 yaşından küçük yakınının bakımını fiilen üstlenen Türk vatandaşları. Çocuğa bakmakla
-          yükümlü yakını sosyal güvenlik kurumundan aylık alıyor ya da sigortalı çalışıyorsa bu aylık bağlanmaz.
-        </li>
-      </ul>
+      <h2>Engelli maaşı şartları ve başvuru</h2>
       <p>
-        Engelli aylıklarında hanede kişi başına düşen gelir net asgari ücretin üçte birinden az olmalıdır. Bütün aylık
+        Her aylığın kendine özgü şartı yukarıda, kendi başlığında. Engelli aylıklarında ayrıca hanede kişi başına düşen
+        gelir net asgari ücretin üçte birinden ({yilDa(SINIR_YIL)} ₺{tl2(SINIR)}) az olmalıdır. Bütün aylık
         türlerinde herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte
         çalışmamak ve nafaka bağlanmamış olmak gerekir. Başvuru, ikamet edilen il veya ilçedeki Sosyal Yardımlaşma ve
         Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır; aylık, başvuruyu izleyen aybaşından itibaren başlar.
@@ -431,21 +528,23 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
         alınmaz. Bu aylıklar her türlü vergiden muaftır.
       </p>
 
-      <h2>Ne zaman yatar?</h2>
+      <h2>Engelli maaşı ne zaman yatar?</h2>
       <p>
         Aylıklar her ay peşin ödenir. Aile ve Sosyal Hizmetler Bakanlığı ödemeleri ayın ilk günlerinde hesaplara
         yatırmaya başlar: Ocak 2026 ödemesi {odemeGun(sa.odeme.ocak2026)}, Ağustos 2026 ödemesi
         {' '}{odemeGun(sa.odeme.agustos2026)} başladı. Katsayı artışı bir sonraki ayın ödemesine yansır; 2026’da Ocak
-        artışı Şubat’ta hesaplara geçti, Temmuz farkı da Ağustos aylıklarıyla birlikte ödendi.
+        artışı Şubat’ta hesaplara geçti, Temmuz farkı da Ağustos aylıklarıyla birlikte ödendi. Bakanlığın
+        {' '}<a href={ASHB_EKIM} rel="noopener">5 Ekim 2026 duyurusuna</a> göre Ekim’de 553.890 kişiye engelli aylığı,
+        736.596 kişiye yaşlı aylığı ödendi.
       </p>
 
       {tahminModu && (
         <>
-          <h2>Ocak 2027’de ne olacak?</h2>
+          <h2>{mod === 'tahmin' ? 'Ocak 2027’de ne olacak?' : 'Ocak 2027 zammı ne zaman hesaba geçer?'}</h2>
           <p>
             Memurlar Ocak 2027’de toplu sözleşmedeki %5 zam ile 2026 ikinci yarısının enflasyon farkını alacak; bu
             aylıklar da aynı oranda artar. {mod === 'tahmin'
-              ? `Şu anki tahmin ${zamTxt}. Kesin oran Aralık enflasyonu açıklanınca belli olur.`
+              ? `${bilinenAd ? `${bilinenAd} enflasyonu %${nf(cumKnown * 100)} olarak açıklandı. ` : ''}${remaining === 1 ? `${kalanAy(KALAN[0])} ayında` : 'Kalan aylarda'} aylık enflasyon %0 olsa zam %${nf((tabanZam ?? 0) * 100)} olur; şu anki tahmin ${zamTxt}. Kesin oran Aralık enflasyonu açıklanınca (${sonAciklama}) belli olur.`
               : `Zam oranı ${zamTxt} olarak kesinleşti.`} Hazine ve Maliye Bakanlığı yeni katsayıyı Ocak başında
             genelgeyle açıklar; engelli göstergeleri {B27.durum === 'teklif' ? '2027 Bütçe Kanunu Teklifi’nde' : '2027 Bütçe Kanunu’nda'}
             {' '}de 5.253 ve 3.502 olarak korunuyor. 2026’daki uygulamaya göre artışın Şubat 2027 ödemesine, Ocak farkıyla
@@ -599,6 +698,10 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
     .prose-block p, .prose-block li { color: var(--text-soft); line-height: 1.7; }
     .prose-block li { margin-bottom: 0.35rem; }
     .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .prose-block h3 { font-size: 1.05rem; margin: 1.2rem 0 0.5rem; }
+    .tur + .tur { margin-top: 1.8rem; }
+    .tur h2 { margin-bottom: 0.6rem; }
+    .prose-block .tur-tutar { background: var(--surface); border-left: 3px solid var(--brand-2); border-radius: var(--radius-sm); padding: 0.6rem 0.9rem; color: var(--text); font-variant-numeric: tabular-nums; }
     .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
     .sources ul { margin: 0; padding-left: 1.1rem; }
     .sources li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.3rem; }
