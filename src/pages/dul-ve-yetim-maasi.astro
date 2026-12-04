@@ -2,64 +2,146 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
+import { releaseOf, RELEASE_TIME } from '../data/tuik';
+import { ekDa, ekDan, ekI } from '../data/ek';
 import em from '../../data/emekli-memur.json';
 // Zam tahmini /emekli-zammi-hesaplama ile ORTAK modülde — burada tekrar hesaplanmaz.
-import { sskProj, memurProj, remaining, cumKnown, knownKeys, PERIOD } from '../data/zam2027';
+import { sskProj, memurProj, remaining, cumKnown, knownKeys, PERIOD, TS_H1_2027 } from '../data/zam2027';
+
+// Zam sezonu yenilemesi (2026-12-04): aramada "dul maaşı" (41) ve "yetim maaşı" (19) ayrı ifadeler; "dul ve yetim
+// maaşı" birlikte neredeyse hiç aranmıyor (3,5) → başlıkta ikisi ayrı. Rakip haberler %25/%50/%75 hisseyi ayrı alt
+// başlıkta rakamla veriyor, seyyanen ve e-Devlet sorusunu yanıtlıyor. Başlık/H1/giriş/SSS duruma göre: tahmin →
+// "Ne Kadar Olacak?", dönemin 6 ayı açıklanınca → "Ne Kadar Oldu?"; taban hedef dönem için veriye girilince "X TL oldu".
+// Hukuk (mevzuat.gov.tr 5510 güncel metni, kontrol 2026-12-04): hisseler md. 34; Ocak/Temmuz artışı md. 55/2 (önceki
+// altı ayın TÜFE'si); en düşük tutar ek md. 19 — ölüm aylığında "hak sahiplerinin hisseleri oranı esas alınarak".
+// Siyasi yorum yok: seyyanen sorusunda yalnız tarih ve resmî durum.
 
 const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const ayYil = (k: string) => `${AYLAR[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+const ayAd = (k: string) => AYLAR[+k.slice(5) - 1];
+const ayYil = (k: string) => `${ayAd(k)} ${k.slice(0, 4)}`;
+const sonrakiAy = (k: string) => {
+  const y = +k.slice(0, 4), m = +k.slice(5);
+  return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+};
+const gunAd = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${AYLAR[m - 1]} ${y}`;
+};
+// Ay adına bulunma eki: Ocak'ta, Temmuz'da (ek.ts sayılar içindir)
+const ayDa = (ad: string) => `${ad}'${/[çfhkpsşt]$/.test(ad) ? 't' : 'd'}${/[aıou][^aıoueiöü]*$/.test(ad) ? 'a' : 'e'}`;
 
 const T = em.enDusukEmekliAyligi;
 const B = em.bayramIkramiyesi;
 const final = remaining === 0;
 const zEt = final ? 'kesinleşen' : 'tahmini';
+const ZAM = sskProj;                                        // remaining 0 iken = kesin oran
+const ZAM_ES = memurProj.zam;                               // Emekli Sandığı (4/c): memur emeklisi zammı
+const HEDEF = sonrakiAy(PERIOD[PERIOD.length - 1]);        // '2027-01'
+const HEDEF_AD = ayYil(HEDEF);                              // 'Ocak 2027'
+const HEDEF_DE = `${HEDEF_AD}${ekDa(HEDEF_AD)}`;            // 'Ocak 2027'de'
+const HEDEF_AY_DA = ayDa(ayAd(HEDEF));                      // 'Ocak'ta'
+const SAAT = `${RELEASE_TIME}${ekDa(RELEASE_TIME.split(':')[0])}`;   // '10:00'da'
+// Projeksiyon yalnız taban zam döneminin başından beri yürürlükteyken (çift zam koruması, en-dusuk-emekli-maasi ile aynı)
+const TAHMIN_TABAN = T.baslangic === PERIOD[0];
+const TABAN_YENI = T.baslangic === HEDEF;                  // hedef dönemin tabanı yasayla belirlendi ve veriye girildi
+const TABAN_BUGUN = TABAN_YENI ? T.onceki : T.tutar;        // zamdan önceki ayda geçerli taban (örnek tutarlar için)
 // Açıklanan / kalan aylar veriden (elle "Temmuz–Ekim açıklandı; Kasım ve Aralık varsayıldı" yazılıydı: 3 Aralık'ta
 // Kasım gelince, 5 Ocak'ta Aralık gelince yanlış olurdu — yıl geçişi provası 2026-11-19).
-const ayAd = (k: string) => AYLAR[+k.slice(5) - 1];
 const kalan = PERIOD.slice(knownKeys.length).map(ayAd);
 const kalanAd = kalan.length <= 2 ? kalan.join(' ve ') : `${kalan[0]}–${kalan[kalan.length - 1]}`;
 const ilkAy = ayAd(PERIOD[0]);
 const sonAy = ayAd(PERIOD[PERIOD.length - 1]);
 const aciklananAd = knownKeys.length ? `${ilkAy}–${ayAd(knownKeys[knownKeys.length - 1])} ${PERIOD[0].slice(0, 4)}` : '';
-// 5510 sayılı Kanun md. 34 — hak sahiplerinin hisse oranları
-const HISSE = [
-  { k: 'es50', ad: 'Eş (aylık alan çocuk varken)', h: 0.5 },
-  { k: 'es75', ad: 'Eş (aylık alan çocuk yok, çalışmıyor, kendi emekli aylığı yok)', h: 0.75 },
-  { k: 'cocuk25', ad: 'Çocuk (yetim)', h: 0.25 },
-  { k: 'cocuk50', ad: 'Anne ve babasını kaybetmiş çocuk', h: 0.5 },
-  { k: 'anne25', ad: 'Anne veya baba (geliri asgari ücretin altında)', h: 0.25 },
-];
-const ornek = 25000; // örnek: ölen kişinin bugünkü aylığı
-const tabanPay = (h: number) => T.tutar * h;
+// Dönemin son ayının TÜFE açıklaması: zam o gün kesinleşir (takvimde yoksa olağan kural, "tahmini tarih").
+const sonVeri = releaseOf(PERIOD[PERIOD.length - 1]);
+const KRITIK = gunAd(sonVeri.date);                         // '4 Ocak 2027'
+const KRITIK_NOT = sonVeri.tahmini ? ' (tahmini tarih)' : '';
+const KRITIK_PAR = sonVeri.tahmini ? `${KRITIK}, tahmini tarih` : KRITIK;
+// Seyyanen zam / refah payı için resmî durumun son kontrolü (Resmî Gazete'de düzenleme yok). Karar çıkınca güncelle.
+const DURUM_TARIHI = '4 Aralık 2026';
 
+// 5510 sayılı Kanun md. 34 — hak sahiplerinin hisse oranları (hesaplayıcı sırası; varsayılan %50 eş)
+const HISSE = [
+  { k: 'es50', ad: 'Dul eş (aylık alan çocuk varsa)', h: 0.5 },
+  { k: 'es75', ad: 'Dul eş (aylık alan çocuk yok, çalışmıyor, kendi aylığı yok)', h: 0.75 },
+  { k: 'cocuk25', ad: 'Çocuk (yetim)', h: 0.25 },
+  { k: 'cocuk50', ad: 'Anne ve babasını kaybetmiş ya da tek hak sahibi çocuk', h: 0.5 },
+  { k: 'anne25', ad: 'Anne ve baba (ikisine toplam; gelir şartıyla)', h: 0.25 },
+];
+const TABLO = ['es75', 'es50', 'cocuk50', 'cocuk25', 'anne25'].map((k) => HISSE.find((x) => x.k === k)!);
+const tabanPay = (h: number) => T.tutar * h;
+const ornekOf = (h: number) => Math.ceil((TABAN_BUGUN * h * 1.1) / 2500) * 2500;   // hisse tabanının biraz üstü, yuvarlak
+const yuzde = (h: number) => `%${h * 100}`;
+
+// Hisseye göre alt başlıklar (rakip haberlerin %25/%50/%75 alt başlıkları; metinler md. 34'ten)
+const BOLUM = [
+  { id: 'dul-maasi-75', h: 0.75, baslik: `%75 hisseli dul maaşı ${HEDEF_AD}`, kim: 'Aylık alan çocuğu olmayan, çalışmayan ve kendi sigortalılığından aylık almayan dul eş, aylığın %75’ini alır.' },
+  { id: 'dul-maasi-50', h: 0.5, baslik: `%50 hisseli dul maaşı ${HEDEF_AD}`, kim: 'Aylık alan çocuğu olan dul eş aylığın %50’sini alır. Çalışan ya da kendi aylığı olan dul eş de %50 alır.' },
+  { id: 'yetim-maasi-25', h: 0.25, baslik: `%25 hisseli yetim maaşı ${HEDEF_AD}`, kim: 'Her çocuk aylığın %25’ini alır: 18 yaşına kadar, lisede 20, yükseköğrenimde 25 yaşına kadar. Evli olmayan, boşanan ya da dul kalan kız çocuk yaş sınırı olmadan alır.' },
+  { id: 'yetim-maasi-50', h: 0.5, baslik: `%50 hisseli yetim maaşı ${HEDEF_AD}`, kim: 'Anne ve babasını kaybetmiş çocuk ya da kendisinden başka aylık alan hak sahibi olmayan çocuk aylığın %50’sini alır.' },
+];
+
+// Kuruma göre zam: SSK/Bağ-Kur emekli zammı, Emekli Sandığı memur emeklisi zammı (zam2027.ts)
+const ORNEK_KURUM = [10000, 20000];
+const KURUM = [
+  { ad: 'SSK (4/a) ve Bağ-Kur (4/b)', z: ZAM },
+  { ad: 'Emekli Sandığı (4/c)', z: ZAM_ES },
+];
+
+let title: string, h1: string, description: string;
+if (final) {
+  title = `Dul Maaşı ve Yetim Maaşı ${HEDEF_AD}: Ne Kadar Oldu? (%${nf(ZAM * 100)} zam)`;
+  h1 = `Dul Maaşı ve Yetim Maaşı ${HEDEF_AD}: Ne Kadar Oldu?`;
+  description = `${HEDEF_AD} zammı %${nf(ZAM * 100)} kesinleşti: dul maaşı ve yetim maaşı ne kadar oldu? %75, %50 ve %25 hisseye göre tutarlar, en düşük dul maaşı ve e-Devlet sorgulama.`;
+} else {
+  title = `Dul Maaşı ve Yetim Maaşı ${HEDEF_AD}: Ne Kadar Olacak? (%${nf(ZAM * 100)} tahmin)`;
+  h1 = `Dul Maaşı ve Yetim Maaşı ${HEDEF_AD}: Ne Kadar Olacak?`;
+  description = `Dul maaşı ve yetim maaşı ${HEDEF_DE} %${nf(ZAM * 100)} tahmini zamla ne kadar olacak? %75, %50 ve %25 hisseye göre en düşük tutar, seyyanen zam ve e-Devlet sorgulama.`;
+}
+
+// En düşük tutar cümlesi (giriş ve SSS): taban yeni dönem için belirlendiyse "oldu", değilse "bugün … sürer"
+const enAzListe = `%75 hisseli eş için ${fmt(tabanPay(0.75))} TL, %50 hisseli eş için ${fmt(tabanPay(0.5))} TL, %25 hisseli yetim için ${fmt(tabanPay(0.25))} TL`;
+const SEYYANEN = `${DURUM_TARIHI} itibarıyla ${HEDEF_AD} için seyyanen zam ya da refah payı kararı yok; Resmî Gazete'de bu yönde bir düzenleme yayımlanmadı. Dul ve yetim aylıklarının yasal artışı 5510 sayılı Kanun'un 55. maddesine göre yapılır: önceki altı ayın TÜFE artışı kadar. ${final ? `${HEDEF_AD} için bu oran %${nf(ZAM * 100)} olarak kesinleşti.` : `Bu oran ${kalanAd} enflasyonu açıklanınca (${KRITIK_PAR}) kesinleşir.`} Seyyanen bir artış yapılırsa dul ve yetim aylıklarına nasıl uygulanacağını o düzenlemenin metni belirler.`;
+const EDEVLET = "e-Devlet'te Sosyal Güvenlik Kurumu hizmetleri aylığın bağlandığı kuruma göre ayrılır: SSK için “4A Emekli Aylık Bilgisi” ve “4A Emekli Ödeme Bilgileri”, Bağ-Kur için “4B Emekli Aylık Bilgisi” ve “4B Emekli Ödeme Bilgileri”, Emekli Sandığı için “4C Emekli Aylık Bilgisi” ve “4C Emekli Aylık Ödeme ve Kesinti Bilgileri”. Ödeme gününü “Emekli Günlük Ödeme Sorgulama” hizmeti gösterir. Bilgilerinizi göremezseniz SGK'ya ya da ALO 170 hattına başvurabilirsiniz.";
+
+const o50 = ornekOf(0.5), o25 = ornekOf(0.25);
 const faq = [
   {
-    q: 'Dul maaşı Ocak 2027’de ne kadar olacak?',
-    a: `Dul ve yetim aylıkları SSK ve Bağ-Kur emeklileriyle aynı oranda zamlanır. ${final ? 'Kesinleşen' : 'Şu anki tahmin'} %${nf(sskProj * 100)}. Örneğin eşinden %50 hisseyle bugün 12.500 ₺ alan biri, Ocak 2027'de ${final ? '' : 'yaklaşık '}${fmt(12500 * (1 + sskProj))} ₺ alır.${final ? '' : ' Kesin oran Aralık enflasyonu açıklanınca (Ocak 2027 başı) belli olur.'}`,
+    q: `Dul maaşı ${HEDEF_DE} ne kadar ${final ? 'oldu' : 'olacak'}?`,
+    a: final
+      ? `${HEDEF_AD} zammı %${nf(ZAM * 100)} olarak kesinleşti; dul aylıkları SSK ve Bağ-Kur emeklileriyle aynı oranda artar. Örneğin %50 hisseyle ${fmt(o50)} TL alan eş ${fmt(o50 * (1 + ZAM))} TL alır. ${TABAN_YENI ? `En düşük dul maaşı ${enAzListe} oldu.` : `Taban için yeni bir düzenleme yapılmadıkça en düşük tutar ${enAzListe} olarak sürer.`}`
+      : `Dul aylıkları SSK ve Bağ-Kur emeklileriyle aynı oranda zamlanır. ${HEDEF_AD} zammı ${knownKeys.length} aylık kesin veriyle tahminen %${nf(ZAM * 100)}. Örneğin %50 hisseyle bugün ${fmt(o50)} TL alan eş yaklaşık ${fmt(o50 * (1 + ZAM))} TL alır. En düşük tutar bugün ${enAzListe}; taban yasayla değişmezse bu tutarlar sürer. Kesin oran ${kalanAd} enflasyonu açıklanınca (${KRITIK_PAR}) belli olur.`,
   },
   {
-    q: 'Dul maaşı nasıl hesaplanır?',
-    a: 'Önce vefat eden kişinin aylığı bulunur (emekliyse son aylığı, değilse prim gününe göre hesaplanan aylık). Bu tutar hak sahiplerine hisseleriyle paylaştırılır: eşe %50, aylık alan çocuğu olmayan ve çalışmayan eşe %75, her çocuğa %25, ana-babaya %25. Hisselerin toplamı aylığın tamamını aşarsa hepsi oranlı olarak indirilir.',
+    q: `Yetim maaşı ${HEDEF_DE} ne kadar ${final ? 'oldu' : 'olacak'}?`,
+    a: `Yetim aylığı da aynı oranda artar (${zEt} %${nf(ZAM * 100)}). %25 hisseyle ${final ? '' : 'bugün '}${fmt(o25)} TL alan çocuk ${final ? '' : 'yaklaşık '}${fmt(o25 * (1 + ZAM))} TL alır. En düşük yetim aylığı %25 hisse için ${fmt(tabanPay(0.25))} TL, anne ve babasını kaybetmiş (%50 hisseli) çocuk için ${fmt(tabanPay(0.5))} TL${TABAN_YENI ? '.' : '; taban yasayla değişmezse bu tutarlar sürer.'}`,
   },
   {
     q: 'En düşük dul maaşı ne kadar?',
-    a: `En düşük emekli aylığı ${ayYil(T.baslangic)}'dan beri ${fmt(T.tutar)} ₺. Ölüm aylığında bu tutar hak sahiplerine hisseleri oranında paylaştırılır: %75 hisseli eş en az yaklaşık ${fmt(tabanPay(0.75))} ₺, %50 hisseli eş ${fmt(tabanPay(0.5))} ₺, %25 hisseli çocuk ${fmt(tabanPay(0.25))} ₺ alır. Taban Ocak 2027'de kanunla değişirse bu tutarlar da değişir.`,
+    a: `En düşük emekli aylığı ${ayYil(T.baslangic)} ödeme döneminden itibaren ${fmt(T.tutar)} TL. 5510 sayılı Kanun'un ek 19. maddesine göre ölüm aylığında bu tutar hak sahiplerinin hissesi oranında uygulanır: %75 hisseli eş en az ${fmt(tabanPay(0.75))} TL, %50 hisseli eş ${fmt(tabanPay(0.5))} TL, %25 hisseli çocuk ${fmt(tabanPay(0.25))} TL alır. Taban yasayla belirlenir; zam tabana kendiliğinden yansımaz.`,
+  },
+  { q: 'Dul ve yetim maaşına seyyanen zam var mı?', a: SEYYANEN },
+  { q: 'Dul ve yetim maaşı e-Devlet’ten nasıl sorgulanır?', a: EDEVLET },
+  {
+    q: 'Dul maaşı nasıl hesaplanır?',
+    a: 'Önce vefat eden kişinin aylığı bulunur (emekliyse son aylığı, değilse prim gününe göre hesaplanan aylık). Bu tutar hak sahiplerine 5510 sayılı Kanun’un 34. maddesindeki hisselerle paylaştırılır: eşe %50, aylık alan çocuğu olmayan ve çalışmayan eşe %75, her çocuğa %25, anne ve babasını kaybetmiş çocuğa %50, ana-babaya toplam %25. Hisselerin toplamı aylığın tamamını aşarsa hepsi oranlı olarak indirilir.',
   },
   {
     q: 'Yetim aylığı kimlere ve ne zamana kadar bağlanır?',
-    a: 'Çocuk 18 yaşına kadar; lise öğrencisiyse 20, yükseköğrenimdeyse 25 yaşına kadar alır. Kız çocuklar evlenmedikçe ve çalışmadıkça yaş sınırı olmadan alabilir. Çalışmaya muhtaç derecede engelli çocuğa yaş sınırı uygulanmaz. Kesin durum için SGK\'ya başvurmak gerekir.',
+    a: 'Çocuk 18 yaşına kadar; lise öğrencisiyse 20, yükseköğrenimdeyse 25 yaşına kadar alır. Kız çocuklar evli değilse, boşandıysa ya da dul kaldıysa yaş sınırı olmadan alabilir. SGK Sağlık Kurulu kararıyla çalışma gücünün en az %60’ını yitirdiği belirlenen çocuğa yaş sınırı uygulanmaz. Kesin durum için SGK’ya başvurmak gerekir.',
   },
   {
     q: 'Dul ve yetim aylığı alanlar bayram ikramiyesi alır mı?',
-    a: `Evet, hisseleri oranında. 2026'da bayram ikramiyesi ${fmt(B.tutar)} ₺ idi; %50 hisseli eş ${fmt(B.tutar / 2)} ₺, %25 hisseli çocuk ${fmt(B.tutar / 4)} ₺ aldı.`,
+    a: `Evet, hisseleri oranında. ${B.yil}'da bayram ikramiyesi ${fmt(B.tutar)} TL idi; %50 hisseli eş ${fmt(B.tutar / 2)} TL, %25 hisseli çocuk ${fmt(B.tutar / 4)} TL aldı.`,
   },
   {
     q: 'Memur emeklisinin dul maaşı ne kadar zamlanır?',
-    a: `Memur emeklisinden (4/c) bağlanan dul ve yetim aylıkları memur emeklileriyle aynı oranda artar; Ocak 2027 için ${zEt} oran %${nf(memurProj.zam * 100)}. Hisse oranları 5434 sayılı Kanun'a göre belirlenir ve SSK'dakinden farklı olabilir; bu sayfadaki hesaplayıcı SSK ve Bağ-Kur içindir.`,
+    a: `Memur emeklisinden (4/c) bağlanan dul ve yetim aylıkları memur emeklileriyle aynı oranda artar; ${HEDEF_AD} için ${zEt} oran %${nf(ZAM_ES * 100)}. Hisse oranları 5434 sayılı Kanun'a göre belirlenir ve SSK'dakinden farklı olabilir; bu sayfadaki hisse tablosu ve hesaplayıcı SSK ve Bağ-Kur içindir.`,
   },
 ];
 
@@ -70,30 +152,121 @@ const breadcrumbs = [
 ];
 ---
 
-<BaseLayout
-  title={`Dul ve Yetim Maaşı Ocak 2027: Ne Kadar Olacak? (%${nf(sskProj * 100)} ${final ? 'zam' : 'tahmin'})`}
-  description={`Dul maaşı ve yetim aylığı Ocak 2027'de %${nf(sskProj * 100)} ${final ? 'zamla' : 'tahmini zamla'} ne kadar olacak? Hisse oranına göre hesapla; en düşük dul maaşı ve yetim aylığı tutarları.`}
-  faq={faq}
-  breadcrumbs={breadcrumbs}
->
+<BaseLayout title={title} description={description} faq={faq} breadcrumbs={breadcrumbs}>
   <div class="calc-wrap">
     <header class="calc-head">
-      <p class="eyebrow">Emekli · Ocak 2027</p>
-      <h1>Dul ve Yetim Maaşı Ocak 2027</h1>
+      <p class="eyebrow">Emekli · {HEDEF_AD}</p>
+      <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="TÜİK, 5510 sayılı Kanun, SGK" />
       <p class="lede">
-        Dul ve yetim aylıkları SSK ve Bağ-Kur emeklileriyle aynı oranda zamlanır: Ocak 2027 için
-        <strong>{zEt} zam %{nf(sskProj * 100)}</strong>. Aşağıda hisse oranınla kendi tutarını hesapla.
+        {final ? (
+          <>{HEDEF_AD} zammı <strong>%{nf(ZAM * 100)}</strong> olarak kesinleşti: dul ve yetim aylıkları {ayAd(HEDEF)} ödemesinden itibaren
+          bu oranda artar. {TABAN_YENI
+            ? <>En düşük dul maaşı %75 hisseli eş için <strong>{fmt(tabanPay(0.75))} TL</strong>, %50 hisse için <strong>{fmt(tabanPay(0.5))} TL</strong> oldu;
+              %25 hisseli yetim için en az <strong>{fmt(tabanPay(0.25))} TL</strong>.</>
+            : <>Taban için yeni bir düzenleme yapılmadıkça en düşük tutar %75 hisseli eş için <strong>{fmt(tabanPay(0.75))} TL</strong>, %50 hisse
+              için <strong>{fmt(tabanPay(0.5))} TL</strong>, %25 hisseli yetim için <strong>{fmt(tabanPay(0.25))} TL</strong> olarak sürer.</>}</>
+        ) : (
+          <>Dul ve yetim aylıkları {HEDEF_DE} SSK ve Bağ-Kur emekli zammı oranında artar: {knownKeys.length} aylık kesin veriyle
+          tahmin <strong>%{nf(ZAM * 100)}</strong>. Bugün en düşük tutar %75 hisseli eş için <strong>{fmt(tabanPay(0.75))} TL</strong>,
+          %50 hisse için <strong>{fmt(tabanPay(0.5))} TL</strong>, %25 hisseli yetim için <strong>{fmt(tabanPay(0.25))} TL</strong>.</>
+        )}
+      </p>
+      <p class="lede lede-2">
+        {!final && <>Kesin oran {kalanAd} enflasyonuyla <strong>{KRITIK}</strong>{ekDa(KRITIK)}{KRITIK_NOT} belli olur. </>}
+        Seyyanen zam için {DURUM_TARIHI} itibarıyla resmî karar yok. Aşağıda hisse oranınla kendi tutarını hesapla.
       </p>
     </header>
     <ZamAlarmiKisa />
 
     <div class="stats">
-      <div class="stat"><span class="k">Ocak 2027 zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(sskProj * 100)}</span><span class="s">Temmuz–Aralık 2026 enflasyonu · kesinleşen kısım %{nf(cumKnown * 100)}</span></div>
-      <div class="stat"><span class="k">En düşük, %75 hisseli eş</span><span class="v">₺{fmt(tabanPay(0.75))}</span><span class="s">{fmt(T.tutar)} ₺ tabanın %75'i</span></div>
-      <div class="stat"><span class="k">En düşük, %25 hisseli çocuk</span><span class="v">₺{fmt(tabanPay(0.25))}</span><span class="s">{fmt(T.tutar)} ₺ tabanın %25'i</span></div>
+      <div class="stat"><span class="k">{HEDEF_AD} zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(ZAM * 100)}</span><span class="s">{final ? `${ilkAy}–${sonAy} ${PERIOD[0].slice(0, 4)} enflasyonu` : `${aciklananAd} kesin %${nf(cumKnown * 100)} · ${kalanAd} varsayımı`}</span></div>
+      <div class="stat"><span class="k">En düşük, %75 hisseli eş</span><span class="v">₺{fmt(tabanPay(0.75))}</span><span class="s">{fmt(T.tutar)} TL tabanın %75'i</span></div>
+      <div class="stat"><span class="k">En düşük, %25 hisseli yetim</span><span class="v">₺{fmt(tabanPay(0.25))}</span><span class="s">{fmt(T.tutar)} TL tabanın %25'i</span></div>
     </div>
 
-    <section class="table-block">
+    <section class="table-block" id="hisseye-gore">
+      <h2>Hisseye göre dul maaşı ve yetim maaşı {HEDEF_AD}</h2>
+      <p class="table-intro">
+        Ölüm aylığı, vefat eden kişinin aylığının hak sahiplerine hisseleriyle paylaştırılmasıdır (5510 sayılı Kanun md. 34).
+        {HEDEF_AY_DA} herkesin aylığı aynı oranda artar: {zEt} <strong>%{nf(ZAM * 100)}</strong>. En az alınabilecek tutar
+        ise {fmt(T.tutar)} TL tabanın hisseniz kadarıdır (ek md. 19). Taban yasayla belirlenir; zam tabana kendiliğinden yansımaz.
+      </p>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>Hak sahibi</th><th>Hisse</th>
+              <th>{TABAN_YENI ? `${HEDEF_AD}${ekDan(HEDEF_AD)} en az` : 'Bugün en az'}</th>
+              {TABAN_YENI ? <th>Önceki en az</th> : TAHMIN_TABAN && <th>Taban zam kadar artarsa*</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {TABLO.map((x) => (
+              <tr>
+                <td>{x.ad}</td><td>{yuzde(x.h)}</td><td>₺{fmt(tabanPay(x.h))}</td>
+                {TABAN_YENI ? <td>₺{fmt(T.onceki * x.h)}</td> : TAHMIN_TABAN && <td>≈ ₺{fmt(tabanPay(x.h) * (1 + ZAM))}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        {!TABAN_YENI && TAHMIN_TABAN && <>* Senaryo, tahmin değil: yeni bir düzenleme yapılmadıkça en az tutarlar bugünkü gibi kalır. </>}
+        Kaynak: 5510 sayılı Kanun md. 34 (hisseler) ve ek md. 19 (en düşük tutar, hisse oranında). Hisselerin toplamı %100'ü aşarsa
+        (ör. eş + 3 çocuk) tüm hisseler oranlı olarak indirilir; en az tutar da aynı oranla paylaşılır.
+      </p>
+
+      {BOLUM.map((b) => {
+        const o = ornekOf(b.h);
+        return (
+          <div class="hisse" id={b.id}>
+            <h3>{b.baslik}</h3>
+            <p>
+              {b.kim}{' '}
+              {TABAN_YENI ? (
+                <>{HEDEF_AD} ödeme döneminden itibaren en az <strong>{fmt(tabanPay(b.h))} TL</strong> (önce {fmt(T.onceki * b.h)} TL).
+                Tabanın üzerinde aylık alanlarda zam %{nf(ZAM * 100)}: {fmt(o)} TL alan {final ? '' : '≈ '}<strong>{fmt(o * (1 + ZAM))} TL</strong> alır.</>
+              ) : final ? (
+                <>Bugün en az <strong>{fmt(tabanPay(b.h))} TL</strong>. {HEDEF_AD} zammı %{nf(ZAM * 100)} olarak kesinleşti: {fmt(o)} TL alan
+                <strong> {fmt(o * (1 + ZAM))} TL</strong> alır. Taban için yeni bir düzenleme yapılmadıkça en az tutar {fmt(tabanPay(b.h))} TL
+                sürer{TAHMIN_TABAN && <>; taban zam oranında artırılırsa ≈ {fmt(tabanPay(b.h) * (1 + ZAM))} TL olur (senaryo)</>}.</>
+              ) : (
+                <>Bugün en az <strong>{fmt(tabanPay(b.h))} TL</strong> ({fmt(T.tutar)} TL tabanın {yuzde(b.h)}{ekI(b.h * 100)}). Taban yasayla
+                değişmezse bu tutar {HEDEF_AY_DA} da sürer{TAHMIN_TABAN && <>; taban zam oranında artırılırsa ≈ {fmt(tabanPay(b.h) * (1 + ZAM))} TL olur (senaryo)</>}.
+                Tabanın üzerinde aylık alanlarda zam tahminen %{nf(ZAM * 100)}: bugün {fmt(o)} TL alan <strong>≈ {fmt(o * (1 + ZAM))} TL</strong> alır.</>
+              )}
+            </p>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="table-block" id="kuruma-gore">
+      <h2>SSK, Bağ-Kur ve Emekli Sandığı: {HEDEF_AD} zam oranı</h2>
+      <p class="table-intro">
+        SSK ve Bağ-Kur'da dul ve yetim aylıkları emekli zammıyla, Emekli Sandığı'nda memur emeklisi zammıyla artar.
+      </p>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr><th>Aylığı bağlayan kurum</th><th>{HEDEF_AD} zammı ({final ? 'kesin' : 'tahmin'})</th>{ORNEK_KURUM.map((t) => <th>Bugün {fmt(t)} TL alan</th>)}</tr>
+          </thead>
+          <tbody>
+            {KURUM.map((r) => (
+              <tr><td>{r.ad}</td><td>%{nf(r.z * 100)}</td>{ORNEK_KURUM.map((t) => <td>{final ? '' : '≈ '}₺{fmt(t * (1 + r.z))}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Emekli Sandığı oranı: {HEDEF_AD.slice(-4)} ilk yarısı toplu sözleşme zammı %{TS_H1_2027} ile {PERIOD[0].slice(0, 4)} ikinci yarısı
+        enflasyon farkının bileşiği ({zEt} fark %{nf(memurProj.fark * 100)}). Emekli Sandığı'nda hisse oranları 5434 sayılı Kanun'a göre
+        belirlenir; yukarıdaki hisse tablosu SSK ve Bağ-Kur içindir.
+      </p>
+    </section>
+
+    <section class="table-block" id="hesapla">
       <h2>Dul / yetim maaşımı hesapla</h2>
       <div class="calc-grid">
         <form class="calc-inputs" autocomplete="off">
@@ -107,11 +280,11 @@ const breadcrumbs = [
             <span>Bugün aldığınız dul / yetim aylığı (₺)</span>
             <input type="number" id="in-pay" value="12500" min="0" step="100" inputmode="numeric" />
           </label>
-          <p class="hint">Tutarı e-Devlet → SGK "Emekli Aylık Bilgisi" ekranında görebilirsiniz. Hisseniz tabana tamamlanıyorsa zam, tamamlama öncesi tutara uygulanır.</p>
+          <p class="hint">Hisseniz tabana tamamlanıyorsa zam, tamamlama öncesi tutara (kök aylık) uygulanır; taban değişmezse en az tutar aynı kalır.</p>
         </form>
         <div class="calc-results" aria-live="polite">
           <div class="result-main">
-            <span class="result-label">Ocak 2027 {final ? 'yeni' : 'tahmini'} aylık</span>
+            <span class="result-label">{HEDEF_AD} {final ? 'yeni' : 'tahmini'} aylık</span>
             <span class="result-value" id="out-new">—</span>
           </div>
           <div class="result-split">
@@ -124,22 +297,9 @@ const breadcrumbs = [
       </div>
       <p class="table-note">
         {final ? 'Zam oranı' : 'Zam tahmini'} <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a> sayfasıyla aynı veriden gelir.
-        {!final && <>{kalanAd} enflasyonu açıklandıkça oran güncellenir; kesin oran Ocak 2027 başında belli olur.</>}
-        Taban tutarı Ocak'ta kanunla değişirse hesap ona göre güncellenir.
+        {!final && <>{kalanAd} enflasyonu açıklandıkça oran güncellenir; kesin oran {KRITIK}{ekDa(KRITIK)}{KRITIK_NOT} saat {SAAT} belli olur.</>}
+        Taban tutarı yasayla değişirse hesap ona göre güncellenir.
       </p>
-    </section>
-
-    <section class="table-block">
-      <h2>Hisse oranları ve Ocak 2027 örneği</h2>
-      <table class="rate-table">
-        <thead><tr><th>Hak sahibi</th><th>Hisse</th><th>Bugün*</th><th>Ocak 2027 ({final ? 'kesin' : 'tahmin'})</th></tr></thead>
-        <tbody>
-          {HISSE.map((x) => (
-            <tr><td>{x.ad}</td><td>%{x.h * 100}</td><td>₺{fmt(ornek * x.h)}</td><td>₺{fmt(ornek * x.h * (1 + sskProj))}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="table-note">*Örnek: vefat eden kişinin aylığı {fmt(ornek)} ₺. Kaynak: 5510 sayılı Kanun md. 34. Hisselerin toplamı %100'ü aşarsa (ör. eş + 3 çocuk) tüm hisseler oranlı olarak indirilir.</p>
     </section>
 
     <ZamAlarmi konu="dul ve yetim maaşı" />
@@ -148,20 +308,37 @@ const breadcrumbs = [
       <h2>Dul maaşına zam nasıl yapılır?</h2>
       <p>
         Ölüm aylığı, vefat eden sigortalının aylığı üzerinden hesaplanır ve her Ocak ile Temmuz'da emekli aylıklarıyla aynı
-        oranda artar. Bu oran önceki altı ayın enflasyonudur (TÜİK TÜFE).
+        oranda artar: 5510 sayılı Kanun'un 55. maddesine göre önceki altı ayın TÜFE artışı kadar.
         {final
-          ? `${ilkAy}–${sonAy} ${PERIOD[0].slice(0, 4)} enflasyonunun tamamı açıklandı: Ocak 2027 zammı %${nf(sskProj * 100)} olarak kesinleşti.`
-          : <>{aciklananAd ? `${aciklananAd} enflasyonu açıklandı; ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Bu yüzden Ocak 2027 oranı şimdilik bir tahmindir.</>}
+          ? `${ilkAy}–${sonAy} ${PERIOD[0].slice(0, 4)} enflasyonunun tamamı açıklandı: ${HEDEF_AD} zammı %${nf(ZAM * 100)} olarak kesinleşti.`
+          : <>{aciklananAd ? `${aciklananAd} enflasyonu açıklandı; ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Bu yüzden {HEDEF_AD} oranı şimdilik bir tahmindir.</>}
       </p>
       <h2>En düşük dul maaşı neden farklı?</h2>
       <p>
-        En düşük emekli aylığı ({fmt(T.tutar)} ₺) ölüm aylığında tek kişiye değil, <strong>tüm hak sahiplerine</strong>
-        hisseleri oranında paylaştırılır. Bu nedenle tek başına %75 hisse alan eşin en düşük aylığı yaklaşık
-        {fmt(tabanPay(0.75))} ₺'dir. Taban Ocak 2027'de artırılırsa bu tutarlar da aynı oranda değişir.
+        En düşük emekli aylığı ({fmt(T.tutar)} TL) ölüm aylığında tek kişiye değil, <strong>tüm hak sahiplerine</strong>
+        hisseleri oranında uygulanır (5510 sayılı Kanun ek md. 19). Bu nedenle tek başına %75 hisse alan eşin en düşük aylığı
+        {fmt(tabanPay(0.75))} TL'dir. Taban yasayla artırılırsa bu tutarlar da aynı oranda değişir.
+      </p>
+      <h2 id="seyyanen">Dul ve yetim maaşına seyyanen zam var mı?</h2>
+      <p>
+        {SEYYANEN} Olası tutarları <a href="/emekli-refah-payi-seyyanen-zam/">refah payı ve seyyanen zam hesaplayıcısında</a> deneyebilirsiniz.
+      </p>
+      <h2 id="e-devlet">Dul ve yetim maaşı e-Devlet'ten nasıl sorgulanır?</h2>
+      <p>e-Devlet'te Sosyal Güvenlik Kurumu hizmetleri aylığın bağlandığı kuruma göre ayrılır:</p>
+      <ul>
+        <li><strong>SSK (4/a):</strong> “4A Emekli Aylık Bilgisi” ve “4A Emekli Ödeme Bilgileri”</li>
+        <li><strong>Bağ-Kur (4/b):</strong> “4B Emekli Aylık Bilgisi” ve “4B Emekli Ödeme Bilgileri”</li>
+        <li><strong>Emekli Sandığı (4/c):</strong> “4C Emekli Aylık Bilgisi” ve “4C Emekli Aylık Ödeme ve Kesinti Bilgileri”</li>
+        <li><strong>Ödeme günü:</strong> “Emekli Günlük Ödeme Sorgulama”</li>
+      </ul>
+      <p>
+        Bilgilerinizi bu ekranlarda göremezseniz SGK'ya ya da ALO 170 hattına başvurabilirsiniz. SGK'nın Emekli Sandığı (4C)
+        hizmetleri arasında “Ölüm Yardımı ve Dul / Yetim Aylığı Talebi” başvurusu da var. Hizmet listesi:
+        <a href="https://www.turkiye.gov.tr/sosyal-guvenlik-kurumu" target="_blank" rel="noopener">turkiye.gov.tr → Sosyal Güvenlik Kurumu</a>.
       </p>
       <p class="cta-line">
         Kendi emekli aylığın için → <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a>.
-        Taban aylık ve ödeme günleri → <a href="/en-dusuk-emekli-maasi/">en düşük emekli maaşı</a>.
+        Taban aylık ve ödeme günleri → <a href="/en-dusuk-emekli-maasi/">en düşük emekli maaşı {HEDEF_AD}</a>.
         Refah payı ya da seyyanen zam gelirse → <a href="/emekli-refah-payi-seyyanen-zam/">senaryo hesaplayıcı</a>.
         Bayram ikramiyesi → <a href="/bayram-ikramiyesi/">bayram ikramiyesi</a>.
       </p>
@@ -172,11 +349,21 @@ const breadcrumbs = [
       {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
     </section>
 
+    <section class="source-block">
+      <h2>Kaynak</h2>
+      <ul>
+        <li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.pdf" target="_blank" rel="noopener">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> — md. 34 (hak sahiplerinin hisseleri), md. 55 (Ocak ve Temmuz artışı: önceki altı ayın TÜFE değişimi), ek md. 19 (en düşük aylık {fmt(T.tutar)} TL; ölüm aylığında hisse oranında); mevzuat.gov.tr güncel metni</li>
+        <li>TÜİK tüketici fiyat endeksi, aylık değişim ({aciklananAd || `${ilkAy}–${sonAy} ${PERIOD[0].slice(0, 4)}`}){!final && `; ${kalanAd} verisinin açıklanması: ${KRITIK}${KRITIK_NOT}`}</li>
+        <li>e-Devlet hizmet adları: <a href="https://www.turkiye.gov.tr/sosyal-guvenlik-kurumu" target="_blank" rel="noopener">turkiye.gov.tr Sosyal Güvenlik Kurumu hizmetleri</a></li>
+      </ul>
+      <p class="table-note">Bu sayfa bilgilendirme amaçlıdır; hak sahipliğine ve kesin tutara SGK karar verir. Tahminler TÜİK verisi geldikçe yeniden hesaplanır.</p>
+    </section>
+
     {/* Zam sezonunda tek e-posta sorusu yukarıdaki zam alarmı (src/data/zam-sezonu.ts) */}
     {!ZAM_SEZONU && <Newsletter />}
   </div>
 
-  <script is:inline define:vars={{ Z: sskProj, TABAN: T.tutar }}>
+  <script is:inline define:vars={{ Z: ZAM, TABAN: T.tutar }}>
     (function () {
       const $ = (id) => document.getElementById(id);
       const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
@@ -186,14 +373,18 @@ const breadcrumbs = [
         const p = Math.max(0, +$('in-pay').value || 0);
         const calc = p * (1 + Z);
         const taban = TABAN * h;
-        const out = Math.max(calc, taban);
+        // Girilen tutar hisseye düşen tabanın kendisiyse zam onun değil kök aylığın üzerine gelir: taban değişmezse aynı kalır.
+        const tabanda = Math.abs(p - taban) < 1;
+        const out = tabanda ? taban : Math.max(calc, taban);
         $('out-new').textContent = '₺' + nf0.format(Math.round(out));
         $('out-zam').textContent = '%' + p2(Z);
         $('out-fark').textContent = '+₺' + nf0.format(Math.round(out - p));
         $('out-taban').textContent = '₺' + nf0.format(Math.round(taban));
-        $('out-note').textContent = calc < taban
-          ? `Zamlı aylığınız hissenize düşen tabanın altında; taban değişmezse ₺${nf0.format(Math.round(taban))} alırsınız.`
-          : 'Zamlı aylık hissenize düşen tabanın üzerinde.';
+        $('out-note').textContent = tabanda
+          ? `Girdiğiniz tutar hissenize düşen taban. Zam kök aylığa uygulanır; taban değişmezse ₺${nf0.format(Math.round(taban))} almaya devam edersiniz, taban zam oranında artırılırsa ≈ ₺${nf0.format(Math.round(taban * (1 + Z)))} alırsınız.`
+          : calc < taban
+            ? `Zamlı aylığınız hissenize düşen tabanın altında; taban değişmezse ₺${nf0.format(Math.round(taban))} alırsınız.`
+            : 'Zamlı aylık hissenize düşen tabanın üzerinde.';
       }
       ['in-hisse', 'in-pay'].forEach((id) => $(id).addEventListener('input', update));
       update();
@@ -205,7 +396,8 @@ const breadcrumbs = [
     .calc-head { text-align: center; margin-bottom: 1.6rem; }
     .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
     .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
-    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 660px; margin: 0 auto; }
+    .lede-2 { font-size: 0.95rem; margin-top: 0.7rem; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
     .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
@@ -226,16 +418,22 @@ const breadcrumbs = [
     .split-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem; }
     .split-label { font-size: 0.85rem; color: var(--text-soft); }
     .split-val { font-weight: 700; font-size: 0.98rem; }
-    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
-    .table-block { margin-top: 2.5rem; overflow-x: auto; }
+    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; line-height: 1.45; }
+    .table-block { margin-top: 2.5rem; }
     .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .table-intro { font-size: 0.92rem; color: var(--text-soft); margin: 0 0 0.9rem; line-height: 1.6; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
-    .prose-block, .faq-block { margin-top: 2.5rem; }
-    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
-    .prose-block p { color: var(--text-soft); line-height: 1.7; }
+    .hisse { margin-top: 1.4rem; }
+    .hisse h3 { font-size: 1.08rem; margin: 0 0 0.35rem; }
+    .hisse p { color: var(--text-soft); line-height: 1.65; margin: 0; }
+    .prose-block, .faq-block, .source-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2, .source-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block p, .prose-block li { color: var(--text-soft); line-height: 1.7; }
+    .prose-block ul { padding-left: 1.2rem; }
     .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
     .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
     .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
@@ -244,6 +442,11 @@ const breadcrumbs = [
     .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
     .faq-block details[open] summary::after { content: '−'; }
     .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
-    @media (max-width: 680px) { .stats, .calc-grid { grid-template-columns: 1fr; } }
+    .source-block ul { margin: 0; padding-left: 1.1rem; }
+    .source-block li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 0.35rem; }
+    @media (max-width: 680px) {
+      .stats, .calc-grid { grid-template-columns: 1fr; }
+      .rate-table { font-size: 0.86rem; }
+    }
   </style>
 </BaseLayout>

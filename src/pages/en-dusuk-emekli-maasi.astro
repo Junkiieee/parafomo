@@ -2,51 +2,158 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
-import { ekDan, ekI } from '../data/ek';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import { ekDa, ekDan, ekI } from '../data/ek';
 import ZamHubLink from '../components/ZamHubLink.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
+import { releaseOf, RELEASE_TIME } from '../data/tuik';
 import em from '../../data/emekli-memur.json';
 // Zam tahmini /emekli-zammi-hesaplama ile ORTAK modülde — burada tekrar hesaplanmaz.
-import { PERIOD, sskProj, memurProj, remaining, cumKnown } from '../data/zam2027';
+import { PERIOD, byMonth, knownKeys, cumKnown, remaining, ASSUME, project, sskProj, memurProj } from '../data/zam2027';
+
+// Zam sezonu yenilemesi (2026-12-04): GSC'de 3 gösterim / 17,7. sıra; başlık ve H1 hâlâ "2026" diyordu. Arama
+// "en düşük emekli maaşı ocak 2027 ne kadar olacak / oldu" (Trends zirvesi 5 Ocak 2026 = Aralık TÜFE günü).
+// Başlık/H1/giriş/SSS duruma göre: tahmin → "Ne Kadar Olacak?"; 6 ay açıklanınca (remaining 0) → "Ne Kadar Oldu?";
+// taban hedef dönem için yasayla belirlenip data/emekli-memur.json'a girilince (baslangic = hedef ay) → "X TL Oldu".
+// Taban kuralı (mevzuat.gov.tr 5510 güncel metni, kontrol 2026-12-04): tutar 5510 s. K. ek md. 19'da TL olarak yazılı;
+// hesaplanan aylık (ek ödeme dahil) bu tutardan düşükse fark Hazineden. Ocak zammı (md. 55/2: önceki altı ayın TÜFE
+// artışı) hesaplanan aylığa uygulanır, tabana kendiliğinden yansımaz. Siyasi yorum yok: yalnız kural, tarih ve rakam.
 
 const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const ayYil = (k: string) => `${AYLAR[+k.slice(5) - 1]} ${k.slice(0, 4)}`;
+const ayAdi = (k: string) => AYLAR[+k.slice(5) - 1];
+const ayYil = (k: string) => `${ayAdi(k)} ${k.slice(0, 4)}`;
+const aralik = (keys: string[]) => (keys.length === 0 ? '' : keys.length === 1 ? ayAdi(keys[0]) : `${ayAdi(keys[0])}–${ayAdi(keys[keys.length - 1])}`);
+const sonrakiAy = (k: string) => {
+  const y = +k.slice(0, 4), m = +k.slice(5);
+  return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+};
+const gunAd = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${AYLAR[m - 1]} ${y}`;
+};
 
 const T = em.enDusukEmekliAyligi;
 const ME = em.enDusukMemurEmeklisi;
 const B = em.bayramIkramiyesi;
 const OG = em.odemeGunleri;
-const final = remaining === 0;
-const tabanScen = T.tutar * (1 + sskProj);       // senaryo: taban zam oranında artırılırsa
-const memurEm27 = ME.tutar * (1 + memurProj.zam);
-// Projeksiyonlar yalnız tutarın başladığı dönem zam modülünün başlangıcıyla eşleşirken: Ocak'ta resmî 2027 tutarı
-// girilince "tutar × (1 + Ocak zammı)" çift zam olurdu (yıl geçişi denetimi; evde-bakim-maasi ile aynı kural).
+
+// ── Dönem ve durum ────────────────────────────────────────────────────────────────────
+const HEDEF = sonrakiAy(PERIOD[PERIOD.length - 1]);        // '2027-01'
+const HEDEF_AD = ayYil(HEDEF);                              // 'Ocak 2027'
+const PERIOD_AD = `${aralik(PERIOD)} ${PERIOD[0].slice(0, 4)}`;   // 'Temmuz–Aralık 2026'
+const KALAN = PERIOD.filter((k) => !byMonth.has(k));
+const KALAN_AD = aralik(KALAN);                             // 'Aralık'
+const BILINEN_AD = knownKeys.length ? `${aralik(knownKeys)} ${knownKeys[0].slice(0, 4)}` : '';
+const KESIN = remaining === 0;                              // dönemin 6 ayı açıklandı → zam oranı kesin
+const ZAM = sskProj;                                        // remaining 0 iken project(…) = cumKnown (kesin oran)
+// Projeksiyonlar yalnız tutarın başladığı dönem zam modülünün başlangıcıyla eşleşirken: hedef dönemin resmî tutarı
+// girilince "tutar × (1 + zam)" çift zam olurdu (yıl geçişi denetimi; evde-bakim-maasi ile aynı kural).
 const TAHMIN_TABAN = T.baslangic === PERIOD[0];
 const TAHMIN_ME = ME.baslangic === PERIOD[0];
+const TABAN_YENI = T.baslangic === HEDEF;                  // hedef dönemin tabanı yasayla belirlendi ve veriye girildi
+const tabanScen = T.tutar * (1 + ZAM);                      // senaryo: taban zam oranında artırılırsa
+const esik = T.tutar / (1 + ZAM);                           // bu kök aylığın altındakiler zamdan sonra da tabanda kalır
+const memurEm27 = ME.tutar * (1 + memurProj.zam);
+// Sıradaki (dönemin son ayı) TÜFE açıklaması: zam o gün kesinleşir. Takvimde yoksa olağan kural, "(tahmini)".
+const sonVeri = releaseOf(PERIOD[PERIOD.length - 1]);
+const KRITIK = gunAd(sonVeri.date);                         // '4 Ocak 2027'
+const KRITIK_NOT = sonVeri.tahmini ? ' (tahmini tarih)' : '';   // akan metinde: "4 Ocak 2027'de (tahmini tarih)"
+const KRITIK_PAR = sonVeri.tahmini ? `${KRITIK}, tahmini tarih` : KRITIK;   // parantez içinde
+// Refah payı / seyyanen zam için resmî karar durumu: son kontrol (Resmî Gazete'de düzenleme yok). Karar çıkınca güncelle.
+const DURUM_TARIHI = '4 Aralık 2026';
+
+// Senaryo tablosu: kalan ayların enflasyonu ne olursa zam ve taban ne olur (yalnız tahmin döneminde)
+const SCEN = !KESIN
+  ? [...new Set([0.5, 1, 1.5, 2, ASSUME])].sort((a, b) => a - b).map((x) => {
+      const z = project(x);
+      return { x, z, taban: T.tutar * (1 + z), esik: T.tutar / (1 + z), son3: x === ASSUME };
+    })
+  : [];
+
+// 5510 s. K. ek md. 19'daki tutar ve onu değiştiren kanunlar — mevzuat.gov.tr güncel metni, dipnot 203–213
+// (kontrol 2026-12-04). Tarih = kanun tarihi. Veri dosyasında daha yeni bir tutar varsa satırı ondan eklenir.
+const TARIHCE_KANUN = [
+  { tutar: 1000, tarih: '2019-01-17', kanun: '7161 s. Kanun md. 42 (madde eklendi)' },
+  { tutar: 1500, tarih: '2020-03-25', kanun: '7226 s. Kanun md. 47' },
+  { tutar: 2500, tarih: '2022-01-19', kanun: '7351 s. Kanun md. 13' },
+  { tutar: 3500, tarih: '2022-07-01', kanun: '7417 s. Kanun md. 16' },
+  { tutar: 5500, tarih: '2023-01-12', kanun: '7431 s. Kanun md. 3' },
+  { tutar: 7500, tarih: '2023-03-30', kanun: '7447 s. Kanun md. 12' },
+  { tutar: 10000, tarih: '2024-01-25', kanun: '7495 s. Kanun md. 5' },
+  { tutar: 12500, tarih: '2024-07-28', kanun: '7524 s. Kanun md. 29' },
+  { tutar: 14469, tarih: '2025-01-31', kanun: '7539 s. Kanun md. 4' },
+  { tutar: 16881, tarih: '2025-07-10', kanun: '7553 s. Kanun md. 13' },
+  { tutar: 20000, tarih: '2026-01-23', kanun: '7573 s. Kanun md. 7' },
+  { tutar: 23552, tarih: '2026-07-24', kanun: '7590 s. Kanun md. 16' },
+];
+const sonKanun = TARIHCE_KANUN[TARIHCE_KANUN.length - 1];
+const TARIHCE = sonKanun.tutar === T.tutar
+  ? TARIHCE_KANUN.map((r) => ({ ...r, tarihAd: gunAd(r.tarih) }))
+  : [...TARIHCE_KANUN.map((r) => ({ ...r, tarihAd: gunAd(r.tarih) })), { tutar: T.tutar, tarih: '', kanun: 'Kanun değişikliği', tarihAd: `${ayYil(T.baslangic)} ödeme döneminden` }];
+const DEGISIM = TARIHCE.length - 1;                         // 2019'dan bu yana kaç kez değişti
+const SON_DEGISIKLIK = sonKanun.tutar === T.tutar
+  ? `son olarak ${gunAd(sonKanun.tarih)} tarihli ${sonKanun.kanun.replace(' s. Kanun', ' sayılı Kanun')} ile ${fmt(T.onceki)} TL'den ${fmt(T.tutar)} TL'ye çıkarıldı`
+  : `son olarak ${ayYil(T.baslangic)} ödeme döneminden itibaren ${fmt(T.tutar)} TL oldu`;
+
+// ── Başlık, açıklama ve SSS (duruma göre) ─────────────────────────────────────────────
+let title: string, h1: string, description: string;
+if (TABAN_YENI) {
+  title = `En Düşük Emekli Maaşı ${HEDEF_AD}: ${fmt(T.tutar)} TL Oldu`;
+  h1 = title;
+  description = `En düşük emekli maaşı ${HEDEF_AD} ödeme döneminden itibaren ${fmt(T.tutar)} TL (önce ${fmt(T.onceki)} TL). SSK ve Bağ-Kur taban kuralı, memur emeklisi, ödeme günleri.`;
+} else if (KESIN) {
+  title = `En Düşük Emekli Maaşı ${HEDEF_AD}: Ne Kadar Oldu? (Zam %${nf(ZAM * 100)})`;
+  h1 = `En Düşük Emekli Maaşı ${HEDEF_AD}: Ne Kadar Oldu?`;
+  description = `${HEDEF_AD} emekli zammı %${nf(ZAM * 100)} kesinleşti. Taban yasayla belirlenir; yeni düzenleme yapılmadıkça en düşük emekli maaşı ${fmt(T.tutar)} TL. Senaryo, ödeme günleri.`;
+} else {
+  title = `En Düşük Emekli Maaşı ${HEDEF_AD}: Ne Kadar Olacak? Bugün ${fmt(T.tutar)} TL`;
+  h1 = `En Düşük Emekli Maaşı ${HEDEF_AD}: Ne Kadar Olacak?`;
+  description = `En düşük emekli maaşı bugün ${fmt(T.tutar)} TL. ${HEDEF_AD} zammı ${knownKeys.length} aylık kesin veriyle tahminen %${nf(ZAM * 100)}. ${KALAN_AD} enflasyonuna göre ${SCEN.length} senaryo ve taban kuralı.`;
+}
+
+const KURAL_YASA = "Taban aylık yasayla belirlenir: tutar 5510 sayılı Kanun'un ek 19. maddesinde TL olarak yazılıdır.";
+const KURAL_ZAM = `${HEDEF_AD.split(' ')[0]} zammı tabana kendiliğinden yansımaz; yeni bir düzenleme yapılmadıkça en düşük emekli aylığı ${fmt(T.tutar)} TL olarak sürer.`;
+const SENARYO_NOTU = 'Bu bir senaryodur; tabanı yeni bir yasal düzenleme belirler.';
 
 const faq = [
+  TABAN_YENI
+    ? {
+        q: `En düşük emekli maaşı ${HEDEF_AD}${ekDa(HEDEF_AD)} ne kadar oldu?`,
+        a: `SSK (4/a) ve Bağ-Kur (4/b) emeklileri için en düşük emekli aylığı ${HEDEF_AD} ödeme döneminden itibaren ${fmt(T.tutar)} TL oldu; önce ${fmt(T.onceki)} TL idi. Tutar 5510 sayılı Kanun'un ek 19. maddesinde yer alır. Kök aylığı zamla birlikte bu tutarı aşan emekli, zamlı aylığını alır.`,
+      }
+    : KESIN
+      ? {
+          q: `En düşük emekli maaşı ${HEDEF_AD}${ekDa(HEDEF_AD)} ne kadar oldu?`,
+          a: `${HEDEF_AD} zammı %${nf(ZAM * 100)} olarak kesinleşti. ${KURAL_YASA} ${KURAL_ZAM}${TAHMIN_TABAN ? ` Taban zam oranında artırılırsa yaklaşık ${fmt(tabanScen)} TL olur. ${SENARYO_NOTU}` : ''}`,
+        }
+      : {
+          q: `En düşük emekli maaşı ${HEDEF_AD}${ekDa(HEDEF_AD)} ne kadar olacak?`,
+          a: `${KURAL_YASA} ${KURAL_ZAM} ${HEDEF_AD} zammı ${knownKeys.length} aylık kesin veriyle tahminen %${nf(ZAM * 100)}.${TAHMIN_TABAN ? ` Taban bu oranda artırılırsa yaklaşık ${fmt(tabanScen)} TL olur. ${SENARYO_NOTU}` : ''} Zam oranı ${KALAN_AD} enflasyonu açıklanınca (${KRITIK_PAR}) kesinleşir.`,
+        },
   {
-    q: 'En düşük emekli maaşı ne kadar?',
-    a: `SSK (4/a) ve Bağ-Kur (4/b) emeklileri için en düşük emekli aylığı ${ayYil(T.baslangic)} ödeme döneminden itibaren ${fmt(T.tutar)} ₺. Daha önce ${fmt(T.onceki)} ₺ idi; artış TBMM'nin kabul ettiği kanunla yapıldı. Memur emeklileri (4/c) için en düşük aylık ${fmt(ME.tutar)} ₺.`,
+    q: 'Zam taban aylığa yansır mı?',
+    a: TABAN_YENI
+      ? `Zam tabana kendiliğinden yansımaz; taban ayrıca yasayla belirlenir. ${HEDEF_AD} için yeni taban ${fmt(T.tutar)} TL olarak belirlendi. Zam, SGK'nın hesapladığı aylığa (kök aylık) uygulanır; zamlı kök aylık tabanın altında kalırsa fark Hazine'den tamamlanır.`
+      : `Kendiliğinden yansımaz. ${KURAL_YASA} Zam, SGK'nın hesapladığı aylığa (kök aylık) uygulanır; zamlı kök aylık ${fmt(T.tutar)} TL'nin altında kalırsa fark Hazine'den tamamlanır ve emekli yine ${fmt(T.tutar)} TL alır. Yeni bir düzenleme yapılmadıkça mevcut taban sürer. Taban 2019'dan bu yana ${DEGISIM} kez değişti, her seferinde kanunla; ${SON_DEGISIKLIK}.`,
   },
   {
-    q: 'Ocak 2027’de en düşük emekli maaşı ne olacak?',
-    a: `En düşük aylık tutarı her dönem ayrıca kanunla belirlenir; Ocak zammı SGK'nın hesapladığı aylığa uygulanır. Taban ${fmt(T.tutar)} ₺'de kalırsa, zamlı aylığı bunun altında kalan emekliler yine ${fmt(T.tutar)} ₺ alır. ${TAHMIN_TABAN ? `Taban da zam oranında (${final ? 'kesinleşen' : 'tahmini'} %${nf(sskProj * 100)}) artırılırsa yaklaşık ${fmt(tabanScen)} ₺ olur. Bu bir senaryodur; tutarı TBMM belirler.` : ''}`,
+    q: 'En düşük emekli maaşı şu an ne kadar?',
+    a: `SSK (4/a) ve Bağ-Kur (4/b) emeklileri için en düşük emekli aylığı ${ayYil(T.baslangic)} ödeme döneminden itibaren ${fmt(T.tutar)} TL. Daha önce ${fmt(T.onceki)} TL idi. Memur emeklileri (4/c) için en düşük aylık ${fmt(ME.tutar)} TL. Dul ve yetim aylıklarında taban, hak sahiplerinin hissesi oranında uygulanır.`,
   },
   {
     q: 'En düşük memur emeklisi aylığı ne kadar?',
-    a: `${ayYil(ME.baslangic)} zammıyla ${fmt(ME.onceki)} ₺'den ${fmt(ME.tutar)} ₺'ye yükseldi.${TAHMIN_ME ? ` Memur emeklileri Ocak 2027'de memurlarla aynı oranda zam alır; tahmini %${nf(memurProj.zam * 100)} zamla yaklaşık ${fmt(memurEm27)} ₺ olur.` : ''}`,
+    a: `${ayYil(ME.baslangic)} zammıyla ${fmt(ME.onceki)} TL'den ${fmt(ME.tutar)} TL'ye yükseldi.${TAHMIN_ME ? ` Memur emeklileri ${HEDEF_AD}${ekDa(HEDEF_AD)} memurlarla aynı oranda zam alır; ${KESIN ? 'kesinleşen' : 'tahmini'} %${nf(memurProj.zam * 100)} zamla yaklaşık ${fmt(memurEm27)} TL olur.` : ''}`,
   },
   {
     q: 'Emekli maaşı hangi gün yatar?',
-    a: 'SSK emeklileri ayın 17’si ile 26’sı arasında, tahsis numarasının son hanesine göre ödeme alır (9 → 17’si, 0 → 26’sı). Bağ-Kur emeklileri ayın 25–28’i arasında ödenir. Kesin ödeme gününüzü e-Devlet’te “SGK Günlük Ödeme Sorgulama” ekranından görebilirsiniz.',
+    a: 'SSK emeklileri ayın 17’si ile 26’sı arasında, tahsis numarasının son hanesine göre ödeme alır (9 → 17’si, 0 → 26’sı). Bağ-Kur emeklileri ayın 25–28’i arasında ödenir. Kesin ödeme gününüzü e-Devlet’te “Emekli Günlük Ödeme Sorgulama” hizmetinden görebilirsiniz.',
   },
   {
     q: 'En düşük emekli aylığı alanlar bayram ikramiyesi alır mı?',
-    a: `Evet. Bayram ikramiyesi aylık tutarından bağımsızdır; 2026'da Ramazan ve Kurban bayramlarında ${fmt(B.tutar)} ₺ ödendi. Dul ve yetim aylığı alanlar hisseleri oranında alır.`,
+    a: `Evet. Bayram ikramiyesi aylık tutarından bağımsızdır; ${B.yil}'da Ramazan ve Kurban bayramlarında ${fmt(B.tutar)} TL ödendi. Dul ve yetim aylığı alanlar hisseleri oranında alır.`,
   },
 ];
 
@@ -57,34 +164,129 @@ const breadcrumbs = [
 ];
 ---
 
-<BaseLayout
-  title={`En Düşük Emekli Maaşı 2026: ${fmt(T.tutar)} TL | Ocak 2027 Tahmini`}
-  description={`En düşük emekli maaşı ${ayYil(T.baslangic)}${ekDan(ayYil(T.baslangic))} beri ${fmt(T.tutar)} ₺ (SSK, Bağ-Kur); memur emeklisi ${fmt(ME.tutar)} ₺. Ocak 2027 senaryosu ve tahsis numarasına göre ödeme günleri.`}
-  faq={faq}
-  breadcrumbs={breadcrumbs}
-  image="/og/en-dusuk-emekli-maasi.png"
->
+<BaseLayout title={title} description={description} faq={faq} breadcrumbs={breadcrumbs} image="/og/en-dusuk-emekli-maasi.png">
   <div class="calc-wrap">
     <header class="calc-head">
-      <p class="eyebrow">Emekli · Güncel Tutarlar</p>
-      <h1>En Düşük Emekli Maaşı 2026</h1>
+      <p class="eyebrow">Emekli · {HEDEF_AD}</p>
+      <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="TÜİK, 5510 sayılı Kanun, SGK" />
       <p class="lede">
-        SSK ve Bağ-Kur'da en düşük emekli aylığı <strong>{ayYil(T.baslangic)}{ekDan(ayYil(T.baslangic))} beri {fmt(T.tutar)} ₺</strong>
-        (önce {fmt(T.onceki)} ₺). Memur emeklilerinde en düşük aylık <strong>{fmt(ME.tutar)} ₺</strong>.
+        {TABAN_YENI && (
+          <>SSK ve Bağ-Kur'da en düşük emekli aylığı {HEDEF_AD} ödeme döneminden itibaren <strong>{fmt(T.tutar)} TL</strong> oldu
+          (önce {fmt(T.onceki)} TL). Zam kök aylığa uygulanır; zamlı kök aylığı bu tutarı aşan emekli, zamlı aylığını alır.</>
+        )}
+        {!TABAN_YENI && KESIN && (
+          <>{HEDEF_AD} emekli zammı <strong>%{nf(ZAM * 100)}</strong> olarak kesinleşti. Taban aylık yasayla belirlenir: zam
+          tabana kendiliğinden yansımaz, yeni bir düzenleme yapılmadıkça en düşük emekli aylığı <strong>{fmt(T.tutar)} TL</strong> olarak
+          sürer.{TAHMIN_TABAN && <> Taban zam oranında artırılırsa <strong>≈ {fmt(tabanScen)} TL</strong> olur (senaryo).</>}</>
+        )}
+        {!TABAN_YENI && !KESIN && (
+          <>SSK ve Bağ-Kur'da en düşük emekli aylığı bugün <strong>{fmt(T.tutar)} TL</strong>. {HEDEF_AD} zammı {knownKeys.length} aylık
+          kesin veriyle tahminen <strong>%{nf(ZAM * 100)}</strong>. Taban aylık yasayla belirlenir: zam tabana kendiliğinden yansımaz,
+          yeni bir düzenleme yapılmadıkça {fmt(T.tutar)} TL sürer.{TAHMIN_TABAN && <> Taban zam oranında artırılırsa
+          <strong>≈ {fmt(tabanScen)} TL</strong> olur (senaryo).</>}</>
+        )}
       </p>
-      <p class="lede">Ocak 2027'de refah payı ya da seyyanen zam gelirse aylığın ne olur? Henüz resmî karar yok;
-        <a href="/emekli-refah-payi-seyyanen-zam/">senaryo hesaplayıcısında</a> kendi aylığınla dene.</p>
+      <p class="lede lede-2">
+        {!KESIN && <>Kesin zam oranı {KALAN_AD} enflasyonuyla <strong>{KRITIK}</strong>{ekDa(KRITIK)}{KRITIK_NOT} belli olur. </>}
+        Refah payı ya da seyyanen zam için {DURUM_TARIHI} itibarıyla resmî karar yok;
+        <a href="/emekli-refah-payi-seyyanen-zam/">senaryo hesaplayıcısında</a> kendi aylığınla dene.
+      </p>
     </header>
     <ZamAlarmiKisa />
 
     <div class="stats">
-      <div class="stat"><span class="k">SSK · Bağ-Kur en düşük aylık</span><span class="v">₺{fmt(T.tutar)}</span><span class="s">{ayYil(T.baslangic)}{ekDan(ayYil(T.baslangic))} beri · önce ₺{fmt(T.onceki)}</span></div>
-      <div class="stat"><span class="k">Memur emeklisi en düşük aylık</span><span class="v">₺{fmt(ME.tutar)}</span><span class="s">{ayYil(ME.baslangic)} zammıyla · önce ₺{fmt(ME.onceki)}</span></div>
-      <div class="stat"><span class="k">Bayram ikramiyesi</span><span class="v">₺{fmt(B.tutar)}</span><span class="s">{B.yil} Ramazan ve Kurban · <a href="/bayram-ikramiyesi/">ayrıntı</a></span></div>
+      <div class="stat">
+        <span class="k">SSK · Bağ-Kur en düşük aylık</span>
+        <span class="v">₺{fmt(T.tutar)}</span>
+        <span class="s">{ayYil(T.baslangic)}{ekDan(ayYil(T.baslangic))} beri · önce ₺{fmt(T.onceki)}</span>
+      </div>
+      <div class="stat">
+        <span class="k">{HEDEF_AD} zammı ({KESIN ? 'kesin' : 'tahmin'})</span>
+        <span class="v">%{nf(ZAM * 100)}</span>
+        <span class="s">{TAHMIN_TABAN ? `taban bu oranda artarsa ≈ ₺${fmt(tabanScen)} (senaryo)` : 'kök aylığa uygulanır'}</span>
+      </div>
+      <div class="stat">
+        <span class="k">Memur emeklisi en düşük aylık</span>
+        <span class="v">₺{fmt(ME.tutar)}</span>
+        <span class="s">{TAHMIN_ME ? `${HEDEF_AD} ≈ ₺${fmt(memurEm27)} (${KESIN ? 'kesin zamla' : 'tahmin'})` : `${ayYil(ME.baslangic)} zammıyla · önce ₺${fmt(ME.onceki)}`}</span>
+      </div>
     </div>
 
-    <section class="table-block">
-      <h2>Ocak 2027 emekli maaşımı hesapla</h2>
+    {SCEN.length > 0 && (
+      <section class="table-block" id="senaryolar">
+        <h2>{HEDEF_AD} en düşük emekli maaşı: {SCEN.length} senaryo</h2>
+        <p class="table-intro">
+          SSK ve Bağ-Kur emeklisinin {HEDEF_AD.split(' ')[0]} zammı, {PERIOD_AD} enflasyonuna eşittir.
+          {BILINEN_AD && <>{BILINEN_AD} verisiyle <strong>%{nf(cumKnown * 100)}</strong> kesinleşti; </>}geriye
+          {KALAN.length === 1 ? ' yalnız' : ''} {KALAN_AD} kaldı. Zam, SGK'nın hesapladığı aylığa (kök aylık) uygulanır.
+          {TAHMIN_TABAN && <> Tablo, {KALAN_AD} enflasyonuna göre zammı ve tabanın iki olası durumunu gösterir.</>}
+        </p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>{KALAN_AD} aylık TÜFE{KALAN.length > 1 ? ' (her ay)' : ''}</th>
+                <th>{HEDEF_AD} zammı</th>
+                {TAHMIN_TABAN && <th>Taban zam kadar artarsa*</th>}
+                {TAHMIN_TABAN && <th>Tabanda kalma sınırı**</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {SCEN.map((s) => (
+                <tr class={s.son3 ? 'current' : ''}>
+                  <td>%{nf(s.x)}{s.son3 ? ' (son 3 ay ort.)' : ''}</td>
+                  <td>%{nf(s.z * 100)}</td>
+                  {TAHMIN_TABAN && <td>₺{fmt(s.taban)}</td>}
+                  {TAHMIN_TABAN && <td>₺{fmt(s.esik)}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {TAHMIN_TABAN && (
+          <p class="table-note">
+            * Senaryo, tahmin değil: taban yasayla belirlenir. Böyle bir düzenleme yapılırsa bugün tabandan alan herkes bu tutarı alır.<br />
+            ** Taban {fmt(T.tutar)} TL'de kalırsa, kök aylığı bu sütundaki tutarın altında olan emeklinin zamlı aylığı yine tabanın
+            altında kalır; bu emekliler {fmt(T.tutar)} TL almaya devam eder. Kök aylığı bu tutarın üzerinde olanlar zamlı aylığını alır.
+          </p>
+        )}
+        <p class="table-note">
+          Zam tahmini <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a> sayfasıyla aynı veriden gelir (TÜİK aylık TÜFE,
+          bileşik). Kesin oran {KALAN_AD} enflasyonu açıklanınca belli olur: {KRITIK}{KRITIK_NOT}, saat {RELEASE_TIME}.
+        </p>
+      </section>
+    )}
+
+    {KESIN && !TABAN_YENI && TAHMIN_TABAN && (
+      <section class="table-block" id="senaryolar">
+        <h2>{HEDEF_AD} en düşük emekli maaşı: iki durum</h2>
+        <p class="table-intro">
+          {PERIOD_AD} enflasyonu açıklandı; {HEDEF_AD} zammı <strong>%{nf(ZAM * 100)}</strong> olarak kesinleşti. Zam kök aylığa
+          uygulanır. Tabanın ne olacağı ayrıca yasayla belirlenir.
+        </p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead><tr><th>Durum</th><th>En düşük aylık</th><th>Kimi etkiler?</th></tr></thead>
+            <tbody>
+              <tr class="current">
+                <td>Yeni düzenleme yapılmazsa</td>
+                <td>₺{fmt(T.tutar)}</td>
+                <td>Kök aylığı {fmt(esik)} TL'nin altında olanlar zamdan sonra da {fmt(T.tutar)} TL alır</td>
+              </tr>
+              <tr>
+                <td>Taban zam oranında artırılırsa (senaryo)</td>
+                <td>≈ ₺{fmt(tabanScen)}</td>
+                <td>Bugün tabandan alan herkes bu tutarı alır</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="table-block" id="hesapla">
+      <h2>{HEDEF_AD} emekli maaşımı hesapla</h2>
       <div class="calc-grid">
         <form class="calc-inputs" autocomplete="off">
           <label>
@@ -98,30 +300,59 @@ const breadcrumbs = [
             <span>SGK'nın hesapladığı aylığınız (₺)</span>
             <input type="number" id="in-pension" value="18000" min="0" step="100" inputmode="numeric" />
           </label>
-          <p class="hint">Taban aylık alıyorsanız zam, taban tamamlaması öncesi hesaplanan aylığınıza uygulanır; tutarı e-Devlet aylık bilgilerinde görebilirsiniz.</p>
+          <p class="hint">Taban aylık alıyorsanız zam, taban tamamlaması öncesi hesaplanan aylığınıza (kök aylık) uygulanır; tutarı e-Devlet aylık bilgilerinde görebilirsiniz.</p>
         </form>
         <div class="calc-results" aria-live="polite">
           <div class="result-main">
-            <span class="result-label">Ocak 2027 tahmini aylık</span>
+            <span class="result-label">{HEDEF_AD} {KESIN ? 'yeni' : 'tahmini'} aylık</span>
             <span class="result-value" id="out-new">—</span>
           </div>
           <div class="result-split">
-            <div class="split-item"><span class="split-label">Uygulanan zam ({final ? 'kesin' : 'tahmin'})</span><span class="split-val" id="out-zam">—</span></div>
+            <div class="split-item"><span class="split-label">Uygulanan zam ({KESIN ? 'kesin' : 'tahmin'})</span><span class="split-val" id="out-zam">—</span></div>
             <div class="split-item"><span class="split-label">Zamlı hesaplanan aylık</span><span class="split-val" id="out-calc">—</span></div>
           </div>
           <p class="result-note" id="out-note"></p>
         </div>
       </div>
       <p class="table-note">
-        Zam tahmini <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a> sayfasıyla aynı veriden gelir
-        (Temmuz–Aralık 2026 enflasyonu; şu ana kadar kesinleşen %{nf(cumKnown * 100)}). Taban tutarı Ocak'ta kanunla
-        değişirse hesap ona göre güncellenir.
+        {KESIN ? 'Zam oranı' : 'Zam tahmini'} <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a> sayfasıyla aynı veriden gelir
+        ({PERIOD_AD} enflasyonu{KESIN ? `: %${nf(cumKnown * 100)}` : `; şu ana kadar kesinleşen %${nf(cumKnown * 100)}`}). Taban tutarı yasayla değişirse hesap ona göre güncellenir.
       </p>
     </section>
 
     <ZamHubLink giris="Emekli zammını memur zammı, asgari ücret ve kira artışıyla birlikte görmek için" />
     <ZamAlarmi konu="en düşük emekli maaşı" />
-    <section class="table-block">
+
+    <section class="prose-block" id="taban-kurali">
+      <h2>En düşük emekli aylığı nasıl belirlenir?</h2>
+      <p>
+        SGK her emeklinin aylığını prim günü ve kazançlarına göre hesaplar; buna kök aylık denir. Taban aylık yasayla
+        belirlenir: tutar 5510 sayılı Kanun'un ek 19. maddesinde TL olarak yazılıdır. Kök aylık, ek ödeme dahil bu tutarın
+        altında kalırsa aradaki fark Hazine'den karşılanır.
+      </p>
+      <p>
+        Ocak ve Temmuz zammı kök aylığa uygulanır: 5510 sayılı Kanun'un 55. maddesine göre önceki altı ayın TÜFE artışı kadar.
+        Zam tabana kendiliğinden yansımaz; yeni bir düzenleme yapılmadıkça mevcut taban sürer. Taban 2019'dan bu yana
+        {DEGISIM} kez değişti, hepsi kanunla:
+      </p>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead><tr><th>Kanun tarihi</th><th>En düşük aylık</th><th>Değiştiren kanun</th></tr></thead>
+          <tbody>
+            {[...TARIHCE].reverse().map((r, i) => (
+              <tr class={i === 0 ? 'current' : ''}><td>{r.tarihAd}</td><td>₺{fmt(r.tutar)}</td><td>{r.kanun}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        Kaynak: 5510 sayılı Kanun ek madde 19 ve dipnotları (mevzuat.gov.tr güncel metni). Dul ve yetim aylıklarında taban,
+        hak sahiplerinin hissesi oranında uygulanır (aynı maddenin ikinci cümlesi): %75 hisseli eş en az {fmt(T.tutar * 0.75)} TL alır →
+        <a href="/dul-ve-yetim-maasi/">dul ve yetim maaşı {HEDEF_AD}</a>.
+      </p>
+    </section>
+
+    <section class="table-block" id="odeme-gunleri">
       <h2>Emekli maaşı ödeme günleri</h2>
       <div class="two-col">
         <div>
@@ -139,29 +370,17 @@ const breadcrumbs = [
           </table>
         </div>
       </div>
-      <p class="table-note">Bayram ve hafta sonu öne çekmeleri dahil kesin gün için: e-Devlet → SGK Günlük Ödeme Sorgulama.</p>
+      <p class="table-note">Bayram ve hafta sonu öne çekmeleri dahil kesin gün için: e-Devlet → Emekli Günlük Ödeme Sorgulama.</p>
     </section>
 
     <section class="prose-block">
-      <h2>En düşük emekli aylığı nasıl belirlenir?</h2>
-      <p>
-        SGK, her emeklinin aylığını prim gün sayısı ve kazançlarına göre hesaplar. Hesaplanan tutar kanunla belirlenen
-        en düşük tutarın altında kalırsa aradaki fark Hazine'den tamamlanır. Bu yüzden Ocak ve Temmuz zammı
-        <strong>hesaplanan aylığa</strong> uygulanır; tabanın kendisi ancak yeni bir kanunla artar. Temmuz 2026'da
-        taban {fmt(T.onceki)} ₺'den {fmt(T.tutar)} ₺'ye bu yolla çıkarıldı.
-      </p>
-      <h2>Ocak 2027 için iki senaryo</h2>
-      <ul>
-        <li><strong>Taban artırılmazsa:</strong> zamlı aylığı {fmt(T.tutar)} ₺'nin altında kalan herkes {fmt(T.tutar)} ₺ almaya devam eder.</li>
-        {TAHMIN_TABAN && <li><strong>Taban zam oranında artırılırsa:</strong> %{nf(sskProj * 100)} ile yaklaşık <strong>{fmt(tabanScen)} ₺</strong>.</li>}
-      </ul>
       <p class="cta-line">
         Zam oranının ayrıntısı ve enflasyon senaryoları → <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a>. Henüz emekli değilseniz yaş ve prim gününüze göre ne zaman emekli olacağınızı <a href="/emeklilik-hesaplama/">emeklilik hesaplama</a> aracıyla görün.
         Memur ve memur emeklisi zammı → <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a>.
         Bayram ikramiyesi tutarı ve 2027 tarihleri → <a href="/bayram-ikramiyesi/">bayram ikramiyesi</a>.
         Maaşını taşırsan bankaların ödediği tutarlar → <a href="/emekli-promosyonu/">emekli promosyonu banka banka</a>.
-        Eşinden ya da anne-babasından aylık alanlar için → <a href="/dul-ve-yetim-maasi/">dul ve yetim maaşı Ocak 2027</a>.
-        SGK'dan aylığı olmayan 65 yaş üstü ve engelliler için → <a href="/engelli-maasi/">engelli maaşı ve 65 yaş aylığı (Ocak 2027 tahmini)</a>.
+        Eşinden ya da anne-babasından aylık alanlar için → <a href="/dul-ve-yetim-maasi/">dul ve yetim maaşı {HEDEF_AD}</a>.
+        SGK'dan aylığı olmayan 65 yaş üstü ve engelliler için → <a href="/engelli-maasi/">engelli maaşı ve 65 yaş aylığı ({HEDEF_AD} tahmini)</a>.
       </p>
     </section>
 
@@ -170,11 +389,21 @@ const breadcrumbs = [
       {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
     </section>
 
+    <section class="source-block">
+      <h2>Kaynak</h2>
+      <ul>
+        <li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.pdf" target="_blank" rel="noopener">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> — ek md. 19 (en düşük aylık; {fmt(sonKanun.tutar)} TL tutarı {sonKanun.kanun.replace(' s. Kanun', ' sayılı Kanun')}) ve md. 55 (Ocak ve Temmuz artışı: önceki altı ayın TÜFE değişimi); mevzuat.gov.tr güncel metni</li>
+        <li>TÜİK tüketici fiyat endeksi, aylık değişim ({BILINEN_AD || PERIOD_AD}){!KESIN && `; ${KALAN_AD} verisinin açıklanması: ${KRITIK}${KRITIK_NOT}`}</li>
+        <li>Ödeme günleri: SGK ödeme takvimi (tahsis numarasının son hanesi); memur emeklisi en düşük aylığı: Temmuz 2026 zamlı maaş tabloları</li>
+      </ul>
+      <p class="table-note">Bu sayfa bilgilendirme amaçlıdır. Tahminler TÜİK verisi geldikçe yeniden hesaplanır; senaryolar resmî karar değildir.</p>
+    </section>
+
     {/* Zam sezonunda tek e-posta sorusu yukarıdaki zam alarmı (src/data/zam-sezonu.ts) */}
     {!ZAM_SEZONU && <Newsletter />}
   </div>
 
-  <script is:inline define:vars={{ ZSSK: sskProj, ZMEM: memurProj.zam, TABAN: T.tutar }}>
+  <script is:inline define:vars={{ ZSSK: ZAM, ZMEM: memurProj.zam, TABAN: T.tutar }}>
     (function () {
       const $ = (id) => document.getElementById(id);
       const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
@@ -184,13 +413,20 @@ const breadcrumbs = [
         const z = memur ? ZMEM : ZSSK;
         const p = Math.max(0, +$('in-pension').value || 0);
         const calc = p * (1 + z);
-        const out = memur ? calc : Math.max(calc, TABAN);
+        // Girilen tutar tabanın kendisiyse (bankaya yatan taban aylık) zam onun değil kök aylığın üzerine gelir:
+        // taban değişmezse aylık taban olarak kalır.
+        const tabanda = !memur && Math.abs(p - TABAN) < 1;
+        const out = memur ? calc : tabanda ? TABAN : Math.max(calc, TABAN);
         $('out-new').textContent = '₺' + nf0.format(Math.round(out));
         $('out-zam').textContent = '%' + p2(z);
-        $('out-calc').textContent = '₺' + nf0.format(Math.round(calc));
-        $('out-note').textContent = !memur && calc < TABAN
-          ? `Zamlı aylığınız tabanın altında kalıyor; taban değişmezse ₺${nf0.format(TABAN)} almaya devam edersiniz.`
-          : 'Zamlı aylık tabanın üzerinde; taban değişikliği sizi etkilemez.';
+        $('out-calc').textContent = tabanda ? 'kök aylığa bağlı' : '₺' + nf0.format(Math.round(calc));
+        $('out-note').textContent = memur
+          ? 'Memur emeklisi aylığı memur zammı oranında artar.'
+          : tabanda
+            ? `Girdiğiniz tutar taban aylık. Zam kök aylığınıza uygulanır; taban değişmezse ₺${nf0.format(TABAN)} almaya devam edersiniz, taban zam oranında artırılırsa ≈ ₺${nf0.format(Math.round(TABAN * (1 + z)))} alırsınız.`
+            : calc < TABAN
+              ? `Zamlı aylığınız tabanın altında kalıyor; taban değişmezse ₺${nf0.format(TABAN)} almaya devam edersiniz.`
+              : 'Zamlı aylık tabanın üzerinde; taban değişikliği sizi etkilemez.';
       }
       ['in-type', 'in-pension'].forEach((id) => $(id).addEventListener('input', update));
       update();
@@ -202,7 +438,8 @@ const breadcrumbs = [
     .calc-head { text-align: center; margin-bottom: 1.6rem; }
     .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
     .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
-    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 660px; margin: 0 auto; }
+    .lede-2 { font-size: 0.95rem; margin-top: 0.7rem; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
     .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
@@ -212,7 +449,7 @@ const breadcrumbs = [
     .calc-inputs { display: flex; flex-direction: column; gap: 0.9rem; margin: 0; }
     .calc-inputs label { display: flex; flex-direction: column; gap: 0.35rem; }
     .calc-inputs span { font-size: 0.85rem; font-weight: 600; color: var(--text-soft); }
-    .calc-inputs input, .calc-inputs select { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--text); padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); width: 100%; }
+    .calc-inputs input, .calc-inputs select { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--text); padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); width: 100%; max-width: 100%; }
     .calc-inputs input:focus, .calc-inputs select:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px var(--brand-soft); }
     .hint { font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; }
     .calc-results { display: flex; flex-direction: column; justify-content: center; gap: 1rem; background: var(--brand-tint); border-radius: var(--radius); padding: 1.2rem; }
@@ -223,19 +460,23 @@ const breadcrumbs = [
     .split-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem; }
     .split-label { font-size: 0.85rem; color: var(--text-soft); }
     .split-val { font-weight: 700; font-size: 0.98rem; }
-    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
+    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; line-height: 1.45; }
     .table-block { margin-top: 2.5rem; }
     .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
     .table-block h3 { font-size: 1rem; margin: 0 0 0.4rem; }
+    .table-intro { font-size: 0.92rem; color: var(--text-soft); margin: 0 0 0.9rem; line-height: 1.6; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
     .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .rate-table tr.current td { font-weight: 700; color: var(--brand-ink); }
     .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
-    .prose-block, .faq-block { margin-top: 2.5rem; }
-    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block, .faq-block, .source-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2, .source-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
     .prose-block p, .prose-block li { color: var(--text-soft); line-height: 1.7; }
     .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .prose-block .table-scroll { margin: 0.6rem 0 0.4rem; }
     .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
     .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
     .faq-block summary { font-weight: 600; cursor: pointer; color: var(--text); list-style: none; }
@@ -243,6 +484,11 @@ const breadcrumbs = [
     .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
     .faq-block details[open] summary::after { content: '−'; }
     .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
-    @media (max-width: 680px) { .stats, .calc-grid, .two-col { grid-template-columns: 1fr; } }
+    .source-block ul { margin: 0; padding-left: 1.1rem; }
+    .source-block li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 0.35rem; }
+    @media (max-width: 680px) {
+      .stats, .calc-grid, .two-col { grid-template-columns: 1fr; }
+      .rate-table { font-size: 0.86rem; }
+    }
   </style>
 </BaseLayout>
