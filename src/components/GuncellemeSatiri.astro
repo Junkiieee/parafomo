@@ -1,0 +1,31 @@
+---
+// Zam ve veri sayfalarında H1'in hemen altında "son güncelleme + kaynak" satırı (2026-12-04).
+// Neden: SERP araştırmasında rakip haber sayfaları tarihi en üstte gösteriyordu; bizimki sayfanın en altındaydı
+// (BaseLayout .data-updated). Tarih BaseLayout ile AYNI kaynaktan gelir (page-lastmod.mjs → beslendiği veri dosyası),
+// yani yalnız veri gerçekten değişince ilerler. Sayfa page-lastmod'da yoksa satır hiç basılmaz.
+import { lastmodForPath } from '../data/page-lastmod.mjs';
+
+const { kaynak = 'TÜİK, Hazine ve Maliye Bakanlığı' } = Astro.props;
+const yol = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const t = lastmodForPath(yol);
+const tarih = t
+  ? new Date(t).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
+---
+{tarih && (
+  <p class="guncelleme-satiri">
+    <span>Son güncelleme: <time datetime={t}>{tarih}</time></span>
+    <span aria-hidden="true">·</span>
+    <span>Kaynak: {kaynak}</span>
+    <span aria-hidden="true">·</span>
+    <a href="/metodoloji/">Yöntem</a>
+  </p>
+)}
+
+<style>
+  .guncelleme-satiri {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.45rem;
+    margin: 0.4rem 0 0.7rem; font-size: 0.8rem; color: var(--text-soft); line-height: 1.4;
+  }
+  .guncelleme-satiri a { color: var(--brand-deep); }
+</style>
