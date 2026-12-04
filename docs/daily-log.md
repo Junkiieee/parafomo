@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-04
+**Yayınlanan yazı:** [TCMB Faiz Kararı Ne Zaman? 10 Aralık 2026 Beklentileri](/blog/tcmb-aralik-2026-faiz-karari-ppk-beklentiler)
+Seçim kaynağı: fırsat motoru ("faiz kararı ne zaman" hacim 45,4 YENI_YAZI; kuyruk+backlog boş, NFP 4 Ara zaten yazıldı, TCMB 10 Ara için erken önizleme; GSC fırsatları mevcut sayfalarca karşılanıyor; beklenti Kasım PKA %35; sonuc: tcmb:2026-12-10)
+
 ## 2026-12-03
 **Yayınlanan yazı:** [Kıdem Tazminatı Tavanı 2027: Ocak'ta Ne Kadar Olacak?](/blog/kidem-tazminati-tavani-2027-ocak-ne-kadar-olacak)
 Seçim kaynağı: fırsat motoru (kuyruk+backlog boş; 1-3 gün içi 🔴 TÜFE 3 Ara + NFP 4 Ara zaten yazıldı, TCMB 10 Ara pencere dışı; GSC fırsatları mevcut sayfalarca karşılanıyor; "kıdem tazminatı tavanı" hacim 62,5 YENI_YAZI; tahmin zam2027 modeliyle aynı: %10,75 → ~81.654 TL, Kasım TÜFE yazım anında açıklanmamıştı)
