@@ -74,7 +74,7 @@ Beklenti rakamlarının kaynağı TCMB'nin **Kasım 2026 Piyasa Katılımcılar�
 
 ### 1. Kasım enflasyonu yükseldi: %30,08
 
-TÜİK 3 Aralık'ta Kasım TÜFE'yi **aylık %1,11, yıllık %30,08** olarak açıkladı. Yıllık oran Ekim'de %29,77, Eylül'de %29,73'tü; yani üç aydır yatay-yukarı. Aylık rakam anket beklentisine (%1,09) yakın çıktı, ancak yıllık enflasyonun yeniden %30'un üstüne çıkması kurulun elini zorlaştırıyor.
+TÜİK 3 Aralık'ta Kasım TÜFE'yi **aylık %1,11, yıllık %30,08** olarak açıkladı. Yıllık oran Ekim'de %29,77, Eylül'de %29,73'tü; yani Eylül'deki düşüşten bu yana yatay-yukarı. Aylık rakam anket beklentisine (%1,09) yakın çıktı, ancak yıllık enflasyonun yeniden %30'un üstüne çıkması kurulun elini zorlaştırıyor.
 
 | Ay | Aylık TÜFE | Yıllık TÜFE |
 |---|---|---|
@@ -83,7 +83,7 @@ TÜİK 3 Aralık'ta Kasım TÜFE'yi **aylık %1,11, yıllık %30,08** olarak aç
 | Ekim 2026 | %2,58 | %29,77 |
 | Kasım 2026 | %1,11 | %30,08 |
 
-> Kaynak: TÜİK / TCMB enflasyon verileri. Kasım önizlemesi: [Kasım 2026 enflasyon beklentisi](/blog/kasim-2026-enflasyon-beklentisi-3-aralik/).
+> Kaynak: TÜİK / TCMB enflasyon verileri; sonraki açıklama tarihleri: [enflasyon takvimi](/enflasyon-takvimi/). Kasım önizlemesi: [Kasım 2026 enflasyon beklentisi](/blog/kasim-2026-enflasyon-beklentisi-3-aralik/).
 
 ### 2. Reel faiz hâlâ pozitif
 
