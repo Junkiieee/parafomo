@@ -186,7 +186,8 @@ def paketler():
     kalan = len(period) - len(bilinen)
     ay_ad = {"2026-11": "Kasım (3 Aralık'ta açıklanır)", "2026-12": "Aralık (Ocak başında açıklanır)"}
     bekleyen = [ay_ad.get(x, x) for x in period if x not in bilinen]
-    bekleyen_satir = ("Henüz bilinmeyen enflasyon: " + " ve ".join(bekleyen) + "; kesin oran ancak ikisi de açıklanınca belli olur"
+    bekleyen_satir = ("Henüz bilinmeyen enflasyon: " + " ve ".join(bekleyen)
+                      + ("; kesin oran ancak ikisi de açıklanınca belli olur" if len(bekleyen) > 1 else "; kesin oran o açıklamayla belli olur")
                       if bekleyen else "Altı ayın enflasyonu da açıklandı; oran kesinleşti")
     proj = cum * (1 + varsay / 100) ** kalan - 1
     taban = j("emekli-memur.json")["enDusukEmekliAyligi"]["tutar"]
@@ -326,6 +327,33 @@ def paketler():
                          "Kesin tutar Ocak başında memur katsayısı ilan edilince belli olur",
                          "Şartlar ve gelir sınırı sitedeki evde bakım maaşı sayfasında"],
                 "kaynak": "2828 s. Kanun ek md. 7; HMB memur katsayı genelgeleri; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9a2) engelli ve 65 yaş aylığı Ocak 2027 (2026-12-04 zam sezonu: /engelli-maasi/ GSC 28 günde 757 gösterim, 45 tık).
+    #      2022 s. Kanun aylığı = Y(G×K) + Y(%5×Y(G×K)), kuruşla — /engelli-maasi/ sayfasıyla aynı hesap ve aynı veri
+    #      (data/sosyal-aylik-2026.json; 2026-10-18 ASHB broşürüyle birebir: 5.793,31 / 8.689,97 / 7.257,36).
+    try:
+        sa_ = json.load(open(os.path.join(ROOT, "data", "sosyal-aylik-2026.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        sa_ = None
+    if sa_:
+        def aylik_2022(g, k):
+            taban = (g * round(k * 1e6) + 5000) // 10000
+            return (taban + (taban * sa_["ekOdeme"]["oran"] + 50) // 100) / 100
+        b26 = sa_["butce"].get("2026") or sa_["butce"][sorted(sa_["butce"])[-1]]
+        b27 = sa_["butce"].get("2027") or b26
+        k27 = kats * (1 + memur_zam)
+        out.append({"id": "sosyal-engelli", "aile": "sosyal", "olay": bilinen[-1], "link": "/engelli-maasi/",
+                    "konu": "Engelli maaşı ve 65 yaş aylığı Ocak 2027'de ne kadar olacak", "kalip": "merak", "tema": "alacakaranlik",
+                    "veri": [f"Temmuz–Aralık 2026: engelli aylığı %40–69 {fmt(aylik_2022(b26['engelli'], kats), 2)} TL, "
+                             f"%70 ve üzeri {fmt(aylik_2022(b26['agirEngelli'], kats), 2)} TL; 65 yaş aylığı "
+                             f"{fmt(aylik_2022(sa_['kanun']['yasli'], kats), 2)} TL",
+                             f"Ocak 2027 tahmini (memur zammı tahmini %{fmt(memur_zam * 100, 2)}): %40–69 yaklaşık "
+                             f"{fmt(aylik_2022(b27['engelli'], k27))} TL, %70 ve üzeri yaklaşık {fmt(aylik_2022(b27['agirEngelli'], k27))} TL, "
+                             f"65 yaş aylığı yaklaşık {fmt(aylik_2022(sa_['kanun']['yasli'], k27))} TL",
+                             "Hesap: gösterge × memur aylık katsayısı, üstüne %5 ek ödeme (2022 ve 5454 sayılı Kanunlar)",
+                             bekleyen_satir,
+                             "Kesin tutar Ocak başında memur katsayısı ilan edilince belli olur; 2026'da Ocak artışı Şubat ödemesine yansıdı",
+                             "Gelir şartı ve başvuru sitedeki engelli maaşı sayfasında"],
+                    "kaynak": "2022 s. Kanun; Bütçe Kanunu K cetveli; 5454 s. Kanun; HMB memur katsayı genelgeleri; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
     # 9b) öğretmen maaşı Ocak 2027 (2026-11-24: autocomplete'te 8 varyant, sitede yeni /ogretmen-maasi/; trendde "Ocak zammıyla
     #     maaşınız kaç lira olacak" 391 B izlenme, bizim en iyi videomuz da Ocak 2027 tablosu). Tutar data/emekli-memur.json ogretmen14.
     og = em_.get("ogretmen14")
@@ -677,10 +705,21 @@ def calistir(cmd, timeout):
 ONCELIK = ["emekli", "sosyal", "meslek", "altin-enflasyon", "ayni-maas", "cocuk", "kredi-karti", "kira", "dolar-altin", "kissa", "asgari-altin", "yuzluk"]
 
 
-def sec(P, gecmis):
-    """Konu seçimi: (1) resmî verisi değişmiş aile (olay: yeni TÜFE ayı, yeni kira tavanı, yeni asgari ücret, yeni kart faizi)
-    öne geçer; (2) yoksa en uzun süredir kullanılmayan AİLE (aynı ailenin yıl varyantları art arda gelmesin);
-    (3) aile içinde en uzun süredir kullanılmayan paket."""
+# 2026-12-04 Kaan onayı ("senin önerinle hareket edeceğiz"): zam sezonu odağı — 15 Ocak'a kadar 19:00 hikâyesi her gün bir
+# zam tablosu. Kanıt: kanalın çıkan videoları zam tabloları (#46 emekli maaşı tablosu 3.148, #40 refah payı 992); rakipte
+# "emeklinin Ocak 2027 zamlı maaş tablosu" 285–470 bin. Sezon dışında eski sıra (tüm aileler) geri gelir.
+ZAM_SEZONU = ("2026-12-05", "2027-01-15")
+# asgari-altin dışarıda: zam tablosu değil ve zayıf (#41: 43 izlenme); asgari ücret açıklanınca asgari-saatlik tetiklenir.
+ZAM_AILELERI = {"emekli", "sosyal", "meslek", "kira", "asgari-saatlik"}
+
+
+def sec(P, gecmis, bugun=None):
+    """Konu seçimi: (0) zam sezonunda yalnız zam aileleri; (1) resmî verisi değişmiş aile (olay: yeni TÜFE ayı, yeni kira
+    tavanı, yeni asgari ücret, yeni kart faizi) öne geçer; (2) yoksa en uzun süredir kullanılmayan AİLE (aynı ailenin yıl
+    varyantları art arda gelmesin); (3) aile içinde en uzun süredir kullanılmayan paket."""
+    bugun = bugun or dt.date.today().isoformat()
+    if ZAM_SEZONU[0] <= bugun <= ZAM_SEZONU[1]:
+        P = [p for p in P if p["aile"] in ZAM_AILELERI] or P
     aile_t, paket_t, olay = gecmis.get("aileler", {}), gecmis.get("paketler", {}), gecmis.get("olay", {})
     tetik = [p for p in P if p.get("olay") and olay.get(p["id"]) not in (None, p["olay"])]
     if tetik:
