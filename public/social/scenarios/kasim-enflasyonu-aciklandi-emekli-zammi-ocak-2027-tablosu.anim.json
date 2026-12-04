@@ -1,0 +1,262 @@
+{
+ "slug": "kasim-enflasyonu-aciklandi-emekli-zammi-ocak-2027-tablosu",
+ "title": "Kasım enflasyonu açıklandı: emekli zammı %11,50 (tahmin) Ocak 2027 tablosu",
+ "description": "TÜİK Kasım 2026 enflasyonu: aylık %1,11, yıllık %30,08. Ocak 2027 emekli zammı tahmini: SSK ve Bağ-Kur %11,50, memur emeklisi %9,42. Tablo bugünkü aylığa göre Ocak 2027 tutarını gösterir (ör. 30.000 TL → SSK 33.450 TL). Kalan 1 ay için aylık %1,84 varsayıldı; kesin oran Ocak başında belli olur. \nKaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı\nKendi aylığınla hesapla: parafomo.com/emekli-zammi-hesaplama/",
+ "tags": [
+  "emekli zammı 2027",
+  "enflasyon açıklandı",
+  "kasım enflasyonu",
+  "ssk bağkur zammı",
+  "memur emeklisi zammı",
+  "parafomo"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Kasım enflasyonu açıklandı: aylık yüzde bir virgül on bir.",
+   "cap": "Kasım enflasyonu açıklandı: aylık %1,11."
+  },
+  {
+   "id": "s1",
+   "say": "Bu yüzden SSK ve Bağ-Kur emekli zammı tahmini yüzde on bir virgül elli.",
+   "cap": "Bu yüzden SSK ve Bağ-Kur emekli zammı tahmini %11,50."
+  },
+  {
+   "id": "s2",
+   "say": "Memur emeklisinde üç adım var: enflasyondan Temmuz'daki yüzde yedi düşülür, Ocak'ın yüzde beşi eklenir. Sonuç yüzde dokuz virgül kırk iki.",
+   "cap": "Memur emeklisinde üç adım var: enflasyondan Temmuz'daki %7 düşülür, Ocak'ın %5'i eklenir. Sonuç %9,42."
+  },
+  {
+   "id": "s3",
+   "say": "Örneğin otuz bin lira alan SSK emeklisi, yaklaşık otuz üç bin dört yüz elli lira alır. Memur emeklisiyse otuz iki bin sekiz yüz yirmi beş.",
+   "cap": "Örneğin 30.000 TL alan SSK emeklisi, yaklaşık 33.450 TL alır. Memur emeklisiyse 32.825 TL."
+  },
+  {
+   "id": "s4",
+   "say": "En düşük aylık için ayrı yasal karar gerekir. Kesin oran Aralık enflasyonuyla Ocak başında belli olur.",
+   "cap": "En düşük aylık için ayrı yasal karar gerekir. Kesin oran Aralık enflasyonuyla Ocak başında belli olur."
+  },
+  {
+   "id": "s5",
+   "say": "Senin maaşın tabloda hangi satırda?",
+   "cap": "Senin maaşın tabloda hangi satırda?"
+  }
+ ],
+ "comment": "Senin maaşın tabloda hangi satırda? Kaynak: TÜİK TÜFE, 8. Dönem Toplu Sözleşme. Kendi aylığınla hesapla: parafomo.com/emekli-zammi-hesaplama/",
+ "link": "/emekli-zammi-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso",
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "EMEKLİ ZAMMI",
+   "%11,50 TAHMİN"
+  ],
+  "vurgu": [
+   "emekli",
+   "zammı",
+   "Memur",
+   "tablo",
+   "tahmini"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Kasım 2026 · TÜİK",
+    "sayi": {
+     "deger": 1.11,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "aylık",
+     "y": 620,
+     "not": "yıllık %30,08",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.6,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK"
+   },
+   {
+    "line": "s1",
+    "etiket": "SSK ve Bağ-Kur",
+    "sayi": {
+     "deger": 11.5,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "tahmini",
+     "y": 520,
+     "not": "Temmuz–Aralık enflasyonu (tahmin)",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.6,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı (tahmin)"
+   },
+   {
+    "line": "s2",
+    "etiket": "Memur emeklisi",
+    "kaynak": "Kaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı (tahmin)",
+    "adimlar": {
+     "baslik": "MEMUR EMEKLİSİ: 3 ADIM",
+     "y": 300,
+     "adimlar": [
+      {
+       "etiket": "6 aylık enflasyon",
+       "islem": "Temmuz–Aralık (tahmin)",
+       "sonuc": "%11,50",
+       "kelime": "adım"
+      },
+      {
+       "etiket": "Temmuz'daki %7 düşülür",
+       "islem": "enflasyon farkı: ÷ 1,07",
+       "sonuc": "%4,21",
+       "kelime": "düşülür"
+      },
+      {
+       "etiket": "Ocak'ın %5'i eklenir",
+       "islem": "toplu sözleşme: × 1,05",
+       "sonuc": "%9,42",
+       "kelime": "eklenir"
+      }
+     ]
+    }
+   },
+   {
+    "line": "s3",
+    "etiket": "Tablo",
+    "tablo": {
+     "baslik": "Ocak 2027 tahmini aylık (TL)",
+     "sutunlar": [
+      "Bugün",
+      "SSK/Bağ-Kur",
+      "Memur emek."
+     ],
+     "satirlar": [
+      [
+       "25.000",
+       "27.875",
+       "27.354"
+      ],
+      [
+       "30.000",
+       "33.450",
+       "32.825"
+      ],
+      [
+       "35.000",
+       "39.025",
+       "38.296"
+      ],
+      [
+       "40.000",
+       "44.600",
+       "43.766"
+      ],
+      [
+       "45.000",
+       "50.175",
+       "49.237"
+      ],
+      [
+       "50.000",
+       "55.750",
+       "54.708"
+      ]
+     ],
+     "vurgu": 1,
+     "kelime": "Örneğin",
+     "not": "Tahmin: açıklanan aylar + kalan 1 ay için aylık %1,84"
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı (tahmin)"
+   },
+   {
+    "line": "s4",
+    "etiket": "En düşük aylık: 23.552 TL",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.8,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s5",
+    "tablo": {
+     "baslik": "Ocak 2027 tahmini aylık (TL)",
+     "sutunlar": [
+      "Bugün",
+      "SSK/Bağ-Kur",
+      "Memur emek."
+     ],
+     "satirlar": [
+      [
+       "25.000",
+       "27.875",
+       "27.354"
+      ],
+      [
+       "30.000",
+       "33.450",
+       "32.825"
+      ],
+      [
+       "35.000",
+       "39.025",
+       "38.296"
+      ],
+      [
+       "40.000",
+       "44.600",
+       "43.766"
+      ],
+      [
+       "45.000",
+       "50.175",
+       "49.237"
+      ],
+      [
+       "50.000",
+       "55.750",
+       "54.708"
+      ]
+     ],
+     "vurgu": 1,
+     "kelime": "Örneğin",
+     "not": "Tahmin: açıklanan aylar + kalan 1 ay için aylık %1,84",
+     "hemen": true
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı (tahmin)",
+    "soru": true
+   }
+  ]
+ }
+}

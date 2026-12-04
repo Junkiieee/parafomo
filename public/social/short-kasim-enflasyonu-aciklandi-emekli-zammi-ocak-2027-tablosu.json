@@ -1,0 +1,133 @@
+{
+  "title": "Kasım enflasyonu açıklandı: emekli zammı %11,50 (tahmin) Ocak 2027 tablosu #Shorts",
+  "description": "TÜİK Kasım 2026 enflasyonu: aylık %1,11, yıllık %30,08. Ocak 2027 emekli zammı tahmini: SSK ve Bağ-Kur %11,50, memur emeklisi %9,42. Tablo bugünkü aylığa göre Ocak 2027 tutarını gösterir (ör. 30.000 TL → SSK 33.450 TL). Kalan 1 ay için aylık %1,84 varsayıldı; kesin oran Ocak başında belli olur. \nKaynak: TÜİK TÜFE; 8. Dönem Toplu Sözleşme; parafomo hesabı\nKendi aylığınla hesapla: parafomo.com/emekli-zammi-hesaplama/",
+  "tags": [
+    "emekli zammı 2027",
+    "enflasyon açıklandı",
+    "kasım enflasyonu",
+    "ssk bağkur zammı",
+    "memur emeklisi zammı",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-kasim-enflasyonu-aciklandi-emekli-zammi-ocak-2027-tablosu.mp4",
+  "slug": "kasim-enflasyonu-aciklandi-emekli-zammi-ocak-2027-tablosu",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.746,
+      "cap": "Kasım enflasyonu açıklandı: aylık %1,11.",
+      "words": [
+        0.05,
+        0.63,
+        1.21,
+        1.99,
+        2.29
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.026,
+      "t1": 8.562,
+      "cap": "Bu yüzden SSK ve Bağ-Kur emekli zammı tahmini %11,50.",
+      "words": [
+        4.026,
+        4.386,
+        4.666,
+        5.366,
+        5.566,
+        6.006,
+        6.326,
+        6.666,
+        7.086
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 8.842,
+      "t1": 17.338,
+      "cap": "Memur emeklisinde üç adım var: enflasyondan Temmuz'daki %7 düşülür, Ocak'ın %5'i eklenir. Sonuç %9,42.",
+      "words": [
+        8.842,
+        9.522,
+        10.022,
+        10.222,
+        10.522,
+        11.002,
+        11.742,
+        12.322,
+        12.822,
+        13.562,
+        14.032,
+        14.502,
+        15.202,
+        15.602
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 17.618,
+      "t1": 26.066,
+      "cap": "Örneğin 30.000 TL alan SSK emeklisi, yaklaşık 33.450 TL alır. Memur emeklisiyse 32.825 TL.",
+      "words": [
+        17.618,
+        18.278,
+        18.718,
+        18.938,
+        19.178,
+        19.798,
+        20.538,
+        20.938,
+        21.878,
+        22.358,
+        23.118,
+        23.378,
+        24.498,
+        25.618
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 26.346,
+      "t1": 32.898,
+      "cap": "En düşük aylık için ayrı yasal karar gerekir. Kesin oran Aralık enflasyonuyla Ocak başında belli olur.",
+      "words": [
+        26.346,
+        27.126,
+        27.426,
+        27.666,
+        27.926,
+        28.306,
+        28.586,
+        28.846,
+        29.806,
+        30.226,
+        30.426,
+        30.786,
+        31.566,
+        31.846,
+        32.226,
+        32.466
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 33.178,
+      "t1": 35.818,
+      "cap": "Senin maaşın tabloda hangi satırda?",
+      "words": [
+        33.178,
+        33.998,
+        34.478,
+        34.838,
+        35.178
+      ]
+    }
+  ],
+  "link": "/emekli-zammi-hesaplama/",
+  "comment": "Senin maaşın tabloda hangi satırda? Kaynak: TÜİK TÜFE, 8. Dönem Toplu Sözleşme. Kendi aylığınla hesapla: parafomo.com/emekli-zammi-hesaplama/",
+  "series": "Para Hikâyeleri"
+}

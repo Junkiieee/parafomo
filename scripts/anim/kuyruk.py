@@ -422,7 +422,7 @@ def liste(a):
 def onayla(a):
     def f(q):
         for it in find(q, a.ids):
-            if it["status"] in ("bekliyor", "reddedildi"):
+            if it["status"] in ("bekliyor", "reddedildi", "hata"):   # hata: yükleme hatası düzelince yeniden dene
                 it["status"] = "onaylandi"; it["approved"] = now().isoformat(timespec="seconds")
                 if a.tarih:
                     it["yayin_tarihi"] = a.tarih

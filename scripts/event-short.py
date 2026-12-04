@@ -55,6 +55,9 @@ LIMIT_TEKRAR = 6        # LLM limitine takılan deneme en çok bu kadar kez "har
 GUNDUZ_UTC = (5, 14)    # gündüz hikâyesi bu saatlerde başlar (16:00 UTC hikâye yayınına ≥2 saat kalsın)
 GUNDUZ_DENEME = 2       # aynı paket+veri için en çok bu kadar gündüz denemesi (sonrası gece hattına kalır)
 VPY = "/root/.venvs/parafomo/bin/python"   # hikaye_uret bağımlılıkları venv'de (çağıranlar sistem python3 kullanıyor)
+# kuyruk.py yayinla → youtube-upload.py googleapiclient ister (yalnız venv'de). 3 Ara 2026: sistem python3
+# ile çağrılınca Kasım enflasyonu kartı #70 yüklenemedi (ModuleNotFoundError) → kuyruk çağrıları venv'le.
+QPY = VPY if os.path.exists(VPY) else sys.executable
 KONTROL = "/root/parafomo-data/dash/kontrol.json"   # panel aç/kapa (kuyruk.py ile aynı anahtarlar)
 
 
@@ -317,13 +320,13 @@ def kart_dene(e, st, now):
     if "#Shorts" not in title:
         title += " #Shorts"
     gun = (now + dt.timedelta(hours=3)).date().isoformat()
-    k = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "ekle", slug, "--title", title,
+    k = subprocess.run([QPY, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "ekle", slug, "--title", title,
                         "--style", "hikaye", "--format", "para_hikayesi", "--tarih", gun], cwd=REPO, capture_output=True, text=True)
     print(k.stdout.strip(), k.stderr[-300:])
     m = re.search(r"eklendi:\s*(\d+)", k.stdout or "")
     oto = os.path.join("/root/parafomo-data", "onay", "oto.json")
     if m and os.path.exists(oto) and "onaylandı" in (k.stdout or ""):   # otomatik dönem: bekletmeden yayınla
-        y = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "yayinla", "--no", m.group(1)],
+        y = subprocess.run([QPY, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "yayinla", "--no", m.group(1)],
                            cwd=REPO, capture_output=True, text=True, timeout=3600)
         print(y.stdout[-600:], y.stderr[-300:])
         rec.update({"status": "done" if "✅" in (y.stdout or "") else "onayda", "slug": slug, "topic": title, "yol": "kart"})
@@ -404,13 +407,13 @@ def run(e, st, now):
             title = json.load(open(os.path.join(REPO, "public", "social", f"short-{slug}.json"), encoding="utf-8")).get("title", title)
         except Exception:
             pass
-        k = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "ekle", slug, "--title", title,
+        k = subprocess.run([QPY, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "ekle", slug, "--title", title,
                             "--style", "iso", "--format", "event_result"], cwd=REPO, capture_output=True, text=True)
         print(k.stdout.strip(), k.stderr[-300:])
         m = re.search(r"eklendi:\s*(\d+)", k.stdout or "")
         oto = os.path.join("/root/parafomo-data", "onay", "oto.json")
         if m and os.path.exists(oto) and "onaylandı" in (k.stdout or ""):   # otomatik hafta: bekletmeden yayınla
-            y = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "yayinla", "--no", m.group(1)],
+            y = subprocess.run([QPY, os.path.join(REPO, "scripts", "anim", "kuyruk.py"), "yayinla", "--no", m.group(1)],
                                cwd=REPO, capture_output=True, text=True, timeout=3600)
             print(y.stdout[-600:], y.stderr[-300:])
             rec.update({"status": "done" if "✅" in (y.stdout or "") else "onayda", "slug": slug, "topic": e["topic"]})

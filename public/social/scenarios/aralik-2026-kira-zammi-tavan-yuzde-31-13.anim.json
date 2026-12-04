@@ -1,0 +1,440 @@
+{
+ "slug": "aralik-2026-kira-zammi-tavan-yuzde-31-13",
+ "title": "Kira zammı Aralık 2026'da ne kadar olacak? Tavan %31,13, enflasyon değil",
+ "description": "Aralık 2026'da yenilenen kira sözleşmelerinde ev sahibinin yapabileceği yasal artış tavanı %31,13. Kasım'da yıllık enflasyon %30,08 iken tavan neden daha yüksek? Çünkü tavan 12 aylık TÜFE ortalamasına bakar. Bir sonraki tavan 2027-01-04 tarihinde açıklanacak.\nKaynak: TÜİK TÜFE 12 aylık ortalama; Türk Borçlar Kanunu md. 344\nKendi hesabını yap: parafomo.com/kira-artis-orani-hesaplama/",
+ "tags": [
+  "kira zammı",
+  "kira artış oranı",
+  "aralık 2026 kira artışı",
+  "kira zammı tavanı",
+  "TÜFE 12 aylık ortalama",
+  "kiracı hakları",
+  "TBK 344"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Ev sahibin bu ay kiranı enflasyondan fazla artırabilir.",
+   "cap": "Ev sahibin bu ay kiranı enflasyondan fazla artırabilir."
+  },
+  {
+   "id": "s1",
+   "say": "Ama bu bir hile değil, kanunun ta kendisi.",
+   "cap": "Ama bu bir hile değil, kanunun ta kendisi."
+  },
+  {
+   "id": "s2",
+   "say": "Aralık'ta yenilenen sözleşmelerde tavan yüzde otuz bir virgül on üç.",
+   "cap": "Aralık'ta yenilenen sözleşmelerde tavan %31,13."
+  },
+  {
+   "id": "s3",
+   "say": "Oysa Kasım'da yıllık enflasyon yüzde otuz virgül sıfır sekiz.",
+   "cap": "Oysa Kasım'da yıllık enflasyon %30,08."
+  },
+  {
+   "id": "s4",
+   "say": "Sebebi basit: tavan, yıllık orana değil ortalamaya bakar.",
+   "cap": "Sebebi basit: tavan, yıllık orana değil ortalamaya bakar."
+  },
+  {
+   "id": "s5",
+   "say": "Ortalama, yılın başındaki yüksek ayları da taşır.",
+   "cap": "Ortalama, yılın başındaki yüksek ayları da taşır."
+  },
+  {
+   "id": "s6",
+   "say": "Örnek olarak yirmi bin liralık kiranı düşün.",
+   "cap": "Örnek olarak 20.000 TL'lik kiranı düşün."
+  },
+  {
+   "id": "s7",
+   "say": "Bu yüzden yeni kiran en fazla yirmi altı bin iki yüz yirmi altı.",
+   "cap": "Bu yüzden yeni kiran en fazla 26.226 TL."
+  },
+  {
+   "id": "s8",
+   "say": "Asıl şaşırtıcı olan: Eylül'de tavan yüzde otuz bir virgül yetmiş dokuzdu.",
+   "cap": "Asıl şaşırtıcı olan: Eylül'de tavan %31,79'du."
+  },
+  {
+   "id": "s9",
+   "say": "Sen hangisisin: tavanı soran mı, zammı direkt kabul eden mi?",
+   "cap": "Sen hangisisin: tavanı soran mı, zammı direkt kabul eden mi?"
+  },
+  {
+   "id": "s10",
+   "say": "Tavanı bilen kiracının kirasını, ev sahibi fazla artıramaz.",
+   "cap": "Tavanı bilen kiracının kirasını, ev sahibi fazla artıramaz."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "KİRA ENFLASYONDAN",
+   "FAZLA ARTABİLİR"
+  ],
+  "vurgu": [
+   "ev sahibi",
+   "tavan",
+   "ortalamaya",
+   "enflasyon",
+   "Örnek",
+   "Eylül'de",
+   "kiracının",
+   "artıramaz"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "enflasyondan",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "artırabilir",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "sohbet": {
+     "baslik": "EV SAHİBİ",
+     "uyeler": "Ev sahibi, sen",
+     "y": 260,
+     "mesajlar": [
+      {
+       "kim": "Ev sahibi",
+       "metin": "Aralık'ta kira artıyor",
+       "saat": "22:41",
+       "kelime": "Ama"
+      },
+      {
+       "ben": true,
+       "metin": "Enflasyondan fazla mı?",
+       "saat": "22:43",
+       "kelime": "hile"
+      }
+     ]
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1150,
+      "olcek": 0.5,
+      "giris": "alt"
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "etiket": "Aralık 2026",
+    "sayi": {
+     "deger": 31.13,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "Yasal kira artış tavanı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "alt"
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344"
+   },
+   {
+    "line": "s3",
+    "cubuk": {
+     "a": {
+      "etiket": "Kira tavanı",
+      "deger": 31.13
+     },
+     "b": {
+      "etiket": "Yıllık enflasyon",
+      "deger": 30.08
+     },
+     "birim": "%",
+     "not": "Kasım 2026 yıllık TÜFE"
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE"
+   },
+   {
+    "line": "s4",
+    "baslik": [
+     "YILLIK ORAN DEĞİL",
+     "12 AYLIK ORTALAMA"
+    ],
+    "oyuncular": [
+     {
+      "id": "c",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 540,
+      "y": 950,
+      "olcek": 0.8,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "ortalamaya",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TBK md. 344"
+   },
+   {
+    "line": "s5",
+    "oyuncular": [
+     {
+      "id": "d",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "yüksek",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "k": "yuzde",
+      "ifade": "saskin",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "taşır",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 20000,
+     "birim": "₺",
+     "kelime": "yirmi",
+     "y": 520,
+     "not": "Mevcut kira",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "ev",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt"
+     }
+    ],
+    "kaynak": "Kaynak: TBK md. 344 (örnek hesap)"
+   },
+   {
+    "line": "s7",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 26226,
+     "bas": 20000,
+     "birim": "₺",
+     "kelime": "yirmi",
+     "y": 520,
+     "not": "En fazla yeni kira (%31,13)",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sol"
+     },
+     {
+      "id": "f",
+      "k": "zarf",
+      "ifade": "korkmus",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "fazla",
+        "eylem": "kucul",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344"
+   },
+   {
+    "line": "s8",
+    "etiket": "Eylül 2026",
+    "sayi": {
+     "deger": 31.79,
+     "birim": "%",
+     "kelime": "Eylül'de",
+     "y": 520,
+     "not": "Ekim %31,49 · Kasım %31,23 · Aralık %31,13",
+     "say": false
+    },
+    "oyuncular": [
+     {
+      "id": "c",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "tavan",
+        "eylem": "kucul",
+        "deger": 0.8
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama"
+   },
+   {
+    "line": "s9",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "g",
+      "k": "erkek",
+      "ifade": "endiseli",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sag"
+     }
+    ]
+   },
+   {
+    "line": "s10",
+    "baslik": [
+     "TAVANI BİL",
+     "FAZLASINI ÖDEME"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "bilen",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "saskin",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "artıramaz",
+        "ifade": "normal",
+        "eylem": "kucul",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TBK md. 344"
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: zam mesajı gelince tavanı soran mı, direkt kabul eden mi? Aralık 2026 tavanı %31,13.\nKaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344\nKendi hesabını yap: parafomo.com/kira-artis-orani-hesaplama/",
+ "link": "/kira-artis-orani-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}
