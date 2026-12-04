@@ -1,0 +1,109 @@
+{
+ "slug": "enflasyon-farki-zamin-eksik-kalan-faturasi",
+ "title": "Enflasyon farkı: zamın eksik kalan faturası",
+ "description": "Enflasyon farkı, zam enflasyonun gerisinde kalınca açığı kapatan ek ödemedir. Restoran hesabı metaforu ve 100 bin liralık maaş örneğiyle anlatılıyor.",
+ "tags": [
+  "enflasyon farkı",
+  "zam",
+  "maaş",
+  "enflasyon",
+  "alım gücü",
+  "TÜFE",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ZAM ENFLASYON FARKI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Zam geldi, maaş yetmedi",
+    "data": {
+     "icon": "cash",
+     "text": "Zam aldın ama maaş *geride* kaldı"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Fark nasıl kapanır?",
+    "data": {
+     "items": [
+      "Eksik ödeme",
+      "Fark sonradan istenir",
+      "Zam tamamlanır"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Zam mı enflasyon mu?",
+    "data": {
+     "a": {
+      "label": "Zam",
+      "value": 20
+     },
+     "b": {
+      "label": "Enflasyon",
+      "value": 30.08
+     },
+     "unit": "%",
+     "note": "10 BİN GERİDE"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "icon_text",
+    "head": "Fark kendiliğinden gelmez",
+    "data": {
+     "icon": "percent",
+     "text": "Pazarlıkta zammı *enflasyonla* kıyasla"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıradaki adım",
+    "data": {
+     "l1": "Zam yetti mi?",
+     "l2": "Abone ol",
+     "sub": "HER GÜN 60 SANİYEDE ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Zam aldın ama maaşın yine geride.",
+   "cap": "Zam aldın ama maaşın yine geride."
+  },
+  {
+   "id": "s1",
+   "say": "Hesap eksik ödenince fark sonradan istenir. Enflasyon farkı da zamın eksik kalan kısmını tamamlar.",
+   "cap": "Hesap eksik ödenince fark sonradan istenir. Enflasyon farkı da zamın eksik kalan kısmını tamamlar."
+  },
+  {
+   "id": "s2",
+   "say": "Ama diyelim maaş 100 bin, zam %20, enflasyon %30,08: alım gücün yaklaşık 10 bin geride.",
+   "cap": "Ama diyelim maaş 100 bin, zam %20, enflasyon %30,08: alım gücün yaklaşık 10 bin geride."
+  },
+  {
+   "id": "s3",
+   "say": "Fark otomatik gelmez; sözleşmede ya da kanunda hüküm varsa ödenir. Pazarlıkta zammı enflasyonla kıyasla.",
+   "cap": "Fark otomatik gelmez; sözleşmede ya da kanunda hüküm varsa ödenir. Pazarlıkta zammı enflasyonla kıyasla."
+  },
+  {
+   "id": "s4",
+   "say": "Zammın enflasyonun gerisinde kaldığını nasıl anlarsın? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Zammın enflasyonun gerisinde kaldığını nasıl anlarsın? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

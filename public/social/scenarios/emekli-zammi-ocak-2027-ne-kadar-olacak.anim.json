@@ -1,0 +1,386 @@
+{
+ "slug": "emekli-zammi-ocak-2027-ne-kadar-olacak",
+ "title": "Emekli zammı Ocak 2027'de ne kadar olacak? Kesinleşen kısım %9,49",
+ "description": "Ocak 2027 emekli zammının büyük kısmı belli: Temmuz–Kasım 2026 birikimli enflasyonu %9,49. Aralık için aylık %1,84 varsayımıyla SSK/Bağ-Kur zammı tahmini %11,50. Kesin oran, Aralık enflasyonu Ocak başında açıklanınca belli olur. Refah payı için resmî karar yok (17 Kasım 2026). 26.260 TL, yalnız enflasyon farkıyla hesaplanan bir senaryodur.\nKaynak: TÜİK TÜFE; Resmî Gazete Temmuz 2026; Parafomo emekli zammı hesaplayıcısı\nKendi hesabını yap: parafomo.com/emekli-zammi-hesaplama/",
+ "tags": [
+  "emekli zammı",
+  "ocak 2027 emekli zammı",
+  "en düşük emekli aylığı",
+  "ssk bağkur zammı",
+  "enflasyon farkı",
+  "emekli maaşı hesaplama",
+  "refah payı"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Emekli zammının büyük kısmı çoktan kesinleşti.",
+   "cap": "Emekli zammının büyük kısmı çoktan kesinleşti."
+  },
+  {
+   "id": "s1",
+   "say": "Ama Ocak'a daha bir ay var, bu nasıl olur?",
+   "cap": "Ama Ocak'a daha bir ay var, bu nasıl olur?"
+  },
+  {
+   "id": "s2",
+   "say": "Çünkü zam, Temmuz–Aralık enflasyonuyla hesaplanıyor.",
+   "cap": "Çünkü zam, Temmuz–Aralık enflasyonuyla hesaplanıyor."
+  },
+  {
+   "id": "s3",
+   "say": "Temmuz'dan Kasım'a kadarki enflasyon belli: yüzde 9,49.",
+   "cap": "Temmuz'dan Kasım'a kadarki enflasyon belli: %9,49."
+  },
+  {
+   "id": "s4",
+   "say": "Ama Aralık enflasyonu ancak Ocak başında açıklanır.",
+   "cap": "Ama Aralık enflasyonu ancak Ocak başında açıklanır."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden tahmini toplam zam yaklaşık yüzde 11 buçuk.",
+   "cap": "Bu yüzden tahmini toplam zam yaklaşık %11,50."
+  },
+  {
+   "id": "s6",
+   "say": "Asıl şaşırtıcı olan, refah payına hâlâ resmî karar yok.",
+   "cap": "Asıl şaşırtıcı olan, refah payına hâlâ resmî karar yok."
+  },
+  {
+   "id": "s7",
+   "say": "Yalnız enflasyon farkıyla en düşük aylık yaklaşık 26.260 lira olur.",
+   "cap": "Yalnız enflasyon farkıyla en düşük aylık yaklaşık 26.260 TL olur."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: Aralık'ı bekleyen mi, şimdiden hesaplayan mı?",
+   "cap": "Sen hangisisin: Aralık'ı bekleyen mi, şimdiden hesaplayan mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Zammın büyük kısmı kesinleşti, kalanını kendin hesapla.",
+   "cap": "Zammın büyük kısmı kesinleşti, kalanını kendin hesapla."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "ZAMMIN ÇOĞU",
+   "KESİNLEŞTİ"
+  ],
+  "vurgu": [
+   "kesinleşti",
+   "Aralık",
+   "enflasyon",
+   "tahmini",
+   "refah payına",
+   "karar",
+   "en düşük aylık",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "kesinleşti",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ],
+    "etiket": "Ocak 2027"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "nasıl",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "OCAK'A",
+     "BİR AY VAR"
+    ]
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "zipla"
+     }
+    ],
+    "baslik": [
+     "TEMMUZ–ARALIK",
+     "ENFLASYONU"
+    ]
+   },
+   {
+    "line": "s3",
+    "sayi": {
+     "deger": 9.49,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "belli",
+     "y": 520,
+     "not": "Temmuz–Kasım 2026, kesin",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "etiket": "Kesin",
+    "kaynak": "Kaynak: TÜİK TÜFE"
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 1030,
+      "olcek": 0.667,
+      "giris": "yok"
+     }
+    ],
+    "etiket": "Aralık: henüz yok"
+   },
+   {
+    "line": "s5",
+    "adimlar": {
+     "baslik": "OCAK 2027 ZAMMI: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Temmuz–Kasım (kesin)",
+       "islem": "TÜİK, birikimli",
+       "sonuc": "%9,49",
+       "kelime": "Bu"
+      },
+      {
+       "etiket": "Aralık (varsayım)",
+       "islem": "Aylık enflasyon",
+       "sonuc": "%1,84",
+       "kelime": "tahmini"
+      },
+      {
+       "etiket": "Ocak zammı (tahmin)",
+       "islem": "SSK / Bağ-Kur",
+       "sonuc": "%11,50",
+       "kelime": "toplam"
+      }
+     ],
+     "y": 300
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: TÜİK TÜFE; Parafomo emekli zammı hesaplayıcısı"
+   },
+   {
+    "line": "s6",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "karar",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "REFAH PAYI?",
+     "RESMÎ KARAR YOK"
+    ],
+    "etiket": "17 Kasım 2026",
+    "kaynak": "Kaynak: Resmî Gazete; 17 Kasım 2026 itibarıyla karar yok"
+   },
+   {
+    "line": "s7",
+    "sayi": {
+     "deger": 26260,
+     "bas": 23552,
+     "birim": "₺",
+     "kelime": "aylık",
+     "y": 520,
+     "not": "En düşük aylık, yalnız enflasyon farkı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "olur",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "alt"
+     }
+    ],
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Resmî Gazete Temmuz 2026 (23.552 TL); Parafomo emekli zammı hesaplayıcısı"
+   },
+   {
+    "line": "s8",
+    "vs": {
+     "sol": {
+      "k": "emekli",
+      "etiket": "BEKLEYEN",
+      "deger": "Aralık'ı bekler"
+     },
+     "sag": {
+      "k": "kumbara",
+      "etiket": "HESAPLAYAN",
+      "deger": "Şimdiden bilir"
+     }
+    }
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1100,
+      "olcek": 0.6
+     }
+    ],
+    "baslik": [
+     "ÇOĞU KESİNLEŞTİ",
+     "KALANI SENDE"
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Aralık enflasyonunu bekleyen mi, zammını şimdiden hesaplayan mı? Kaynak: TÜİK TÜFE; Resmî Gazete Temmuz 2026. Kendi hesabını yap: parafomo.com/emekli-zammi-hesaplama/",
+ "link": "/emekli-zammi-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

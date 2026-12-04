@@ -1,0 +1,59 @@
+{
+  "slug": "enflasyon-farki-zamin-eksik-kalan-faturasi",
+  "title": "Enflasyon farkı: zamın eksik kalan faturası",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Enflasyon farkı, zam enflasyonun gerisinde kalınca açığı kapatan ek ödemedir. Restoran hesabı metaforu ve 100 bin liralık maaş örneğiyle anlatılıyor.",
+  "tags": [
+    "enflasyon farkı",
+    "zam",
+    "maaş",
+    "enflasyon",
+    "alım gücü",
+    "TÜFE",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Zam aldın ama maaşın yine geride.",
+      "visual": {
+        "type": "object",
+        "query": "gift box with ribbon"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Hesap eksik ödenince fark sonradan istenir. Enflasyon farkı da zamın eksik kalan kısmını tamamlar.",
+      "visual": {
+        "type": "object",
+        "query": "receipt paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama diyelim maaş 100 bin, zam %20, enflasyon %30,08: alım gücün yaklaşık 10 bin geride.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Fark otomatik gelmez; sözleşmede ya da kanunda hüküm varsa ödenir. Pazarlıkta zammı enflasyonla kıyasla.",
+      "visual": {
+        "type": "object",
+        "query": "contract and pen"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Zammın enflasyonun gerisinde kaldığını nasıl anlarsın? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "gift box with ribbon"
+      }
+    }
+  ]
+}

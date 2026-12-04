@@ -1,64 +1,64 @@
 {
-  "updated": "2026-12-03T06:01+00:00",
+  "updated": "2026-12-04T06:00+00:00",
   "source": "Yahoo Finance (SI=F ons gümüş, GC=F ons altın, USDTRY=X kur); gram = ons/31.1035 × USDTRY",
-  "gram_tl_now": 69.98,
-  "oz_usd_now": 42.8,
-  "gold_silver_ratio_now": 84.8,
+  "gram_tl_now": 75.13,
+  "oz_usd_now": 45.93,
+  "gold_silver_ratio_now": 82.1,
   "gold_silver_ratio_min": 60.6,
   "gold_silver_ratio_max": 113.0,
   "gold_silver_ratio_avg": 80.8,
   "ytd": {
     "label": "Yıl başından beri",
     "gram_tl_then": 96.85,
-    "gram_tl_now": 69.98,
-    "return_tl_pct": -27.7,
+    "gram_tl_now": 75.13,
+    "return_tl_pct": -22.4,
     "oz_usd_then": 70.13,
-    "oz_usd_now": 42.8,
-    "return_usd_pct": -39.0
+    "oz_usd_now": 45.93,
+    "return_usd_pct": -34.5
   },
   "periods": [
     {
       "label": "1 yıl",
       "years": 1,
       "gram_tl_then": 77.12,
-      "gram_tl_now": 69.98,
-      "return_tl_pct": -9.3,
+      "gram_tl_now": 75.13,
+      "return_tl_pct": -2.6,
       "oz_usd_then": 56.45,
-      "oz_usd_now": 42.8,
-      "return_usd_pct": -24.2,
+      "oz_usd_now": 45.93,
+      "return_usd_pct": -18.6,
       "gold_silver_ratio_then": 75.4
     },
     {
       "label": "3 yıl",
       "years": 3,
       "gram_tl_then": 23.53,
-      "gram_tl_now": 69.98,
-      "return_tl_pct": 197.3,
+      "gram_tl_now": 75.13,
+      "return_tl_pct": 219.3,
       "oz_usd_then": 25.29,
-      "oz_usd_now": 42.8,
-      "return_usd_pct": 69.2,
+      "oz_usd_now": 45.93,
+      "return_usd_pct": 81.6,
       "gold_silver_ratio_then": 80.6
     },
     {
       "label": "5 yıl",
       "years": 5,
       "gram_tl_then": 9.29,
-      "gram_tl_now": 69.98,
-      "return_tl_pct": 652.9,
+      "gram_tl_now": 75.13,
+      "return_tl_pct": 708.4,
       "oz_usd_then": 22.76,
-      "oz_usd_now": 42.8,
-      "return_usd_pct": 88.0,
+      "oz_usd_now": 45.93,
+      "return_usd_pct": 101.7,
       "gold_silver_ratio_then": 77.9
     },
     {
       "label": "10 yıl",
       "years": 10,
       "gram_tl_then": 1.8,
-      "gram_tl_now": 69.98,
-      "return_tl_pct": 3791.2,
+      "gram_tl_now": 75.13,
+      "return_tl_pct": 4078.0,
       "oz_usd_then": 16.41,
-      "oz_usd_now": 42.8,
-      "return_usd_pct": 160.9,
+      "oz_usd_now": 45.93,
+      "return_usd_pct": 179.9,
       "gold_silver_ratio_then": 71.4
     }
   ],
@@ -125,6 +125,6 @@
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 3791.2,
-  "headline_return_usd_pct": 160.9
+  "headline_return_tl_pct": 4078.0,
+  "headline_return_usd_pct": 179.9
 }
