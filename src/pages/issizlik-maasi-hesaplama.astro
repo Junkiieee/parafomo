@@ -1,26 +1,64 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Newsletter from '../components/Newsletter.astro';
-import { ASGARI_YIL, ASGARI_BRUT } from '../data/vergi';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import ZamHubLink from '../components/ZamHubLink.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import au from '../../data/asgari-ucret.json';
+import { ASGARI_YIL, ASGARI_BRUT, asgariBrut } from '../data/vergi';
 import { ekDa } from '../data/ek';
 
-// 2026 işsizlik maaşı (işsizlik ödeneği) hesaplama — resmî parametreler.
-// Kaynak: 4447 s. İşsizlik Sigortası Kanunu md.50-51; İŞKUR 2026 uygulaması.
-// Kadim Hukuk, Çözüm Avukatlık, CottGroup 2026 tablolarıyla doğrulandı (2026-08).
-// Formül: günlük ödenek = son 4 ay ortalama günlük BRÜT prime esas kazanç × %40.
-//   Aylık brüt ödenek = ortalama aylık brüt × %40 (30 gün üzerinden eşdeğer).
-// TAVAN: aylık brüt asgari ücretin %80'i = 33.030 × 0,80 = 26.424 ₺.
-// TABAN (asgari ücretli için): 33.030 × 0,40 = 13.212 ₺.
-// Kesinti: yalnız binde 7,59 damga vergisi (gelir vergisi/SGK YOK).
-// Süre: son 3 yıl prim günü 600-899 → 180 gün · 900-1079 → 240 gün · 1080+ → 300 gün.
-// Asgari ücret data/asgari-ucret.json'dan (asgari-ucret-watch.py 1 Ocak'ta yeni yıla taşır): tavan, taban, tablo ve
-// sayfadaki yıl etiketleri birlikte ilerler — formülde yıla bağlı başka parametre yok (oranlar kanunda sabit).
-const YIL = ASGARI_YIL;
-const MIN_BRUT = ASGARI_BRUT; // aylık brüt asgari ücret (2026: 33.030)
+// İşsizlik maaşı (işsizlik ödeneği) hesaplama — resmî parametreler.
+// Kaynak: 4447 s. İşsizlik Sigortası Kanunu md. 48, 50, 51 (mevzuat.gov.tr güncel metniyle karşılaştırıldı 2026-12-04):
+//   md. 50: "Günlük işsizlik ödeneği, sigortalının son dört aylık prime esas kazançları dikkate alınarak hesaplanan günlük
+//   ortalama brüt kazancının yüzde kırkıdır. Bu şekilde hesaplanan işsizlik ödeneği miktarı, ... aylık asgari ücretin brüt
+//   tutarının yüzde seksenini geçemez." · "İşsizlik ödeneği damga vergisi hariç herhangi bir vergi ve kesintiye tabi
+//   tutulmaz." · "her ayın beşinde aylık olarak işsizin kendisine ödenir." · 600/900/1080 gün → 180/240/300 gün.
+// 2026 tutarları Kadim Hukuk, Çözüm Avukatlık, CottGroup tablolarıyla doğrulandı (2026-08): en fazla 26.424 brüt →
+// 26.223,44 net; asgari ücretliye 13.212 brüt → 13.111,72 net (kesinti yalnız binde 7,59 damga vergisi).
+// Formül: aylık brüt ödenek = ortalama aylık brüt × %40 (30 gün eşdeğeri); en fazla brüt asgari ücret × %80.
+// Asgari ücret data/asgari-ucret.json'dan (asgari-ucret-watch.py: Aralık'ta `yeni`, 1 Ocak'ta guncel'e taşır); brüt
+// vergi.ts üzerinden (yalnız net yazılmışsa net/0,85). Üç durum (/asgari-ucret-hesaplama ile aynı mantık):
+//   ONCE      — gelecek yılın asgari ücreti açıklanmadı: "İşsizlik Maaşı 2027 Ne Kadar Olacak?" + asgari ücret sayfasıyla
+//               AYNI %20–40 senaryoları (aynı brüt)
+//   ACIKLANDI — `yeni` doldu: "İşsizlik Maaşı 2027 Belli Oldu: En Fazla X TL" + kesin tutarlar, hesaplayıcıda yıl seçimi
+//   YALIN     — yürürlükteki yılın tutarları (sezon metinleri o yıl için yazılmadıysa; build uyarır)
+type AuYil = { yil: number; brut?: number | null; net?: number | null; aciklanma?: string };
 const ORAN = 0.4; // ödenek oranı %40
+const TAVAN_ORAN = 0.8; // en fazla: brüt asgari ücretin %80'i
 const DAMGA_ORAN = 0.00759; // binde 7,59
-const TAVAN = MIN_BRUT * 0.8; // 26.424 ₺ — aylık brüt üst sınır
-const TABAN = MIN_BRUT * ORAN; // 13.212 ₺ — asgari ücretli için
+
+const G = { yil: ASGARI_YIL, brut: ASGARI_BRUT };   // yürürlükteki yıl (2026: 33.030)
+const yeniHam = au.yeni as AuYil | null;
+const Y = yeniHam && (yeniHam.brut || yeniHam.net)
+  ? { yil: yeniHam.yil, brut: asgariBrut(yeniHam.yil), aciklanma: yeniHam.aciklanma }
+  : null;
+const ACIKLANDI = Y !== null;
+// Sezon metinleri 2026 için yazıldı ("2026'da en fazla …", "2027 asgari ücreti henüz açıklanmadı"). 1 Ocak'ta yeni yıl
+// guncel'e geçince (G.yil=2027, yeni=null) sayfa YALIN moda geçer; yeni sezon metinlerini yazınca METIN_YILI'nı ilerlet.
+const METIN_YILI = 2026;
+const ONCE = !ACIKLANDI && G.yil === METIN_YILI;
+if (!ACIKLANDI && G.yil !== METIN_YILI) {
+  console.warn(`[issizlik-maasi-hesaplama] sezon metinleri ${METIN_YILI} için yazıldı, yürürlükteki yıl ${G.yil}: sayfa yalın modda — ${G.yil + 1} sezon metinlerini yazıp METIN_YILI'nı ${G.yil} yap.`);
+}
+const HEDEF_YIL = G.yil + 1;
+
+// Bir yılın brüt asgari ücretine göre en fazla ödenek (tavan) ve asgari ücretlinin ödeneği (brüt, damga, net)
+const sinir = (asgari: number) => {
+  const tavan = asgari * TAVAN_ORAN;
+  const taban = asgari * ORAN;
+  return {
+    asgari,
+    tavan, tavanDamga: tavan * DAMGA_ORAN, tavanNet: tavan - tavan * DAMGA_ORAN,
+    taban, tabanDamga: taban * DAMGA_ORAN, tabanNet: taban - taban * DAMGA_ORAN,
+  };
+};
+const SG = sinir(G.brut);                 // 2026: 26.424 → 26.223,44 · 13.212 → 13.111,72
+const SY = Y ? sinir(Y.brut) : null;
+const A = Y ?? G;                         // öne çıkan yıl (hesaplayıcının varsayılanı)
+const SA = SY ?? SG;
 
 // Süre seçenekleri: prim günü → ödenek gün sayısı
 const SURELER = [
@@ -29,10 +67,10 @@ const SURELER = [
   { gun: 300, label: '1080 gün ve üzeri (300 gün ödenek = 10 ay)', ay: 10 },
 ];
 
-function odenek(aylikBrut: number) {
+function odenek(aylikBrut: number, tavan = SA.tavan) {
   const brutRaw = aylikBrut * ORAN;
-  const brut = Math.min(brutRaw, TAVAN); // tavan uygulanır
-  const capped = brutRaw > TAVAN;
+  const brut = Math.min(brutRaw, tavan); // tavan uygulanır
+  const capped = brutRaw > tavan;
   const damga = brut * DAMGA_ORAN;
   const net = brut - damga;
   return { brut, damga, net, capped };
@@ -45,26 +83,82 @@ const fmt = (n: number) =>
   new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 const fmt0 = (n: number) =>
   new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
+const tl = (n: number) => (Math.round(n * 100) % 100 === 0 ? fmt0(n) : fmt(n));   // 33.030 · 41.287,50
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const gun = (iso?: string) => {
+  if (!iso) return '';
+  const [y, m, dd] = iso.split('-').map(Number);
+  return `${dd} ${AYLAR[m - 1]} ${y}`;
+};
 
-// Örnek tablo: çeşitli ortalama brüt maaşların aylık net ödeneği
-const ORNEKLER = [MIN_BRUT, 40000, 50000, 2 * MIN_BRUT, 80000, 120000].map((b) => ({ b, ...odenek(b) }));
+// Gelecek yıl senaryoları — TAHMİN DEĞİL. /asgari-ucret-hesaplama ile AYNI oranlar ve aynı brüt (yürürlükteki brüte %r,
+// kuruşa yuvarlı): iki sayfa aynı senaryoda aynı asgari ücreti gösterir. Oranları değiştirirsen orada da değiştir.
+const SENARYO_ORAN = [20, 25, 30, 35, 40];
+const SENARYO = SENARYO_ORAN.map((r) => ({ r, ...sinir(Math.round((Math.round(G.brut * 100) * (100 + r)) / 100) / 100) }));
+const S0 = SENARYO[0];
+const SM = SENARYO[Math.floor(SENARYO.length / 2)];
+const S1 = SENARYO[SENARYO.length - 1];
+const ORAN_ARALIK = `%${S0.r}–${S1.r}`;                                   // "%20–40"
+const TAVAN_ARALIK = `${fmt0(S0.tavanNet)}–${fmt0(S1.tavanNet)}`;         // "31.468–36.713"
+
+// Örnek tablo: çeşitli ortalama brüt maaşların aylık net ödeneği (öne çıkan yılın tavanıyla; asgari ücretin altı olamaz)
+const ORNEKLER = [...new Set([SA.asgari, 40000, 50000, 2 * SA.asgari, 80000, 120000])]
+  .filter((b) => b >= SA.asgari)
+  .sort((a, b) => a - b)
+  .map((b) => ({ b, ...odenek(b) }));
+
+// Hesaplayıcı: açıklamadan sonra yıl seçilebilir (varsayılan yeni yıl)
+const TAVANLAR: Record<string, number> = SY ? { [A.yil]: SY.tavan, [G.yil]: SG.tavan } : { [G.yil]: SG.tavan };
+const VARSAYILAN = String(A.yil);
+
+let title: string, h1: string, description: string;
+if (Y && SY) {
+  title = `İşsizlik Maaşı ${Y.yil} Belli Oldu: En Fazla ${fmt(SY.tavanNet)} TL | Hesaplama`;
+  h1 = `İşsizlik Maaşı ${Y.yil} Belli Oldu: En Fazla ${fmt(SY.tavanNet)} TL`;
+  description = `${Y.yil} asgari ücreti açıklandı: işsizlik maaşı 1 Ocak ${Y.yil}${ekDa(Y.yil)}n itibaren en fazla ${fmt(SY.tavanNet)} TL (net). ${G.yil} tutarları, kendi ödeneğini ve süresini hesaplama.`;
+} else if (ONCE) {
+  title = `İşsizlik Maaşı ${HEDEF_YIL} Ne Kadar Olacak? ${G.yil}${ekDa(G.yil)} En Fazla ${fmt0(SG.tavanNet)} TL`;
+  h1 = `İşsizlik Maaşı ${HEDEF_YIL} Ne Kadar Olacak?`;
+  description = `Asgari ücret ${ORAN_ARALIK} artarsa ${HEDEF_YIL}${ekDa(HEDEF_YIL)} işsizlik maaşı en fazla ${TAVAN_ARALIK} TL olur (senaryo). ${G.yil}: en fazla ${fmt(SG.tavanNet)} TL, en az ${fmt(SG.tabanNet)} TL.`;
+} else {
+  title = `İşsizlik Maaşı ${G.yil} Ne Kadar? En Fazla ${fmt0(SG.tavanNet)} TL, Hesaplama`;
+  h1 = `İşsizlik Maaşı ${G.yil}: En Fazla ${fmt(SG.tavanNet)} TL`;
+  description = `${G.yil} işsizlik maaşı en fazla ${fmt(SG.tavanNet)} TL, asgari ücretliye ${fmt(SG.tabanNet)} TL (net). Son 4 ayın ortalama brüt maaşıyla ödeneğini ve süresini hesapla.`;
+}
+
+const yeniCevap = Y && SY
+  ? {
+      q: `İşsizlik maaşı ${Y.yil}${ekDa(Y.yil)} ne kadar oldu?`,
+      a: `${Y.yil} brüt asgari ücreti ${tl(Y.brut)} TL olarak açıklandı${Y.aciklanma ? ` (${gun(Y.aciklanma)})` : ''}. İşsizlik maaşı brüt asgari ücretin %80'ini geçemediği için 1 Ocak ${Y.yil}${ekDa(Y.yil)}n itibaren en fazla <strong>${fmt(SY.tavanNet)} TL</strong> (net) olur; ${G.yil}${ekDa(G.yil)} ${fmt(SG.tavanNet)} TL idi. Son 4 ayını ${Y.yil} asgari ücretiyle çalışarak geçiren biri ${fmt(SY.tabanNet)} TL alır; yılın ilk aylarında işten ayrılanların 4 aylık ortalamasında ${G.yil} ücretleri de olduğu için tutar daha düşük çıkabilir.`,
+    }
+  : ONCE
+    ? {
+        q: `İşsizlik maaşı ${HEDEF_YIL}${ekDa(HEDEF_YIL)} ne kadar olacak?`,
+        a: `${HEDEF_YIL} tutarı yeni brüt asgari ücret açıklanınca kesinleşir; ${HEDEF_YIL} asgari ücreti henüz açıklanmadı. İşsizlik maaşı en fazla brüt asgari ücretin %80'i kadar olabilir ve yalnız damga vergisi kesilir. Asgari ücret %${S0.r} artarsa en fazla ${fmt0(S0.tavanNet)} TL, %${SM.r} artarsa ${fmt0(SM.tavanNet)} TL, %${S1.r} artarsa ${fmt0(S1.tavanNet)} TL olur (net, senaryo; tahmin değil). ${G.yil}${ekDa(G.yil)} en fazla ${fmt(SG.tavanNet)} TL.`,
+      }
+    : null;
 
 const faq = [
+  ...(yeniCevap ? [yeniCevap] : []),
   {
-    q: `İşsizlik maaşı nasıl hesaplanır? (${YIL})`,
-    a: `İşsizlik ödeneği, son dört aydaki prime esas kazançların <strong>günlük ortalama brütünün %40'ı</strong> kadardır. Aylık tutar, ortalama aylık brüt maaşınızın %40'ına denk gelir. ${YIL}${ekDa(YIL)} bu tutar aylık brüt asgari ücretin %80'ini (${fmt0(TAVAN)} ₺) geçemez. Hesaplanan brüt ödenekten yalnızca binde 7,59 damga vergisi kesilir; gelir vergisi veya SGK primi kesilmez.`,
+    q: `${A.yil} işsizlik maaşı en az ve en çok ne kadar?`,
+    a: `${A.yil} yılında asgari ücretle çalışmış biri için aylık brüt işsizlik ödeneği ${fmt0(SA.taban)} TL, damga vergisi sonrası net ${fmt(SA.tabanNet)} TL'dir. En yüksek (tavan) aylık brüt ödenek ${fmt0(SA.tavan)} TL, net ${fmt(SA.tavanNet)} TL'dir. Ortalama maaşınız ne kadar yüksek olursa olsun aylık ödenek bu tavanı aşamaz.`,
   },
   {
-    q: `${YIL} işsizlik maaşı en az ve en çok ne kadar?`,
-    a: `${YIL} yılında en düşük (asgari ücretle çalışan için) aylık brüt işsizlik ödeneği ${fmt0(TABAN)} ₺, damga sonrası net ${fmt(TABAN - TABAN * DAMGA_ORAN)} ₺'dir. En yüksek (tavan) aylık brüt ödenek ${fmt0(TAVAN)} ₺, net ${fmt(TAVAN - TAVAN * DAMGA_ORAN)} ₺'dir. Ortalama maaşınız ne kadar yüksek olursa olsun aylık ödenek bu tavanı aşamaz.`,
+    q: `İşsizlik maaşı nasıl hesaplanır? (${A.yil})`,
+    a: `İşsizlik ödeneği, son dört aydaki prime esas kazançların <strong>günlük ortalama brütünün %40'ı</strong> kadardır. Aylık tutar, ortalama aylık brüt maaşınızın %40'ına denk gelir. ${A.yil}${ekDa(A.yil)} bu tutar aylık brüt asgari ücretin %80'ini (${fmt0(SA.tavan)} TL) geçemez. Hesaplanan brüt ödenekten yalnızca binde 7,59 damga vergisi kesilir; gelir vergisi veya SGK primi kesilmez.`,
   },
   {
     q: 'İşsizlik maaşı kaç ay ödenir?',
     a: `Ödeme süresi, işten ayrılmadan önceki son 3 yıldaki prim gün sayınıza bağlıdır: <strong>600–899 gün</strong> primi olana 180 gün (6 ay); <strong>900–1079 gün</strong> primi olana 240 gün (8 ay); <strong>1080 gün ve üzeri</strong> primi olana 300 gün (10 ay) ödenir.`,
   },
   {
+    q: 'İşsizlik maaşı ne zaman yatar?',
+    a: `4447 sayılı Kanun'a göre işsizlik ödeneği <strong>her ayın 5'inde</strong> aylık olarak işsizin kendisine ödenir; Çalışma ve Sosyal Güvenlik Bakanı ödeme tarihini öne çekebilir. Başvurular izleyen ayın sonuna kadar sonuçlandırılır. Ödenek, nafaka borçları dışında haczedilemez.`,
+  },
+  {
     q: 'İşsizlik maaşı almanın şartları neler?',
-    a: `Kendi isteği ve kusuru dışında işsiz kalmak; son 120 gün kesintisiz hizmet akdine tabi olmak; son 3 yılda en az 600 gün işsizlik sigortası primi ödemiş olmak; iş akdinin bitiminden itibaren <strong>30 gün içinde</strong> İŞKUR'a başvurmak gerekir. İstifa edenler ve kendi kusuruyla (haklı nedenle) işten çıkarılanlar genelde yararlanamaz.`,
+    a: `Kendi isteği ve kusuru dışında işsiz kalmak; son 120 gün kesintisiz hizmet akdine tabi olmak; son 3 yılda en az 600 gün işsizlik sigortası primi ödemiş olmak; iş akdinin bitiminden itibaren <strong>30 gün içinde</strong> İŞKUR'a başvurmak gerekir. Geç başvuruda gecikilen gün sayısı ödeme süresinden düşülür. İstifa edenler ve kendi kusuruyla (haklı nedenle) işten çıkarılanlar genelde yararlanamaz.`,
   },
   {
     q: 'Bu hesap İŞKUR ile birebir aynı mı?',
@@ -80,100 +174,246 @@ const breadcrumbs = [
 
 <BaseLayout
   image="/og/issizlik-maasi-hesaplama.png"
-  title={`İşsizlik Maaşı Hesaplama ${YIL} — İşsizlik Ödeneği Ne Kadar?`}
-  description={`${YIL} işsizlik maaşı hesaplama: son 4 ayın ortalama brüt maaşını gir; %40 oran, tavan ve damga vergisiyle aylık net işsizlik ödeneğini ve kaç ay alacağını anında gör.`}
+  title={title}
+  description={description}
   faq={faq}
   breadcrumbs={breadcrumbs}
 >
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Hesaplayıcı · Çalışma & Ücret</p>
-      <h1>İşsizlik Maaşı Hesaplama ({YIL})</h1>
+      <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="4447 sayılı Kanun md. 50, Resmî Gazete" />
       <p class="lede">
-        Son 4 ayın <strong>ortalama brüt maaşını</strong> girin; <strong>%40 oran, {YIL} tavanı ve
-        damga vergisi</strong> ile aylık <strong>net işsizlik ödeneğinizi</strong> ve kaç ay
-        alacağınızı anında hesaplayın.
+        {Y && SY && (
+          <>{Y.yil} asgari ücreti {Y.aciklanma ? `${gun(Y.aciklanma)} tarihinde ` : ''}açıklandı (brüt {tl(Y.brut)} TL). Buna göre
+          1 Ocak {Y.yil}{ekDa(Y.yil)}n itibaren işsizlik maaşı en fazla <strong>{fmt(SY.tavanNet)} TL</strong>, asgari ücretle
+          çalışmış biri için {fmt(SY.tabanNet)} TL (net).</>
+        )}
+        {ONCE && (
+          <>{HEDEF_YIL} tutarı yeni asgari ücretle belli olacak; {HEDEF_YIL} asgari ücreti henüz açıklanmadı. {G.yil}{ekDa(G.yil)}
+          işsizlik maaşı en fazla <strong>{fmt(SG.tavanNet)} TL</strong>, asgari ücretle çalışmış biri için {fmt(SG.tabanNet)} TL
+          (net). Asgari ücret {ORAN_ARALIK} artarsa {HEDEF_YIL}{ekDa(HEDEF_YIL)} en fazla <strong>{TAVAN_ARALIK} TL</strong> olur
+          (senaryo, tahmin değil).</>
+        )}
+        {!Y && !ONCE && (
+          <>{G.yil}{ekDa(G.yil)} işsizlik maaşı en fazla <strong>{fmt(SG.tavanNet)} TL</strong>, asgari ücretle çalışmış biri
+          için {fmt(SG.tabanNet)} TL (net).</>
+        )}
+        {' '}Son 4 ayın <strong>ortalama brüt maaşını</strong> girin; aylık <strong>net ödeneğinizi</strong> ve kaç ay
+        alacağınızı hesaplayın.
       </p>
     </header>
+    {ONCE && ZAM_SEZONU && <ZamAlarmiKisa metin="Asgari ücret açıklanınca yeni tutar e-postana gelsin" />}
 
-    <div class="calc-grid">
-      <form class="calc-inputs" id="calc-form" autocomplete="off">
-        <label>
-          <span>Son 4 ay ortalama brüt maaş (aylık, ₺)</span>
-          <input type="number" id="in-brut" value={DEFAULT_BRUT} min="0" step="500" inputmode="numeric" />
-        </label>
-        <label>
-          <span>Son 3 yıl prim gün sayısı</span>
-          <select id="in-sure">
-            {SURELER.map((s) => (
-              <option value={s.gun} selected={s.gun === 240}>{s.label}</option>
-            ))}
-          </select>
-        </label>
-        <p class="input-hint">
-          Ödenek, günlük ortalama brütün %40'ıdır ve aylık {fmt0(TAVAN)} ₺ tavanını aşamaz. Prim
-          günü ödeme süresini belirler.
-        </p>
-      </form>
-
-      <div class="calc-results">
-        <div class="result-main" aria-live="polite" aria-atomic="true">
-          <span class="result-label">Aylık net işsizlik maaşı</span>
-          <span class="result-value" id="out-net">₺{fmt(d.net)}</span>
-        </div>
-        <div class="result-split">
-          <div class="split-item">
-            <span class="split-label">Aylık brüt ödenek (%40)</span>
-            <span class="split-val" id="out-gross">₺{fmt(d.brut)}</span>
+    <div class="stats">
+      {Y && SY ? (
+        <>
+          <div class="stat">
+            <span class="k">{Y.yil} en fazla (net)</span>
+            <span class="v">₺{fmt(SY.tavanNet)}</span>
+            <span class="s">brüt {tl(SY.tavan)} · asgari brütün %80'i</span>
           </div>
-          <div class="split-item">
-            <span class="split-label">Damga vergisi (binde 7,59)</span>
-            <span class="split-val" id="out-damga">−₺{fmt(d.damga)}</span>
+          <div class="stat">
+            <span class="k">{Y.yil} asgari ücretliye (net)</span>
+            <span class="v">₺{fmt(SY.tabanNet)}</span>
+            <span class="s">brüt {tl(SY.taban)} · asgari brütün %40'ı</span>
           </div>
-          <div class="split-item">
-            <span class="split-label">Ödeme süresi</span>
-            <span class="split-val" id="out-sure">8 ay (240 gün)</span>
+          <div class="stat">
+            <span class="k">{G.yil} en fazla (net)</span>
+            <span class="v">₺{fmt(SG.tavanNet)}</span>
+            <span class="s">{G.yil} asgari ücretiyle (brüt {tl(G.brut)})</span>
           </div>
-          <div class="split-item">
-            <span class="split-label">Toplam alınacak (net)</span>
-            <span class="split-val" id="out-toplam">₺{fmt(d.net * 8)}</span>
+        </>
+      ) : (
+        <>
+          <div class="stat">
+            <span class="k">{G.yil} en fazla (net)</span>
+            <span class="v">₺{fmt(SG.tavanNet)}</span>
+            <span class="s">brüt {fmt0(SG.tavan)} · asgari brütün %80'i</span>
           </div>
-        </div>
-        <p class="result-note" id="out-note">
-          Aylık ödenek {fmt0(TAVAN)} ₺ tavanının altında; tam %40 uygulandı.
-        </p>
-      </div>
+          <div class="stat">
+            <span class="k">{G.yil} asgari ücretliye (net)</span>
+            <span class="v">₺{fmt(SG.tabanNet)}</span>
+            <span class="s">brüt {fmt0(SG.taban)} · asgari brütün %40'ı</span>
+          </div>
+          {ONCE ? (
+            <div class="stat">
+              <span class="k">{HEDEF_YIL} en fazla · senaryo</span>
+              <span class="v">₺{TAVAN_ARALIK}</span>
+              <span class="s">asgari ücret {ORAN_ARALIK} artarsa (tahmin değil)</span>
+            </div>
+          ) : (
+            <div class="stat">
+              <span class="k">Ödeme süresi</span>
+              <span class="v">6–10 ay</span>
+              <span class="s">son 3 yıldaki prim gününe göre 180–300 gün</span>
+            </div>
+          )}
+        </>
+      )}
     </div>
 
+    {ONCE && (
+      <section class="table-block" id="issizlik-2027">
+        <h2>İşsizlik maaşı {HEDEF_YIL} ne kadar olacak?</h2>
+        <p class="table-intro">
+          {HEDEF_YIL} tutarı, yeni brüt asgari ücret açıklanınca kesinleşir. İşsizlik maaşı en fazla brüt asgari ücretin
+          <strong>%80'i</strong>, asgari ücretle çalışmış biri için <strong>%40'ı</strong> kadardır ve yalnız damga vergisi
+          kesilir. Tablo <strong>tahmin değil</strong>; <a href="/asgari-ucret-hesaplama/#senaryolar">asgari ücret
+          sayfasındaki</a> aynı zam senaryolarıyla, "asgari ücret şu oranda artarsa" hesabıdır.
+        </p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead><tr><th>Zam</th><th>Brüt asgari ücret</th><th>En fazla (net)</th><th>Asgari ücretliye (net)</th></tr></thead>
+            <tbody>
+              <tr class="current"><td>{G.yil}<span class="alt">yürürlükte</span></td><td>₺{tl(SG.asgari)}</td><td>₺{fmt(SG.tavanNet)}</td><td>₺{fmt(SG.tabanNet)}</td></tr>
+              {SENARYO.map((s) => (
+                <tr><td>%{s.r}</td><td>₺{fmt0(s.asgari)}</td><td>₺{fmt0(s.tavanNet)}</td><td>₺{fmt0(s.tabanNet)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Ödenek son 4 ayın ortalama brüt kazancının %40'ıdır: ortalaması brüt asgari ücretin en az iki katı
+          ({G.yil}: ₺{fmt0(2 * SG.asgari)}) olan biri en fazla tutarı alır. Yeni asgari ücretle 4 ay çalışmadan işten ayrılanların ortalamasında eski ücretler de
+          olduğu için "asgari ücretliye" tutarı daha düşük çıkar. Resmî asgari ücret açıklandığı gün tablo kalkar, yerine kesin
+          tutarlar gelir.
+        </p>
+      </section>
+    )}
+
+    {Y && SY && (
+      <section class="table-block" id="issizlik-2027">
+        <h2>İşsizlik maaşı {Y.yil} belli oldu</h2>
+        <p class="table-intro">
+          {Y.yil} asgari ücreti {Y.aciklanma ? `${gun(Y.aciklanma)} tarihinde ` : ''}açıklandı: brüt <strong>{tl(Y.brut)} TL</strong>.
+          İşsizlik maaşı brüt asgari ücretin %80'ini geçemediği için 1 Ocak {Y.yil}{ekDa(Y.yil)}n itibaren en fazla
+          <strong>{fmt(SY.tavanNet)} TL</strong> (net) olur.
+        </p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead><tr><th>Kalem</th><th>{G.yil}</th><th>{Y.yil}</th></tr></thead>
+            <tbody>
+              <tr><td>Brüt asgari ücret</td><td>₺{fmt(SG.asgari)}</td><td>₺{fmt(SY.asgari)}</td></tr>
+              <tr><td>En fazla ödenek, brüt (%80)</td><td>₺{fmt(SG.tavan)}</td><td>₺{fmt(SY.tavan)}</td></tr>
+              <tr><td>Damga vergisi (binde 7,59)</td><td>−₺{fmt(SG.tavanDamga)}</td><td>−₺{fmt(SY.tavanDamga)}</td></tr>
+              <tr class="current"><td>En fazla ödenek, net</td><td>₺{fmt(SG.tavanNet)}</td><td>₺{fmt(SY.tavanNet)}</td></tr>
+              <tr><td>Asgari ücretliye ödenek, brüt (%40)</td><td>₺{fmt(SG.taban)}</td><td>₺{fmt(SY.taban)}</td></tr>
+              <tr><td>Damga vergisi (binde 7,59)</td><td>−₺{fmt(SG.tabanDamga)}</td><td>−₺{fmt(SY.tabanDamga)}</td></tr>
+              <tr class="current"><td>Asgari ücretliye ödenek, net</td><td>₺{fmt(SG.tabanNet)}</td><td>₺{fmt(SY.tabanNet)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Ödenek son 4 ayın ortalama brüt kazancının %40'ıdır: ortalaması brüt asgari ücretin en az iki katı
+          ({Y.yil}: ₺{tl(2 * SY.asgari)}) olan biri en fazla tutarı alır. "Asgari ücretliye" tutarı, son 4 ayını {Y.yil} asgari ücretiyle geçiren içindir;
+          yılın ilk aylarında işten ayrılanların ortalamasında {G.yil} ücretleri de olduğu için tutar daha düşük çıkar. Asgari
+          ücretin ayrıntısı → <a href="/asgari-ucret-hesaplama/">asgari ücret {Y.yil}</a>.
+        </p>
+      </section>
+    )}
+
+    <ZamHubLink giris="İşsizlik maaşını belirleyen asgari ücreti emekli ve memur zammı, kira artışıyla birlikte görmek için" />
+    {ZAM_SEZONU && (ONCE
+      ? <ZamAlarmi konu="işsizlik maaşı" />
+      : <ZamAlarmi
+          baslik={`Ocak ${A.yil} emekli ve memur zammı açıklandığı gün e-postana gelsin`}
+          metin="Emekli ve memur zammı Ocak başında açıklandığı gün tek e-posta: kesin oran ve kendi maaşınla hesaplama bağlantısı. Bülten ya da reklam yok."
+        />)}
+
+    <section class="table-block" id="hesapla">
+      <h2>İşsizlik maaşı hesaplama ({A.yil})</h2>
+      <div class="calc-grid">
+        <form class="calc-inputs" id="calc-form" autocomplete="off">
+          {Y && SY && (
+            <label>
+              <span>Hangi yılın asgari ücretiyle?</span>
+              <select id="in-yil">
+                <option value={String(Y.yil)} selected>{Y.yil} (en fazla ₺{fmt0(SY.tavan)} brüt)</option>
+                <option value={String(G.yil)}>{G.yil} (en fazla ₺{fmt0(SG.tavan)} brüt)</option>
+              </select>
+            </label>
+          )}
+          <label>
+            <span>Son 4 ay ortalama brüt maaş (aylık, ₺)</span>
+            <input type="number" id="in-brut" value={DEFAULT_BRUT} min="0" step="500" inputmode="numeric" />
+          </label>
+          <label>
+            <span>Son 3 yıl prim gün sayısı</span>
+            <select id="in-sure">
+              {SURELER.map((s) => (
+                <option value={s.gun} selected={s.gun === 240}>{s.label}</option>
+              ))}
+            </select>
+          </label>
+          <p class="input-hint">
+            Ödenek, günlük ortalama brütün %40'ıdır ve aylık {fmt0(SA.tavan)} ₺ tavanını aşamaz ({A.yil}). Prim
+            günü ödeme süresini belirler.
+          </p>
+        </form>
+
+        <div class="calc-results">
+          <div class="result-main" aria-live="polite" aria-atomic="true">
+            <span class="result-label">Aylık net işsizlik maaşı</span>
+            <span class="result-value" id="out-net">₺{fmt(d.net)}</span>
+          </div>
+          <div class="result-split">
+            <div class="split-item">
+              <span class="split-label">Aylık brüt ödenek (%40)</span>
+              <span class="split-val" id="out-gross">₺{fmt(d.brut)}</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">Damga vergisi (binde 7,59)</span>
+              <span class="split-val" id="out-damga">−₺{fmt(d.damga)}</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">Ödeme süresi</span>
+              <span class="split-val" id="out-sure">8 ay (240 gün)</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">Toplam alınacak (net)</span>
+              <span class="split-val" id="out-toplam">₺{fmt(d.net * 8)}</span>
+            </div>
+          </div>
+          <p class="result-note" id="out-note">
+            Aylık ödenek {fmt0(SA.tavan)} ₺ tavanının altında; tam %40 uygulandı.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <p class="disclaimer">
-      Bu araç yalnızca bilgilendirme amaçlıdır; hukuki/mali tavsiye değildir. {YIL} resmî formül
+      Bu araç yalnızca bilgilendirme amaçlıdır; hukuki/mali tavsiye değildir. Resmî formül
       (%40 oran + aylık brüt asgari ücretin %80'i tavan + binde 7,59 damga vergisi) esas alınmıştır.
       Son 4 ayın sabit ortalama brütü varsayılır; gerçek tutar prime esas kazanç, eksik günler ve
       İŞKUR'un değerlendirmesine göre değişebilir.
     </p>
 
     <section class="table-block">
-      <h2>{YIL} işsizlik maaşı tablosu (aylık, ortalama brüte göre)</h2>
+      <h2>{A.yil} işsizlik maaşı tablosu (aylık, ortalama brüte göre)</h2>
       <p class="table-intro">
-        Son 4 ayın ortalama brüt maaşına göre aylık net işsizlik ödeneği. Tavan {fmt0(TAVAN)} ₺'yi
-        aşan maaşlarda ödenek tavanda sabitlenir.
+        Son 4 ayın ortalama brüt maaşına göre aylık net işsizlik ödeneği. Tavan {fmt0(SA.tavan)} ₺'yi
+        aşan ödenekler tavanda sabitlenir.
       </p>
-      <table class="rate-table">
-        <thead><tr><th>Ortalama brüt maaş</th><th>Brüt ödenek (%40)</th><th>Damga</th><th>Aylık net ödenek</th></tr></thead>
-        <tbody>
-          {ORNEKLER.map((r) => (
-            <tr class={r.b === MIN_BRUT ? 'current' : ''}>
-              <td>₺{fmt0(r.b)}{r.b === MIN_BRUT ? ' (asgari)' : ''}{r.capped ? ' +' : ''}</td>
-              <td>₺{fmt0(r.brut)}{r.capped ? ' (tavan)' : ''}</td>
-              <td>−₺{fmt0(r.damga)}</td>
-              <td>₺{fmt0(r.net)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead><tr><th>Ortalama brüt maaş</th><th>Brüt ödenek (%40)</th><th>Damga</th><th>Aylık net ödenek</th></tr></thead>
+          <tbody>
+            {ORNEKLER.map((r) => (
+              <tr class={r.b === SA.asgari ? 'current' : ''}>
+                <td>₺{tl(r.b)}{r.b === SA.asgari ? ' (asgari)' : ''}{r.capped ? ' +' : ''}</td>
+                <td>₺{fmt0(r.brut)}{r.capped ? ' (tavan)' : ''}</td>
+                <td>−₺{fmt0(r.damga)}</td>
+                <td>₺{fmt0(r.net)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p class="table-note">
-        Asgari ücretle çalışan için taban {fmt0(TABAN)} ₺ brüt; {fmt0(TAVAN)} ₺ ve üzeri ortalama
-        brütte ödenek tavana ({fmt0(TAVAN)} ₺) sabitlenir. "+" tavanı aşan maaşı gösterir.
+        Asgari ücretle çalışan için brüt ödenek {fmt0(SA.taban)} ₺; {fmt0(2 * SA.asgari)} ₺ ve üzeri ortalama
+        brütte ödenek tavana ({fmt0(SA.tavan)} ₺) sabitlenir. "+" tavanı aşan maaşı gösterir.
       </p>
     </section>
 
@@ -200,14 +440,20 @@ const breadcrumbs = [
         İŞKUR tarafından ödenir. Tutar, son dört ayın <em>prime esas günlük brüt kazancının
         ortalamasının %40'ı</em>dır. Aylık karşılığı, ortalama aylık brüt maaşınızın %40'ına denk
         gelir. Ancak yasa bir üst sınır koyar: aylık ödenek, <strong>aylık brüt asgari ücretin
-        %80'ini</strong> ({fmt0(TAVAN)} ₺, {YIL}) aşamaz. Yüksek maaşlılar bu tavana takılır.
+        %80'ini</strong> ({fmt0(SA.tavan)} ₺, {A.yil}) aşamaz. Yüksek maaşlılar bu tavana takılır.
       </p>
       <h2>Ödenekten hangi kesinti yapılır?</h2>
       <p>
         İşsizlik ödeneğinden <strong>gelir vergisi ve SGK primi kesilmez</strong>; yalnızca binde
         7,59 (<em>%0,759</em>) damga vergisi kesilir. Bu yüzden brüt ile net ödenek birbirine çok
-        yakındır. Örneğin tavandan ödenek alan biri {fmt0(TAVAN)} ₺ brütün {fmt(TAVAN * DAMGA_ORAN)}
-        ₺ damgası düşülünce {fmt(TAVAN - TAVAN * DAMGA_ORAN)} ₺ net alır.
+        yakındır. Örneğin tavandan ödenek alan biri {fmt0(SA.tavan)} ₺ brütün {fmt(SA.tavanDamga)}
+        ₺ damgası düşülünce {fmt(SA.tavanNet)} ₺ net alır.
+      </p>
+      <h2>İşsizlik maaşı ne zaman yatar?</h2>
+      <p>
+        4447 sayılı Kanun'un 50. maddesine göre işsizlik ödeneği <strong>her ayın 5'inde</strong> aylık olarak işsizin
+        kendisine ödenir; Çalışma ve Sosyal Güvenlik Bakanı ödeme tarihini öne çekebilir. Başvurular izleyen ayın sonuna kadar
+        sonuçlandırılır. Ödenek, nafaka borçları dışında haczedilemez ve başkasına devredilemez.
       </p>
       <p class="cta-line">
         İlgili araçlar: işten ayrılırken hak ettiğiniz tazminatı
@@ -228,16 +474,28 @@ const breadcrumbs = [
       ))}
     </section>
 
-    <Newsletter />
+    <section class="source-block">
+      <h2>Kaynak</h2>
+      <ul>
+        <li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4447.pdf" target="_blank" rel="noopener">4447 sayılı İşsizlik Sigortası Kanunu</a> — md. 50 (günlük ortalama brüt kazancın %40'ı, brüt asgari ücretin %80'i tavanı, damga vergisi dışında kesinti yok, her ayın 5'inde ödeme, 180/240/300 gün), md. 48 (30 gün içinde başvuru) ve md. 51 (hak kazanma şartları); mevzuat.gov.tr güncel metni</li>
+        <li>Brüt asgari ücret {G.yil}: {tl(G.brut)} TL{Y ? `; ${Y.yil}: ${tl(Y.brut)} TL` : ''} (Asgari Ücret Tespit Komisyonu kararı, Resmî Gazete) — <a href="/asgari-ucret-hesaplama/">asgari ücret hesaplama</a></li>
+        <li>Damga vergisi: binde 7,59 (ödenekten yapılan tek kesinti)</li>
+      </ul>
+    </section>
+
+    {/* Zam sezonunda tek e-posta sorusu yukarıdaki zam alarmı (src/data/zam-sezonu.ts) */}
+    {!ZAM_SEZONU && <Newsletter />}
   </div>
 
-  <script is:inline define:vars={{ ORAN, DAMGA_ORAN, TAVAN }}>
+  <script is:inline define:vars={{ ORAN, DAMGA_ORAN, TAVANLAR, VARSAYILAN }}>
     (function () {
       const $ = (id) => document.getElementById(id);
       const nf = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const money = (n) => '₺' + nf.format(n);
 
       function update() {
+        const yilSec = $('in-yil');
+        const TAVAN = TAVANLAR[yilSec ? yilSec.value : VARSAYILAN] ?? TAVANLAR[VARSAYILAN];
         const aylikBrut = Math.max(0, +$('in-brut').value || 0);
         const gun = Math.max(180, +$('in-sure').value || 240);
         const ay = Math.round(gun / 30);
@@ -259,6 +517,7 @@ const breadcrumbs = [
 
       $('in-brut').addEventListener('input', update);
       $('in-sure').addEventListener('change', update);
+      if ($('in-yil')) $('in-yil').addEventListener('change', update);
       update();
     })();
   </script>
@@ -270,8 +529,14 @@ const breadcrumbs = [
       text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem;
       font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem;
     }
-    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
-    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.3rem; line-height: 1.1; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 660px; margin: 0 auto; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
+    .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+    .stat .v { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat .s { font-size: 0.78rem; color: var(--text-muted); }
 
     .calc-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
@@ -304,19 +569,21 @@ const breadcrumbs = [
     .split-val { font-weight: 700; font-size: 0.95rem; }
     .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
 
-    .disclaimer { font-size: 0.8rem; color: var(--text-muted); margin: 1.2rem 0 2.5rem; line-height: 1.5; }
+    .disclaimer { font-size: 0.8rem; color: var(--text-muted); margin: 1.2rem 0 0; line-height: 1.5; }
 
     .table-block { margin-top: 2.5rem; }
     .table-block h2 { font-size: var(--step-2); margin: 0 0 0.6rem; }
     .table-intro { font-size: 0.9rem; color: var(--text-soft); margin: 0 0 0.8rem; line-height: 1.5; }
-    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
     .rate-table th, .rate-table td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
     .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .rate-table tr.current td { font-weight: 700; color: var(--brand-ink); }
-    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.7rem 0 0; }
+    .rate-table .alt { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.7rem 0 0; line-height: 1.55; }
 
-    .prose-block, .faq-block { margin-top: 2.5rem; }
-    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block, .faq-block, .source-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2, .source-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
     .prose-block p, .prose-block li { color: var(--text-soft); line-height: 1.7; }
     .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
     .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
@@ -327,9 +594,14 @@ const breadcrumbs = [
     .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
     .faq-block details[open] summary::after { content: '−'; }
     .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
+    .source-block ul { margin: 0; padding-left: 1.1rem; }
+    .source-block li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 0.35rem; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: 1fr; }
       .calc-grid { grid-template-columns: 1fr; }
+      .rate-table { font-size: 0.86rem; }
+      .rate-table th, .rate-table td { padding: 0.5rem 0.3rem; }
     }
   </style>
 </BaseLayout>

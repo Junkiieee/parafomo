@@ -3,11 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import ZamHubLink from '../components/ZamHubLink.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 
 import au from '../../data/asgari-ucret.json';
+// Asgari ücrete bağlı primlerin oranları: /bagkur-primi-hesaplama ve /gss-primi-hesaplama ile aynı dosyalar
+// (page-lastmod.mjs'te bu sayfanın girdisinde de var → "Son güncelleme" tarihi bu dosyaları da kapsar).
+import bk from '../../data/bagkur-prim-2026.json';
+import gssPrim from '../../data/gss-prim-2026.json';
 import { yilDa, yilYa } from '../data/yil';
+import { ekI } from '../data/ek';
 
 // Asgari ücret — tek kaynak data/asgari-ucret.json. Aralık'ta yeni yıl açıklanınca `yeni` alanı doldurulur
 // (brüt ya da net yeterli): sayfa o build'de "Belli Oldu" moduna geçer — başlık, rakamlar, kesinti/işveren
@@ -38,16 +44,20 @@ const G = tamamla(au.guncel as Yil);                 // yürürlükteki yıl
 const yeni = au.yeni ? tamamla(au.yeni as Yil) : null;
 const ACIKLANDI = yeni !== null;                     // gelecek yıl açıklandı mı?
 const A = yeni ?? G;                                 // sayfada öne çıkan yıl
-// "Açıklanmadı" dalının sezon metinleri 2026 için elle yazıldı ("2026'da ara zam yapılmadı", "Aralık 2026'da
-// belirlenecek", "1 Ocak 2027"…). 1 Ocak'ta asgari-ucret-watch yeni tutarı guncel'e taşıyınca (G.yil=2027, yeni=null)
+// "Açıklanmadı" dalının sezon metinleri 2026 için elle yazıldı ("2026'da ara zam yapılmadı", "2026 tutarı 23 Aralık
+// 2025'te açıklanmıştı"…). 1 Ocak'ta asgari-ucret-watch yeni tutarı guncel'e taşıyınca (G.yil=2027, yeni=null)
 // bu metinler yanlış olurdu (yıl geçişi denetimi). Yıl tutmuyorsa sayfa YALIN moda geçer: yürürlükteki yılın
-// rakamları + hesaplayıcı; sezon bölümleri (ne zaman/kaç TL/ara zam, geri sayım, senaryolar) gizlenir, build uyarır.
+// rakamları + hesaplayıcı + bağlı ödemeler; sezon bölümleri (ne zaman/ara zam, geri sayım, senaryolar) gizlenir, build uyarır.
 // Yeni sezon metinlerini yazınca METIN_YILI'nı o yıla çek.
 const METIN_YILI = 2026;
 const SEZON_METNI = ACIKLANDI || G.yil === METIN_YILI;
 if (!SEZON_METNI) {
   console.warn(`[asgari-ucret-hesaplama] sezon metinleri ${METIN_YILI} için yazıldı, yürürlükteki yıl ${G.yil}: sayfa yalın modda — metinleri ${G.yil + 1} sezonuna göre güncelleyip METIN_YILI'nı ${G.yil} yap.`);
 }
+// Üç durum: ONCE = açıklama öncesi sezon ("Asgari Ücret 2027 Net Ne Kadar Olacak?" + senaryolar),
+// ACIKLANDI = "Asgari Ücret 2027 Belli Oldu: Net X TL", YALIN = yürürlükteki yılın rakamları.
+const ONCE = !ACIKLANDI && SEZON_METNI;
+const HEDEF_YIL = G.yil + 1;                         // açıklanması beklenen yıl (2027)
 const YIL = A.yil;
 const BRUT = A.brut;
 const NET = A.net;
@@ -65,13 +75,20 @@ const ISVEREN = [
 ];
 const DESTEK = au.destek.tutar;                      // asgari ücret desteği (maliyetten düşülür)
 const DESTEK_YIL = au.destek.yil;
-const ARTIS = yeni ? (yeni.net / G.net - 1) * 100 : null;
+const ARTIS = yeni ? (yeni.net / G.net - 1) * 100 : 0;
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const gun = (iso?: string) => {
   if (!iso) return '';
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${AYLAR[m - 1]} ${y}`;
 };
+
+const fmt = (n: number) =>
+  new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const fmt0 = (n: number) =>
+  new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
+const tl = (n: number) => (kurus(n) % 100 === 0 ? fmt0(n) : fmt(n));   // 33.030 · 41.287,50
+const pct = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
 
 // Sonraki asgari ücret yürürlüğü: 1 Ocak (gelecek yıl)
 const target = new Date(`${G.yil + 1}-01-01T00:00:00+03:00`);
@@ -80,68 +97,146 @@ const daysToNew = Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 864
 
 // Geçmiş yıllarda yeni asgari ücretin açıklandığı gün (Ocak zammı). Doğrulandı 2026-10-11:
 // NTV 27.12.2023, Milliyet 25.12.2024 ("dün akşam"), Cumhuriyet/Milliyet 22-23.12.2022, EY/CNBC-e 23.12.2025.
-// Tahmini rakam YAZILMAZ — yalnız açıkça "senaryo" diye etiketlenen tablo var (aşağıda).
+// Açıklama zamanı için YALNIZ bu tarihler yazılır (2026-12-04: Komisyonun 2027 takvimi için resmî ÇSGB duyurusu yok).
 const HISTORY = au.gecmis.map((h) => ({ yil: h.yil, tarih: h.tarih, net: h.net, artis: h.artis }));
+const ACIK_GUNLER = HISTORY.map((h) => parseInt(h.tarih, 10)).filter((d) => d > 0);
+const ACIK_ARALIK = `${Math.min(...ACIK_GUNLER)}–${Math.max(...ACIK_GUNLER)} Aralık`;   // "22–27 Aralık"
+const SON_ARTISLAR = HISTORY.slice(0, 3).map((h) => `${h.yil}${yilDa(h.yil)} %${pct(h.artis)}`).join(', ');
 
-// Açıklanmadan önce: net artış senaryoları (TAHMİN DEĞİL — "şu oranda zam gelirse" tablosu)
-const SENARYO = [15, 20, 25, 30, 35].map((r) => {
-  const net = G.net * (1 + r / 100);
-  const brut = (net * 10000) / (10000 - KESINTI_BP);
-  return { r, net, brut, isveren: (brut * (10000 + ISVEREN_BP)) / 10000 };
+// Açıklanmadan önce: 2027 senaryoları — TAHMİN DEĞİL, "şu oranda zam gelirse" hesabı. Artış yürürlükteki BRÜTE
+// uygulanır; net ve işveren maliyeti sayfanın bordro formülleriyle (netOf, oranla) → net de aynı oranda artar
+// (kesinti yalnız SGK %14 + işsizlik %1). /issizlik-maasi-hesaplama aynı oranları aynı brütle kullanır:
+// listeyi değiştirirsen orada da değiştir (iki sayfanın rakamları birbirini tutsun).
+const SENARYO_ORAN = [20, 25, 30, 35, 40];
+const SENARYO = SENARYO_ORAN.map((r) => {
+  const brut = Math.round((kurus(G.brut) * (100 + r)) / 100) / 100;
+  return { r, brut, net: netOf(brut), isveren: oranla(brut, 10000 + ISVEREN_BP) };
 });
+const S0 = SENARYO[0];
+const SM = SENARYO[Math.floor(SENARYO.length / 2)];
+const S1 = SENARYO[SENARYO.length - 1];
+const ORAN_ARALIK = `%${S0.r}–${S1.r}`;                          // "%20–40"
+const NET_ARALIK = `${fmt0(S0.net)}–${fmt0(S1.net)}`;            // "33.691–39.306"
+
+// ── Asgari ücret artınca değişenler — formüller kendi sayfalarındakiyle aynı (yuvarlama dahil) ──
+//  • İşsizlik maaşı (4447 s. K. md. 50): en fazla brüt asgari ücretin %80'i, asgari ücretliye %40'ı; yalnız binde 7,59
+//    damga vergisi kesilir (/issizlik-maasi-hesaplama).
+//  • Bağ-Kur (5510 md. 81-82): en düşük prim = brüt × (MYÖ + GSS + kısa vade − 5 puan Hazine indirimi) = %30,75.
+//  • GSS (5510 md. 60/1-g; CB Kararı 10602): prim = brüt × %6; primi devletin ödediği gelir sınırı = brüt / 3.
+//  • Evde bakım (2828 s. K. ek md. 7): kişi başı gelir < net × 2/3 · Engelli ve 65 yaş aylığı (2022 s. K.): < net / 3.
+const DAMGA = 0.00759;
+const r2 = (n: number) => Math.round(n * 100 + 1e-6) / 100;     // /bagkur- ve /gss-primi-hesaplama ile aynı
+const BK_ORAN = bk.oranlar.myo + bk.oranlar.gss + bk.oranlar.kisaVade - bk.oranlar.hazineIndirimi;
+const GSS_ORAN: number = gssPrim.oran;
+const odenekNet = (b: number) => b - b * DAMGA;
+const bagli = (brut: number, net: number) => ({
+  issizlikEnFazla: odenekNet(brut * 0.8),
+  issizlikEnAz: odenekNet(brut * 0.4),
+  bagkur: r2((brut * BK_ORAN) / 100),
+  gss: r2((brut * GSS_ORAN) / 100),
+  gssSinir: r2(brut / 3),
+  evdeBakim: Math.round((kurus(net) * 2) / 3) / 100,
+  engelli: Math.round(kurus(net) / 3) / 100,
+});
+type Bagli = ReturnType<typeof bagli>;
+const B_G = bagli(G.brut, G.net);
+const B_Y = yeni ? bagli(yeni.brut, yeni.net) : null;
+const B_S0 = bagli(S0.brut, S0.net);
+const B_S1 = bagli(S1.brut, S1.net);
+const BAGLI: { k: keyof Bagli; ad: string; nasil: string; href: string }[] = [
+  { k: 'issizlikEnFazla', ad: 'İşsizlik maaşı, en fazla (net)', nasil: "brüt asgari ücretin %80'i, damga vergisi düşülür", href: '/issizlik-maasi-hesaplama/' },
+  { k: 'issizlikEnAz', ad: 'İşsizlik maaşı, asgari ücretle çalışmış biri için (net)', nasil: "brüt asgari ücretin %40'ı, damga vergisi düşülür", href: '/issizlik-maasi-hesaplama/' },
+  { k: 'bagkur', ad: 'Bağ-Kur primi, en düşük (aylık)', nasil: `brüt asgari ücretin %${pct(BK_ORAN)}${ekI(BK_ORAN)} (5 puan indirimli)`, href: '/bagkur-primi-hesaplama/' },
+  { k: 'gss', ad: 'GSS primi (aylık)', nasil: `brüt asgari ücretin %${pct(GSS_ORAN)}${ekI(GSS_ORAN)}`, href: '/gss-primi-hesaplama/' },
+  { k: 'gssSinir', ad: 'GSS primini devletin ödediği gelir sınırı (kişi başı)', nasil: 'brüt asgari ücretin üçte biri', href: '/gss-primi-hesaplama/' },
+  { k: 'evdeBakim', ad: 'Evde bakım maaşı gelir sınırı (kişi başı)', nasil: 'net asgari ücretin üçte ikisi', href: '/evde-bakim-maasi/' },
+  { k: 'engelli', ad: 'Engelli ve 65 yaş aylığı gelir sınırı (kişi başı)', nasil: 'net asgari ücretin üçte biri', href: '/engelli-maasi/' },
+];
 
 // Varsayılan: tam ay (30 gün)
 const D = { days: 30 };
 
-const fmt = (n: number) =>
-  new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
-const fmt0 = (n: number) =>
-  new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
+// Zam alarmı: açıklamadan önce asgari ücret, sonra Ocak'taki emekli ve memur zammı (backend her olayı tüm abonelere yollar).
+const ALARM_KISA = ONCE ? 'Asgari ücret açıklanınca e-postana gelsin' : 'Emekli ve memur zammı açıklanınca e-postana gelsin';
+const ALARM_BASLIK = ONCE ? `${HEDEF_YIL} asgari ücreti açıklandığı gün e-postana gelsin` : `Ocak ${YIL} emekli ve memur zammı açıklandığı gün e-postana gelsin`;
+const ALARM_METIN = ONCE
+  ? undefined
+  : 'Emekli ve memur zammı Ocak başında açıklandığı gün tek e-posta: kesin oran ve kendi maaşınla hesaplama bağlantısı. Bülten ya da reklam yok.';
+
+const bagliCevap = ONCE
+  ? `Asgari ücrete bağlı ödemeler yeni tutarla birlikte değişir. ${G.yil}${yilDa(G.yil)} işsizlik maaşı en fazla ${fmt(B_G.issizlikEnFazla)} TL, en düşük Bağ-Kur primi ${fmt(B_G.bagkur)} TL, GSS primi ${fmt(B_G.gss)} TL; evde bakım maaşında kişi başı gelir sınırı ${fmt(B_G.evdeBakim)} TL, engelli ve 65 yaş aylığında ${fmt(B_G.engelli)} TL. Asgari ücret ${ORAN_ARALIK} artarsa işsizlik maaşı en fazla ${fmt0(B_S0.issizlikEnFazla)}–${fmt0(B_S1.issizlikEnFazla)} TL, en düşük Bağ-Kur primi ${fmt0(B_S0.bagkur)}–${fmt0(B_S1.bagkur)} TL olur (senaryo, tahmin değil).`
+  : B_Y
+    ? `1 Ocak ${YIL}${yilDa(YIL)}n itibaren işsizlik maaşı en fazla ${fmt(B_Y.issizlikEnFazla)} TL olur (${G.yil}: ${fmt(B_G.issizlikEnFazla)} TL). Prim oranları değişmezse en düşük Bağ-Kur primi ${fmt(B_Y.bagkur)} TL, GSS primi ${fmt(B_Y.gss)} TL olur. Evde bakım maaşında kişi başı gelir sınırı ${fmt(B_Y.evdeBakim)} TL, engelli ve 65 yaş aylığında ${fmt(B_Y.engelli)} TL olur.`
+    : `${G.yil}${yilDa(G.yil)} işsizlik maaşı en fazla ${fmt(B_G.issizlikEnFazla)} TL, en düşük Bağ-Kur primi ${fmt(B_G.bagkur)} TL, GSS primi ${fmt(B_G.gss)} TL; evde bakım maaşında kişi başı gelir sınırı ${fmt(B_G.evdeBakim)} TL, engelli ve 65 yaş aylığında ${fmt(B_G.engelli)} TL. Asgari ücret değiştiğinde hepsi yeni tutara göre yeniden hesaplanır.`;
 
 const faq = [
+  ...(ONCE ? [
+    {
+      q: `${HEDEF_YIL} asgari ücret net ne kadar olacak?`,
+      a: `${HEDEF_YIL} asgari ücreti henüz açıklanmadı; resmî bir rakam yok, basında çıkan rakamlar tahmindir. Senaryo hesabıyla: zam %${S0.r} olursa net ${fmt0(S0.net)} TL, %${SM.r} olursa ${fmt0(SM.net)} TL, %${S1.r} olursa ${fmt0(S1.net)} TL olur (brüt sırasıyla ${fmt0(S0.brut)}, ${fmt0(SM.brut)} ve ${fmt0(S1.brut)} TL). ${G.yil}${yilDa(G.yil)} net asgari ücret ${fmt(G.net)} TL. Son üç yıldaki net artışlar: ${SON_ARTISLAR}.`,
+    },
+    {
+      q: `${HEDEF_YIL} asgari ücret ne zaman açıklanacak?`,
+      a: `${HEDEF_YIL} asgari ücreti henüz açıklanmadı. ${G.yil} tutarı ${gun(G.aciklanma)} tarihinde açıklanmıştı; son ${HISTORY.length} yılda yeni tutar ${ACIK_ARALIK} arasında açıklandı. ${G.yil} asgari ücreti 31 Aralık ${G.yil}${yilYa(G.yil)} kadar geçerli. Yeni tutar açıklandığı gün bu sayfa güncellenir.`,
+    },
+    {
+      q: `${HEDEF_YIL} asgari ücret belli oldu mu?`,
+      a: `Henüz belli olmadı: ${HEDEF_YIL} asgari ücreti açıklanmadı. Açıklandığı gün bu sayfadaki başlık, tablolar ve hesaplama yeni tutara geçer. Şimdilik geçerli olan ${G.yil} asgari ücreti: net ${fmt(G.net)} TL, brüt ${tl(G.brut)} TL.`,
+    },
+  ] : []),
   ACIKLANDI
     ? {
         q: `${YIL} asgari ücret ne kadar oldu?`,
-        a: `${YIL} asgari ücreti ${gun(A.aciklanma)} tarihinde açıklandı: aylık net ${fmt(NET)} ₺, brüt ${fmt(BRUT)} ₺ (net artış %${fmt(ARTIS as number)}). Yeni tutar 1 Ocak ${YIL}${yilDa(YIL)} yürürlüğe girer; o tarihe kadar ${G.yil} tutarı (net ${fmt(G.net)} ₺) geçerlidir. Günlük brüt ${fmt(GUNLUK_BRUT)} ₺, saatlik brüt ${fmt(SAATLIK_BRUT)} ₺.`,
+        a: `${YIL} asgari ücreti ${gun(A.aciklanma)} tarihinde açıklandı: aylık net ${fmt(NET)} TL, brüt ${fmt(BRUT)} TL (net artış %${pct(ARTIS)}). Yeni tutar 1 Ocak ${YIL}${yilDa(YIL)} yürürlüğe girer; o tarihe kadar ${G.yil} tutarı (net ${fmt(G.net)} TL) geçerlidir. Günlük brüt ${fmt(GUNLUK_BRUT)} TL, saatlik brüt ${fmt(SAATLIK_BRUT)} TL.`,
       }
     : {
         q: `${YIL} asgari ücret ne kadar?`,
-        a: `${YIL} yılında asgari ücret aylık brüt ${fmt0(BRUT)} ₺, net (eline geçen) ${fmt(NET)} ₺'dir. Günlük brüt ${fmt0(GUNLUK_BRUT)} ₺, saatlik brüt ${fmt(SAATLIK_BRUT)} ₺'dir. Bu tutarlar 1 Ocak ${YIL}${yilDa(YIL)}n 31 Aralık ${YIL}${yilYa(YIL)} kadar geçerlidir.`,
+        a: `${YIL} yılında asgari ücret aylık brüt ${tl(BRUT)} TL, net (eline geçen) ${fmt(NET)} TL'dir. Günlük brüt ${fmt0(GUNLUK_BRUT)} TL, saatlik brüt ${fmt(SAATLIK_BRUT)} TL'dir. Bu tutarlar 1 Ocak ${YIL}${yilDa(YIL)}n 31 Aralık ${YIL}${yilYa(YIL)} kadar geçerlidir.`,
       },
   {
     q: 'Asgari ücretten ne kadar kesinti yapılıyor?',
-    a: `Asgari ücret gelir vergisi ve damga vergisinden istisnadır (2022'den beri). Brüt ${fmt0(BRUT)} ₺'den yalnızca SGK işçi payı %14 (${fmt(SGK_ISCI)} ₺) ve işsizlik sigortası işçi payı %1 (${fmt(ISSIZLIK_ISCI)} ₺) kesilir; toplam kesinti ${fmt(TOPLAM_KESINTI)} ₺'dir. Böylece net ${fmt(NET)} ₺ eline geçer.`,
+    a: `Asgari ücret gelir vergisi ve damga vergisinden istisnadır (2022'den beri). Brüt ${tl(BRUT)} TL'den yalnızca SGK işçi payı %14 (${fmt(SGK_ISCI)} TL) ve işsizlik sigortası işçi payı %1 (${fmt(ISSIZLIK_ISCI)} TL) kesilir; toplam kesinti ${fmt(TOPLAM_KESINTI)} TL'dir. Böylece net ${fmt(NET)} TL eline geçer.`,
   },
   {
     q: 'Asgari ücretin işverene maliyeti ne kadar?',
-    a: `Teşviksiz senaryoda ${YIL} asgari ücretin işverene aylık toplam maliyeti ${fmt(ISVEREN[0].val)} ₺'dir (brüt ücret + %${fmt(R.sgkIsveren)} işveren SGK primi + %${fmt0(R.issizlikIsveren)} işveren işsizlik primi). İmalat sektöründe ${R.tesvikImalat} puanlık indirimle ${fmt(ISVEREN[1].val)} ₺'ye, imalat dışında ${R.tesvikDiger} puanlık indirimle ${fmt(ISVEREN[2].val)} ₺'ye düşer. Ayrıca ${DESTEK_YIL} için aylık ${fmt0(DESTEK)} ₺ devlet asgari ücret desteği maliyetten düşülür.`,
+    a: `Teşviksiz senaryoda ${YIL} asgari ücretin işverene aylık toplam maliyeti ${fmt(ISVEREN[0].val)} TL'dir (brüt ücret + %${pct(R.sgkIsveren)} işveren SGK primi + %${pct(R.issizlikIsveren)} işveren işsizlik primi${R.yil !== YIL ? `, ${R.yil} oranlarıyla` : ''}). İmalat sektöründe ${R.tesvikImalat} puanlık indirimle ${fmt(ISVEREN[1].val)} TL'ye, imalat dışında ${R.tesvikDiger} puanlık indirimle ${fmt(ISVEREN[2].val)} TL'ye düşer. Ayrıca ${DESTEK_YIL} için aylık ${fmt0(DESTEK)} TL devlet asgari ücret desteği maliyetten düşülür.`,
   },
   ...(ACIKLANDI
     ? [{
         q: `${YIL} asgari ücret ne zaman açıklandı, ne zaman yürürlüğe girer?`,
         a: `${YIL} asgari ücreti Asgari Ücret Tespit Komisyonu kararıyla ${gun(A.aciklanma)} tarihinde açıklandı ve 1 Ocak ${YIL}${yilDa(YIL)} yürürlüğe girer. Yeni tutarla ilk maaş Ocak ${YIL} çalışmasının karşılığı olarak ödenir (genellikle Şubat başı).`,
       }]
-    : !SEZON_METNI ? [] : [{
-        q: '2027 asgari ücret ne zaman açıklanacak, zam ne zaman gelecek?',
-        a: `2026 için Temmuz'da (yıl ortası) ara zam yapılmadı; hükümet yılda tek zam politikasını sürdürüyor. Yeni asgari ücret, Asgari Ücret Tespit Komisyonu'nun Aralık 2026'daki toplantılarında belirlenecek ve 1 Ocak 2027'de yürürlüğe girecek. Son dört yılda yeni tutar hep 22-27 Aralık arasında açıklandı (2026 tutarı 23 Aralık 2025'te). Bugünden itibaren yürürlüğe yaklaşık ${daysToNew} gün var.`,
-      }]),
-  ...(ACIKLANDI || !SEZON_METNI ? [] : [{
-    q: '2027 asgari ücret kaç TL olacak?',
-    a: `2027 asgari ücreti henüz belli değil; resmî bir rakam yok. Tutar, Aralık 2026'da Asgari Ücret Tespit Komisyonu'nda belirlenecek. Basında çıkan rakamlar tahmindir. Geçmiş artışlar referans olabilir: 2026'da %27, 2025'te %30, 2024'te %49. Örneğin net %25 zam gelirse net asgari ücret ${fmt0(SENARYO[2].net)} ₺, brüt ${fmt0(SENARYO[2].brut)} ₺ olur (senaryo, tahmin değil). Resmî tutar açıklandığı gün bu sayfa güncellenir.`,
-  }]),
+    : []),
+  {
+    q: 'Asgari ücret artınca neler değişir?',
+    a: bagliCevap,
+  },
   {
     q: 'Asgari Ücret Tespit Komisyonu nasıl çalışır?',
-    a: `Komisyon 15 üyelidir: işçi, işveren ve hükümet (Çalışma ve Sosyal Güvenlik Bakanlığı) tarafından beşer temsilci. Toplantılar genellikle Aralık'ta 3-4 tur sürer; karar oy çokluğuyla alınır ve Resmî Gazete'de yayımlanarak 1 Ocak'ta yürürlüğe girer. Uzlaşma olmazsa karar işçi tarafının katılımı olmadan da çıkabilir.`,
+    a: `Asgari ücret, Çalışma ve Sosyal Güvenlik Bakanlığınca Asgari Ücret Tespit Komisyonu aracılığıyla en geç iki yılda bir belirlenir (4857 sayılı İş Kanunu md. 39). Komisyon işçi, işveren ve hükümet kesiminden beşer temsilciyle 15 üyeden oluşur ve oy çokluğuyla karar verir. Komisyon kararları kesindir; Resmî Gazete'de yayımlanarak yürürlüğe girer.`,
   },
   ...(SEZON_METNI ? [{
-    q: '2027 asgari ücrete ara zam olacak mı?',
-    a: `Ara zam (Temmuz) resmî bir kural değil, hükümetin kararıdır. 2023'te Temmuz'da ara zam yapıldı (net 11.402 ₺); 2024, 2025 ve 2026'da yapılmadı. 2027 için açıklanmış bir ara zam kararı yok.`,
+    q: `${HEDEF_YIL} asgari ücrete ara zam olacak mı?`,
+    a: `Ara zam (Temmuz) zorunlu değildir; yapılması için Asgari Ücret Tespit Komisyonu'nun yeni bir karar alması gerekir. 2023'te Temmuz'da ara zam yapıldı (net 11.402 TL); 2024, 2025 ve 2026'da yapılmadı. ${HEDEF_YIL} için açıklanmış bir ara zam kararı yok.`,
   }] : []),
   {
     q: 'Günlük ve saatlik asgari ücret ne kadar?',
-    a: `${YIL} günlük brüt asgari ücret ${fmt(GUNLUK_BRUT)} ₺, saatlik brüt ${fmt(SAATLIK_BRUT)} ₺'dir. Eksik günlü (part-time / ay içi işe giriş-çıkış) çalışmada ücret, çalışılan gün sayısıyla orantılanır: net günlük yaklaşık ${fmt(NET_GUNLUK)} ₺.`,
+    a: `${YIL} günlük brüt asgari ücret ${fmt(GUNLUK_BRUT)} TL, saatlik brüt ${fmt(SAATLIK_BRUT)} TL'dir. Eksik günlü (part-time / ay içi işe giriş-çıkış) çalışmada ücret, çalışılan gün sayısıyla orantılanır: net günlük yaklaşık ${fmt(NET_GUNLUK)} TL.`,
   },
 ];
+
+const title = ACIKLANDI
+  ? `Asgari Ücret ${YIL} Belli Oldu: Net ${fmt(NET)} TL, Brüt ${tl(BRUT)} TL`
+  : ONCE ? `Asgari Ücret ${HEDEF_YIL} Net Ne Kadar Olacak? ${ORAN_ARALIK} Zamla ${NET_ARALIK} TL`
+  : `Asgari Ücret ${G.yil} Ne Kadar? Net ${fmt(G.net)} TL, Brüt ${tl(G.brut)} TL`;
+const h1 = ACIKLANDI
+  ? `Asgari Ücret ${YIL} Belli Oldu: Net ${fmt(NET)} TL`
+  : ONCE ? `Asgari Ücret ${HEDEF_YIL} Net Ne Kadar Olacak?`
+  : `Asgari Ücret ${G.yil} Ne Kadar? Net ${fmt(G.net)} TL`;
+const description = ACIKLANDI
+  ? `${YIL} asgari ücreti ${gun(A.aciklanma)}${yilDa(gun(A.aciklanma))} açıklandı: net ${fmt(NET)} TL, brüt ${tl(BRUT)} TL (%${pct(ARTIS)} artış). İşveren maliyeti, işsizlik maaşı, Bağ-Kur ve GSS'ye etkisi.`
+  : ONCE ? `${HEDEF_YIL} asgari ücreti henüz açıklanmadı. ${ORAN_ARALIK} zam senaryosunda net ${NET_ARALIK} TL. ${G.yil}: net ${fmt(G.net)} TL, brüt ${tl(G.brut)} TL. İşveren maliyeti, bağlı ödemeler.`
+  : `${G.yil} asgari ücret net ${fmt(G.net)} TL, brüt ${tl(G.brut)} TL. Kesinti dökümü, işverene maliyet, asgari ücrete bağlı ödemeler ve eksik günlü (kıst) hesaplama.`;
 
 const breadcrumbs = [
   { name: 'Ana Sayfa', url: '/' },
@@ -150,14 +245,8 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title={ACIKLANDI
-    ? `${YIL} Asgari Ücret Belli Oldu: Net ${fmt(NET)} ₺, Brüt ${fmt0(BRUT)} ₺`
-    : SEZON_METNI ? 'Asgari Ücret 2027 Ne Zaman Belli Olacak? 2026 Net, Brüt Hesaplama'
-    : `${G.yil} Asgari Ücret: Net ${fmt(G.net)} ₺, Brüt ${fmt0(G.brut)} ₺ | Hesaplama`}
-  description={ACIKLANDI
-    ? `${YIL} asgari ücret açıklandı: net ${fmt(NET)} ₺, brüt ${fmt(BRUT)} ₺ (%${fmt0(ARTIS as number)} artış), 1 Ocak ${YIL}${yilDa(YIL)} yürürlükte. Kesinti dökümü, işveren maliyeti, kıst hesaplama.`
-    : SEZON_METNI ? `2027 asgari ücret Aralık 2026'da belli olacak; zam senaryoları tablosu. Güncel 2026 asgari ücret: net ${fmt(G.net)} ₺, brüt ${fmt0(G.brut)} ₺; kesinti dökümü ve işveren maliyeti.`
-    : `${G.yil} asgari ücret net ${fmt(G.net)} ₺, brüt ${fmt0(G.brut)} ₺. Kesinti dökümü, işverene maliyet ve eksik günlü (kıst) asgari ücret hesaplama.`}
+  title={title}
+  description={description}
   faq={faq}
   breadcrumbs={breadcrumbs}
   image="/og/asgari-ucret-hesaplama.png"
@@ -165,67 +254,211 @@ const breadcrumbs = [
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Hesaplayıcı · Maaş & Ücret</p>
-      <h1>{ACIKLANDI ? `${YIL} Asgari Ücret Belli Oldu: Net ${fmt(NET)} ₺` : SEZON_METNI ? '2026 Asgari Ücret Ne Kadar? 2027 Ne Zaman Belli Olacak?' : `${G.yil} Asgari Ücret Ne Kadar? Net ${fmt(G.net)} ₺`}</h1>
+      <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="Resmî Gazete, ÇSGB, SGK" />
       <p class="lede">
-        {ACIKLANDI
-          ? <>1 Ocak {YIL}{yilDa(YIL)}n itibaren asgari ücret <strong>net {fmt(NET)} ₺</strong>, brüt {fmt(BRUT)} ₺ ({gun(A.aciklanma)} açıklandı; net artış %{fmt(ARTIS as number)}). {G.yil} tutarı (net {fmt(G.net)} ₺) 31 Aralık'a kadar geçerli.</>
-          : <>{YIL}{yilDa(YIL)} asgari ücret <strong>net {fmt(NET)} ₺</strong>, brüt {fmt0(BRUT)} ₺'dir.</>}
-        Aşağıda güncel <strong>kesinti dökümünü, işveren maliyetini</strong> ve çalıştığınız
-        gün sayısına göre <strong>eksik günlü (kıst) asgari ücreti</strong> hesaplayın.
+        {ACIKLANDI && (
+          <>1 Ocak {YIL}{yilDa(YIL)}n itibaren asgari ücret <strong>net {fmt(NET)} TL</strong>, brüt {tl(BRUT)} TL
+          ({gun(A.aciklanma)}{yilDa(gun(A.aciklanma))} açıklandı; net artış %{pct(ARTIS)}). {G.yil} tutarı (net {fmt(G.net)} TL) 31 Aralık'a kadar
+          geçerli.</>
+        )}
+        {ONCE && (
+          <>{HEDEF_YIL} asgari ücreti henüz açıklanmadı. {G.yil}{yilDa(G.yil)} asgari ücret <strong>net {fmt(G.net)} TL</strong>,
+          brüt {tl(G.brut)} TL. Zam {ORAN_ARALIK} arasında olursa {HEDEF_YIL} net asgari ücret
+          <strong>{NET_ARALIK} TL</strong> olur; bu bir senaryodur, tahmin değil.</>
+        )}
+        {!ACIKLANDI && !ONCE && (
+          <>{YIL}{yilDa(YIL)} asgari ücret <strong>net {fmt(NET)} TL</strong>, brüt {tl(BRUT)} TL'dir.</>
+        )}
+        {' '}Aşağıda {ONCE ? 'zam senaryolarını, ' : ''}<strong>işveren maliyetini</strong>, asgari ücrete bağlı ödemeleri ve
+        çalıştığınız gün sayısına göre <strong>eksik günlü (kıst) asgari ücreti</strong> bulabilirsiniz.
       </p>
     </header>
-    <ZamAlarmiKisa metin="Asgari ücret açıklanınca e-postana gelsin" />
+    {ZAM_SEZONU && <ZamAlarmiKisa metin={ALARM_KISA} />}
 
     <div class="stat-row">
-      <div class="stat"><span class="stat-label">Net (aylık)</span><span class="stat-val">₺{fmt(NET)}</span></div>
-      <div class="stat"><span class="stat-label">Brüt (aylık)</span><span class="stat-val">₺{fmt0(BRUT)}</span></div>
-      <div class="stat"><span class="stat-label">Günlük brüt</span><span class="stat-val">₺{fmt0(GUNLUK_BRUT)}</span></div>
-      <div class="stat"><span class="stat-label">Saatlik brüt</span><span class="stat-val">₺{fmt(SAATLIK_BRUT)}</span></div>
+      <div class="stat"><span class="stat-label">{ONCE ? `${G.yil} net (aylık)` : `Net (aylık, ${YIL})`}</span><span class="stat-val">₺{fmt(NET)}</span></div>
+      <div class="stat"><span class="stat-label">{ONCE ? `${G.yil} brüt (aylık)` : `Brüt (aylık, ${YIL})`}</span><span class="stat-val">₺{tl(BRUT)}</span></div>
+      {ONCE && (
+        <>
+          <div class="stat"><span class="stat-label">{HEDEF_YIL} net · {ORAN_ARALIK} zam senaryosu</span><span class="stat-val">₺{NET_ARALIK}</span></div>
+          <div class="stat"><span class="stat-label">İşverene maliyet ({G.yil})</span><span class="stat-val">₺{fmt(ISVEREN[0].val)}</span></div>
+        </>
+      )}
+      {ACIKLANDI && (
+        <>
+          <div class="stat"><span class="stat-label">Net artış ({G.yil} → {YIL})</span><span class="stat-val">%{pct(ARTIS)}</span></div>
+          <div class="stat"><span class="stat-label">İşverene maliyet ({YIL})</span><span class="stat-val">₺{fmt(ISVEREN[0].val)}</span></div>
+        </>
+      )}
+      {!ONCE && !ACIKLANDI && (
+        <>
+          <div class="stat"><span class="stat-label">Günlük brüt</span><span class="stat-val">₺{fmt0(GUNLUK_BRUT)}</span></div>
+          <div class="stat"><span class="stat-label">Saatlik brüt</span><span class="stat-val">₺{fmt(SAATLIK_BRUT)}</span></div>
+        </>
+      )}
     </div>
 
-    <div class="calc-grid">
-      <form class="calc-inputs" id="calc-form" autocomplete="off">
-        <label>
-          <span>Çalışılan gün sayısı (ay içi)</span>
-          <input type="number" id="in-days" value={D.days} min="0" max="30" step="1" inputmode="numeric" />
-        </label>
-        <p class="input-hint">
-          Tam ay = 30 gün. Ay içinde işe giren/çıkan ya da part-time çalışanlar için gün girin.
+    {ONCE && (
+      <section class="table-block" id="senaryolar">
+        <h2>{HEDEF_YIL} asgari ücret senaryoları: zam {ORAN_ARALIK} olursa net ne olur?</h2>
+        <p class="table-intro">
+          Resmî rakam açıklanmadı; tablo <strong>tahmin değil</strong>, "şu oranda zam gelirse" hesabıdır. Asgari ücretten
+          yalnız SGK %14 ve işsizlik sigortası %1 kesildiği için net ve brüt aynı oranda artar. İşveren maliyeti {G.yil} prim
+          oranlarıyla (teşviksiz %{pct(R.sgkIsveren + R.issizlikIsveren)}) ve asgari ücret desteği düşülmeden hesaplandı.
         </p>
-      </form>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead><tr><th>Zam</th><th>Net</th><th>Brüt</th><th>İşverene maliyet</th></tr></thead>
+            <tbody>
+              <tr class="current"><td>{G.yil}<span class="alt">yürürlükte</span></td><td>₺{fmt(G.net)}</td><td>₺{tl(G.brut)}</td><td>₺{fmt(oranla(G.brut, 10000 + ISVEREN_BP))}</td></tr>
+              {SENARYO.map((x) => (
+                <tr><td>%{x.r}</td><td>₺{fmt0(x.net)}</td><td>₺{fmt0(x.brut)}</td><td>₺{fmt0(x.isveren)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Son yıllarda net artış: {HISTORY.map((h) => `${h.yil} %${pct(h.artis)}`).join(' · ')}. Resmî tutar açıklandığı gün bu
+          tablo kalkar, yerine kesin rakamlar gelir. Aynı senaryolarla işsizlik maaşının ne olacağı →
+          <a href="/issizlik-maasi-hesaplama/#issizlik-2027">işsizlik maaşı {HEDEF_YIL}</a>.
+        </p>
+      </section>
+    )}
 
-      <div class="calc-results" aria-live="polite">
-        <div class="result-main">
-          <span class="result-label">Net (çalışılan güne göre)</span>
-          <span class="result-value" id="out-net">₺{fmt(NET)}</span>
-        </div>
-        <div class="result-split">
-          <div class="split-item">
-            <span class="split-label">Brüt</span>
-            <span class="split-val" id="out-gross">₺{fmt(BRUT)}</span>
-          </div>
-          <div class="split-item">
-            <span class="split-label">SGK işçi payı (%14)</span>
-            <span class="split-val" id="out-sgk">−₺{fmt(SGK_ISCI)}</span>
-          </div>
-          <div class="split-item">
-            <span class="split-label">İşsizlik sig. (%1)</span>
-            <span class="split-val" id="out-issizlik">−₺{fmt(ISSIZLIK_ISCI)}</span>
-          </div>
-        </div>
-        <p class="result-note" id="out-note">
-          Gelir vergisi ve damga vergisi asgari ücrette istisnadır (kesinti yok).
+    {SEZON_METNI && (
+      <section class="table-block countdown-block">
+        <h2>{ACIKLANDI ? `Asgari ücret ${YIL} ne zaman açıklandı?` : `${HEDEF_YIL} asgari ücret ne zaman açıklanacak?`}</h2>
+        <p class="table-intro">
+          {ACIKLANDI
+            ? <>Yeni asgari ücret {gun(A.aciklanma)} tarihinde açıklandı: <strong>net {fmt(NET)} TL</strong>. Tutar
+              <strong>1 Ocak {YIL}</strong>{yilDa(YIL)} yürürlüğe girer.</>
+            : <>{HEDEF_YIL} asgari ücreti henüz açıklanmadı. {G.yil} tutarı <strong>{gun(G.aciklanma)}</strong> tarihinde
+              açıklanmıştı; son {HISTORY.length} yılda yeni tutar <strong>{ACIK_ARALIK}</strong> arasında açıklandı (aşağıdaki
+              tablo). {G.yil}{yilDa(G.yil)} Temmuz ara zammı yapılmadı.</>}
         </p>
+        <div class="countdown">
+          <span class="cd-num">{daysToNew}</span>
+          <span class="cd-label">{ACIKLANDI
+            ? `gün sonra yeni asgari ücret yürürlükte (1 Ocak ${YIL})`
+            : `gün kaldı: ${G.yil} asgari ücreti 31 Aralık ${G.yil}${yilYa(G.yil)} kadar geçerli`}</span>
+        </div>
+        <p class="table-intro">
+          <strong>Süreç:</strong> Asgari ücreti Asgari Ücret Tespit Komisyonu belirler. Komisyon işçi, işveren ve hükümet
+          kesiminden beşer temsilciyle 15 üyeden oluşur ve oy çokluğuyla karar verir; karar Resmî Gazete'de yayımlanarak
+          yürürlüğe girer (4857 sayılı İş Kanunu md. 39).
+          {ACIKLANDI
+            ? ` ${YIL} rakamı ${gun(A.aciklanma)} tarihinde açıklandı.`
+            : <> Basındaki tutarlar tahmindir; resmî karar gelince bu sayfa aynı gün güncellenir. Geçmiş toplantı tarihleri ve
+              süreç için → <a href="/blog/asgari-ucret-2027-ne-zaman-aciklanacak-komisyon-takvimi/">asgari ücret {HEDEF_YIL} ne
+              zaman açıklanacak?</a></>}
+        </p>
+        <div class="table-scroll">
+          <table class="rate-table">
+            <thead><tr><th>Yıl</th><th>Açıklandığı gün</th><th>Net asgari ücret</th><th>Artış</th></tr></thead>
+            <tbody>
+              {ACIKLANDI
+                ? <tr class="current"><td>{YIL}</td><td>{gun(A.aciklanma)}</td><td>₺{fmt(NET)}</td><td>%{pct(ARTIS)}</td></tr>
+                : <tr class="current"><td>{HEDEF_YIL}</td><td>henüz açıklanmadı</td><td>—</td><td>—</td></tr>}
+              {HISTORY.map((h) => (
+                <tr><td>{h.yil}</td><td>{h.tarih}</td><td>₺{fmt(h.net)}</td><td>%{pct(h.artis)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          2023'te ayrıca Temmuz'da ara zam yapıldı (net 11.402 ₺); 2024-2026'da ara zam yok. Asgari ücretten farklı olarak emekli ve
+          memur maaşları her Ocak ve Temmuz artırılır — Ocak {ACIKLANDI ? YIL : HEDEF_YIL} oranı için
+          <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a>. Kaynak: Çalışma ve Sosyal Güvenlik
+          Bakanlığı açıklamaları ve Resmî Gazete (açıklama tarihleri dönemin haberleriyle doğrulandı).
+        </p>
+      </section>
+    )}
+
+    <section class="table-block" id="degisenler">
+      <h2>Asgari ücret artınca değişenler</h2>
+      <p class="table-intro">
+        Bazı ödemeler ve gelir sınırları doğrudan asgari ücrete bağlıdır; asgari ücret değişince onlar da yeniden hesaplanır.
+        {ONCE && <> Son sütun, yukarıdaki {ORAN_ARALIK} zam senaryolarının sonucudur (tahmin değil).</>}
+        {B_Y && <> {YIL} asgari ücretiyle 1 Ocak {YIL}{yilDa(YIL)}n itibaren:</>}
+      </p>
+      <div class="table-scroll">
+        <table class="rate-table bagli">
+          <thead>
+            <tr>
+              <th>Ne değişir</th>
+              <th>{G.yil}</th>
+              {ONCE && <th>{HEDEF_YIL}: {ORAN_ARALIK} zam senaryosu</th>}
+              {B_Y && <th>{YIL} (1 Ocak'tan)</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {BAGLI.map((s) => (
+              <tr>
+                <td><a href={s.href}>{s.ad}</a><span class="nasil">{s.nasil}</span></td>
+                <td class="sayi">₺{fmt(B_G[s.k])}</td>
+                {ONCE && <td class="aralik">₺{fmt0(B_S0[s.k])}–<wbr />{fmt0(B_S1[s.k])}</td>}
+                {B_Y && <td class="sayi">₺{fmt(B_Y[s.k])}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </div>
+      <p class="table-note">
+        İşsizlik maaşında asgari ücret yalnız üst sınırı ve asgari ücretle çalışmış birinin alacağı tutarı belirler; ödenek son
+        4 ayın ortalama brüt kazancının %40'ıdır. Bağ-Kur ve GSS tutarları bugünkü prim oranlarıyla (%{pct(BK_ORAN)} ve
+        %{pct(GSS_ORAN)}) hesaplandı; oran değişirse tutar da değişir. Evde bakım maaşı ile engelli ve 65 yaş aylığının
+        tutarı asgari ücrete değil memur maaş katsayısına bağlıdır; asgari ücret yalnız gelir sınırını belirler.
+      </p>
+    </section>
+
+    <ZamHubLink giris="Asgari ücreti emekli ve memur zammı, kira artışıyla birlikte görmek için" />
+    {ZAM_SEZONU && <ZamAlarmi konu="asgari ücret" baslik={ALARM_BASLIK} metin={ALARM_METIN} />}
+
+    <section class="table-block" id="kist">
+      <h2>Eksik günlü (kıst) asgari ücret hesaplama ({YIL})</h2>
+      <div class="calc-grid">
+        <form class="calc-inputs" id="calc-form" autocomplete="off">
+          <label>
+            <span>Çalışılan gün sayısı (ay içi)</span>
+            <input type="number" id="in-days" value={D.days} min="0" max="30" step="1" inputmode="numeric" />
+          </label>
+          <p class="input-hint">
+            Tam ay = 30 gün. Ay içinde işe giren/çıkan ya da part-time çalışanlar için gün girin.
+          </p>
+        </form>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="result-main">
+            <span class="result-label">Net (çalışılan güne göre)</span>
+            <span class="result-value" id="out-net">₺{fmt(NET)}</span>
+          </div>
+          <div class="result-split">
+            <div class="split-item">
+              <span class="split-label">Brüt</span>
+              <span class="split-val" id="out-gross">₺{fmt(BRUT)}</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">SGK işçi payı (%14)</span>
+              <span class="split-val" id="out-sgk">−₺{fmt(SGK_ISCI)}</span>
+            </div>
+            <div class="split-item">
+              <span class="split-label">İşsizlik sig. (%1)</span>
+              <span class="split-val" id="out-issizlik">−₺{fmt(ISSIZLIK_ISCI)}</span>
+            </div>
+          </div>
+          <p class="result-note" id="out-note">
+            Gelir vergisi ve damga vergisi asgari ücrette istisnadır (kesinti yok).
+          </p>
+        </div>
+      </div>
+    </section>
 
     <p class="disclaimer">
       Bu araç yalnızca bilgilendirme amaçlıdır; hukuki/mali tavsiye değildir. {YIL} için resmî tutarlar
       (brüt {fmt(BRUT)} ₺, net {fmt(NET)} ₺) esas alınmıştır{ACIKLANDI ? ` ve 1 Ocak ${YIL}${yilDa(YIL)} yürürlüğe girer` : ` ve 31 Aralık ${YIL}${yilYa(YIL)} kadar geçerlidir`}. Eksik günlü hesap 30 günlük SGK konvansiyonuna göre
       orantılanır; gerçek bordro, prim gün sayısı ve yan haklara göre değişebilir.
     </p>
-    <ZamHubLink giris="Asgari ücreti emekli ve memur zammı, kira artışıyla birlikte görmek için" />
-    <ZamAlarmi konu="asgari ücret" baslik="2027 asgari ücreti açıklandığı gün e-postana gelsin" />
 
     {!SEZON_METNI && (
       <section class="table-block">
@@ -239,72 +472,6 @@ const breadcrumbs = [
             ))}
           </tbody>
         </table>
-      </section>
-    )}
-
-    {SEZON_METNI && (
-    <section class="table-block countdown-block">
-      <h2>{ACIKLANDI ? `${YIL} asgari ücret ne zaman açıklandı?` : '2027 asgari ücret ne zaman açıklanacak?'}</h2>
-      <p class="table-intro">
-        {ACIKLANDI
-          ? <>Yeni asgari ücret {gun(A.aciklanma)} tarihinde açıklandı: <strong>net {fmt(NET)} ₺</strong>. Tutar
-            <strong>1 Ocak {YIL}</strong>{yilDa(YIL)} yürürlüğe girer.</>
-          : <>2026'da yıl ortası (Temmuz) ara zam yapılmadı. Yeni asgari ücret, Asgari Ücret Tespit
-            Komisyonu'nun <strong>Aralık 2026</strong> toplantılarında belirlenecek ve
-            <strong>1 Ocak 2027</strong>'de yürürlüğe girecek.</>}
-      </p>
-      <div class="countdown">
-        <span class="cd-num">{daysToNew}</span>
-        <span class="cd-label">gün sonra yeni asgari ücret yürürlükte (1 Ocak 2027)</span>
-      </div>
-      <p class="table-intro">
-        <strong>Süreç:</strong> Asgari Ücret Tespit Komisyonu işçi, işveren ve hükümetten beşer
-        temsilciyle 15 üyeden oluşur. Toplantılar genellikle Aralık'ın ilk yarısında başlar, 3-4 tur
-        sürer; karar oy çokluğuyla alınır, Resmî Gazete'de yayımlanır ve 1 Ocak'ta yürürlüğe girer.
-        {ACIKLANDI
-          ? `${YIL} rakamı ${gun(A.aciklanma)} tarihinde açıklandı.`
-          : '2027 rakamı henüz açıklanmadı — basındaki tutarlar tahmindir; resmî karar gelince bu sayfa aynı gün güncellenir.'}
-      </p>
-      <table class="rate-table">
-        <thead><tr><th>Yıl</th><th>Açıklandığı gün</th><th>Net asgari ücret</th><th>Artış</th></tr></thead>
-        <tbody>
-          {ACIKLANDI
-            ? <tr class="current"><td>{YIL}</td><td>{gun(A.aciklanma)}</td><td>₺{fmt(NET)}</td><td>%{fmt(ARTIS as number)}</td></tr>
-            : <tr class="current"><td>{G.yil + 1}</td><td>Aralık {G.yil} (bekleniyor)</td><td>—</td><td>—</td></tr>}
-          {HISTORY.map((h) => (
-            <tr><td>{h.yil}</td><td>{h.tarih}</td><td>₺{fmt(h.net)}</td><td>%{h.artis.toLocaleString('tr-TR')}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="table-note">
-        Son dört yılda yeni tutar 22-27 Aralık arasında açıklandı. 2023'te ayrıca Temmuz'da ara zam
-        yapıldı (net 11.402 ₺); 2024-2026'da ara zam yok. Asgari ücretten farklı olarak emekli ve
-        memur maaşları her Ocak ve Temmuz artırılır — Ocak 2027 oranı için
-        <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a>. Kaynak: Çalışma ve Sosyal Güvenlik
-        Bakanlığı açıklamaları ve Resmî Gazete (açıklama tarihleri dönemin haberleriyle doğrulandı).
-      </p>
-    </section>
-    )}
-
-    {!ACIKLANDI && SEZON_METNI && (
-      <section class="table-block" id="senaryolar">
-        <h2>2027 asgari ücret senaryoları: zam %15-35 olursa net ne olur?</h2>
-        <p class="table-intro">
-          Resmî rakam Aralık'ta açıklanacak; aşağıdaki tablo <strong>tahmin değil</strong>, "şu oranda net zam gelirse"
-          hesabıdır. Brüt = net ÷ 0,85 (asgari ücret gelir ve damga vergisinden istisna; kesinti yalnız SGK %14 + işsizlik %1).
-          İşveren maliyeti {G.yil} prim oranlarıyla (teşviksiz %{fmt(R.sgkIsveren + R.issizlikIsveren)}) hesaplandı.
-        </p>
-        <div class="table-scroll">
-          <table class="rate-table">
-            <thead><tr><th>Net zam</th><th>Net asgari ücret</th><th>Brüt</th><th>İşverene maliyet</th></tr></thead>
-            <tbody>
-              {SENARYO.map((x) => (
-                <tr><td>%{x.r}</td><td>₺{fmt0(x.net)}</td><td>₺{fmt0(x.brut)}</td><td>₺{fmt0(x.isveren)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Son üç yılda net artış: 2026 %27 · 2025 %30 · 2024 %49. Resmî tutar açıklandığı gün bu tablo kalkar, yerine kesin rakamlar gelir. Net asgari ücret evde bakım maaşının gelir sınırını da belirler → <a href="/evde-bakim-maasi/">evde bakım maaşı şartları</a>.</p>
       </section>
     )}
 
@@ -428,7 +595,7 @@ const breadcrumbs = [
       text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem;
       font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem;
     }
-    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.3rem; line-height: 1.1; }
     .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
 
     .stat-row {
@@ -440,7 +607,7 @@ const breadcrumbs = [
       border-radius: var(--radius-sm); padding: 0.75rem 0.5rem;
     }
     .stat-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
-    .stat-val { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--brand-ink); }
+    .stat-val { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
 
     .calc-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
@@ -471,19 +638,24 @@ const breadcrumbs = [
     .split-val { font-weight: 700; font-size: 0.95rem; }
     .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
 
-    .disclaimer { font-size: 0.8rem; color: var(--text-muted); margin: 1.2rem 0 2.5rem; line-height: 1.5; }
+    .disclaimer { font-size: 0.8rem; color: var(--text-muted); margin: 1.2rem 0 0; line-height: 1.5; }
 
     .table-block { margin-top: 2.5rem; }
     .table-block h2 { font-size: var(--step-2); margin: 0 0 0.6rem; }
     .table-intro { font-size: 0.9rem; color: var(--text-soft); margin: 0 0 0.8rem; line-height: 1.5; }
-    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
     .rate-table th, .rate-table td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
     .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
     .rate-table tr.current td { font-weight: 700; color: var(--brand-ink); }
+    .rate-table.bagli td { vertical-align: top; }
+    .rate-table.bagli td a { font-weight: 600; }
+    .rate-table.bagli .nasil { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; line-height: 1.4; }
+    .rate-table.bagli td.sayi { white-space: nowrap; }
+    .rate-table .alt { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
     .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.7rem 0 0; }
 
     .countdown-block { background: var(--surface); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
-    .countdown { display: flex; align-items: baseline; gap: 0.7rem; margin-top: 0.6rem; }
+    .countdown { display: flex; align-items: baseline; gap: 0.7rem; margin: 0.6rem 0 0.8rem; }
     .cd-num { font-family: var(--font-serif); font-size: 2.6rem; font-weight: 700; color: var(--brand-2); line-height: 1; }
     .cd-label { font-size: 0.9rem; color: var(--text-soft); font-weight: 500; }
 
@@ -503,6 +675,9 @@ const breadcrumbs = [
     @media (max-width: 600px) {
       .calc-grid { grid-template-columns: 1fr; }
       .stat-row { grid-template-columns: repeat(2, 1fr); }
+      .rate-table { font-size: 0.86rem; }
+      .rate-table th, .rate-table td { padding: 0.5rem 0.3rem; }
+      .countdown-block { padding: 1.1rem 0.9rem; }
     }
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   </style>

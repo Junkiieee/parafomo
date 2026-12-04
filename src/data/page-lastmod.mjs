@@ -69,7 +69,10 @@ export const DATA_PAGES = {
   // Sitemap'te lastmod'u olmayan veri beslemeli sayfalar (denetim 2026-11-19 seo-4; dosyalar sayfaların import'larından).
   // zam2027.ts → tufe-aylik.json.
   '2027-zam-hesaplama': ['tufe-aylik.json', 'asgari-ucret.json', 'kira-artis-2026.json'],
-  'asgari-ucret-hesaplama': ['asgari-ucret.json'],
+  // Asgari ücret sayfası "asgari ücret artınca değişenler" bloğunda Bağ-Kur ve GSS oranlarını da okur (2026-12-04);
+  // yukarıdaki aynı anahtarı bu satır ezer. İşsizlik maaşı yalnız asgari ücretten (vergi.ts → asgari-ucret.json).
+  'asgari-ucret-hesaplama': ['asgari-ucret.json', 'bagkur-prim-2026.json', 'gss-prim-2026.json'],
+  'issizlik-maasi-hesaplama': ['asgari-ucret.json'],
   'enflasyon-farki-hesaplama': ['tufe-aylik.json', 'emekli-memur.json'],
   'emekli-refah-payi-seyyanen-zam': ['tufe-aylik.json', 'emekli-memur.json'],
   'dul-ve-yetim-maasi': ['tufe-aylik.json', 'emekli-memur.json', ...yillik('tuik-enflasyon')],
