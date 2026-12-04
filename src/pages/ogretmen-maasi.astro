@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import em from '../../data/emekli-memur.json';
@@ -80,6 +81,7 @@ const breadcrumbs = [
         Temmuz 2026'da {fmt(O.tutar)} TL alan 1/4 dereceli öğretmen Ocak'ta {yak}<strong>{fmt(OCAK)} TL</strong> alır.
       </p>
     </header>
+    <ZamAlarmiKisa />
 
     <div class="stats">
       <div class="stat"><span class="k">Ocak 2027 zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(ZAM * 100)}</span><span class="s">toplu sözleşme %{TS_H1_2027} + enflasyon farkı</span></div>
@@ -157,7 +159,7 @@ const breadcrumbs = [
       <p class="table-note">Tutarlar örnektir; uzman öğretmen ve başöğretmen bordroları genelde üst satırlara denk gelir. Kendi maaşınız için yukarıdaki hesaplayıcıyı kullanın.</p>
     </section>
 
-    <ZamAlarmi />
+    <ZamAlarmi konu="öğretmen maaşı" />
 
     <section class="prose-block">
       <h2>Öğretmen maaşına Ocak zammı nasıl yapılır?</h2>

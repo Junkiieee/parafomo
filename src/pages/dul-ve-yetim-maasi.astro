@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import em from '../../data/emekli-memur.json';
@@ -84,6 +85,7 @@ const breadcrumbs = [
         <strong>{zEt} zam %{nf(sskProj * 100)}</strong>. Aşağıda hisse oranınla kendi tutarını hesapla.
       </p>
     </header>
+    <ZamAlarmiKisa />
 
     <div class="stats">
       <div class="stat"><span class="k">Ocak 2027 zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(sskProj * 100)}</span><span class="s">Temmuz–Aralık 2026 enflasyonu · kesinleşen kısım %{nf(cumKnown * 100)}</span></div>
@@ -140,7 +142,7 @@ const breadcrumbs = [
       <p class="table-note">*Örnek: vefat eden kişinin aylığı {fmt(ornek)} ₺. Kaynak: 5510 sayılı Kanun md. 34. Hisselerin toplamı %100'ü aşarsa (ör. eş + 3 çocuk) tüm hisseler oranlı olarak indirilir.</p>
     </section>
 
-    <ZamAlarmi />
+    <ZamAlarmi konu="dul ve yetim maaşı" />
 
     <section class="prose-block">
       <h2>Dul maaşına zam nasıl yapılır?</h2>

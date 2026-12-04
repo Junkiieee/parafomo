@@ -1,0 +1,24 @@
+---
+// Zam sayfalarının başında, rakamın hemen altında tek satırlık çağrı (2026-12-04): asıl form (ZamAlarmi,
+// id="zam-alarmi") sayfanın aşağısında. Ziyaretçi tahmini rakamı gördüğü anda "kesinleşince haber ver" seçeneğini görsün.
+const { metin = 'Kesin tutar açıklanınca e-postana gelsin' } = Astro.props;
+---
+<a class="za-kisa" href="#zam-alarmi">
+  <span aria-hidden="true">🔔</span>
+  <span class="za-kisa-m">{metin}</span>
+  <span class="za-kisa-b">Zam alarmı kur →</span>
+</a>
+
+<style>
+  .za-kisa {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem;
+    margin: 0.2rem 0 1.2rem; padding: 0.6rem 0.95rem;
+    border: 1px solid var(--brand-2); border-radius: var(--radius-lg);
+    background: var(--bg-card); color: var(--text); text-decoration: none;
+    font-size: var(--step--1); line-height: 1.35; width: fit-content; max-width: 100%;
+  }
+  .za-kisa:hover { border-color: var(--brand); }
+  .za-kisa:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .za-kisa-m { color: var(--text-soft); }
+  .za-kisa-b { font-weight: 700; color: var(--brand-deep); white-space: nowrap; }
+</style>

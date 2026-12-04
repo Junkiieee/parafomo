@@ -3,13 +3,16 @@
 // Genel bülten yerine zam sezonunda net bir vaat: resmî rakam açıklandığı gün tek e-posta.
 // Aynı API (api.parafomo.com/newsletter, çift onay); kaynak "zam-alarmi:<sayfa>" → onay e-postası ve
 // onay sayfası zam alarmına göre, haftalık bülten bu kayıtlara gitmez (backend/app/newsletter_send.py).
-const {
-  baslik = 'Ocak 2027 zamları açıklandığı gün e-postana gelsin',
-  metin = 'Asgari ücret (Aralık sonu), emekli ve memur zammı (Ocak başı): kesin oran ve kendi maaşınla hesaplama bağlantısı. Yalnız açıklama günlerinde, tek e-posta. Bülten ya da reklam yok.',
-  bilgi = true,   // açılış sayfasında kendine link verme
-} = Astro.props;
+// 2026-12-04: `konu` verilirse başlık o sayfanın konusunu vaat eder ("Ocak 2027 evde bakım maaşı kesinleşince…");
+// e-postada da kaydolunan sayfaya dönüş bağlantısı var (backend/app/zam_alarm_send.py SAYFALAR). id="zam-alarmi":
+// sayfa başındaki kısa çağrı (ZamAlarmiKisa) buraya iner.
+const { konu = '', bilgi = true } = Astro.props;   // bilgi: açılış sayfasında kendine link verme
+const baslik = Astro.props.baslik
+  ?? (konu ? `Ocak 2027 ${konu} kesinleşince e-postana gelsin` : 'Ocak 2027 zamları açıklandığı gün e-postana gelsin');
+const metin = Astro.props.metin
+  ?? `Asgari ücret (Aralık sonu), emekli ve memur zammı (Ocak başı) açıklandığı gün tek e-posta: kesin oran${konu ? ` ve bu sayfanın güncel hesabına bağlantı` : ' ve kendi maaşınla hesaplama bağlantısı'}. Bülten ya da reklam yok.`;
 ---
-<section class="zam-alarmi" aria-label="Zam alarmı kaydı">
+<section class="zam-alarmi" id="zam-alarmi" aria-label="Zam alarmı kaydı">
   <div class="za-ust">
     <span class="za-rozet" aria-hidden="true">🔔</span>
     <div>
@@ -82,6 +85,7 @@ const {
 <style>
   .zam-alarmi {
     margin: 2rem 0;
+    scroll-margin-top: 5rem;   /* sayfa başındaki kısa çağrıdan inince başlık üst çubuğun altında kalmasın */
     border: 1px solid var(--brand-2);
     border-radius: var(--radius-lg);
     background: radial-gradient(120% 140% at 100% 0%, rgba(43, 177, 148, 0.16), transparent 60%), var(--bg-card);

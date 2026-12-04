@@ -77,6 +77,41 @@ def _utm(path: str, olay: str) -> str:
     return f"{SITE}{path}?utm_source=zam-alarmi&utm_medium=email&utm_campaign={olay}"
 
 
+# Kaydolunan sayfa → e-postada o sayfaya dönüş bağlantısı (form başlığı o sayfanın konusunu vaat ediyor, 2026-12-04).
+# Yeni zam sayfası açılınca buraya eklenir; listede olmayan kaynak (test, ana sayfa) için satır eklenmez.
+SAYFALAR = {
+    "/evde-bakim-maasi/": "Evde bakım maaşı",
+    "/engelli-maasi/": "Engelli maaşı ve 65 yaş aylığı",
+    "/en-dusuk-emekli-maasi/": "En düşük emekli maaşı",
+    "/dul-ve-yetim-maasi/": "Dul ve yetim maaşı",
+    "/ogretmen-maasi/": "Öğretmen maaşı",
+    "/emekli-zammi-hesaplama/": "Emekli zammı hesaplama",
+    "/memur-zammi-hesaplama/": "Memur zammı hesaplama",
+    "/asgari-ucret-hesaplama/": "Asgari ücret hesaplama",
+    "/2027-zam-hesaplama/": "2027 zam hesaplama",
+    "/emekli-refah-payi-seyyanen-zam/": "Emekli refah payı ve seyyanen zam",
+    "/enflasyon-farki-hesaplama/": "Enflasyon farkı hesaplama",
+}
+_KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9-]+/)")
+_SAYFA_HTML, _SAYFA_TXT = "<!--SAYFA-->", "{SAYFA}"
+
+
+def _sayfa_ekle(olay: str, html_body: str, text_body: str, kaynak: str = "") -> tuple[str, str]:
+    """Kişinin kaydolduğu sayfaya dönüş satırını yer tutucuya koy (sayfa yoksa ya da ana bağlantıyla aynıysa boş)."""
+    m = _KAYNAK_RE.search(kaynak or "")
+    yol = m.group(1) if m else ""
+    ana = {"asgari": "/asgari-ucret-hesaplama/", "memur-emekli": "/emekli-zammi-hesaplama/"}
+    tur = (_OLAY_RE.fullmatch(olay or "") or [None, ""])[1]
+    if yol in SAYFALAR and yol != ana.get(tur) and not (tur == "memur-emekli" and yol == "/memur-zammi-hesaplama/"):
+        link, ad = _utm(yol, olay), SAYFALAR[yol]
+        h = (f"<p style='margin:0 0 8px'>Kaydolduğun sayfa: <a style='color:#0f7a4d' href='{html.escape(link)}'>"
+             f"{html.escape(ad)} →</a></p>")
+        t = f"Kaydolduğun sayfa ({ad}): {link}"
+    else:
+        h = t = ""
+    return html_body.replace(_SAYFA_HTML, h), text_body.replace(_SAYFA_TXT + "\n", t + "\n" if t else "")
+
+
 def _load(name: str) -> dict:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
@@ -181,10 +216,11 @@ def build(olay: str, v: dict) -> tuple[str, str, str]:
                      "Memur maaşını hesapla →</a></p>")
     else:
         parts.append(f"<p style='margin:0 0 8px;color:#4a564f'>{e(ek)}</p>")
+    parts.append(_SAYFA_HTML)   # kişiye özel: kaydolduğu sayfa (_sayfa_ekle)
     parts.append(
         "<p style='margin:28px 0 0;padding-top:12px;border-top:1px solid #e6ebe8;font-size:12px;color:#7a847d'>"
         f"{e(alt)}<br><a style='color:#7a847d' href='{{UNSUB}}'>Zam alarmı kaydımı sil</a> · Parafomo · parafomo.com</p></div>")
-    text = [subject, "", *satirlar, "", f"{link_ad}: {link}", ek, "", alt, "Kaydını silmek için: {UNSUB}"]
+    text = [subject, "", *satirlar, "", f"{link_ad}: {link}", ek, _SAYFA_TXT, "", alt, "Kaydını silmek için: {UNSUB}"]
     return subject, "".join(parts), "\n".join(text)
 
 
@@ -224,24 +260,27 @@ def _bildir(olay: str, subject: str, body: str) -> None:
         print(f"UYARI: Kaan'a bildirim gönderilemedi: {exc}", file=sys.stderr)
 
 
-def _alicilar() -> list[tuple[str, str]]:
+def _alicilar() -> list[tuple[str, str, str]]:
     with SessionLocal() as db:
         subs = db.scalars(select(NewsletterSubscriber)
                           .where(NewsletterSubscriber.status == "confirmed", ZAM)
                           .order_by(NewsletterSubscriber.id)).all()
-        return [(s.email, s.token) for s in subs]
+        return [(s.email, s.token, s.source or "") for s in subs]
 
 
-def _gonder(targets: list[tuple[str, str]], subject: str, html_body: str, text_body: str, on_sent) -> tuple[int, int]:
+def _gonder(targets: list[tuple], subject: str, html_body: str, text_body: str, on_sent,
+            olay: str = "") -> tuple[int, int]:
     sent = failed = 0
     with smtplib.SMTP(_settings.smtp_host, _settings.smtp_port, timeout=30) as server:
         if _settings.smtp_starttls:
             server.starttls()
         if _settings.smtp_user:
             server.login(_settings.smtp_user, _settings.smtp_password)
-        for to, token in targets:
+        for t in targets:
+            to, token, kaynak = t[0], t[1], (t[2] if len(t) > 2 else "")
+            h, x = _sayfa_ekle(olay, html_body, text_body, kaynak)
             try:
-                server.send_message(_message(to, token, subject, html_body, text_body))
+                server.send_message(_message(to, token, subject, h, x))
                 sent += 1
                 on_sent(to)
             except smtplib.SMTPException as exc:
@@ -282,7 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     init_db()
     if args.dry_run:
         out = Path(args.out) if args.out else DATA_DIR / f"zam-alarm-preview-{olay}.html"
-        out.write_text(html_body.replace("{UNSUB}", "#"), encoding="utf-8")
+        ph, pt = _sayfa_ekle(olay, html_body, text_body, "zam-alarmi:/evde-bakim-maasi/")   # önizleme: örnek sayfa satırı
+        out.write_text(ph.replace("{UNSUB}", "#"), encoding="utf-8")
         alicilar = _alicilar()
         st = _state_read().get(olay, {})
         kalan = [a for a in alicilar if _hash(a[0]) not in set(st.get("gonderilen", []))]
@@ -291,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
               f"[dry-run] kapı ({KONTROL} → {KAPI}): {'AÇIK' if kapi_acik() else 'KAPALI'}"
               + (f"\n[dry-run] UYARI: alıcı sayısı günlük sınırı ({args.max}) aşıyor; gönderim günlere bölünür"
                  if len(kalan) > args.max else ""))
-        print("\n" + text_body.replace("{UNSUB}", "<kişiye özel çıkış bağlantısı>"))
+        print("\n" + pt.replace("{UNSUB}", "<kişiye özel çıkış bağlantısı>"))
         return 0
 
     if not _settings.smtp_enabled:
@@ -303,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
             sub = db.scalar(select(NewsletterSubscriber).where(NewsletterSubscriber.email == args.to.strip().lower()))
         try:
             sent, failed = _gonder([(args.to.strip(), sub.token if sub else "test")], "[DENEME] " + subject,
-                                   html_body, text_body, lambda _to: None)
+                                   html_body, text_body, lambda _to: None, olay=olay)
         except (smtplib.SMTPException, OSError) as exc:
             print(f"[zam-alarm] {olay} deneme: SMTP hatası — {exc}", file=sys.stderr)
             return 1
@@ -339,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         if kalan:
             _bildir(olay, f"Zam alarmı GÖNDERİLMEDİ: {olay} ({len(kalan)} abone bekliyor)",
                     f"Resmî rakam veride hazır ama go-live kapısı kapalı ({KAPI}).\n\nKonu: {subject}\n\n"
-                    f"{text_body.replace('{UNSUB}', '<çıkış bağlantısı>')}\n\nMetni onaylıyorsan zam alarmı "
+                    f"{_sayfa_ekle(olay, '', text_body)[1].replace('{UNSUB}', '<çıkış bağlantısı>')}\n\nMetni onaylıyorsan zam alarmı "
                     f"gönderimini aç (kontrol.json → \"{KAPI}\": true); bekçi sonraki koşusunda gönderir ya da elle:\n"
                     f"bash scripts/zam-alarm-send.sh --olay {olay}")
         return 0
@@ -362,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     hata = ""
     if parti:
         try:
-            sent, failed = _gonder(parti, subject, html_body, text_body, on_sent)
+            sent, failed = _gonder(parti, subject, html_body, text_body, on_sent, olay=olay)
         except (smtplib.SMTPException, OSError) as exc:   # bağlantı/oturum hatası: gönderilenler kayıtlı
             hata = str(exc)
             failed = len(parti) - sum(1 for a in parti if _hash(a[0]) in gonderilen)

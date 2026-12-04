@@ -215,3 +215,24 @@ def test_asgari_after_year_rollover_uses_guncel(env):
     }), encoding="utf-8")
     v = z.olay_verisi("asgari-2027")
     assert v["net"] == 34000.0 and v["artis"] == pytest.approx((34000 / 28075.5 - 1) * 100)
+
+
+def test_each_subscriber_gets_link_back_to_signup_page(env):
+    """Form başlığı sayfanın konusunu vaat ediyor → e-postada kaydolunan sayfaya dönüş bağlantısı (2026-12-04)."""
+    _kapi(env, True)
+    _abone("evde@example.com", source="zam-alarmi:/evde-bakim-maasi/")
+    _abone("asgari@example.com", source="zam-alarmi:/asgari-ucret-hesaplama/")   # ana bağlantıyla aynı → tekrar yok
+    _abone("test@example.com", source="zam-alarmi:/rc-e2e-test/")                # listede yok → satır yok
+    assert z.main(["--olay", "asgari-2027"]) == 0
+    by = {m["To"]: m for m in FakeSMTP.sent}
+    evde_txt = by["evde@example.com"].get_body(("plain",)).get_content()
+    evde_html = by["evde@example.com"].get_body(("html",)).get_content()
+    assert "Kaydolduğun sayfa (Evde bakım maaşı): https://parafomo.com/evde-bakim-maasi/?utm_source=zam-alarmi" in evde_txt
+    assert "Evde bakım maaşı →" in evde_html
+    for to in ("asgari@example.com", "test@example.com"):
+        txt = by[to].get_body(("plain",)).get_content()
+        html_ = by[to].get_body(("html",)).get_content()
+        assert "Kaydolduğun sayfa" not in txt and "Kaydolduğun sayfa" not in html_
+    for m in FakeSMTP.sent:   # yer tutucular hiçbir e-postada kalmaz
+        assert "{SAYFA}" not in m.get_body(("plain",)).get_content()
+        assert "<!--SAYFA-->" not in m.get_body(("html",)).get_content()

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import ZamTutarTablosu from '../components/ZamTutarTablosu.astro';
@@ -134,6 +135,7 @@ const updatedLabel = new Date(tufe.updated + 'T12:00:00').toLocaleDateString('tr
         )}
       </p>
     </header>
+    <ZamAlarmiKisa metin="Ocak zammı kesinleşince e-postana gelsin" />
 
     <div class="kpi-row">
       <div class="kpi">
@@ -203,7 +205,7 @@ const updatedLabel = new Date(tufe.updated + 'T12:00:00').toLocaleDateString('tr
       <a href="/emekli-refah-payi-seyyanen-zam/">refah payı ve seyyanen zam hesaplayıcısında</a> deneyebilirsin.
       Zammın kira artışını karşılıyor mu? <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a> ile maaşını ve kiranı birlikte gör.</p>
 
-    <ZamAlarmi />
+    <ZamAlarmi konu="emekli zammı" />
     <section class="table-block">
       <h2>Temmuz–Aralık 2026 aylık enflasyon ve birikimli zam</h2>
       <table class="rate-table">

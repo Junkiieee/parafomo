@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import ZamHubLink from '../components/ZamHubLink.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
@@ -173,6 +174,7 @@ const breadcrumbs = [
         gün sayısına göre <strong>eksik günlü (kıst) asgari ücreti</strong> hesaplayın.
       </p>
     </header>
+    <ZamAlarmiKisa metin="Asgari ücret açıklanınca e-postana gelsin" />
 
     <div class="stat-row">
       <div class="stat"><span class="stat-label">Net (aylık)</span><span class="stat-val">₺{fmt(NET)}</span></div>
@@ -223,7 +225,7 @@ const breadcrumbs = [
       orantılanır; gerçek bordro, prim gün sayısı ve yan haklara göre değişebilir.
     </p>
     <ZamHubLink giris="Asgari ücreti emekli ve memur zammı, kira artışıyla birlikte görmek için" />
-    <ZamAlarmi />
+    <ZamAlarmi konu="asgari ücret" baslik="2027 asgari ücreti açıklandığı gün e-postana gelsin" />
 
     {!SEZON_METNI && (
       <section class="table-block">

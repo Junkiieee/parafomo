@@ -4,6 +4,7 @@
 // (yeni açıklanınca otomatik resmî rakam), kira tavanı → data/kira-artis-2026.json. Burada yeni tahmin üretilmez.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
 import au from '../../data/asgari-ucret.json';
@@ -76,6 +77,7 @@ const breadcrumbs = [
         ne kalacağını</strong> tek hesapta gör. Oranlar resmî verilerden, her açıklamada kendiliğinden güncellenir.
       </p>
     </header>
+    <ZamAlarmiKisa metin="Zamlar açıklanınca e-postana gelsin" />
 
     <div class="kpi-row">
       <div class="kpi">

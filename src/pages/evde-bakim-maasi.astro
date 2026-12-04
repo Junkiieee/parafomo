@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import ZamHubLink from '../components/ZamHubLink.astro';
 import KisaVideo from '../components/KisaVideo.astro';
 import { existsSync as __exists } from 'node:fs';
@@ -203,6 +204,7 @@ const breadcrumbs = [
         {' '}Hanenizin gelir şartını aşağıda sınayın.
       </p>
     </header>
+    <ZamAlarmiKisa />
 
     {Y && (
       <p class="notice">
@@ -296,7 +298,7 @@ const breadcrumbs = [
     )}
 
     <ZamHubLink />
-    <ZamAlarmi />
+    <ZamAlarmi konu="evde bakım maaşı" />
     <section class="table-block" id="gelir-sarti">
       <h2>Evde bakım maaşı gelir şartı: haneniz uygun mu?</h2>
       <p class="table-intro">

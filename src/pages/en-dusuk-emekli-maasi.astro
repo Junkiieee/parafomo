@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
 import { ekDan, ekI } from '../data/ek';
 import ZamHubLink from '../components/ZamHubLink.astro';
 import Newsletter from '../components/Newsletter.astro';
@@ -74,6 +75,7 @@ const breadcrumbs = [
       <p class="lede">Ocak 2027'de refah payı ya da seyyanen zam gelirse aylığın ne olur? Henüz resmî karar yok;
         <a href="/emekli-refah-payi-seyyanen-zam/">senaryo hesaplayıcısında</a> kendi aylığınla dene.</p>
     </header>
+    <ZamAlarmiKisa />
 
     <div class="stats">
       <div class="stat"><span class="k">SSK · Bağ-Kur en düşük aylık</span><span class="v">₺{fmt(T.tutar)}</span><span class="s">{ayYil(T.baslangic)}{ekDan(ayYil(T.baslangic))} beri · önce ₺{fmt(T.onceki)}</span></div>
@@ -118,7 +120,7 @@ const breadcrumbs = [
     </section>
 
     <ZamHubLink giris="Emekli zammını memur zammı, asgari ücret ve kira artışıyla birlikte görmek için" />
-    <ZamAlarmi />
+    <ZamAlarmi konu="en düşük emekli maaşı" />
     <section class="table-block">
       <h2>Emekli maaşı ödeme günleri</h2>
       <div class="two-col">
