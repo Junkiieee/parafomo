@@ -87,7 +87,18 @@ for (let i = bugunIdx; i <= sonIdx0; i++) {
   else yil0.push([yy, 1]);
 }
 
+// 2026-12-05 (zam sezonu): Aralık–Ocak aramaları "doğum yardımı 2027 ne kadar olacak / artacak mı" kalıbında.
+// tavanVar iken başlık, H1 ve ilk SSS gelecek yılı sorar; rakam (bugünkü tutar + yasal tavan) en üstte durur.
+const faqTavan = tavanVar
+  ? [
+      {
+        q: `${HEDEF}’de doğum yardımı ne kadar olacak, artacak mı?`,
+        a: `Şimdilik bir artış kararı yok. Tutarlar kanunda sabit yazılıdır ve kendiliğinden artmaz; karar çıkmazsa ${HEDEF}’de de ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki çocuklara aylık ${tl(T.ucuncuAylik)} ödenir. Cumhurbaşkanı bunları yeniden değerleme oranını geçmemek üzere artırmaya yetkilidir ama bu zorunlu değildir: ${Y}’da yetki kullanılmadı. ${HEDEF} için oranın tamamı uygulanırsa (${oranAciklama}) üst sınır ilk çocukta ${approx}${fmt2(TV.ilk)} TL, ikinci çocukta aylık ${approx}${fmt2(TV.ikinci)} TL, üçüncü ve sonraki çocukta aylık ${approx}${fmt2(TV.ucuncu)} TL olur. Bu bir tahmin değil, yasal tavandır.`,
+      },
+    ]
+  : [];
 const faq = [
+  ...faqTavan,
   {
     q: `Doğum yardımı ne kadar ${Y}?`,
     a: `${Y}’da doğum yardımı, 1 Ocak 2025 ve sonrasında doğan çocuklar için ilk çocukta tek seferlik ${tl(T.ilk)}, ikinci çocukta aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki her çocukta aylık ${tl(T.ucuncuAylik)}. Aylık ödemeler başvuru ayından çocuk 5 yaşını tamamlayana kadar, en fazla ${MAXAY} ay sürer; doğum ayında başvurulursa ikinci çocukta toplam ${tl(max2)}, üçüncü ve sonraki çocukta ${tl(max3)} eder. Tutarlar 2025’teki düzenlemeden bu yana değişmedi.`,
@@ -108,14 +119,6 @@ const faq = [
     q: 'Doğum yardımı şartları neler, gelir sınırı var mı?',
     a: 'Çocuğun 1 Ocak 2025 veya sonrasında canlı doğmuş olması, anne ya da babanın (veya ikisinin) Türk vatandaşı olması, Türkiye’de ikamet edilmesi ve usulüne uygun başvuru yapılması gerekir; çocuk başvuru tarihinde sağ ve Türk vatandaşı olmalıdır. Gelir sınırı, muhtaçlık, çalışma ya da SGK prim şartı yoktur; resmî nikâh da aranmaz. Yardım vergi ve kesintiye tabi değildir, borç için haczedilemez. 2025’ten önce doğan çocuklar için bu yardım ödenmez.',
   },
-  ...(tavanVar
-    ? [
-        {
-          q: `${HEDEF}’de doğum yardımı artacak mı?`,
-          a: `Şimdilik bir artış kararı yok. Tutarlar kanunda sabit yazılıdır ve kendiliğinden artmaz; Cumhurbaşkanı bunları yeniden değerleme oranını geçmemek üzere artırmaya yetkilidir ama bu zorunlu değildir: ${Y}’da yetki kullanılmadı. ${HEDEF} için oranın tamamı uygulanırsa (${oranAciklama}) üst sınır ilk çocukta ${approx}${fmt2(TV.ilk)} TL, ikinci çocukta aylık ${approx}${fmt2(TV.ikinci)} TL, üçüncü ve sonraki çocukta aylık ${approx}${fmt2(TV.ucuncu)} TL olur. Bu bir tahmin değil, yasal tavandır.`,
-        },
-      ]
-    : []),
 ];
 
 const breadcrumbs = [
@@ -138,8 +141,12 @@ const dataset = {
 ---
 
 <BaseLayout
-  title={`Doğum Yardımı ${Y} Ne Kadar? Ne Zaman Yatar, Hesaplama`}
-  description={`Doğum yardımı ${Y}: ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncüye aylık ${tl(T.ucuncuAylik)} (${MAXAY} ay). Ne zaman yatar, şartlar, başvuru, hesaplama.`}
+  title={tavanVar
+    ? `Doğum Yardımı ${HEDEF} Ne Kadar Olacak? ${tl(T.ilk)}, Aylık ${tl(T.ikinciAylik)}`
+    : `Doğum Yardımı ${Y} Ne Kadar? Ne Zaman Yatar, Hesaplama`}
+  description={tavanVar
+    ? `Doğum yardımı ${HEDEF}: artış kararı yok; ilk çocuğa ${tl(T.ilk)}, ikinciye aylık ${tl(T.ikinciAylik)}, üçüncüye aylık ${tl(T.ucuncuAylik)}. Yasal tavan, ödeme günü, hesaplama.`
+    : `Doğum yardımı ${Y}: ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncüye aylık ${tl(T.ucuncuAylik)} (${MAXAY} ay). Ne zaman yatar, şartlar, başvuru, hesaplama.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
   image="/og/dogum-yardimi.png"
@@ -148,12 +155,19 @@ const dataset = {
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Aile · Sosyal Destek</p>
-      <h1>Doğum Yardımı {Y}: Ne Kadar, Ne Zaman Yatar?</h1>
+      <h1>{tavanVar ? `Doğum Yardımı ${HEDEF}: Ne Kadar Olacak, Artacak mı?` : `Doğum Yardımı ${Y}: Ne Kadar, Ne Zaman Yatar?`}</h1>
       <p class="lede">
         1 Ocak 2025 ve sonrasında doğan çocuklar için Aile ve Sosyal Hizmetler Bakanlığı ilk çocukta
         <strong>tek seferlik {tl(T.ilk)}</strong>, ikinci çocukta <strong>aylık {tl(T.ikinciAylik)}</strong>, üçüncü ve
         sonraki çocuklarda <strong>aylık {tl(T.ucuncuAylik)}</strong> öder. Aylık ödemeler çocuk 5 yaşını tamamlayana
         kadar, en fazla {MAXAY} ay sürer.
+        {tavanVar && (
+          <>
+            {' '}{HEDEF} için artış kararı yok: karar çıkmazsa aynı tutarlar ödenir; artırılırsa en fazla ilk çocukta{' '}
+            {approx}{fmt2(TV.ilk)} TL, ikinci çocukta aylık {approx}{fmt2(TV.ikinci)} TL olabilir
+            (<a href="#tavan">yasal tavan</a>).
+          </>
+        )}
       </p>
     </header>
 
@@ -309,7 +323,7 @@ const dataset = {
         Doğum yardımını SGK değil, <strong>Aile ve Sosyal Hizmetler Bakanlığı</strong> öder. Kaynak genel bütçeden
         Sosyal Yardımlaşma ve Dayanışmayı Teşvik Fonu’na aktarılır ve yardım muhtaçlık şartı aranmadan bu fondan
         ödenir. Hak sahibi kural olarak annedir; anne yabancı uyrukluysa, vefat etmişse, Türkiye’de oturmuyorsa ya da
-        velayet tek başına babadaysa yardım Türk vatandaşı babaya ödenir. Bakanlık’ın 30 Eylül {Y} açıklamasına göre
+        velayet tek başına babadaysa yardım Türk vatandaşı babaya ödenir. Bakanlık’ın {trTarih(ST.tarih)} açıklamasına göre
         bugüne kadar {fmt(ST.cocuk)} çocuk yardımdan yararlandı, {fmt(ST.duzenli)} çocuk için her ay düzenli ödeme
         yapılıyor ve {fmt(ST.anne)} anneye toplam {nf2(ST.milyarTL).replace(/,?0+$/, '')} milyar TL ödendi.
       </p>
@@ -454,9 +468,8 @@ const dataset = {
         (<a href="https://www.mevzuat.gov.tr/MevzuatMetin/21.5.9721.pdf" rel="noopener">RG 10.04.2025, sayı 32866</a>);
         Aile ve Sosyal Hizmetler Bakanlığı
         <a href="https://www.aile.gov.tr/sss/sosyal-yardimlar-genel-mudurlugu/yeni-dogum-yardimi/" rel="noopener">“Yeni
-        Doğum Yardımı” sıkça sorulan sorular</a> ve Mart–Eylül {Y} aylık ödeme duyuruları
-        (<a href="https://www.aile.gov.tr/haberler/eylul-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/" rel="noopener">30
-        Eylül {Y}</a>); SGK
+        Doğum Yardımı” sıkça sorulan sorular</a> ve Mart–{AYLAR[+sonOdeme.ay.slice(5, 7) - 1]} {Y} aylık ödeme duyuruları
+        (<a href={dy._kaynakOdeme} rel="noopener">{trTarih(sonOdeme.tarih)}</a>); SGK
         <a href="https://www.sgk.gov.tr/Content/Post/5a130212-a95b-4346-a85f-522ac508347e/Emzirme-Odenegi-2026-01-09-02-11-47" rel="noopener">Emzirme
         Ödeneği</a> sayfası; 657, 4857 ve 5510 sayılı kanunların {IZ.kanun} sayılı Kanun değişikliklerini içeren güncel
         metinleri (mevzuat.gov.tr). Son kontrol: {dogrulamaTxt}.

@@ -4,10 +4,10 @@
  "_kaynakKanunRG": "https://www.resmigazete.gov.tr/eskiler/2025/03/20250330-1.htm",
  "_kaynakYonetmelik": "https://www.mevzuat.gov.tr/MevzuatMetin/21.5.9721.pdf",
  "_kaynakSss": "https://www.aile.gov.tr/sss/sosyal-yardimlar-genel-mudurlugu/yeni-dogum-yardimi/",
- "_kaynakOdeme": "https://www.aile.gov.tr/haberler/eylul-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/",
+ "_kaynakOdeme": "https://www.aile.gov.tr/haberler/kasim-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/",
  "_kaynakBasvuru": "https://www.turkiye.gov.tr/ashb-dogum-yardimi-8663",
  "_kaynakEmzirme": "https://www.sgk.gov.tr/Content/Post/5a130212-a95b-4346-a85f-522ac508347e/Emzirme-Odenegi-2026-01-09-02-11-47",
- "dogrulama": "2026-10-18",
+ "dogrulama": "2026-12-05",
  "yil": 2026,
  "kapsamBaslangic": "2025-01-01",
  "tutar": { "ilk": 5000, "ikinciAylik": 1500, "ucuncuAylik": 5000 },
@@ -25,9 +25,11 @@
   { "ay": "2026-06", "tarih": "2026-06-26" },
   { "ay": "2026-07", "tarih": "2026-07-29" },
   { "ay": "2026-08", "tarih": "2026-08-28" },
-  { "ay": "2026-09", "tarih": "2026-09-30" }
+  { "ay": "2026-09", "tarih": "2026-09-30" },
+  { "ay": "2026-10", "tarih": "2026-10-28" },
+  { "ay": "2026-11", "tarih": "2026-11-27" }
  ],
- "istatistik": { "tarih": "2026-09-30", "cocuk": 1355110, "duzenli": 788573, "anne": 1320760, "milyarTL": 27.6, "ikizVeUzeri": 31493 },
+ "istatistik": { "tarih": "2026-11-27", "cocuk": 1495087, "duzenli": 870888, "anne": 1450685, "milyarTL": 33.26, "_kaynak": "https://www.aile.gov.tr/haberler/kasim-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/" },
  "emzirme": { "yil": 2026, "tutar": 1621, "onceki": 1238, "primGun": 120 },
  "izin": { "kanun": "7578", "rgTarih": "2026-05-01", "analikHafta": 24, "dogumSonrasiHafta": 16, "babalikGun": 10 },
  "gecmis": [
