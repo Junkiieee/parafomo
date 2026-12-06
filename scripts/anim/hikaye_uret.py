@@ -368,6 +368,38 @@ def paketler():
                              "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur; kişinin tutarı derece, kademe ve aile yardımına göre değişir",
                              "Kendi maaşını sitedeki öğretmen maaşı hesaplayıcısına girebilirsin"],
                     "kaynak": "Temmuz 2026 öğretmen maaş tabloları (İstiklal, Politikam); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9c) polis maaşı Ocak 2027 (2026-12-06: zam sezonunda meslek ailesi tek paketti → öğretmen videosu 2 kez üretildi).
+    #     Tutar data/meslek-maaslari.json (≥2 kaynak, /polis-maasi/ ile aynı); yalnız tutarı dolu rütbeler.
+    try:
+        ms_ = json.load(open(os.path.join(ROOT, "data", "meslek-maaslari.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        ms_ = {}
+    rut = [r for r in (ms_.get("polis") or {}).get("rutbeler", []) if r.get("tutar") and r.get("onceki")]
+    if rut:
+        out.append({"id": "meslek-polis", "aile": "meslek", "link": "/polis-maasi/",
+                    "konu": "Polis maaşı Ocak 2027'de ne kadar olacak", "kalip": "merak", "tema": "alacakaranlik",
+                    "veri": [f"{r['ad']} ({r.get('derece', '')}) net görev aylığı: Ocak 2026 {fmt(r['onceki'])} TL → Temmuz 2026 {fmt(r['tutar'])} TL; "
+                             f"Ocak 2027 tahmini yaklaşık {fmt(r['tutar'] * (1 + memur_zam))} TL" for r in rut] +
+                            [f"Memur zammı tahmini %{fmt(memur_zam * 100, 2)} = %5 toplu sözleşme × enflasyon farkı %{fmt(fark * 100, 2)} (6 aylık enflasyon tahmini %{fmt(proj * 100, 2)}, %7'yi aşan kısım)",
+                             "Tutarlar haber tablolarının varsayımıyla: çalışmayan eş ve iki çocuk için aile yardımı dahil; fazla mesai, bölge ödemesi ve vergi dilimi kişiye göre değişir",
+                             bekleyen_satir,
+                             "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
+                             "Rütbe rütbe tablo sitedeki polis maaşı sayfasında"],
+                    "kaynak": "Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9d) en düşük memur emeklisi aylığı Ocak 2027 (memur emeklisi memur zammı kadar artar; emekli-memur.json enDusukMemurEmeklisi)
+    mem = em_.get("enDusukMemurEmeklisi")
+    if mem:
+        out.append({"id": "emekli-memur", "aile": "emekli", "olay": bilinen[-1], "link": "/memur-zammi-hesaplama/",
+                    "konu": "En düşük memur emeklisi aylığı Ocak 2027'de ne kadar olacak", "kalip": "merak", "tema": "alacakaranlik",
+                    "veri": [f"En düşük memur emeklisi aylığı: Ocak 2026 {fmt(mem['onceki'])} TL → Temmuz 2026 {fmt(mem['tutar'])} TL (zam %13,52)",
+                             f"Ocak 2027 tahmini: yaklaşık {fmt(mem['tutar'] * (1 + memur_zam))} TL (memur zammı tahmini %{fmt(memur_zam * 100, 2)})",
+                             f"Memur emeklisi zammı = memur zammı: %5 toplu sözleşme × enflasyon farkı %{fmt(fark * 100, 2)} (6 aylık enflasyon tahmini %{fmt(proj * 100, 2)}, %7'yi aşan kısım)",
+                             f"SSK/Bağ-Kur emeklisinin zammı farklı hesaplanır: 6 aylık enflasyonun tamamı (tahmin %{fmt(proj * 100, 2)})",
+                             bekleyen_satir,
+                             "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
+                             "Kendi aylığını sitedeki memur zammı hesaplayıcısına girebilirsin"],
+                    "kaynak": "Habertürk ve Politikam Temmuz 2026 zamlı maaşlar; HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5",
+                    "siyaset_notu": True})
     # 10) "Aynı maaşı alıyoruz…" (Kaan'ın bulduğu tür, 1,46 M izlenme): aynı asgari ücret, biri nakit biri altın. ÖRNEK hesap,
     #     veriden: 2024'ten başlar (2023'te Temmuz ara zammı yıllık veride yok); her yılın birikimi o yılın sonunda altına çevrilir.
     yil_simdi, ay_simdi = int(tarih[:4]), int(tarih[5:7])
@@ -724,6 +756,11 @@ def sec(P, gecmis, bugun=None):
     tetik = [p for p in P if p.get("olay") and olay.get(p["id"]) not in (None, p["olay"])]
     if tetik:
         return sorted(tetik, key=lambda p: ONCELIK.index(p["aile"]) if p["aile"] in ONCELIK else 99)[0], "yeni veri"
+    if ZAM_SEZONU[0] <= bugun <= ZAM_SEZONU[1]:
+        # sezonda az paket var: aile sırası aynı paketi 5 günde bir tekrar ediyordu (2026-12-06: öğretmen #54 yeniden
+        # üretildi, asgari-saatlik #73 = #50). Paket bazında en uzun süredir kullanılmayan; hiç kullanılmamış önce.
+        return sorted(P, key=lambda p: (paket_t.get(p["id"], ""), aile_t.get(p["aile"], ""),
+                                        ONCELIK.index(p["aile"]) if p["aile"] in ONCELIK else 99))[0], "sıra"
     aileler = sorted({p["aile"] for p in P}, key=lambda a: (aile_t.get(a, ""), ONCELIK.index(a) if a in ONCELIK else 99))
     secilen = aileler[0]
     return sorted([p for p in P if p["aile"] == secilen], key=lambda p: paket_t.get(p["id"], ""))[0], "sıra"
