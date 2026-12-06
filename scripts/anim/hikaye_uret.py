@@ -921,6 +921,12 @@ def main():
     if hatalar:
         sys.exit(f"[hikaye] kontrol listesi geçilemedi: {hatalar}")
     slug = slugla(spec.get("slug") or spec["title"])
+    try:   # 2026-12-06: tekrar eden paket aynı slug'ı üretip yayınlanmış videonun senaryo/meta dosyalarını ezdi (#54)
+        import kuyruk
+        if any(it.get("slug") == slug for it in kuyruk.load()["items"]):
+            slug = slug[:54].strip("-") + "-" + dt.date.today().strftime("%m%d")
+    except Exception:
+        pass
     spec.update({"slug": slug, "format": "para_hikayesi", "style": "isometric", "scene": "generic.js", "short": True,
                  "engine": "hikaye", "lead": 0.05, "series": "Para Hikâyeleri", "skin": "iso"})
     spec["title"] = re.sub(r"\s*#shorts\s*$", "", spec["title"], flags=re.I)[:85]
