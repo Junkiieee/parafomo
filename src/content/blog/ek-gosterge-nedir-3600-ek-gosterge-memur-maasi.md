@@ -1,12 +1,14 @@
 ---
-title: "Ek Gösterge Nedir? 3600 Ek Gösterge Maaşa Brüt 5.671 TL Ekler (2026)"
-description: "Ek gösterge nedir, 3600 ek gösterge kimleri kapsıyor? Temmuz 2026 katsayısıyla (1,575512) brüt 5.671,84 TL eder. Ek gösterge hesabı, emekli maaşı ve ikramiyeye etkisi tek rehberde."
+title: "3600 Ek Gösterge Nedir, Kimler Alır? Maaşa Brüt 5.671 TL Ekler"
+description: "3600 ek gösterge nedir? 7417 sayılı Kanun'la polis, öğretmen, hemşire gibi unvanlara verilen 3600 puan, Temmuz 2026 katsayısıyla brüt 5.671,84 TL eder."
 pubDate: 2026-10-29
 category: "Emeklilik"
 tags: ["ek gösterge", "3600 ek gösterge", "memur maaşı", "memur katsayısı", "emekli ikramiyesi", "657 sayılı kanun"]
 readingTime: 8
 featured: false
 faq:
+  - q: "3600 ek gösterge nedir, ne demek?"
+    a: "3600 ek gösterge, 7417 sayılı Kanun'la (yürürlük 15 Ocak 2023) polis, öğretmen, hemşire, din görevlisi ve bazı yönetici/uzman unvanlarında birinci derece memurların ek göstergesinin 3600 puana çıkarılmasıdır. Puan para değildir; aylık katsayıyla çarpılır: Temmuz–Aralık 2026 katsayısı 1,575512 ile brüt 5.671,84 TL eder. Emekli aylığı ve ikramiyesinde de hesaba girer."
   - q: "Ek gösterge nedir?"
     a: "Ek gösterge, 657 sayılı Devlet Memurları Kanunu'na göre memurun derece göstergesine ek olarak kadro unvanı ve derecesine bağlı verilen puandır. Aylık katsayıyla çarpılarak brüt maaşa eklenir; ayrıca 5434 kapsamındaki memurların emekli aylığında ve emekli ikramiyesinde hesaba girer."
   - q: "3600 ek gösterge kimlere verildi?"
@@ -29,6 +31,8 @@ shorts_broll:
   - "senior couple retirement"
   - "turkish lira banknotes"
 ---
+
+**3600 ek gösterge nedir?** 7417 sayılı Kanun'la (yürürlük 15 Ocak 2023) polis, öğretmen, hemşire, din görevlisi ve bazı yönetici unvanlarında birinci derece memurlara verilen **3600 puanlık ek gösterge**dir. Puan para değildir: Temmuz–Aralık 2026 katsayısıyla (1,575512) **brüt 5.671,84 TL** eder ve emeklilikte ikramiye ile aylığı büyütür.
 
 **Ek gösterge**, memur maaş bordrosunda en çok merak edilen ama en az anlaşılan kalemlerden biri. Kısaca: unvanına ve derecene göre verilen bir puan; bu puan aylık katsayıyla çarpılıp brüt maaşına eklenir. Asıl önemi ise emeklilikte ortaya çıkar. Bu rehberde ek göstergenin ne olduğunu, **3600 ek göstergenin** kimleri kapsadığını, 2026 katsayısıyla kaç TL ettiğini ve emekli maaşı ile ikramiyeye nasıl yansıdığını adım adım anlatıyoruz.
 
