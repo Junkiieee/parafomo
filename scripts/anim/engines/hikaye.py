@@ -495,6 +495,10 @@ body { font-family: 'InterP', system-ui, sans-serif; color: #fff; }
   background: #f4c26b; color: #3a2606; font-weight: 700; font-size: 38px; padding: 8px 28px; border-radius: 999px; }
 #kanca { position: absolute; top: 230px; left: 40px; right: 40px; text-align: center; font-family: 'AntonP', sans-serif;
   font-size: 150px; line-height: 1.0; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 8px 40px rgba(0,0,0,.5); }
+#kanca.soru { font-family: inherit; font-weight: 800; font-size: 100px; line-height: 1.28; letter-spacing: -2px; text-transform: none; text-shadow: none; }
+#kanca.soru .kutu { background: #d7263d; color: #fff; padding: 2px 22px; border-radius: 16px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+#kanca.soru .vz { color: #ffe04d; }
 .capg { position: absolute; left: 50px; right: 50px; top: 1330px; text-align: center; }
 .capin { display: inline-block; font-weight: 700; font-size: 78px; line-height: 1.12; letter-spacing: -1px;
   text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
@@ -611,8 +615,13 @@ def compose(spec, lines, dur):
     kanca = data.get("kanca") or []
     kanca_html = ""
     if kanca:
-        kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
-                      + "<br>".join(_vurgula(x) for x in kanca[:2]) + "</div>")
+        # kanca_stil "soru" (katalog #6, 7 Ara): izleyiciye soru, cümle düzeni, kırmızı kutu, tek kelime sarı
+        if data.get("kanca_stil") == "soru":
+            kanca_html = (f'<div id="kanca" class="clip soru" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
+                          + "<br>".join(f'<span class="kutu">{_vurgula(x)}</span>' for x in kanca[:2]) + "</div>")
+        else:
+            kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
+                          + "<br>".join(_vurgula(x) for x in kanca[:2]) + "</div>")
         js.append("tl.fromTo('#kanca', { scale: 1.08 }, { scale: 1, duration: 0.5, ease: 'power2.out' }, 0);")
         js.append("tl.to('#kanca', { opacity: 0, y: -40, duration: 0.25, ease: 'power2.in' }, 2.1);")
     # toz parçacıkları (sabit tohum → her render aynı)
