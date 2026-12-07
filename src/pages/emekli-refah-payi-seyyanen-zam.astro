@@ -20,7 +20,7 @@ const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigi
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
 const TABAN = em.enDusukEmekliAyligi.tutar;               // 23.552 (Temmuz 2026'dan beri, kanunla)
 const ZAM = remaining === 0 ? cumKnown : sskProj;          // Ocak 2027 enflasyon farkı (kesin ya da tahmini)
-const DURUM_TARIHI = '17 Kasım 2026';
+const DURUM_TARIHI = '7 Aralık 2026';  // 7 Ara kontrol: Resmî Gazete'de düzenleme yok, teklif Meclis'e gelmedi
 
 const yeni = (p: number, rp = 0, sy = 0) => p * (1 + ZAM) * (1 + rp / 100) + sy;
 const MAASLAR = [TABAN, 30000, 40000];
