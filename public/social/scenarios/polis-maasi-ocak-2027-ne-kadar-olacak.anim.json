@@ -1,0 +1,419 @@
+{
+ "slug": "polis-maasi-ocak-2027-ne-kadar-olacak",
+ "title": "Polis maaşı Ocak 2027'de ne kadar olacak? Tahmin 101.339 TL",
+ "description": "Polis maaşının Ocak zammı iki parçadan oluşur: %5 toplu sözleşme ve enflasyon farkı. Tahmini enflasyonla zam %9,42 eder. Bu durumda polis memurunun (8/1) net maaşı Temmuz 2026'daki 92.618 TL'den yaklaşık 101.339 TL'ye çıkar. Başkomiser (3/1) için tahmin yaklaşık 110.775 TL. Tutarlara çalışmayan eş ve iki çocuk için aile yardımı dahildir. Fazla mesai, bölge ödemesi ve vergi dilimi kişiye göre değişir. Kesin oran, Aralık enflasyonu Ocak başında açıklanınca belli olur.\nKaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/polis-maasi/",
+ "tags": [
+  "polis maaşı",
+  "polis maaşı 2027",
+  "memur zammı ocak 2027",
+  "enflasyon farkı",
+  "başkomiser maaşı",
+  "polis zammı",
+  "memur maaşı"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Tahmine göre polis memurunun maaşı Ocak'ta 100 bin lirayı geçiyor.",
+   "cap": "Tahmine göre polis memurunun maaşı Ocak'ta 100.000 TL'yi geçiyor."
+  },
+  {
+   "id": "s1",
+   "say": "Mert polis memuru; bugün eline net 92.618 lira geçiyor.",
+   "cap": "Mert polis memuru; bugün eline net 92.618 TL geçiyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama ilk parça sabit: toplu sözleşmeden yüzde 5.",
+   "cap": "Ama ilk parça sabit: toplu sözleşmeden %5."
+  },
+  {
+   "id": "s3",
+   "say": "Bu yüzden Mert'in aklı ikinci parçada: enflasyon farkı.",
+   "cap": "Bu yüzden Mert'in aklı ikinci parçada: enflasyon farkı."
+  },
+  {
+   "id": "s4",
+   "say": "Altı aylık enflasyon sınırı aşarsa, aşan kısım maaşa eklenir.",
+   "cap": "Altı aylık enflasyon sınırı aşarsa, aşan kısım maaşa eklenir."
+  },
+  {
+   "id": "s5",
+   "say": "Tahminle iki parça üst üste binince zam yüzde 9,42.",
+   "cap": "Tahminle iki parça üst üste binince zam %9,42."
+  },
+  {
+   "id": "s6",
+   "say": "Bu yüzden Mert'in Ocak tahmini yaklaşık 101.339 lira oluyor.",
+   "cap": "Bu yüzden Mert'in Ocak tahmini yaklaşık 101.339 TL oluyor."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: son sözü Aralık enflasyonu söyleyecek.",
+   "cap": "Asıl şaşırtıcı olan: son sözü Aralık enflasyonu söyleyecek."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: zammı bekleyen mi, önceden hesaplayan mı?",
+   "cap": "Sen hangisisin: zammı bekleyen mi, önceden hesaplayan mı?"
+  },
+  {
+   "id": "s9",
+   "say": "İki parçayı bilen, 100 bini geçip geçmeyeceğini önceden hesaplar.",
+   "cap": "İki parçayı bilen, 100.000'i geçip geçmeyeceğini önceden hesaplar."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "POLİS MAAŞI",
+   "100 BİNİ GEÇİYOR"
+  ],
+  "vurgu": [
+   "iki parçadan",
+   "polis memuru",
+   "sabit",
+   "enflasyon farkı",
+   "Aralık enflasyonu",
+   "Asıl şaşırtıcı",
+   "önceden hesaplar",
+   "Ocak"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "iki",
+        "ifade": "endiseli",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "parçadan",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "etiket": "Tahmin"
+   },
+   {
+    "line": "s1",
+    "etiket": "Temmuz 2026",
+    "sayi": {
+     "deger": 92618,
+     "bas": 81617,
+     "birim": "₺",
+     "kelime": "net",
+     "y": 520,
+     "not": "Polis memuru (8/1), aile yardımı dahil",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "geçiyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü)"
+   },
+   {
+    "line": "s2",
+    "etiket": "1. parça",
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "sözleşmeden",
+     "y": 520,
+     "not": "2027 1. yarı toplu sözleşme",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5"
+   },
+   {
+    "line": "s3",
+    "etiket": "2. parça",
+    "baslik": [
+     "ENFLASYON",
+     "FARKI"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "enflasyon",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s4",
+    "baslik": [
+     "SINIRI AŞAN KISIM",
+     "MAAŞA EKLENİR"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "aşan",
+        "ifade": "korkmus",
+        "eylem": "kucul",
+        "deger": 0.7
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.65,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "eklenir",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "adimlar": {
+     "baslik": "OCAK ZAMMI: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Toplu sözleşme",
+       "islem": "2027 1. yarı",
+       "sonuc": "%5",
+       "kelime": "Tahminle"
+      },
+      {
+       "etiket": "Enflasyon farkı",
+       "islem": "Tahmin %11,50, %7 üstü",
+       "sonuc": "%4,21",
+       "kelime": "parça"
+      },
+      {
+       "etiket": "Toplam zam",
+       "islem": "%5 ve %4,21 üst üste",
+       "sonuc": "%9,42",
+       "kelime": "üst"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5 (6 aylık enflasyon tahmini)"
+   },
+   {
+    "line": "s6",
+    "etiket": "Ocak 2027 tahmini",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 92618
+     },
+     "b": {
+      "etiket": "Ocak 2027",
+      "deger": 101339
+     },
+     "birim": "₺",
+     "not": "Polis memuru (8/1), yaklaşık; eş ve iki çocuk dahil"
+    },
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları; %9,42 zam tahmini (HMB katsayıları, TÜİK TÜFE)"
+   },
+   {
+    "line": "s7",
+    "etiket": "Ocak başı açıklanır",
+    "baslik": [
+     "KESİN ORAN:",
+     "ARALIK ENFLASYONU"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 980,
+      "olcek": 0.85,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "bekleyen",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 780,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "hesaplayan",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "İKİ PARÇA",
+     "ÖNCEDEN HESAP"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "hesaplar",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.6,
+      "giris": "yok"
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Ocak zammını bekleyen mi, önceden hesaplayan mı? Kaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Rütbe rütbe tablo: parafomo.com/polis-maasi/",
+ "link": "/polis-maasi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

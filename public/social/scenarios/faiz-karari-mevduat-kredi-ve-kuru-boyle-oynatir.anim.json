@@ -1,0 +1,104 @@
+{
+ "slug": "faiz-karari-mevduat-kredi-ve-kuru-boyle-oynatir",
+ "title": "Faiz kararı mevduat, kredi ve kuru böyle oynatır",
+ "description": "Faiz kararı paranın kirasıdır: mevduat getirisini, kredi taksidini ve kur beklentisini aynı anda etkiler. Tek soruyla karar gününü okumayı anlatır.",
+ "tags": [
+  "faiz kararı",
+  "mevduat faizi",
+  "kredi faizi",
+  "kur",
+  "enflasyon",
+  "TCMB",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "FAİZ KARARI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Faizin gizli anlamı",
+    "data": {
+     "icon": "percent",
+     "text": "Faiz kararı paranın *kirasını* değiştirir"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Para nasıl kiralanır?",
+    "data": {
+     "items": [
+      "Parayı kirala",
+      "Faiz↑ → getiri↑",
+      "Faiz↓ → getiri↓"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Kira krediyi de belirler",
+    "data": {
+     "icon": "card",
+     "text": "Faiz artarsa *taksit* büyür, düşerse hafifler"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "big_number",
+    "head": "Karar günü tek soru",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "yıllık enflasyonun üstünde mi?"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Birikimin faizin",
+     "l2": "önünde mi?",
+     "sub": "ABONE OL · HER GÜN 60 SANİYE"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Faiz kararı paranın kirasını değiştirir.",
+   "cap": "Faiz kararı paranın kirasını değiştirir."
+  },
+  {
+   "id": "s1",
+   "say": "Faiz, paranın kirası. Bankaya parayı kiralarsın; kira artınca mevduatın getirisi artar, düşünce azalır.",
+   "cap": "Faiz, paranın kirası. Bankaya parayı kiralarsın; kira artınca mevduatın getirisi artar, düşünce azalır."
+  },
+  {
+   "id": "s2",
+   "say": "Ama aynı kira krediyi de belirler: faiz artarsa borç alırken ödeyeceğin taksit büyür, düşerse hafifler.",
+   "cap": "Ama aynı kira krediyi de belirler: faiz artarsa borç alırken ödeyeceğin taksit büyür, düşerse hafifler."
+  },
+  {
+   "id": "s3",
+   "say": "Kur da faize bakar. Karar günü tek soru: faiz yıllık %30,08 enflasyonun üstünde mi?",
+   "cap": "Kur da faize bakar. Karar günü tek soru: faiz yıllık %30,08 enflasyonun üstünde mi?"
+  },
+  {
+   "id": "s4",
+   "say": "Senin birikimin faizin önünde mi koşuyor, gerisinde mi? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin birikimin faizin önünde mi koşuyor, gerisinde mi? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "hf"
+}

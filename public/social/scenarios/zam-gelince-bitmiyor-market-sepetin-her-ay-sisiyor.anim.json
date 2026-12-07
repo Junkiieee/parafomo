@@ -1,0 +1,109 @@
+{
+ "slug": "zam-gelince-bitmiyor-market-sepetin-her-ay-sisiyor",
+ "title": "Zam gelince bitmiyor: market sepetin her ay şişiyor",
+ "description": "Zam yılda iki kez gelir ama fiyatlar her ay artar. Kasımda aylık enflasyon %1,11 oldu; bütçeyi zam gününü beklemeden yönetmenin basit yolu.",
+ "tags": [
+  "maaş zammı",
+  "enflasyon",
+  "market alışverişi",
+  "bütçe yönetimi",
+  "emekli",
+  "memur",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ENFLASYON TUZAĞI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Kayıp zamla bitmiyor",
+    "data": {
+     "icon": "percent",
+     "text": "Zam gelince kaybın *sıfırlanmıyor*"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Zam ile fiyat arasındaki fark",
+    "data": {
+     "items": [
+      "Zam yılda iki kez",
+      "Fiyatlar her ay artar",
+      "Arada eski maaş"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Market sepeti tek ayda",
+    "data": {
+     "a": {
+      "label": "Ay başı",
+      "value": 1000
+     },
+     "b": {
+      "label": "Ay sonu",
+      "value": 1011
+     },
+     "unit": "₺",
+     "note": "AYLIK %1,11"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "icon_text",
+    "head": "Çözüm: ayı kendin yönet",
+    "data": {
+     "icon": "piggy",
+     "text": "Zammı bekleme, *ayrı limit* koy"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Maaşın nereye gidiyor?",
+    "data": {
+     "l1": "İLK HAFTADA",
+     "l2": "NE KADARI MARKETTE?",
+     "sub": "HER GÜN 60 SANİYEDE TEK NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Zam geldiğinde kaybın sıfırlanmıyor.",
+   "cap": "Zam geldiğinde kaybın sıfırlanmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Zam yılda iki kez gelir, fiyatlar ise her ay artar; aradaki aylarda eski maaşla yaşarsın.",
+   "cap": "Zam yılda iki kez gelir, fiyatlar ise her ay artar; aradaki aylarda eski maaşla yaşarsın."
+  },
+  {
+   "id": "s2",
+   "say": "Ama kasımda aylık enflasyon yüzde 1,11; 1.000 liralık market sepeti tek ayda yaklaşık 1.011 lira oldu.",
+   "cap": "Ama kasımda aylık enflasyon yüzde 1,11; 1.000 liralık market sepeti tek ayda yaklaşık 1.011 lira oldu."
+  },
+  {
+   "id": "s3",
+   "say": "Çözüm: zammı bekleme; maaş yatınca market ve fatura için ayrı limit koy, ayı kendin yönet.",
+   "cap": "Çözüm: zammı bekleme; maaş yatınca market ve fatura için ayrı limit koy, ayı kendin yönet."
+  },
+  {
+   "id": "s4",
+   "say": "Maaşının ilk haftada ne kadarı markete gidiyor? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Maaşının ilk haftada ne kadarı markete gidiyor? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

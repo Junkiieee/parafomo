@@ -1,17 +1,8 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
-    {
-      "date": "2026-12-03",
-      "time": "10:00",
-      "region": "TR",
-      "impact": "High",
-      "title": "TÜİK enflasyon (TÜFE) verisi",
-      "source": "tuik-rule",
-      "hook": "Enflasyon verisi öncesi 'enflasyon nasıl okunur / paranı nasıl korursun' explainer'ı."
-    },
     {
       "date": "2026-12-04",
       "time": "1:30pm",
@@ -40,6 +31,51 @@
       "hook": "İşsizlik verisi — büyüme ve faiz beklentisi."
     },
     {
+      "date": "2026-12-07",
+      "time": "1:30pm",
+      "region": "EUR",
+      "impact": "High",
+      "title": "ECB President-Designate Hernandez de Cos Speaks",
+      "source": "forexfactory",
+      "hook": "ECB — euro ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-09",
+      "time": "7:00pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Federal Funds Rate",
+      "source": "forexfactory",
+      "hook": "Fed faiz kararı — 'Fed faizi TL ve borsayı nasıl etkiler' explainer'ı."
+    },
+    {
+      "date": "2026-12-09",
+      "time": "7:00pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "FOMC Economic Projections",
+      "source": "forexfactory",
+      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
+    },
+    {
+      "date": "2026-12-09",
+      "time": "7:00pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "FOMC Statement",
+      "source": "forexfactory",
+      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
+    },
+    {
+      "date": "2026-12-09",
+      "time": "7:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "FOMC Press Conference",
+      "source": "forexfactory",
+      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
+    },
+    {
       "date": "2026-12-10",
       "region": "TR",
       "impact": "High",
@@ -47,6 +83,51 @@
       "hook": "Faiz kararı explainer'ı.",
       "time": "",
       "source": "tcmb"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Core CPI m/m",
+      "source": "forexfactory",
+      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-10",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Core CPI y/y",
+      "source": "forexfactory",
+      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-10",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "CPI m/m",
+      "source": "forexfactory",
+      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-10",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "CPI y/y",
+      "source": "forexfactory",
+      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-11",
+      "time": "7:00am",
+      "region": "GBP",
+      "impact": "High",
+      "title": "GDP m/m",
+      "source": "forexfactory",
+      "hook": "Büyüme verisi — küresel görünüm."
     },
     {
       "date": "2026-12-17",

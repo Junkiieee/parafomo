@@ -1,0 +1,416 @@
+{
+ "slug": "engelli-maasi-ocak-2027-ne-kadar-olacak",
+ "title": "Engelli maaşı Ocak 2027'de ne kadar olacak? Tahmin 6.339 TL",
+ "description": "Engelli aylığının Ocak zammı enflasyonla değil, memur aylık katsayısıyla belirleniyor: gösterge × katsayı, üstüne %5 ek ödeme. Memur zammı tahmini tutarsa %40–69 engelli aylığı yaklaşık 6.339 TL, %70 ve üzeri yaklaşık 9.508 TL, 65 yaş aylığı yaklaşık 7.941 TL olur. Kesin tutar Ocak başında katsayı ilan edilince belli olur.\nKaynak: 2022 s. Kanun; Bütçe Kanunu K cetveli; 5454 s. Kanun; HMB memur katsayı genelgeleri; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/engelli-maasi/",
+ "tags": [
+  "engelli maaşı",
+  "engelli maaşı ocak 2027",
+  "65 yaş aylığı",
+  "memur katsayısı",
+  "2022 maaşı",
+  "engelli aylığı zammı",
+  "parafomo"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Engelli maaşı Ocak'ta tahminen altı bin üç yüz otuz dokuz liraya çıkıyor.",
+   "cap": "Engelli maaşı Ocak'ta tahminen 6.339 TL'ye çıkıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Ayşe'nin annesi bugün beş bin yedi yüz doksan üç lira alıyor.",
+   "cap": "Ayşe'nin annesi bugün 5.793 TL alıyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama bu tutarı tek başına enflasyon belirlemiyor.",
+   "cap": "Ama bu tutarı tek başına enflasyon belirlemiyor."
+  },
+  {
+   "id": "s3",
+   "say": "Bu yüzden formül: gösterge çarpı memur katsayısı.",
+   "cap": "Bu yüzden formül: gösterge × memur katsayısı."
+  },
+  {
+   "id": "s4",
+   "say": "Üstüne yüzde 5 ek ödeme biniyor.",
+   "cap": "Üstüne %5 ek ödeme biniyor."
+  },
+  {
+   "id": "s5",
+   "say": "Tahmin tutarsa Ocak'ta yaklaşık altı bin üç yüz otuz dokuz lira.",
+   "cap": "Tahmin tutarsa Ocak'ta yaklaşık 6.339 TL."
+  },
+  {
+   "id": "s6",
+   "say": "Ama 2026'da Ocak artışı Şubat ödemesine yansıdı.",
+   "cap": "Ama 2026'da Ocak artışı Şubat ödemesine yansıdı."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: Hasan amcanın aylığı da aynı katsayıda.",
+   "cap": "Asıl şaşırtıcı olan: Hasan amcanın aylığı da aynı katsayıda."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: Ocak'ta katsayıya mı bakarsın, Şubat'ta hesaba mı?",
+   "cap": "Sen hangisisin: Ocak'ta katsayıya mı bakarsın, Şubat'ta hesaba mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Ama artık biliyorsun: zammı tek bir katsayı belirliyor.",
+   "cap": "Ama artık biliyorsun: zammı tek bir katsayı belirliyor."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "Engelli maaşın Ocak'ta",
+   "*kaç lira* olacak?"
+  ],
+  "kanca_stil": "soru",
+  "vurgu": [
+   "engelli maaşı",
+   "katsayı",
+   "gösterge",
+   "ek ödeme",
+   "Ocak",
+   "Şubat",
+   "tahmin",
+   "Hasan amca"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "katsayı",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 540,
+      "y": 1120,
+      "olcek": 0.5
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "etiket": "Bugün",
+    "sayi": {
+     "deger": 5793.31,
+     "birim": "₺",
+     "kelime": "bugün",
+     "y": 520,
+     "not": "%40–69 engelli aylığı, Temmuz–Aralık 2026",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: 2022 s. Kanun; HMB memur katsayı genelgeleri"
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "enflasyon",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 960,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "belirlemiyor",
+        "ifade": "saskin",
+        "eylem": "kucul",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "baslik": [
+     "GÖSTERGE",
+     "× MEMUR KATSAYISI"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.85,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "katsayısı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: 2022 s. Kanun; Bütçe Kanunu K cetveli"
+   },
+   {
+    "line": "s4",
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "Ek ödeme (5454 s. Kanun)",
+     "say": false
+    },
+    "oyuncular": [
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "biniyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: 5454 s. Kanun; 2022 s. Kanun"
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "adimlar": {
+     "baslik": "OCAK 2027: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Bugünkü aylık",
+       "islem": "%40–69 engelli",
+       "sonuc": "5.793 TL",
+       "kelime": "Tahmin"
+      },
+      {
+       "etiket": "Memur zammı tahmini",
+       "islem": "Ocak 2027",
+       "sonuc": "%9,42",
+       "kelime": "tutarsa"
+      },
+      {
+       "etiket": "Ocak tahmini",
+       "islem": "Gösterge × katsayı + %5",
+       "sonuc": "6.339 TL",
+       "kelime": "Ocak'ta"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: HMB memur katsayı genelgeleri; 2027 1. yarı toplu sözleşme %5; TÜİK TÜFE"
+   },
+   {
+    "line": "s6",
+    "etiket": "2026",
+    "baslik": [
+     "OCAK ARTIŞI",
+     "ŞUBAT ÖDEMESİNDE"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "Şubat",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1030,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Kaynak: HMB memur katsayı genelgeleri"
+   },
+   {
+    "line": "s7",
+    "etiket": "Tahmin",
+    "sayi": {
+     "deger": 7941,
+     "bas": 7257.36,
+     "birim": "₺",
+     "kelime": "aylığı",
+     "y": 500,
+     "not": "65 yaş aylığı, Ocak 2027 tahmini",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "katsayıda",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: 2022 s. Kanun; 5454 s. Kanun; HMB memur katsayı genelgeleri"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "TEK KATSAYI",
+     "BELİRLİYOR"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "biliyorsun",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Ocak'ta katsayıya mı bakarsın, Şubat'ta hesaba mı? Kaynak: 2022 s. Kanun; Bütçe Kanunu K cetveli; 5454 s. Kanun; HMB memur katsayı genelgeleri; TÜİK TÜFE. Kendi hesabını yap: parafomo.com/engelli-maasi/",
+ "link": "/engelli-maasi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

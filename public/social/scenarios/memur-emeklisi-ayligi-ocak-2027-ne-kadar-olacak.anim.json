@@ -1,0 +1,320 @@
+{
+ "slug": "memur-emeklisi-ayligi-ocak-2027-ne-kadar-olacak",
+ "title": "En düşük memur emeklisi aylığı Ocak 2027'de ne kadar olacak? Tahmin 34.496 TL",
+ "description": "Tahmine göre memur emeklisi Ocak 2027'de SSK'lı komşusundan az zam alacak: memur zammı tahmini %9,42, SSK/Bağ-Kur tahmini %11,50. En düşük memur emeklisi aylığı 31.527 TL'den yaklaşık 34.496 TL'ye çıkabilir. Rakamlar tahmindir; kesin oran Aralık enflasyonu Ocak başında açıklanınca belli olur.\nKaynak: Habertürk ve Politikam Temmuz 2026 zamlı maaşlar; HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "tags": [
+  "memur emeklisi zammı",
+  "ocak 2027 memur zammı",
+  "en düşük memur emeklisi aylığı",
+  "emekli zammı 2027",
+  "enflasyon farkı",
+  "memur maaş hesaplama",
+  "parafomo"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Tahmine göre Hasan amca, SSK'lı komşusundan az zam alacak.",
+   "cap": "Tahmine göre Hasan amca, SSK'lı komşusundan az zam alacak."
+  },
+  {
+   "id": "s1",
+   "say": "Ama kesin rakamı Aralık enflasyonu, Ocak başında belirleyecek.",
+   "cap": "Ama kesin rakamı Aralık enflasyonu, Ocak başında belirleyecek."
+  },
+  {
+   "id": "s2",
+   "say": "Şu an en düşük memur emeklisi aylığı 31.527 lira.",
+   "cap": "Şu an en düşük memur emeklisi aylığı 31.527 TL."
+  },
+  {
+   "id": "s3",
+   "say": "Ama memur emeklisinin zammı iki parçadan kuruluyor.",
+   "cap": "Ama memur emeklisinin zammı iki parçadan kuruluyor."
+  },
+  {
+   "id": "s4",
+   "say": "Yüzde 5 toplu sözleşme, üstüne enflasyon farkı.",
+   "cap": "%5 toplu sözleşme, üstüne enflasyon farkı."
+  },
+  {
+   "id": "s5",
+   "say": "Tahminle hesaplarsan memur zammı yüzde 9,42 çıkıyor.",
+   "cap": "Tahminle hesaplarsan memur zammı %9,42 çıkıyor."
+  },
+  {
+   "id": "s6",
+   "say": "Bu yüzden Ocak'ta aylık yaklaşık 34.496 liraya çıkabilir.",
+   "cap": "Bu yüzden Ocak'ta aylık yaklaşık 34.496 TL'ye çıkabilir."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: SSK'lı komşu enflasyonun tamamını alıyor, tahminen yüzde 11,50.",
+   "cap": "Asıl şaşırtıcı olan: SSK'lı komşu enflasyonun tamamını alıyor, tahminen %11,50."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: memur emeklisi mi, SSK'lı mı?",
+   "cap": "Sen hangisisin: memur emeklisi mi, SSK'lı mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Kimin az alacağı Ocak'ta kesinleşecek; kendi aylığını sitede hesapla.",
+   "cap": "Kimin az alacağı Ocak'ta kesinleşecek; kendi aylığını sitede hesapla."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "MEMUR EMEKLİSİ",
+   "SSK'LIDAN AZ ALACAK"
+  ],
+  "vurgu": [
+   "SSK'lı komşusundan az",
+   "Aralık enflasyonu",
+   "toplu sözleşme",
+   "enflasyon farkı",
+   "Asıl şaşırtıcı",
+   "SSK'lı",
+   "tahmini",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.66,
+      "giris": "yok"
+     },
+     {
+      "id": "k",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.66,
+      "giris": "yok"
+     }
+    ],
+    "etiket": "Tahmin"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Aralık enflasyonu",
+     "Ocak başında açıklanır"
+    ]
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "etiket": "Temmuz 2026",
+    "sayi": {
+     "deger": 31527,
+     "bas": 27772,
+     "birim": "₺",
+     "kelime": "emeklisi",
+     "y": 520,
+     "not": "En düşük memur emeklisi aylığı",
+     "say": true
+    },
+    "kaynak": "Kaynak: Habertürk, Politikam Temmuz 2026 zamlı maaşlar"
+   },
+   {
+    "line": "s3",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.85,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "iki",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Zam = 2 parça"
+    ]
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.8,
+      "giris": "alt"
+     }
+    ],
+    "baslik": [
+     "%5 toplu sözleşme",
+     "+ enflasyon farkı"
+    ],
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5; TÜİK TÜFE"
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "sayi": {
+     "deger": 9.42,
+     "birim": "%",
+     "kelime": "zammı",
+     "y": 520,
+     "not": "Memur zammı tahmini",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: HMB memur katsayıları; TÜİK TÜFE (tahmin)"
+   },
+   {
+    "line": "s6",
+    "etiket": "Tahmin",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 31527
+     },
+     "b": {
+      "etiket": "Ocak 2027",
+      "deger": 34496
+     },
+     "birim": "₺",
+     "not": "Yaklaşık, Aralık enflasyonuna bağlı"
+    },
+    "kaynak": "Kaynak: Habertürk, Politikam; HMB; TÜİK TÜFE (tahmin)"
+   },
+   {
+    "line": "s7",
+    "vs": {
+     "sol": {
+      "k": "emekli",
+      "etiket": "Memur emeklisi",
+      "deger": "%9,42"
+     },
+     "sag": {
+      "k": "emekli",
+      "etiket": "SSK/Bağ-Kur",
+      "deger": "%11,50"
+     }
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: TÜİK TÜFE; 6 aylık enflasyon tahmini"
+   },
+   {
+    "line": "s8",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 795,
+      "olcek": 0.85,
+      "giris": "yok"
+     }
+    ],
+    "soru": true
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "h",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.85,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "parafomo.com",
+     "memur zammı hesaplayıcı"
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangi taraftasın: memur emeklisi mi, SSK/Bağ-Kur'lu mu? Kesin oran Aralık enflasyonu açıklanınca belli olacak. Kaynak: Habertürk ve Politikam Temmuz 2026 zamlı maaşlar; HMB memur katsayıları; TÜİK TÜFE. Kendi aylığını hesapla: parafomo.com/memur-zammi-hesaplama/",
+ "link": "/memur-zammi-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

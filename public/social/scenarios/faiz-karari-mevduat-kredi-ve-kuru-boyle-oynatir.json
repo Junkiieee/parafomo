@@ -1,0 +1,59 @@
+{
+  "slug": "faiz-karari-mevduat-kredi-ve-kuru-boyle-oynatir",
+  "title": "Faiz kararı mevduat, kredi ve kuru böyle oynatır",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Faiz kararı paranın kirasıdır: mevduat getirisini, kredi taksidini ve kur beklentisini aynı anda etkiler. Tek soruyla karar gününü okumayı anlatır.",
+  "tags": [
+    "faiz kararı",
+    "mevduat faizi",
+    "kredi faizi",
+    "kur",
+    "enflasyon",
+    "TCMB",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Faiz kararı paranın kirasını değiştirir.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Faiz, paranın kirası. Bankaya parayı kiralarsın; kira artınca mevduatın getirisi artar, düşünce azalır.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama aynı kira krediyi de belirler: faiz artarsa borç alırken ödeyeceğin taksit büyür, düşerse hafifler.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kur da faize bakar. Karar günü tek soru: faiz yıllık %30,08 enflasyonun üstünde mi?",
+      "visual": {
+        "type": "place",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin birikimin faizin önünde mi koşuyor, gerisinde mi? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    }
+  ]
+}

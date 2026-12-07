@@ -1,0 +1,59 @@
+{
+  "slug": "zam-gelince-bitmiyor-market-sepetin-her-ay-sisiyor",
+  "title": "Zam gelince bitmiyor: market sepetin her ay şişiyor",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Zam yılda iki kez gelir ama fiyatlar her ay artar. Kasımda aylık enflasyon %1,11 oldu; bütçeyi zam gününü beklemeden yönetmenin basit yolu.",
+  "tags": [
+    "maaş zammı",
+    "enflasyon",
+    "market alışverişi",
+    "bütçe yönetimi",
+    "emekli",
+    "memur",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Zam geldiğinde kaybın sıfırlanmıyor.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Zam yılda iki kez gelir, fiyatlar ise her ay artar; aradaki aylarda eski maaşla yaşarsın.",
+      "visual": {
+        "type": "object",
+        "query": "calendar"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama kasımda aylık enflasyon yüzde 1,11; 1.000 liralık market sepeti tek ayda yaklaşık 1.011 lira oldu.",
+      "visual": {
+        "type": "object",
+        "query": "shopping cart groceries"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çözüm: zammı bekleme; maaş yatınca market ve fatura için ayrı limit koy, ayı kendin yönet.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Maaşının ilk haftada ne kadarı markete gidiyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    }
+  ]
+}
