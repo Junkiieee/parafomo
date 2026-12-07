@@ -34,8 +34,8 @@ Federal Açık Piyasa Komitesi (FOMC) 8-9 Aralık'ta toplanıyor. ABD kış saat
 | Karar metni (FOMC Statement) | 9 Aralık 2026 Çarşamba | 22:00 |
 | Ekonomik projeksiyonlar + nokta grafiği | 9 Aralık 2026 Çarşamba | 22:00 |
 | Başkan Warsh'ın basın toplantısı | 9 Aralık 2026 Çarşamba | 22:30 |
-| ABD Kasım enflasyonu (CPI) | 10 Aralık 2026 Perşembe | 16:30 |
 | TCMB faiz kararı (PPK) | 10 Aralık 2026 Perşembe | 14:00 |
+| ABD Kasım enflasyonu (CPI) | 10 Aralık 2026 Perşembe | 16:30 |
 
 Bu toplantıyı özel kılan iki şey var: Aralık, yılın dört **nokta grafiği** (dot plot) toplantısından biri ve kararın hemen ertesi gün hem TCMB kararı hem de ABD Kasım enflasyonu geliyor. Yani 9-10 Aralık, piyasalar için yılın en yoğun 24 saatlerinden biri.
 
@@ -54,7 +54,7 @@ Fed'in bu yılki yolculuğu, Aralık beklentisini anlamak için önemli. Aşağ�
 | 28 Ekim | Sabit | %3,75-4,00 | 10–2 |
 | **9 Aralık** | **?** | — | — |
 
-Yılın ilk yarısında bekleyen Fed, enflasyonun yeniden ivme kazanmasıyla Eylül'de artışa döndü. Ekim'de "bekle-gör" dedi ama iki üyenin karşı oy vermesi, kurul içinde daha sert bir adım isteyenlerin olduğunu gösterdi. Ekim kararının ayrıntıları için [Fed 28 Ekim kararı](/blog/fed-faiz-karari-28-ekim-2026-beklentiler) yazımıza bakabilirsin.
+Yılın ilk yarısında bekleyen Fed, enflasyonun yeniden ivme kazanmasıyla Eylül'de artışa döndü. Ekim'de "bekle-gör" dedi ama iki üyenin karşı oy vermesi, kurulda görüş ayrılığı olduğunu gösterdi. Ekim kararının ayrıntıları için [Fed 28 Ekim kararı](/blog/fed-faiz-karari-28-ekim-2026-beklentiler) yazımıza bakabilirsin.
 
 ## Piyasa beklentisi: Neden artış bekleniyor?
 
@@ -67,7 +67,7 @@ Vadeli faiz fiyatlamalarından olasılık hesaplayan CME FedWatch aracını akta
 ### Beklentiyi şekillendiren veriler
 
 - **Enflasyon sıcak:** 10 Kasım'da açıklanan Ekim CPI verisinde manşet enflasyon aylık %0,4, çekirdek enflasyon aylık %0,3 arttı. Çekirdekte üst üste üçüncü %0,3'lük okuma, fiyat baskısının kalıcı olduğu izlenimini güçlendirdi. (BLS, 2025'teki hükümet kapanması nedeniyle Ekim 2025 verisini toplayamadığı için Ekim 2026'nın yıllık oranını yayımlayamadı; yıllık seri 10 Aralık'taki Kasım verisiyle geri gelecek.) Önceki okumanın ayrıntıları [ABD Ekim enflasyonu yazımızda](/blog/abd-kasim-2026-cpi-verisi-fed-dolar-altin).
-- **İstihdam beklenenden zayıf ama işsizlik düşük:** 4 Aralık'ta açıklanan Kasım raporunda tarım dışı istihdam 6 bin azaldı; beklenti 90 bin civarında artıştı. Buna karşın işsizlik oranı %4,1'den %4,0'a indi. Zayıf istihdam artış olasılığını biraz törpüledi ama tabloyu değiştirmedi. Detaylar: [ABD Kasım istihdam verisi](/blog/abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin).
+- **İstihdam beklenenden zayıf ama işsizlik düşük:** Haberlere yansıyan rakamlara göre 4 Aralık'ta açıklanan Kasım raporunda tarım dışı istihdam 6 bin azaldı; beklenti 90 bin civarında artıştı. Buna karşın işsizlik oranı %4,1'den %4,0'a indi. Zayıf istihdam artış olasılığını biraz törpüledi ama tabloyu değiştirmedi. Detaylar: [ABD Kasım istihdam verisi](/blog/abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin).
 - **Tahvil faizleri yüksek:** ABD 10 yıllık tahvil faizi 7 Aralık sabahı %5,02 seviyesinde ([ABD tahvil faizi](/abd-tahvil-faizi) sayfamızdan). Piyasa, Fed'in sıkılaşmasını uzun vadeli faizlere de yansıtmış durumda.
 - **Kurul içi tartışma:** Haberlere göre Fed Yönetim Kurulu üyesi Christopher Waller daha büyük bir adımı savunuyor ve Aralık'ta yalnızca 25 baz puan yapılırsa Ocak'ta bir 25 baz puanın daha gelmesi gerektiğini söylüyor.
 
@@ -99,7 +99,7 @@ Faiz getirmeyen bir varlık olduğu için ons altın, ABD reel faizleri yükseld
 
 ### Dolar ve TL'ye etkisi
 
-Dolar Endeksi (DXY) 7 Aralık sabahı 105 civarında. Fed'in faizi yükseltmesi doları diğer para birimlerine karşı cazip kılar; bu da gelişmekte olan ülkelerden sermaye çıkışı riskini artırabilir. TL tarafında ise TCMB'nin bir gün sonraki kararı belirleyici. [TCMB Aralık faiz kararı beklentileri](/blog/tcmb-aralik-2026-faiz-karari-ppk-beklentiler) yazımızda anlattığımız gibi piyasa TCMB'den %36'dan %35'e indirim bekliyor. Fed'in artırıp TCMB'nin indirdiği bir haftada iki ülke arasındaki faiz farkı daralır; TCMB'nin bu nedenle daha temkinli davranıp davranmayacağı izlenecek.
+Dolar Endeksi (DXY) 7 Aralık sabahı 105 civarında. Fed'in faizi yükseltmesi doları diğer para birimlerine karşı cazip kılar; bu da gelişmekte olan ülkelerden sermaye çıkışı riskini artırabilir. TL tarafında ise TCMB'nin bir gün sonraki kararı belirleyici (geçmiş PPK kararları için [TCMB faiz takvimi](/tcmb-faiz-takvimi)). [TCMB Aralık faiz kararı beklentileri](/blog/tcmb-aralik-2026-faiz-karari-ppk-beklentiler) yazımızda anlattığımız gibi piyasa TCMB'den %36'dan %35'e indirim bekliyor. Fed'in artırıp TCMB'nin indirdiği bir haftada iki ülke arasındaki faiz farkı daralır; TCMB'nin bu nedenle daha temkinli davranıp davranmayacağı izlenecek.
 
 ### Borsaya etkisi
 
