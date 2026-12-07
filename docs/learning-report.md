@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-06T08:54:29Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-07T08:53:10Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -42,15 +42,15 @@
 - abd-kasim-2026-cpi-verisi-fed-dolar-altin — skor 30
 - abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin — skor 30
 - abd-ekim-2026-perakende-satislar-fed-dolar-altin — skor 25
-- tefas-nedir-fon-nasil-alinir — skor 5
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
+- vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 264, sıra 7.6
-- `tefas` — gös 262, sıra 13.3
-- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 204, sıra 10.0
-- `euro mu dolar mı daha çok kazandırır` — gös 166, sıra 6.8
+- `tefas` — gös 271, sıra 13.3
+- `dolar mı euro mu daha çok kazandırır` — gös 269, sıra 7.6
+- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 202, sıra 10.0
+- `euro mu dolar mı daha çok kazandırır` — gös 171, sıra 6.9
 - `evde bakım maaşı ne kadar oldu 2027` — gös 151, sıra 8.3
-- `2027 evde bakım maaşı ne kadar olacak` — gös 108, sıra 13.5
-- `2027 noter ücreti` — gös 74, sıra 5.7
-- `uzun vadede euro mu dolar mı` — gös 33, sıra 7.5
+- `2027 evde bakım maaşı ne kadar olacak` — gös 104, sıra 14.2
+- `2027 noter ücreti` — gös 82, sıra 6.1
+- `dolar artarsa euro da artar mı` — gös 32, sıra 6.8
