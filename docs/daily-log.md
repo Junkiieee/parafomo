@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-07
+**Yayınlanan yazı:** [Fed Faiz Kararı 9 Aralık 2026: Beklenti ve Senaryolar](/blog/fed-faiz-karari-9-aralik-2026-beklentiler)
+Seçim kaynağı: takvim (🔴 Fed 9 Ara, 2 gün içinde; kuyruk boş; TCMB 10 Ara zaten yazıldı; FedWatch +25bp %93-97; sonuc: fed:2026-12-09)
+
 ## 2026-12-04
 **Yayınlanan yazı:** [TCMB Faiz Kararı Ne Zaman? 10 Aralık 2026 Beklentileri](/blog/tcmb-aralik-2026-faiz-karari-ppk-beklentiler)
 Seçim kaynağı: fırsat motoru ("faiz kararı ne zaman" hacim 45,4 YENI_YAZI; kuyruk+backlog boş, NFP 4 Ara zaten yazıldı, TCMB 10 Ara için erken önizleme; GSC fırsatları mevcut sayfalarca karşılanıyor; beklenti Kasım PKA %35; sonuc: tcmb:2026-12-10)
