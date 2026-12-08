@@ -1,35 +1,8 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
-    {
-      "date": "2026-12-04",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Average Hourly Earnings m/m",
-      "source": "forexfactory",
-      "hook": ""
-    },
-    {
-      "date": "2026-12-04",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Non-Farm Employment Change",
-      "source": "forexfactory",
-      "hook": ""
-    },
-    {
-      "date": "2026-12-04",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Unemployment Rate",
-      "source": "forexfactory",
-      "hook": "İşsizlik verisi — büyüme ve faiz beklentisi."
-    },
     {
       "date": "2026-12-07",
       "time": "1:30pm",

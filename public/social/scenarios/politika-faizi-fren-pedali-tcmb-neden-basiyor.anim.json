@@ -1,0 +1,109 @@
+{
+ "slug": "politika-faizi-fren-pedali-tcmb-neden-basiyor",
+ "title": "Politika faizi fren pedalı: TCMB neden basıyor",
+ "description": "Merkez Bankası faizi keyfine göre değil, enflasyona göre değiştirir. Politika faizinin ne olduğunu ve mevduatını nasıl etkilediğini 30 saniyede anlatıyor.",
+ "tags": [
+  "politika faizi",
+  "TCMB",
+  "faiz kararı",
+  "enflasyon",
+  "mevduat",
+  "Merkez Bankası",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "POLİTİKA FAİZİ",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Rastgele bir karar değil",
+    "data": {
+     "icon": "bank",
+     "text": "Faiz kararı *keyfi* değil, *hesaplı*"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Ekonominin fren pedalı",
+    "data": {
+     "items": [
+      "Faiz yükselir",
+      "Kredi pahalanır",
+      "Harcama yavaşlar"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Asıl hedef enflasyon",
+    "data": {
+     "a": {
+      "label": "Yıllık",
+      "value": 30.08
+     },
+     "b": {
+      "label": "Aylık",
+      "value": 1.11
+     },
+     "unit": "%",
+     "note": "ENFLASYON"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "icon_text",
+    "head": "Moral değil, fiyat hesabı",
+    "data": {
+     "icon": "percent",
+     "text": "Faiz enflasyonun *altındaysa* paran *eriyor*"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "ÖNDE Mİ,",
+     "l2": "ARKADA MI?",
+     "sub": "ABONE OL · HER GÜN 60 SN"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Merkez Bankası faizi keyfine göre oynatmıyor.",
+   "cap": "Merkez Bankası faizi keyfine göre oynatmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Politika faizi, bankaların Merkez Bankası'ndan borçlanma bedeli. Ekonominin fren pedalı: bastıkça kredi pahalanır, harcama yavaşlar.",
+   "cap": "Politika faizi, bankaların Merkez Bankası'ndan borçlanma bedeli. Ekonominin fren pedalı: bastıkça kredi pahalanır, harcama yavaşlar."
+  },
+  {
+   "id": "s2",
+   "say": "Ama hedef faiz değil, enflasyon: yıllık yüzde 30,08, aylık yüzde 1,11. Fiyatlar kaçarken fren bırakılmaz.",
+   "cap": "Ama hedef faiz değil, enflasyon: yıllık yüzde 30,08, aylık yüzde 1,11. Fiyatlar kaçarken fren bırakılmaz."
+  },
+  {
+   "id": "s3",
+   "say": "Yani karar moral değil, fiyat hesabı. Mevduat faizini enflasyonla kıyasla: altında kalıyorsa paran eriyor.",
+   "cap": "Yani karar moral değil, fiyat hesabı. Mevduat faizini enflasyonla kıyasla: altında kalıyorsa paran eriyor."
+  },
+  {
+   "id": "s4",
+   "say": "Senin mevduatın enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin mevduatın enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}

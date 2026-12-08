@@ -1,0 +1,59 @@
+{
+  "slug": "politika-faizi-fren-pedali-tcmb-neden-basiyor",
+  "title": "Politika faizi fren pedalı: TCMB neden basıyor",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Merkez Bankası faizi keyfine göre değil, enflasyona göre değiştirir. Politika faizinin ne olduğunu ve mevduatını nasıl etkilediğini 30 saniyede anlatıyor.",
+  "tags": [
+    "politika faizi",
+    "TCMB",
+    "faiz kararı",
+    "enflasyon",
+    "mevduat",
+    "Merkez Bankası",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Merkez Bankası faizi keyfine göre oynatmıyor.",
+      "visual": {
+        "type": "place",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Politika faizi, bankaların Merkez Bankası'ndan borçlanma bedeli. Ekonominin fren pedalı: bastıkça kredi pahalanır, harcama yavaşlar.",
+      "visual": {
+        "type": "object",
+        "query": "car brake pedal"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama hedef faiz değil, enflasyon: yıllık yüzde 30,08, aylık yüzde 1,11. Fiyatlar kaçarken fren bırakılmaz.",
+      "visual": {
+        "type": "object",
+        "query": "shopping cart full of groceries"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani karar moral değil, fiyat hesabı. Mevduat faizini enflasyonla kıyasla: altında kalıyorsa paran eriyor.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin mevduatın enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "place",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    }
+  ]
+}
