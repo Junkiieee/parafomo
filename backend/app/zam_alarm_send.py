@@ -93,6 +93,7 @@ SAYFALAR = {
     "/enflasyon-farki-hesaplama/": "Enflasyon farkı hesaplama",
     "/issizlik-maasi-hesaplama/": "İşsizlik maaşı hesaplama",
     "/polis-maasi/": "Polis maaşı",
+    "/ilave-tediye/": "İlave tediye ödeme tarihleri",
 }
 _KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9-]+/)")
 _SAYFA_HTML, _SAYFA_TXT = "<!--SAYFA-->", "{SAYFA}"

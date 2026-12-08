@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+
+// İlave tediye (kamu işçisi ikramiyesi) ödeme takvimi — 2026-12-08, zam sezonu.
+// Talep: otomatik tamamlama "tediye ne zaman yatacak 2026/2027"; IG radarında "18 Aralık tediye" Reel'i 1,3 günde 531 bin.
+// Haberler "18 Aralık" ile "23 Aralık"ı karıştırıyor: ikisi FARKLI kalem. Tarihler YALNIZ Resmî Gazete'deki Cumhurbaşkanı
+// kararlarından (metinleri 8 Ara 2026'da okundu):
+//   • Karar 10820 (RG 8.1.2026, 33131): 6772 md.1 tediyesi 26.1.2026 + 16.3.2026; yer altı maden işçilerine md.2 tediyesi 23.12.2026.
+//   • Karar 11363 (RG 21.5.2026, 33260 mük.): md.3 tediyesi 22.5.2026 + 18.12.2026.
+//   • Karar 6649 (RG 6.1.2023, 32065): 2023 md.1 27.1 + 17.4; maden md.2 22.12.2023 (geçmiş örnek).
+// GÜN SAYISI YAZILMAZ: kanun md.1/md.2 "birer aylık istihkak", md.3 "bir aylık istihkakı geçmemek üzere Cumhurbaşkanı
+// kararıyla" der; 2026 kararında md.3'ün gün sayısı yok (haberlerdeki "22 gün/52 gün" resmî metinde doğrulanamadı).
+// 2027 KARARI YAYIMLANINCA: ODEMELER'e 2027 satırlarını ekle, DURUM_TARIHI'ni ve başlığı güncelle.
+const DURUM_TARIHI = '8 Aralık 2026';
+type Odeme = { tarih: string; kalem: string; kim: string; karar: string };
+const ODEMELER: Odeme[] = [
+  { tarih: '2026-01-26', kalem: '1. madde tediyesi, birinci yarı', kim: 'Tüm kamu işçileri', karar: '10820' },
+  { tarih: '2026-03-16', kalem: '1. madde tediyesi, ikinci yarı', kim: 'Tüm kamu işçileri', karar: '10820' },
+  { tarih: '2026-05-22', kalem: '3. madde tediyesi, birinci yarı', kim: 'Tüm kamu işçileri', karar: '11363' },
+  { tarih: '2026-12-18', kalem: '3. madde tediyesi, ikinci yarı', kim: 'Tüm kamu işçileri', karar: '11363' },
+  { tarih: '2026-12-23', kalem: '2. madde tediyesi, tamamı', kim: 'Yalnız yer altı maden işçileri', karar: '10820' },
+];
+const KARAR: Record<string, string> = {
+  '10820': 'Cumhurbaşkanı Kararı 10820, Resmî Gazete 8 Ocak 2026 (33131)',
+  '11363': 'Cumhurbaşkanı Kararı 11363, Resmî Gazete 21 Mayıs 2026 (33260 mükerrer)',
+};
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const gunAd = (iso: string) => {
+  const d = new Date(iso + 'T12:00:00Z');
+  return `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${d.getUTCFullYear()} ${GUNLER[d.getUTCDay()]}`;
+};
+const kisa = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]}`; };
+const bugun = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);   // TSİ
+const odendi = (o: Odeme) => o.tarih < bugun;
+const genel = ODEMELER.find((o) => !odendi(o) && o.kim.startsWith('Tüm'));
+const maden = ODEMELER.find((o) => !odendi(o) && o.kim.startsWith('Yalnız'));
+const hepsiBitti = !genel && !maden;
+
+const faq = [
+  {
+    q: 'İlave tediye ne zaman yatacak?',
+    a: genel
+      ? `2026'nın son ilave tediye ödemesi ${gunAd(genel.tarih)} günü yapılır: 6772 sayılı Kanun'un 3. maddesine göre verilen tediyenin ikinci yarısı (Cumhurbaşkanı Kararı 11363).${maden ? ` Yer altı maden işçilerine ayrıca 2. madde tediyesinin tamamı ${gunAd(maden.tarih)} günü ödenir.` : ''}`
+      : `2026 ilave tediye ödemelerinin hepsi yapıldı. 2027 tarihleri yeni bir Cumhurbaşkanı kararıyla belirlenir; ${DURUM_TARIHI} itibarıyla bu karar yayımlanmadı.`,
+  },
+  {
+    q: 'Tediye 18 Aralık’ta mı, 23 Aralık’ta mı?',
+    a: 'İkisi de doğru, ama farklı kişiler için. 18 Aralık 2026’da bütün kamu işçilerine 3. madde tediyesinin ikinci yarısı yatar. 23 Aralık 2026’da ise yalnız maden işletmelerinin yer altı işlerinde çalışanlara, 2. madde gereği verilen ek tediyenin tamamı ödenir. Yer altında çalışan maden işçisi ikisini de alır.',
+  },
+  {
+    q: '2027 ilave tediye tarihleri belli oldu mu?',
+    a: `Hayır. ${DURUM_TARIHI} itibarıyla 2027 tarihlerini belirleyen Cumhurbaşkanı kararı Resmî Gazete’de yayımlanmadı. Geçmişte 1. madde tediyesinin kararı yılın ilk haftasında çıktı: 2023 kararı 6 Ocak 2023’te, 2026 kararı 8 Ocak 2026’da yayımlandı.`,
+  },
+  {
+    q: 'İlave tediye ne kadar?',
+    a: 'Kanuna göre 1. madde tediyesi bir aylık ücret tutarındadır. 3. madde tediyesi bir aylık ücreti geçmemek üzere Cumhurbaşkanı kararıyla verilir. Hesaba fazla mesai, evlilik ve çocuk yardımı, ayni yardımlar, hafta tatili ve genel tatil ücretleri girmez. Ücretiniz kişiye göre değiştiği için kesin tutarı bordronuzda görürsünüz.',
+  },
+  {
+    q: 'İlave tediyeden SGK primi kesilir mi?',
+    a: '6772 sayılı Kanun’un 4. maddesine göre bu ödemelerden işçi sigortası primi kesilmez. Ödeme ayrıca borç için haczedilemez.',
+  },
+  {
+    q: 'Memurlar ilave tediye alır mı?',
+    a: 'Hayır. İlave tediye kamu kurumlarında işçi statüsünde çalışanlar içindir: kanun İş Kanunu’ndaki işçi tanımına giren kişileri sayar. Memurların maaşı ve zammı ayrı hesaplanır.',
+  },
+  {
+    q: 'İşten ayrılan işçi ilave tediye alır mı?',
+    a: 'Evet. Kanunun 4. maddesine göre ödeme tarihinden önce ayrılan işçi de, o yıl kurumda çalıştığı süreyle orantılı olarak tediyesini alır. Ödeme son çalıştığı yerde yapılır.',
+  },
+  {
+    q: 'Tediye ne demek?',
+    a: 'Tediye “ödeme” demektir. İlave tediye, 6772 sayılı Kanun’la kamu kurumlarında çalışan işçilere maaşlarına ek olarak yılda yapılan ödemedir. Halk arasında “kamu işçisi ikramiyesi” de denir.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Ana Sayfa', url: '/' },
+  { name: '2027 Zam Hesaplama', url: '/2027-zam-hesaplama/' },
+  { name: 'İlave Tediye Ödeme Tarihleri', url: '/ilave-tediye/' },
+];
+const baslik = genel
+  ? `İlave Tediye Ne Zaman Yatacak? ${kisa(genel.tarih)}${maden ? ` (Maden ${kisa(maden.tarih)})` : ''} 2026-2027`
+  : 'İlave Tediye Ödeme Tarihleri 2026 ve 2027';
+---
+
+<BaseLayout
+  title={baslik}
+  description={genel
+    ? `Kamu işçilerine ilave tediye ${gunAd(genel.tarih)} yatıyor${maden ? `; yer altı maden işçilerine ${kisa(maden.tarih)}` : ''}. Resmî Gazete kararlarıyla takvim ve 2027 tarihleri.`
+    : 'Kamu işçilerine 2026 ilave tediye ödemeleri yapıldı. Resmî Gazete kararlarıyla 2026 takvimi ve 2027 tarihleri ne zaman belli olur.'}
+  faq={faq}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <p class="eyebrow">Kamu işçisi · İlave tediye</p>
+      <h1>{genel ? 'İlave Tediye Ne Zaman Yatacak?' : 'İlave Tediye Ödeme Tarihleri'}</h1>
+      <GuncellemeSatiri kaynak="Resmî Gazete (Cumhurbaşkanı kararları), 6772 sayılı Kanun" />
+      <p class="lede">
+        {genel
+          ? <>Kamu işçilerine 2026'nın son ilave tediyesi <strong>{gunAd(genel.tarih)}</strong> günü yatıyor.{maden && <> Yer altı maden işçilerine ayrıca <strong>{gunAd(maden.tarih)}</strong> günü ek tediye ödeniyor.</>}</>
+          : <>2026 ilave tediye ödemelerinin hepsi yapıldı. 2027 tarihleri Cumhurbaşkanı kararıyla belli olacak; {DURUM_TARIHI} itibarıyla karar yayımlanmadı.</>}
+      </p>
+    </header>
+
+    {!hepsiBitti && (
+      <div class="stats">
+        {genel && <div class="stat"><span class="k">Tüm kamu işçileri</span><span class="v">{kisa(genel.tarih)}</span><span class="s">3. madde tediyesi, ikinci yarı</span><span class="s geri" data-tarih={genel.tarih}></span></div>}
+        {maden && <div class="stat"><span class="k">Yer altı maden işçileri</span><span class="v">{kisa(maden.tarih)}</span><span class="s">2. madde tediyesi, tamamı</span><span class="s geri" data-tarih={maden.tarih}></span></div>}
+      </div>
+    )}
+
+    <section class="table-block" id="takvim">
+      <h2>2026 ilave tediye ödeme takvimi</h2>
+      <table class="rate-table">
+        <thead><tr><th>Tarih</th><th>Ödeme</th><th>Kimlere</th><th>Durum</th></tr></thead>
+        <tbody>
+          {ODEMELER.map((o) => (
+            <tr class={odendi(o) ? 'gecti' : 'sirada'}>
+              <td><strong>{gunAd(o.tarih)}</strong></td>
+              <td>{o.kalem}<span class="alt">Karar {o.karar}</span></td>
+              <td>{o.kim}</td>
+              <td>{odendi(o) ? 'Ödendi' : 'Sırada'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="table-note">
+        Kaynak: {KARAR['10820']}; {KARAR['11363']}. Tarihler kararların metninden alındı. Durum sütunu {DURUM_TARIHI}
+        tarihli sayfa güncellemesine göredir.
+      </p>
+    </section>
+
+    <section class="prose-block">
+      <h2>Neden iki farklı Aralık tarihi var?</h2>
+      <p>
+        6772 sayılı Kanun kamu işçilerine üç ayrı ilave tediye tanır. <strong>1. madde</strong> tediyesi bütün kamu
+        işçilerine verilir; 2026'da 26 Ocak ve 16 Mart'ta iki yarı hâlinde ödendi. <strong>3. madde</strong> tediyesi de
+        bütün kamu işçilerine verilir; birinci yarısı 22 Mayıs'ta ödendi, ikinci yarısı <strong>18 Aralık 2026</strong>'da
+        yatar. <strong>2. madde</strong> tediyesi yalnız maden işletmelerinin yer altı işlerinde çalışanlara ek olarak
+        verilir; 2026'da tamamı <strong>23 Aralık 2026</strong>'da ödenir. Haberlerde iki tarihin birbirine karışması
+        buradan geliyor: 18 Aralık herkes için, 23 Aralık yalnız yer altı maden işçileri için.
+      </p>
+
+      <h2 id="2027">2027 tediye tarihleri ne zaman belli olur?</h2>
+      <p>
+        Ödeme günlerini Cumhurbaşkanı belirler (6772 sayılı Kanun md. 4). {DURUM_TARIHI} itibarıyla 2027 kararı
+        Resmî Gazete'de yayımlanmadı. Geçmiş yıllarda 1. madde tediyesinin kararı yılın ilk haftasında çıktı:
+      </p>
+      <table class="rate-table">
+        <thead><tr><th>Yıl</th><th>Karar (Resmî Gazete)</th><th>1. madde ödemeleri</th><th>Maden (2. madde)</th></tr></thead>
+        <tbody>
+          <tr><td>2023</td><td>6649 (6 Ocak 2023)</td><td>27 Ocak + 17 Nisan</td><td>22 Aralık</td></tr>
+          <tr><td>2026</td><td>10820 (8 Ocak 2026)</td><td>26 Ocak + 16 Mart</td><td>23 Aralık</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">
+        2026'da 3. madde tediyesinin tarihleri ayrı bir kararla (11363, 21 Mayıs 2026) belirlendi. Bu tablo yalnız
+        geçmişi gösterir; 2027 tarihleri karar yayımlanınca bu sayfaya eklenecek.
+      </p>
+
+      <h2>İlave tediye kimlere ödenir?</h2>
+      <p>
+        Genel, katma ve özel bütçeli idarelerde, döner sermayeli kuruluşlarda, sermayesinin yarısından fazlası devlete ait
+        şirketlerde, belediyeler ve bağlı kuruluşlarında, kamu iktisadi teşebbüslerinde İş Kanunu'na göre işçi sayılan
+        herkes alır (6772 sayılı Kanun md. 1). Memurlar ilave tediye almaz.
+      </p>
+
+      <h2>İlave tediye ne kadar?</h2>
+      <p>
+        Kanuna göre 1. ve 2. madde tediyeleri birer aylık ücret tutarındadır. 3. madde tediyesi bir aylık ücreti geçmemek
+        üzere Cumhurbaşkanı kararıyla verilir; 2026 kararında gün sayısı yazmıyor. Hesaba fazla mesai, evlilik ve çocuk
+        yardımı, ayni yardımlar, hafta tatili ve genel tatil ücretleri girmez (md. 4). Tutar kişinin ücretine göre
+        değiştiği için kesin rakamı bordronuzda görürsünüz.
+      </p>
+      <p>
+        Bu ödemelerden <strong>SGK (işçi sigortası) primi kesilmez</strong> ve ödeme borç için haczedilemez (md. 4).
+        Yıl içinde işten ayrılan işçi de çalıştığı süreyle orantılı tediyesini alır. Toplu sözleşmeyle ayrıca en çok iki
+        ikramiye daha verilebilir (Ek madde 1).
+      </p>
+      <p class="cta-line">
+        Asgari ücret ve diğer Ocak 2027 zamları birlikte → <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a>.
+        Brüt ve net ücret → <a href="/asgari-ucret-hesaplama/">asgari ücret hesaplama</a>.
+        Vergi kesintisi → <a href="/vergi-dilimi-hesaplama/">vergi dilimi hesaplama</a>.
+      </p>
+    </section>
+
+    <ZamAlarmi />
+
+    <section class="faq-block">
+      <h2>Sıkça Sorulan Sorular</h2>
+      {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+
+    {!ZAM_SEZONU && <Newsletter />}
+  </div>
+
+  <script is:inline>
+    (function () {
+      // Kalan gün: TSİ takvim günü farkı (build tarihinden bağımsız, okurun bugününe göre).
+      var simdi = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+      document.querySelectorAll('.geri[data-tarih]').forEach(function (el) {
+        var t = el.getAttribute('data-tarih');
+        var g = Math.round((Date.parse(t) - Date.parse(simdi)) / 86400000);
+        el.textContent = g > 1 ? g + ' gün kaldı' : g === 1 ? 'yarın' : g === 0 ? 'bugün' : 'ödendi';
+      });
+    })();
+  </script>
+
+  <style>
+    .calc-wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    .calc-head { text-align: center; margin-bottom: 1.6rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
+    .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+    .stat .v { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; }
+    .stat .s { font-size: 0.78rem; color: var(--text-muted); }
+    .stat .geri { color: var(--brand-deep); font-weight: 700; }
+    .table-block { margin-top: 2.5rem; overflow-x: auto; }
+    .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .rate-table tr.gecti td { color: var(--text-muted); }
+    .rate-table tr.sirada td { background: var(--brand-tint); }
+    .rate-table .alt { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
+    .prose-block, .faq-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block p { color: var(--text-soft); line-height: 1.7; }
+    .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .prose-block .rate-table { margin-top: 0.4rem; }
+    .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
+    .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+    .faq-block summary { font-weight: 600; cursor: pointer; color: var(--text); list-style: none; }
+    .faq-block summary::-webkit-details-marker { display: none; }
+    .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
+    .faq-block details[open] summary::after { content: '−'; }
+    .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
+    @media (max-width: 680px) { .rate-table { font-size: 0.85rem; } }
+  </style>
+</BaseLayout>
