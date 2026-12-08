@@ -71,7 +71,7 @@ Tablodan okunan iki net mesaj var:
 
 ## Fed Kararının Ertesi Günü Gelen Veri Ne Değiştirir?
 
-Normalde CPI, Fed toplantısından önce gelir ve kararı şekillendirir. Bu ay sıra tersine döndü: Fed 9 Aralık'ta kararını verecek ve büyük olasılıkla bandı **%4,00-4,25**'e çıkaracak (CME FedWatch'ı aktaran haberlerde Aralık başında olasılık %93-97). Kasım CPI ise ertesi gün geliyor. Bu yüzden veri şu üç soruya cevap verecek:
+Normalde CPI, Fed toplantısından önce gelir ve kararı şekillendirir. Bu ay sıra tersine döndü: Fed 9 Aralık'ta kararını verecek ve büyük olasılıkla bandı **%4,00-4,25**'e çıkaracak ([Fed faiz takvimi](/fed-faiz-takvimi); CME FedWatch'ı aktaran haberlerde Aralık başında olasılık %93-97). Kasım CPI ise ertesi gün geliyor. Bu yüzden veri şu üç soruya cevap verecek:
 
 - **Nokta grafiği inandırıcı mı?** Fed 2027 için ek artış işaret ederse ve CPI sıcak gelirse piyasa bunu "Fed haklı, sıkılaşma sürecek" diye okur. Fed temkinli sinyal verip CPI sıcak gelirse "Fed geride kalıyor" endişesi doğar.
 - **Ocak toplantısı canlı mı?** Soğuk bir veri, Aralık artışının döngünün sonu olabileceği görüşünü güçlendirir.
@@ -110,7 +110,7 @@ TCMB 14:00'te faizi indirir, Fed bir gece önce artırırsa iki ülke arasındak
 
 ## CPI Gününde Yapılmaması Gerekenler
 
-- **İlk dakikaların fiyatını kalıcı sanma.** 16:30 sonrası ilk tepki sık sık birkaç saat içinde tersine döner.
+- **İlk dakikaların fiyatını kalıcı sanma.** 16:30 sonrası ilk tepki zaman zaman birkaç saat içinde tersine dönebilir.
 - **Makası kontrol et.** Kuyumcu ve banka uygulamalarında veri anında alış-satış farkı açılabilir; 10 Aralık'ta bu iki kez (14:00 ve 16:30) olabilir.
 - **Tek veriye göre portföy kurma.** Fed ve TCMB tek rapora değil verilerin toplamına bakar; uzun vadeli hedefin bir günlük oynaklıkla değişmemeli.
 
