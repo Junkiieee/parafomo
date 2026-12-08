@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-08
+**Yayınlanan yazı:** [ABD Kasım Enflasyonu (CPI) 10 Aralık: Fed, Dolar, Altın](/blog/abd-kasim-2026-enflasyon-cpi-10-aralik-fed-dolar-altin)
+Seçim kaynağı: takvim (🔴 ABD CPI 10 Ara 16:30 TSİ, 2 gün içinde; kuyruk boş; Fed 9 Ara + TCMB 10 Ara zaten yazıldı; sonuc tipi CPI için yok, eklenmedi)
+
 ## 2026-12-07
 **Yayınlanan yazı:** [Fed Faiz Kararı 9 Aralık 2026: Beklenti ve Senaryolar](/blog/fed-faiz-karari-9-aralik-2026-beklentiler)
 Seçim kaynağı: takvim (🔴 Fed 9 Ara, 2 gün içinde; kuyruk boş; TCMB 10 Ara zaten yazıldı; FedWatch +25bp %93-97; sonuc: fed:2026-12-09)
