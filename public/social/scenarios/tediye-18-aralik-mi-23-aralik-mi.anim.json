@@ -1,0 +1,190 @@
+{
+ "slug": "tediye-18-aralik-mi-23-aralik-mi",
+ "title": "Tediye ne zaman yatacak? 18 Aralık herkese, 23 Aralık madenciye",
+ "description": "Kamu işçilerine 2026 ilave tediyesinin son taksiti 18 Aralık 2026 Cuma günü yatıyor (6772 sayılı Kanun md. 3 tediyesinin ikinci yarısı, Cumhurbaşkanı Kararı 11363). 23 Aralık 2026 Çarşamba ise yalnız maden işletmelerinin yer altı işlerinde çalışanlara verilen md. 2 tediyesinin tarihi (Karar 10820). Kanuna göre bu ödemelerden SGK primi kesilmez. 2027 tarihleri yeni Cumhurbaşkanı kararıyla belli olacak.\nKaynak: Resmî Gazete 8 Ocak 2026 (Karar 10820) ve 21 Mayıs 2026 mükerrer (Karar 11363); 6772 sayılı Kanun\nTakvimin tamamı: parafomo.com/ilave-tediye/",
+ "tags": [
+  "tediye",
+  "ilave tediye",
+  "tediye ne zaman yatacak",
+  "kamu işçisi ikramiye",
+  "18 aralık tediye",
+  "maden işçisi tediye"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Kamu işçisinin tediyesi on sekiz Aralık Cuma günü yatıyor.",
+   "cap": "Kamu işçisinin tediyesi 18 Aralık Cuma günü yatıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Ama Mehmet'in hesabına yirmi üç Aralık'ta bir ödeme daha geliyor.",
+   "cap": "Ama Mehmet'in hesabına 23 Aralık'ta bir ödeme daha geliyor."
+  },
+  {
+   "id": "s2",
+   "say": "Çünkü on sekiz Aralık bütün kamu işçileri için.",
+   "cap": "Çünkü 18 Aralık bütün kamu işçileri için."
+  },
+  {
+   "id": "s3",
+   "say": "Bu, yarısı yirmi iki Mayıs'ta ödenen tediyenin ikinci yarısı.",
+   "cap": "Bu, yarısı 22 Mayıs'ta ödenen tediyenin ikinci yarısı."
+  },
+  {
+   "id": "s4",
+   "say": "Yirmi üç Aralık ise yalnız yer altında çalışan maden işçileri için.",
+   "cap": "23 Aralık ise yalnız yer altında çalışan maden işçileri için."
+  },
+  {
+   "id": "s5",
+   "say": "Kanun onlara ayrıca bir aylık ücret tutarında tediye veriyor.",
+   "cap": "Kanun onlara ayrıca bir aylık ücret tutarında tediye veriyor."
+  },
+  {
+   "id": "s6",
+   "say": "Asıl şaşırtıcı olan: bu ödemelerden SGK primi kesilmiyor.",
+   "cap": "Asıl şaşırtıcı olan: bu ödemelerden SGK primi kesilmiyor."
+  },
+  {
+   "id": "s7",
+   "say": "İki tarih de Resmî Gazete'deki Cumhurbaşkanı kararlarında yazıyor.",
+   "cap": "İki tarih de Resmî Gazete'deki Cumhurbaşkanı kararlarında yazıyor."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: on sekiz Aralık'ı bekleyen mi, yirmi üç Aralık'ı da bekleyen mi?",
+   "cap": "Sen hangisisin: 18 Aralık'ı bekleyen mi, 23 Aralık'ı da bekleyen mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Kısacası tediye herkese on sekiz Aralık'ta, yer altına yirmi üç Aralık'ta.",
+   "cap": "Kısacası tediye herkese 18 Aralık'ta, yer altına 23 Aralık'ta."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "TEDİYE: 18 ARALIK"
+  ],
+  "vurgu": [
+   "18 Aralık",
+   "23 Aralık",
+   "bütün",
+   "yer altında",
+   "SGK primi",
+   "Resmî Gazete",
+   "hangisisin"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Kamu işçisi",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "mutlu", "x": 330, "y": 1000, "olcek": 0.7, "giris": "zipla"},
+     {"id": "b", "k": "zarf", "ifade": "mutlu", "x": 760, "y": 1020, "olcek": 0.6, "giris": "sag",
+      "olaylar": [{"kelime": "yatıyor", "eylem": "zipla", "deger": 0.6}]}
+    ]
+   },
+   {
+    "line": "s1",
+    "baslik": ["23 ARALIK:", "BİR ÖDEME DAHA?"],
+    "etiket": "Mehmet",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "saskin", "x": 540, "y": 1000, "olcek": 0.8, "giris": "yok",
+      "olaylar": [{"kelime": "daha", "eylem": "zipla", "deger": 0.5}]}
+    ]
+   },
+   {
+    "line": "s2",
+    "baslik": ["18 ARALIK:", "BÜTÜN KAMU İŞÇİLERİ"],
+    "etiket": "Karar 11363",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "normal", "x": 300, "y": 1000, "olcek": 0.65, "giris": "yok"},
+     {"id": "b", "k": "kadin", "ifade": "mutlu", "x": 780, "y": 1000, "olcek": 0.65, "giris": "sag"}
+    ],
+    "kaynak": "Kaynak: Resmî Gazete 21.05.2026 (mükerrer), Karar 11363"
+   },
+   {
+    "line": "s3",
+    "etiket": "2026 takvimi",
+    "tablo": {
+     "baslik": "2026 ilave tediye takvimi",
+     "sutunlar": ["Tarih", "Kimlere", "Durum"],
+     "satirlar": [
+      ["26 Ocak", "Tüm kamu işçileri", "Ödendi"],
+      ["16 Mart", "Tüm kamu işçileri", "Ödendi"],
+      ["22 Mayıs", "Tüm kamu işçileri", "Ödendi"],
+      ["18 Aralık", "Tüm kamu işçileri", "Sırada"],
+      ["23 Aralık", "Yer altı maden", "Sırada"]
+     ]
+    },
+    "kaynak": "Kaynak: Resmî Gazete, Kararlar 10820 ve 11363"
+   },
+   {
+    "line": "s4",
+    "baslik": ["23 ARALIK:", "YALNIZ YER ALTI MADEN"],
+    "etiket": "Karar 10820",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "mutlu", "x": 540, "y": 1000, "olcek": 0.8, "giris": "yok",
+      "olaylar": [{"kelime": "maden", "eylem": "zipla", "deger": 0.5}]}
+    ],
+    "kaynak": "Kaynak: Resmî Gazete 08.01.2026, Karar 10820"
+   },
+   {
+    "line": "s5",
+    "baslik": ["+1 AYLIK ÜCRET", "TUTARINDA TEDİYE"],
+    "etiket": "6772 s. Kanun md. 2",
+    "oyuncular": [
+     {"id": "a", "k": "zarf", "ifade": "mutlu", "x": 540, "y": 1020, "olcek": 0.75, "giris": "zipla"}
+    ],
+    "kaynak": "Kaynak: 6772 sayılı Kanun md. 2"
+   },
+   {
+    "line": "s6",
+    "baslik": ["SGK PRİMİ", "KESİLMEZ"],
+    "etiket": "6772 s. Kanun md. 4",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "saskin", "x": 540, "y": 1000, "olcek": 0.8, "giris": "yok",
+      "olaylar": [{"kelime": "kesilmiyor", "eylem": "zipla", "deger": 0.6}]}
+    ],
+    "kaynak": "Kaynak: 6772 sayılı Kanun md. 4"
+   },
+   {
+    "line": "s7",
+    "baslik": ["RESMÎ GAZETE:", "2 KARAR, 2 TARİH"],
+    "etiket": "Resmî",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "normal", "x": 540, "y": 1000, "olcek": 0.75, "giris": "yok"}
+    ],
+    "kaynak": "Kaynak: RG 08.01.2026 (10820) ve 21.05.2026 (11363)"
+   },
+   {
+    "line": "s8",
+    "vs": {
+     "sol": {"k": "kadin", "etiket": "Tüm kamu işçileri", "deger": "18 Aralık"},
+     "sag": {"k": "erkek", "etiket": "Yer altı madenci", "deger": "18 + 23"}
+    }
+   },
+   {
+    "line": "s9",
+    "baslik": ["18 ARALIK HERKES", "23 ARALIK MADEN"],
+    "etiket": "parafomo.com",
+    "oyuncular": [
+     {"id": "a", "k": "erkek", "ifade": "mutlu", "x": 540, "y": 1000, "olcek": 0.85, "giris": "yok",
+      "olaylar": [{"kelime": "yer", "eylem": "zipla", "deger": 0.6}]}
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: yalnız 18 Aralık'ı mı bekliyorsun, yoksa yer altında çalıştığın için 23 Aralık'ı da mı? Kaynak: Resmî Gazete, Cumhurbaşkanı Kararları 10820 ve 11363. Takvimin tamamı: parafomo.com/ilave-tediye/",
+ "link": "/ilave-tediye/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}
