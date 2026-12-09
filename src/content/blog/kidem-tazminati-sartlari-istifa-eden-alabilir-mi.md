@@ -62,7 +62,7 @@ Kendi isteğinle, bir gerekçe göstermeden istifa edersen kıdem tazminatı ala
 - **Ahlak ve iyi niyet kurallarına aykırılık:** Ücretin ödenmemesi ya da eksik ödenmesi, fazla mesai ücretinin verilmemesi, SGK priminin gerçek ücretten düşük yatırılması (Yargıtay kararlarında haklı neden sayılıyor), çalışma şartlarının tek taraflı ağırlaştırılması, hakaret, taciz, mobbing.
 - **Zorlayıcı sebepler:** İşyerinde bir haftadan fazla süreyle işin durması.
 
-Dikkat: Ahlak ve iyi niyet kurallarına dayanan feshi, durumu **öğrendiğin günden itibaren 6 iş günü içinde** ve her hâlükârda olaydan itibaren 1 yıl içinde yapmalısın (4857 md. 26). Ücret alacağı gibi süregelen ihlallerde bu süre her ay yeniden başlar.
+Dikkat: Ahlak ve iyi niyet kurallarına dayanan feshi, durumu **öğrendiğin günden itibaren 6 iş günü içinde** ve her hâlükârda olaydan itibaren 1 yıl içinde yapmalısın (4857 md. 26). Yargıtay, ücretin her ay ödenmemesi gibi süregelen ihlallerde bu 6 iş günlük sürenin genellikle işlemediğini kabul ediyor.
 
 ### 2. Askerlik
 
