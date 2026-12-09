@@ -101,7 +101,14 @@
       "range": "8-9 Aralık",
       "decisionDate": "2026-12-09",
       "tsiTime": "22:00",
-      "dotPlot": true
+      "dotPlot": true,
+      "result": {
+        "decision": "hike",
+        "bp": 25,
+        "lower": 4.0,
+        "upper": 4.25,
+        "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      }
     }
   ],
   "previous": {
