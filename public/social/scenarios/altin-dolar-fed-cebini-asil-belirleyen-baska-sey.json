@@ -1,0 +1,64 @@
+{
+  "slug": "altin-dolar-fed-cebini-asil-belirleyen-baska-sey",
+  "title": "Altın, dolar, Fed: cebini asıl belirleyen başka şey",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "Fed faizi düşerse dolar genelde zayıflar, altın genelde cazip olur. Ama Türkiye'de asıl ölçü, Kasım 2026'da yıllık %30,08 olan enflasyon.\nKaynak/hesap: TÜFE yıllık değişim %30,08 (Kasım 2026) · TÜİK TÜFE, Kasım 2026",
+  "tags": [
+    "Fed faizi",
+    "altın",
+    "dolar",
+    "enflasyon",
+    "TÜFE",
+    "birikim",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "Fed indirse bile enflasyon yaklaşık yüzde 30.",
+      "visual": {
+        "type": "place",
+        "query": "Federal Reserve building"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kısa cevap: Fed indirirse dolar genelde zayıflar, faiz getirmeyen altın genelde cazip olur.",
+      "visual": {
+        "type": "gold",
+        "query": "gold bullion bars"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama bu dünya resmi; senin cebin liradan harcıyor ve Kasım'da yıllık enflasyon yüzde 30,08 oldu.",
+      "visual": {
+        "type": "object",
+        "query": "grocery shopping cart"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani Fed'i değil, kendi hedefini izle: birikimin enflasyonun üstünde getiri sağlıyor mu, buna bak.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin birikimin enflasyonu geçiyor mu? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "place",
+        "query": "Federal Reserve building"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "yaklaşık yüzde 30",
+    "calc": "TÜFE yıllık değişim %30,08 (Kasım 2026)",
+    "source": "TÜİK TÜFE, Kasım 2026"
+  }
+}

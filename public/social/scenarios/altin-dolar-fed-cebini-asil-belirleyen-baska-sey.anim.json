@@ -1,0 +1,107 @@
+{
+ "slug": "altin-dolar-fed-cebini-asil-belirleyen-baska-sey",
+ "title": "Altın, dolar, Fed: cebini asıl belirleyen başka şey",
+ "description": "Fed faizi düşerse dolar genelde zayıflar, altın genelde cazip olur. Ama Türkiye'de asıl ölçü, Kasım 2026'da yıllık %30,08 olan enflasyon.\nKaynak/hesap: TÜFE yıllık değişim %30,08 (Kasım 2026) · TÜİK TÜFE, Kasım 2026",
+ "tags": [
+  "Fed faizi",
+  "altın",
+  "dolar",
+  "enflasyon",
+  "TÜFE",
+  "birikim",
+  "parafomo"
+ ],
+ "format": "shock_number",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "FED VE ENFLASYON",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Fed indirse de değişmiyor",
+    "data": {
+     "icon": "percent",
+     "value": 30,
+     "unit": "%",
+     "suffix": "",
+     "label": "Fed indirse bile yıllık enflasyon"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "icon_text",
+    "head": "Kısa cevap",
+    "data": {
+     "icon": "gold",
+     "text": "Fed indirirse *dolar* zayıflar, *altın* cazip"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Cebin liradan harcıyor",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "Kasım yıllık enflasyon (TÜFE)"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Kendi hedefini izle",
+    "data": {
+     "items": [
+      "Birikimin getirisi",
+      "Enflasyonla kıyas",
+      "Üstünde mi bak"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Birikimin yeterli mi?",
+    "data": {
+     "l1": "ENFLASYONU GEÇ",
+     "l2": "ABONE OL",
+     "sub": "HER GÜN 60 SN'DE TEK ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Fed indirse bile enflasyon yaklaşık yüzde 30.",
+   "cap": "Fed indirse bile enflasyon yaklaşık yüzde 30."
+  },
+  {
+   "id": "s1",
+   "say": "Kısa cevap: Fed indirirse dolar genelde zayıflar, faiz getirmeyen altın genelde cazip olur.",
+   "cap": "Kısa cevap: Fed indirirse dolar genelde zayıflar, faiz getirmeyen altın genelde cazip olur."
+  },
+  {
+   "id": "s2",
+   "say": "Ama bu dünya resmi; senin cebin liradan harcıyor ve Kasım'da yıllık enflasyon yüzde 30,08 oldu.",
+   "cap": "Ama bu dünya resmi; senin cebin liradan harcıyor ve Kasım'da yıllık enflasyon yüzde 30,08 oldu."
+  },
+  {
+   "id": "s3",
+   "say": "Yani Fed'i değil, kendi hedefini izle: birikimin enflasyonun üstünde getiri sağlıyor mu, buna bak.",
+   "cap": "Yani Fed'i değil, kendi hedefini izle: birikimin enflasyonun üstünde getiri sağlıyor mu, buna bak."
+  },
+  {
+   "id": "s4",
+   "say": "Senin birikimin enflasyonu geçiyor mu? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin birikimin enflasyonu geçiyor mu? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}
