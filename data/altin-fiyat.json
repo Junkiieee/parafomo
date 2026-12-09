@@ -1,96 +1,96 @@
 {
   "_aciklama": "Güncel altın fiyatları (Truncgil v3). Site günlük rebuild'de tazelenir; anlık/kesin işlem fiyatı değildir, göstergedir.",
-  "_kaynak": "finans.truncgil.com v3",
-  "guncellenme": "2026-12-09T09:01:17+03:00",
-  "guncellemeEtiket": "09 December 2026, 09:01",
+  "_kaynak": "Yahoo (GC=F×USDTRY) — Truncgil erişilemedi, son snapshot ölçeklendi",
+  "guncellenme": "2026-12-09T11:30:43+03:00",
+  "guncellemeEtiket": "09 December 2026, 11:30",
   "kalemler": [
     {
       "key": "gram-altin",
       "label": "Gram Altın",
       "gram": 1.0,
       "ayar": "24 (995)",
-      "alis": 6166.31,
-      "satis": 6167.26
+      "alis": 6207.9,
+      "satis": 6208.86
     },
     {
       "key": "gram-has-altin",
       "label": "Has Altın (24 ayar)",
       "gram": 1.0,
       "ayar": "24 (999)",
-      "alis": 6135.48,
-      "satis": 6136.43
+      "alis": 6176.86,
+      "satis": 6177.82
     },
     {
       "key": "ceyrek-altin",
       "label": "Çeyrek Altın",
       "gram": 1.75,
       "ayar": "22",
-      "alis": 10090.0,
-      "satis": 10210.0
+      "alis": 10158.06,
+      "satis": 10278.87
     },
     {
       "key": "yarim-altin",
       "label": "Yarım Altın",
       "gram": 3.5,
       "ayar": "22",
-      "alis": 20180.0,
-      "satis": 20420.0
+      "alis": 20316.12,
+      "satis": 20557.73
     },
     {
       "key": "tam-altin",
       "label": "Tam (Ziynet) Altın",
       "gram": 7.0,
       "ayar": "22",
-      "alis": 40237.0,
-      "satis": 40653.0
+      "alis": 40508.4,
+      "satis": 40927.21
     },
     {
       "key": "ata-altin",
       "label": "Ata Altın",
       "gram": 7.2,
       "ayar": "22",
-      "alis": 41289.0,
-      "satis": 41648.0
+      "alis": 41567.5,
+      "satis": 41928.92
     },
     {
       "key": "cumhuriyet-altini",
       "label": "Cumhuriyet Altını",
       "gram": 7.2,
       "ayar": "22",
-      "alis": 41289.0,
-      "satis": 41648.0
+      "alis": 41567.5,
+      "satis": 41928.92
     },
     {
       "key": "22-ayar-bilezik",
       "label": "22 Ayar Bilezik (gr)",
       "gram": 1.0,
       "ayar": "22",
-      "alis": 5631.28,
-      "satis": 5829.24
+      "alis": 5669.26,
+      "satis": 5868.56
     },
     {
       "key": "18-ayar-altin",
       "label": "18 Ayar Altın (gr)",
       "gram": 1.0,
       "ayar": "18",
-      "alis": 4266.0,
-      "satis": 4990.0
+      "alis": 4294.77,
+      "satis": 5023.66
     },
     {
       "key": "14-ayar-altin",
       "label": "14 Ayar Altın (gr)",
       "gram": 1.0,
       "ayar": "14",
-      "alis": 3376.63,
-      "satis": 4544.69
+      "alis": 3399.41,
+      "satis": 4575.34
     },
     {
       "key": "ons",
       "label": "Ons Altın (USD)",
       "gram": 31.1035,
       "ayar": "24",
-      "alis": 3755.37,
-      "satis": 3755.95
+      "alis": 3788.11,
+      "satis": 3788.7
     }
   ]
 }
