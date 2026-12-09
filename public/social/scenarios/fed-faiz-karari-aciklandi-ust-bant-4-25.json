@@ -1,0 +1,60 @@
+{
+  "slug": "fed-faiz-karari-aciklandi-ust-bant-4-25",
+  "title": "Fed faiz kararı açıklandı: üst bant %4,25",
+  "category": "AÇIKLANDI",
+  "format": "event_result",
+  "description": "Fed 8-9 Aralık 2026 toplantısında faiz aralığını yüzde 4 ile 4,25'e çıkardı. Sıradaki toplantı 26-27 Ocak 2027.",
+  "tags": [
+    "Fed",
+    "Fed faiz kararı",
+    "FOMC",
+    "faiz artırımı",
+    "Aralık 2026",
+    "açıklandı",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "AÇIKLANDI",
+      "spoken": "Fed faizi yüzde 4,25'e çıkardı.",
+      "visual": {
+        "type": "place",
+        "query": "Federal Reserve building"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Aralık yüzde 4 ile 4,25 oldu; öncesi 3,75 ile 4'tü. Yani 25 baz puan artış.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama Fed sadece ABD'yi değil; dolar ve kredi faizlerini de olası biçimde etkiler.",
+      "visual": {
+        "type": "object",
+        "query": "smartphone banking app"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Sıradaki toplantı 26-27 Ocak 2027. Kredi ya da dolar planın varsa o tarihi not et.",
+      "visual": {
+        "type": "object",
+        "query": "wall calendar"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Faiz artarken cebin ne durumda? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "place",
+        "query": "Federal Reserve building"
+      }
+    }
+  ],
+  "link": "/fed-faiz-takvimi/"
+}

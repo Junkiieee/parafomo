@@ -1,0 +1,112 @@
+{
+  "slug": "fed-faiz-karari-aciklandi-ust-bant-4-25",
+  "title": "Fed faiz kararı açıklandı: üst bant %4,25",
+  "description": "Fed 8-9 Aralık 2026 toplantısında faiz aralığını yüzde 4 ile 4,25'e çıkardı. Sıradaki toplantı 26-27 Ocak 2027.",
+  "tags": [
+    "Fed",
+    "Fed faiz kararı",
+    "FOMC",
+    "faiz artırımı",
+    "Aralık 2026",
+    "açıklandı",
+    "parafomo"
+  ],
+  "format": "event_result",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "FED FAİZ KARARI",
+    "scenes": [
+      {
+        "type": "big_number",
+        "head": "Fed faizi yükseltti",
+        "data": {
+          "icon": "percent",
+          "value": 4.25,
+          "unit": "%",
+          "suffix": "",
+          "label": "Fed faizinin yeni seviyesi"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "compare",
+        "head": "Faiz bir adım yukarı",
+        "data": {
+          "a": {
+            "label": "Öncesi (üst sınır)",
+            "value": 4
+          },
+          "b": {
+            "label": "Şimdi (üst sınır)",
+            "value": 4.25
+          },
+          "unit": "%",
+          "note": "25 BAZ PUAN"
+        },
+        "line": "s1"
+      },
+      {
+        "type": "icon_text",
+        "head": "Etkisi ABD'yle bitmez",
+        "data": {
+          "icon": "bank",
+          "text": "Fed *dolar* ve *kredi* faizini de etkileyebilir"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "steps",
+        "head": "Sıradaki toplantı",
+        "data": {
+          "items": [
+            "26-27 Ocak 2027",
+            "Kredi planını gör",
+            "Dolar planını gör"
+          ]
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Takipte kal",
+        "data": {
+          "l1": "Faiz artarken",
+          "l2": "cebin nasıl?",
+          "sub": "HER GÜN 60 SANİYE · ÜCRETSİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Fed faizi yüzde 4,25'e çıkardı.",
+      "cap": "Fed faizi yüzde 4,25'e çıkardı."
+    },
+    {
+      "id": "s1",
+      "say": "Aralık yüzde 4 ile 4,25 oldu; öncesi 3,75 ile 4'tü. Yani 25 baz puan artış.",
+      "cap": "Aralık yüzde 4 ile 4,25 oldu; öncesi 3,75 ile 4'tü. Yani 25 baz puan artış."
+    },
+    {
+      "id": "s2",
+      "say": "Ama Fed sadece ABD'yi değil; dolar ve kredi faizlerini de olası biçimde etkiler.",
+      "cap": "Ama Fed sadece ABD'yi değil; dolar ve kredi faizlerini de olası biçimde etkiler."
+    },
+    {
+      "id": "s3",
+      "say": "Sıradaki toplantı 26-27 Ocak 2027. Kredi ya da dolar planın varsa o tarihi not et.",
+      "cap": "Sıradaki toplantı 26-27 Ocak 2027. Kredi ya da dolar planın varsa o tarihi not et."
+    },
+    {
+      "id": "s4",
+      "say": "Faiz artarken cebin ne durumda? Abone ol, her gün 60 saniyede tek net analiz.",
+      "cap": "Faiz artarken cebin ne durumda? Abone ol, her gün 60 saniyede tek net analiz."
+    }
+  ],
+  "link": "/fed-faiz-takvimi/",
+  "skin": "iso"
+}
