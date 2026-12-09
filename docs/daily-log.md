@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-09
+**Yayınlanan yazı:** [Kıdem Tazminatı Şartları 2026: İstifa Eden Alabilir mi?](/blog/kidem-tazminati-sartlari-istifa-eden-alabilir-mi)
+Seçim kaynağı: fırsat motoru/zam sezonu ("kıdem tazminatı şartları" hacim 5,1, zirve Aralık ortası; kuyruk+backlog boş, takvimdeki Fed/TCMB/CPI zaten yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor)
+
 ## 2026-12-08
 **Yayınlanan yazı:** [ABD Kasım Enflasyonu (CPI) 10 Aralık: Fed, Dolar, Altın](/blog/abd-kasim-2026-enflasyon-cpi-10-aralik-fed-dolar-altin)
 Seçim kaynağı: takvim (🔴 ABD CPI 10 Ara 16:30 TSİ, 2 gün içinde; kuyruk boş; Fed 9 Ara + TCMB 10 Ara zaten yazıldı; sonuc tipi CPI için yok, eklenmedi)
