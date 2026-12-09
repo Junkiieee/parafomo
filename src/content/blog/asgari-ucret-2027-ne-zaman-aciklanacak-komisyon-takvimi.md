@@ -73,7 +73,7 @@ Komisyon en az 10 üyeyle toplanır ve **oy çokluğuyla** karar verir. Oylar e�
 
 Yönetmelik, komisyonun ülkenin ekonomik ve sosyal koşullarını, ücretlilerin geçim şartlarını ve fiyat düzeyini dikkate almasını ister. Pratikte üç veri öne çıkıyor:
 
-- **Enflasyon:** Ekim 2026 yıllık TÜFE **%29,77**. TCMB Piyasa Katılımcıları Anketi'nde (13 Kasım) 2026 yıl sonu beklentisi **%30,04**. Kasım verisi 3 Aralık'ta açıklanacak ([enflasyon takvimi](/enflasyon-takvimi)); ayrıntılar [Kasım 2026 enflasyon beklentisi yazımızda](/blog/kasim-2026-enflasyon-beklentisi-3-aralik).
+- **Enflasyon:** TÜİK'in 3 Aralık'ta açıkladığı verilere göre Kasım 2026 yıllık TÜFE **%30,08** (Ekim'de %29,77), aylık **%1,11**. TCMB Piyasa Katılımcıları Anketi'nde (13 Kasım) 2026 yıl sonu beklentisi **%30,04** idi. Aralık verisi Ocak'ın ilk iş günlerinde açıklanır ([enflasyon takvimi](/enflasyon-takvimi)).
 - **Hedef enflasyon:** Hükümet son yıllarda zammı yalnız geçmiş enflasyona değil, gelecek yılın hedef enflasyonuna da bağlıyor. 2026 zammı (%27), 2025 yıllık enflasyonunun altında kaldı.
 - **İşveren maliyeti:** Brüt ücret üstüne işveren SGK ve işsizlik primi eklenir. 2026'da teşviksiz işveren maliyeti aylık **40.874,63 TL**.
 

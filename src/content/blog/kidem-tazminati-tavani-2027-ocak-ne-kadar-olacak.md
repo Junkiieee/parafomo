@@ -1,7 +1,8 @@
 ---
 title: "Kıdem Tazminatı Tavanı 2027: Ocak'ta Ne Kadar Olacak?"
-description: "Kıdem tazminatı tavanı 2027 Ocak'ta ne kadar olacak? Güncel tavan 73.729,87 TL; enflasyon senaryolarına göre tahmin tablosu, hesaplama örnekleri ve ayrılış zamanlaması."
+description: "Kıdem tazminatı tavanı Ocak 2027'de ne kadar olacak? Güncel tavan 73.729,87 TL; Kasım enflasyonuyla tahmin ≈80.672 TL. Aralık senaryoları, örnek hesap, ayrılış tarihi."
 pubDate: 2026-12-03
+updatedDate: 2026-12-09
 category: "Kişisel Finans"
 tags: ["kıdem tazminatı tavanı", "kıdem tazminatı tavanı 2027", "kıdem tazminatı hesaplama", "memur zammı", "2027 zamları", "damga vergisi"]
 readingTime: 8
@@ -10,7 +11,7 @@ faq:
   - q: "Kıdem tazminatı tavanı şu an ne kadar?"
     a: "1 Temmuz – 31 Aralık 2026 döneminde kıdem tazminatı tavanı 73.729,87 TL'dir. Brüt giydirilmiş ücretiniz bu tutardan yüksek olsa bile her kıdem yılı için en fazla 73.729,87 TL ödenir."
   - q: "Kıdem tazminatı tavanı Ocak 2027'de ne kadar olacak?"
-    a: "Tavan memur maaş katsayılarındaki artışla yükselir. Temmuz–Ekim 2026 enflasyonu ve kalan iki ay için aylık %2,09 varsayımıyla Ocak 2027 memur zammı yaklaşık %10,75, tavan da yaklaşık 81.654 TL olur. Kesin tutar Ocak 2027 başında Hazine ve Maliye Bakanlığı'nın katsayı genelgesiyle belli olur."
+    a: "Tavan memur maaş katsayılarındaki artışla yükselir. Temmuz–Kasım 2026 enflasyonu ve Aralık için aylık %1,84 varsayımıyla Ocak 2027 memur zammı yaklaşık %9,42, tavan da yaklaşık 80.672 TL olur. Aralık enflasyonu %1 ile %2,5 arasında gelirse tavan yaklaşık 80.000–81.200 TL bandında kalır. Kesin tutar Ocak 2027 başında Hazine ve Maliye Bakanlığı'nın katsayı genelgesiyle belli olur."
   - q: "Kıdem tazminatı hesaplanırken hangi tarihteki tavan esas alınır?"
     a: "İş sözleşmesinin sona erdiği (fesih) tarihte yürürlükte olan tavan esas alınır. 31 Aralık 2026'da sona eren bir sözleşmede 73.729,87 TL, 1 Ocak 2027 ve sonrasında sona erende yeni dönem tavanı uygulanır."
   - q: "Kıdem tazminatından vergi kesilir mi?"
@@ -19,7 +20,7 @@ faq:
     a: "Hayır. Kıdem tazminatı tavanı yalnızca kıdem tazminatı için geçerlidir. İhbar tazminatında tavan yoktur ama bu ödeme gelir vergisine ve damga vergisine tabidir."
 ---
 
-**Kıdem tazminatı tavanı 2027** sorusu, yılın son haftalarında hem işten ayrılmayı düşünenlerin hem de işverenlerin gündeminde. Şu an geçerli tavan **73.729,87 TL** (1 Temmuz – 31 Aralık 2026). Ocak 2027'de tavan, memur maaş katsayılarındaki artışla birlikte yükselecek; mevcut enflasyon verileriyle tahminimiz **yaklaşık 81.654 TL**. Bu yazıda tavanın nasıl belirlendiğini, Ocak 2027 için enflasyon senaryolarına göre olası tutarları, tavanın tazminatınızı nasıl etkilediğini ve ayrılış tarihinin neden önemli olduğunu tablolarla anlatıyoruz.
+**Kıdem tazminatı tavanı 2027** sorusu, yılın son haftalarında hem işten ayrılmayı düşünenlerin hem de işverenlerin gündeminde. Şu an geçerli tavan **73.729,87 TL** (1 Temmuz – 31 Aralık 2026). Ocak 2027'de tavan, memur maaş katsayılarındaki artışla birlikte yükselecek; Kasım enflasyonu dahil verilerle tahminimiz **yaklaşık 80.672 TL** (9 Aralık 2026 güncellemesi). Bu yazıda tavanın nasıl belirlendiğini, Ocak 2027 için enflasyon senaryolarına göre olası tutarları, tavanın tazminatınızı nasıl etkilediğini ve ayrılış tarihinin neden önemli olduğunu tablolarla anlatıyoruz.
 
 > Kendi tutarınızı hemen görmek için: [Kıdem tazminatı hesaplama aracı](/kidem-tazminati-hesaplama) güncel tavanı ve Ocak 2027 tahminini otomatik uygular.
 
@@ -45,7 +46,7 @@ Son üç dönemin tavanları (resmî katsayı genelgeleri, birden fazla kaynakla
 | 1 Temmuz – 31 Aralık 2025 | 53.919,68 TL | — |
 | 1 Ocak – 30 Haziran 2026 | 64.948,77 TL | %20,45 |
 | 1 Temmuz – 31 Aralık 2026 | 73.729,87 TL | %13,52 |
-| 1 Ocak – 30 Haziran 2027 | **~81.654 TL (tahmin)** | **~%10,75** |
+| 1 Ocak – 30 Haziran 2027 | **~80.672 TL (tahmin)** | **~%9,42** |
 
 Temmuz 2026'daki %13,52'lik tavan artışı, aynı dönemde memur maaşlarına yapılan %13,51'lik zamla neredeyse birebir aynı (fark yalnızca yuvarlamadan). Bu nedenle Ocak 2027 tavanını tahmin etmenin en sağlam yolu, Ocak 2027 memur zammını tahmin etmek.
 
@@ -56,16 +57,16 @@ Ocak 2027 memur zammı iki parçadan oluşur:
 1. **Toplu sözleşme zammı:** 8. Dönem Toplu Sözleşme'ye göre 2027'nin ilk yarısı için **%5**.
 2. **Enflasyon farkı:** Temmuz–Aralık 2026 birikimli enflasyon, aynı dönem için verilen %7'lik toplu sözleşme zammını aşarsa aşan kısım Ocak'ta eklenir.
 
-TÜİK verilerine göre aylık enflasyon Temmuz'da %1,78, Ağustos'ta %1,84, Eylül'de %1,84, Ekim'de %2,58 oldu. Bu dört ayın birikimli enflasyonu **%8,28**; yani şimdiden %7'lik zammı aşmış durumda ve kesinleşen enflasyon farkı yaklaşık %1,20. Kasım verisi 3 Aralık'ta (bu tahmine henüz dahil değil), Aralık verisi ise Ocak 2027'nin ilk iş günlerinde açıklanıyor; tarihler için [enflasyon takvimi](/enflasyon-takvimi) sayfamıza bakabilirsiniz. Kalan iki ayın seyrine göre senaryolar:
+TÜİK verilerine göre aylık enflasyon Temmuz'da %1,78, Ağustos'ta %1,84, Eylül'de %1,84, Ekim'de %2,58, Kasım'da %1,11 oldu. Bu beş ayın birikimli enflasyonu **%9,49**; yani şimdiden %7'lik zammı aşmış durumda ve kesinleşen enflasyon farkı yaklaşık **%2,32**. Yalnız bu kesinleşen kısımla bile Ocak 2027 memur zammı en az **%7,44**, tavan da en az **yaklaşık 79.215 TL** olur (Aralık enflasyonunun eksi çıkmaması varsayımıyla). Aralık verisi Ocak 2027'nin ilk iş günlerinde açıklanıyor; tarihler için [enflasyon takvimi](/enflasyon-takvimi) sayfamıza bakabilirsiniz. Aralık enflasyonuna göre senaryolar:
 
-| Kasım ve Aralık aylık TÜFE | 6 aylık enflasyon | Enflasyon farkı | Ocak 2027 memur zammı | Tahmini kıdem tavanı |
+| Aralık aylık TÜFE | 6 aylık enflasyon | Enflasyon farkı | Ocak 2027 memur zammı | Tahmini kıdem tavanı |
 |---|---|---|---|---|
-| %1,00 | %10,46 | %3,23 | %8,40 | 79.919,67 TL |
-| %1,50 | %11,56 | %4,26 | %9,47 | 80.712,91 TL |
-| %2,09 (son 3 ay ortalaması) | %12,86 | %5,47 | %10,75 | 81.653,97 TL |
-| %2,50 | %13,77 | %6,32 | %11,64 | 82.311,14 TL |
+| %1,00 | %10,58 | %3,35 | %8,51 | 80.006,71 TL |
+| %1,50 | %11,13 | %3,86 | %9,05 | 80.402,78 TL |
+| %1,84 (son 3 ay ortalaması) | %11,50 | %4,21 | %9,42 | 80.672,11 TL |
+| %2,50 | %12,22 | %4,88 | %10,12 | 81.194,93 TL |
 
-Hesap şöyle: Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1; memur zammı = (1 + enflasyon farkı) × 1,05 − 1; yeni tavan = 73.729,87 TL × (1 + memur zammı). Tablodaki senaryolara göre Ocak 2027 tavanı yaklaşık **80.000–82.500 TL** bandında oluşur.
+Hesap şöyle: Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1; memur zammı = (1 + enflasyon farkı) × 1,05 − 1; yeni tavan = 73.729,87 TL × (1 + memur zammı). Tablodaki senaryolara göre Ocak 2027 tavanı yaklaşık **80.000–81.200 TL** bandında oluşur.
 
 Önemli not: Bu rakamlar **tahmindir**. Ek gösterge düzenlemesi ya da katsayı hesaplamasındaki küçük farklar nedeniyle resmî tavan birkaç lira sapabilir. Kesin tutar, Hazine ve Maliye Bakanlığı'nın Ocak 2027 başında yayımlayacağı katsayı genelgesiyle netleşir. Memur zammının ayrıntıları için [memur zammı hesaplama](/memur-zammi-hesaplama) sayfamıza, enflasyon beklentisi için [Kasım 2026 enflasyon beklentisi](/blog/kasim-2026-enflasyon-beklentisi-3-aralik) yazımıza bakabilirsiniz.
 
@@ -73,16 +74,16 @@ Hesap şöyle: Enflasyon farkı = (1 + 6 aylık enflasyon) ÷ 1,07 − 1; memur 
 
 Diyelim ki brüt giydirilmiş ücretiniz **100.000 TL**. Bu tutar hem bugünkü hem de tahmini Ocak tavanının üstünde olduğundan, tazminatınızı ücretiniz değil tavan belirler:
 
-| Kıdem süresi | Brüt tazminat (tavan 73.729,87 TL) | Brüt tazminat (tavan ~81.653,97 TL) | Fark |
+| Kıdem süresi | Brüt tazminat (tavan 73.729,87 TL) | Brüt tazminat (tavan ~80.672,11 TL) | Fark |
 |---|---|---|---|
-| 5 yıl | 368.649,35 TL | 408.269,85 TL | +39.620,50 TL |
-| 10 yıl | 737.298,70 TL | 816.539,70 TL | +79.241,00 TL |
-| 15 yıl | 1.105.948,05 TL | 1.224.809,55 TL | +118.861,50 TL |
+| 5 yıl | 368.649,35 TL | 403.360,55 TL | +34.711,20 TL |
+| 10 yıl | 737.298,70 TL | 806.721,09 TL | +69.422,39 TL |
+| 15 yıl | 1.105.948,05 TL | 1.210.081,64 TL | +104.133,59 TL |
 
 Tavan içindeki kıdem tazminatı **gelir vergisinden istisnadır**; yalnızca **binde 7,59 damga vergisi** kesilir. 10 yıllık örnekte:
 
 - Bugünkü tavanla: 737.298,70 TL brüt − 5.596,10 TL damga vergisi = **731.702,60 TL net**
-- Ocak tahminiyle: 816.539,70 TL brüt − 6.197,54 TL damga vergisi = **810.342,16 TL net**
+- Ocak tahminiyle: 806.721,09 TL brüt − 6.123,01 TL damga vergisi = **800.598,08 TL net**
 
 Brüt ücreti tavanın altında olanlar içinse tavan değişikliği bir şey değiştirmez; tazminat kendi giydirilmiş ücretleri üzerinden hesaplanır. Ancak Ocak'ta maaş zammı alacaklarsa, ayrılış tarihindeki son ücret yükseleceği için tazminat yine artar.
 
@@ -127,7 +128,7 @@ Kıdem tavanı, yılbaşında güncellenen pek çok kalemden yalnızca biri. Oca
 
 - Kıdem tazminatı tavanı **1 Temmuz – 31 Aralık 2026** döneminde **73.729,87 TL**.
 - Tavan Ocak ve Temmuz'da **memur maaş katsayılarıyla** birlikte güncellenir; Temmuz 2026 artışı (%13,52) memur zammıyla (%13,51) neredeyse aynı oldu.
-- Temmuz–Ekim enflasyonu (%8,28 birikimli) ve kalan iki ay için aylık %2,09 varsayımıyla **Ocak 2027 tavanı yaklaşık 81.654 TL** olur; makul senaryo bandı 80.000–82.500 TL.
+- Temmuz–Kasım enflasyonu (%9,49 birikimli) ve Aralık için aylık %1,84 varsayımıyla **Ocak 2027 tavanı yaklaşık 80.672 TL** olur; Aralık senaryolarına göre bant 80.000–81.200 TL, kesinleşen kısımla alt sınır yaklaşık 79.215 TL.
 - Tazminatta **fesih tarihindeki** tavan esas alınır; ücreti tavanın üstünde olanlar için 31 Aralık ile 1 Ocak arasındaki fark on binlerce lirayı bulabilir.
 - Tavan içindeki tazminattan yalnızca **binde 7,59 damga vergisi** kesilir.
 - Kesin tavan, Hazine ve Maliye Bakanlığı'nın Ocak 2027 katsayı genelgesiyle belli olur; [kıdem tazminatı hesaplama](/kidem-tazminati-hesaplama) aracımız açıklandığında güncellenir.
