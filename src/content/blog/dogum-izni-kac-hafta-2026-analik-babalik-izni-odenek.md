@@ -36,7 +36,7 @@ Değişikliğin özü, doğum **sonrası** iznin 8 haftadan 16 haftaya çıkmas�
 | Babalık izni (özel sektör, 4857) | 5 gün | **10 gün** |
 | Babalık izni (memur, 657) | 10 gün | 10 gün |
 
-Kanun yürürlüğe girdiğinde iznini kullanmakta olan ya da yakın zamanda bitirmiş anneler için geçici bir **ek 8 hafta** hakkı tanındı; bunun başvuru süresi Mayıs 2026'da doldu. Bugün doğum yapan herkes doğrudan 24 haftalık sistemden yararlanır.
+Kanun yürürlüğe girdiğinde iznini kullanmakta olan anneler için geçiş hükümleri öngörüldü; kendi durumun için İK biriminden ya da SGK'dan teyit almanı öneririm. Bugün doğum yapan herkes doğrudan 24 haftalık sistemden yararlanır.
 
 ## Doğum izni kaç hafta: işçi ve memur için ayrıntılar
 
@@ -51,7 +51,7 @@ Kanun yürürlüğe girdiğinde iznini kullanmakta olan ya da yakın zamanda bit
 
 - **Süre:** Kadın memura doğumdan önce 8, sonra 16 hafta, toplam 24 hafta analık izni verilir. Çoğul gebelikte doğum öncesine 2 hafta eklenir.
 - **Maaş:** Memurun aylığı izin boyunca kesilmeden ödenmeye devam eder; SGK'dan ayrıca analık ödeneği alınmaz.
-- **Sözleşmeli personel:** 8 Mayıs 2026 tarihli ayrı düzenlemeyle sözleşmeli personelin analık izni de 24 haftaya çıkarıldı.
+- **Sözleşmeli personel:** Sözleşmeli personelin analık izni de ilgili düzenlemelerle 24 haftaya uyumlandı; kurumunun personel biriminden teyit et.
 
 Analık izni ve sonrası, emeklilik hesabında da önemli: Çalışmadığın bu süreleri ileride prim ödeyerek hizmete saydırabilirsin. Bunun ayrıntısı ve 2026–2027 ücreti için [doğum ve askerlik borçlanması rehberine](/blog/dogum-askerlik-borclanmasi-ucreti-2026-2027) bakabilirsin.
 
@@ -104,7 +104,7 @@ Analık izni bittikten sonra da bazı haklar devam ediyor:
 | Yarım çalışma | Analık izni sonrası, doğum sırasına göre değişen süre; İŞKUR'dan yarım çalışma ödeneği | Analık izni sonrası, doğum sırasına göre değişen süre yarım gün çalışma |
 | Ücretsiz / aylıksız izin | Talep ederse **6 aya kadar** ücretsiz izin | Talep ederse **24 aya kadar** aylıksız izin |
 
-Analık izninin uzamasıyla yarım çalışma ve ücretsiz izin sürelerinin başlangıç tarihleri de kaydı. Kesin süreleri kendi durumun için SGK'nın 2026/13 sayılı genelgesinden ya da İK biriminden teyit etmeni öneririm.
+Analık izninin uzamasıyla yarım çalışma ve ücretsiz izin sürelerinin başlangıç tarihleri de kaydı. Kesin süreleri kendi durumun için SGK'nın güncel genelgelerinden ya da İK biriminden teyit etmeni öneririm.
 
 ## Doğum izni nasıl kullanılır? Adım adım
 
