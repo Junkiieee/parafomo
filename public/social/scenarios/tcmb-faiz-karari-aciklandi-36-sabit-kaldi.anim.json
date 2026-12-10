@@ -1,0 +1,109 @@
+{
+  "slug": "tcmb-faiz-karari-aciklandi-36-sabit-kaldi",
+  "title": "TCMB faiz kararı açıklandı: %36 sabit kaldı",
+  "description": "TCMB Para Politikası Kurulu 10 Aralık 2026 toplantısında politika faizini %36'da sabit tuttu. Kararın cebinize etkisi ve dikkat edilecek noktalar.",
+  "tags": [
+    "TCMB",
+    "faiz kararı",
+    "politika faizi",
+    "10 Aralık 2026",
+    "Merkez Bankası",
+    "mevduat faizi",
+    "parafomo"
+  ],
+  "format": "event_result",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "FAİZ KARARI",
+    "scenes": [
+      {
+        "type": "big_number",
+        "head": "Merkez Bankası kararı",
+        "data": {
+          "icon": "percent",
+          "value": 36,
+          "unit": "%",
+          "suffix": "",
+          "label": "Politika faizi sabit tutuldu"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "icon_text",
+        "head": "Değişen bir şey yok",
+        "data": {
+          "icon": "calendar",
+          "text": "Ne *indirim* var ne *artış*"
+        },
+        "line": "s1"
+      },
+      {
+        "type": "compare",
+        "head": "Faiz koridoru",
+        "data": {
+          "a": {
+            "label": "Borçlanma",
+            "value": 34.5
+          },
+          "b": {
+            "label": "Borç verme",
+            "value": 39
+          },
+          "unit": "%",
+          "note": "BANKALAR BANDIN İÇİNDE"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "icon_text",
+        "head": "Senin için anlamı",
+        "data": {
+          "icon": "bank",
+          "text": "Kredi ve mevduatta *şok* yok"
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Sıra sende",
+        "data": {
+          "l1": "Faizde mi kal,",
+          "l2": "kredi mi çek?",
+          "sub": "HER GÜN 60 SANİYEDE TEK NET ANALİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Merkez Bankası faizi yüzde 36'da sabit tuttu.",
+      "cap": "Merkez Bankası faizi yüzde 36'da sabit tuttu."
+    },
+    {
+      "id": "s1",
+      "say": "Yani politika faizi önceki toplantıdaki gibi yüzde 36 kaldı, ne indirim var ne artış. Karar tam olarak bu.",
+      "cap": "Yani politika faizi önceki toplantıdaki gibi yüzde 36 kaldı, ne indirim var ne artış. Karar tam olarak bu."
+    },
+    {
+      "id": "s2",
+      "say": "Ama detay var: gecelik borç verme faizi yüzde 39, borçlanma faizi yüzde 34,50. Bankalar bu bandın içinde işlem yapıyor.",
+      "cap": "Ama detay var: gecelik borç verme faizi yüzde 39, borçlanma faizi yüzde 34,50. Bankalar bu bandın içinde işlem yapıyor."
+    },
+    {
+      "id": "s3",
+      "say": "Senin için anlamı şu: faiz değişmediği için kredi ve mevduat tarafında ani bir şok beklemene gerek yok.",
+      "cap": "Senin için anlamı şu: faiz değişmediği için kredi ve mevduat tarafında ani bir şok beklemene gerek yok."
+    },
+    {
+      "id": "s4",
+      "say": "Paranı şu an faizde mi tutuyorsun, yoksa kredi mi çekeceksin? Aklındaki buysa abone ol, her gün 60 saniyede tek net analiz.",
+      "cap": "Paranı şu an faizde mi tutuyorsun, yoksa kredi mi çekeceksin? Aklındaki buysa abone ol, her gün 60 saniyede tek net analiz."
+    }
+  ],
+  "link": "/tcmb-faiz-takvimi/",
+  "skin": "iso"
+}

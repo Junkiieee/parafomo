@@ -1,0 +1,63 @@
+{
+  "slug": "tcmb-faiz-karari-aciklandi-36-sabit-kaldi",
+  "title": "TCMB faiz kararı açıklandı: %36 sabit kaldı",
+  "category": "AÇIKLANDI",
+  "format": "event_result",
+  "description": "TCMB Para Politikası Kurulu 10 Aralık 2026 toplantısında politika faizini %36'da sabit tuttu. Kararın cebinize etkisi ve dikkat edilecek noktalar.",
+  "tags": [
+    "TCMB",
+    "faiz kararı",
+    "politika faizi",
+    "10 Aralık 2026",
+    "Merkez Bankası",
+    "mevduat faizi",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "AÇIKLANDI",
+      "spoken": "Merkez Bankası faizi yüzde 36'da sabit tuttu.",
+      "visual": {
+        "type": "building",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani politika faizi önceki toplantıdaki gibi yüzde 36 kaldı, ne indirim var ne artış. Karar tam olarak bu.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama detay var: gecelik borç verme faizi yüzde 39, borçlanma faizi yüzde 34,50. Bankalar bu bandın içinde işlem yapıyor.",
+      "visual": {
+        "type": "manim",
+        "scene": "concept",
+        "theme": "slate",
+        "keyword": "Faiz",
+        "glyph": "%"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Senin için anlamı şu: faiz değişmediği için kredi ve mevduat tarafında ani bir şok beklemene gerek yok.",
+      "visual": {
+        "type": "object",
+        "query": "smartphone banking app"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Paranı şu an faizde mi tutuyorsun, yoksa kredi mi çekeceksin? Aklındaki buysa abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "building",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    }
+  ],
+  "link": "/tcmb-faiz-takvimi/"
+}
