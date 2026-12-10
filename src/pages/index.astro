@@ -72,6 +72,15 @@ const ZAM: { slug: string; ad: string; deger: string }[] = [
   { slug: 'yeniden-degerleme-orani', ad: `Yeniden değerleme ${yd.hedefYil}`, deger: `${ydKesin ? '' : '≈'}%${nf1(ydOran, ydKesin ? 2 : 1)}` },
   { slug: 'emekli-zammi-hesaplama', ad: 'Emekli zammı (Ocak)', deger: remaining === 0 ? `%${nf1(cumKnown * 100, 2)}` : `≈%${nf1(sskProj * 100)}` },
   { slug: 'memur-zammi-hesaplama', ad: 'Memur zammı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}%${nf1(memurProj.zam * 100, remaining === 0 ? 2 : 1)}` },
+  // 2026-12-10: "Ocak 2027'de … ne kadar olacak?" kişi sayfaları ana sayfadan link almıyordu (dul-yetim, öğretmen, polis,
+  // işsizlik, tediye) → maaş grubunun hemen altına. Oran memur zammı modülünden (sayfalarla aynı).
+  { slug: 'engelli-maasi', ad: 'Engelli maaşı (Ocak)', deger: `≈+%${nf1(memurProj.zam * 100)}` },
+  { slug: 'dul-ve-yetim-maasi', ad: 'Dul ve yetim maaşı (Ocak)', deger: 'tablo' },
+  { slug: 'ogretmen-maasi', ad: 'Öğretmen maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
+  { slug: 'polis-maasi', ad: 'Polis maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
+  { slug: 'issizlik-maasi-hesaplama', ad: 'İşsizlik maaşı', deger: 'hesapla' },
+  // Karar 11363 md.3: kamu işçisi ikinci taksit 18 Aralık 2026 (maden 23 Aralık); geçince genel "tarihler"
+  { slug: 'ilave-tediye', ad: 'İlave tediye', deger: new Date() < new Date('2026-12-19T00:00:00+03:00') ? '18 Aralık' : 'tarihler' },
   // Açıklandıysa yeni yıl; Ekim–Aralık beklenen yıl "Aralık'ta"; diğer aylar yürürlükteki yılın neti (1 Ocak devrinden
   // sonra sabit "Asgari ücret 2027 · Aralık'ta" yazıyordu — yıl geçişi denetimi)
   { slug: 'asgari-ucret-hesaplama', ...(auYeni
@@ -89,7 +98,6 @@ const ZAM: { slug: string; ad: string; deger: string }[] = [
   { slug: 'noter-ucretleri', ad: 'Noter ücretleri', deger: 'tablo' },
   { slug: 'arac-muayene-ucreti', ad: 'Araç muayene ücreti', deger: 'tablo' },
   { slug: 'veraset-ve-intikal-vergisi-hesaplama', ad: 'Veraset ve intikal vergisi', deger: 'hesapla' },
-  { slug: 'engelli-maasi', ad: 'Engelli maaşı (Ocak)', deger: `≈+%${nf1(memurProj.zam * 100)}` },
   // 2828 s.K. ek md.7: 10.000 gösterge × memur aylık katsayısı → Ocak 2027 = × (1 + memur zammı)
   // Ocak tahmini yalnız katsayı dönemi zam modülünün başlangıcıyken (evde-bakim-maasi ile aynı kural); Ocak'ta resmî
   // katsayı girilince katsayı × (1 + zam) çift zam olurdu (yıl geçişi denetimi) → yürürlükteki tutar.
