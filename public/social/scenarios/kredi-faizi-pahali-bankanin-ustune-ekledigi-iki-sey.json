@@ -1,0 +1,59 @@
+{
+  "slug": "kredi-faizi-pahali-bankanin-ustune-ekledigi-iki-sey",
+  "title": "Kredi faizi pahalı: bankanın üstüne eklediği iki şey",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Politika faizi bankanın toptan maliyetidir. Kredi faizi ise maliyet ve risk payı eklenmiş perakende fiyattır. Kredi çekerken neye bakman gerektiğini anlatıyor.",
+  "tags": [
+    "kredi faizi",
+    "politika faizi",
+    "TCMB",
+    "kredi",
+    "faiz",
+    "bankacılık",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Banka sana merkez faizinden ucuza vermez.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Politika faizi toptan fiyattır. Banka parayı oradan alır, üstüne maliyet ve risk ekleyip sana satar.",
+      "visual": {
+        "type": "place",
+        "query": "Central Bank of the Republic of Turkey"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama bazı müşteriler borcunu ödemez. Bankanın bu kaybı faize eklenir, düzgün ödeyen de payını taşır.",
+      "visual": {
+        "type": "concept",
+        "query": "risk"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Fark keyfi değil. Kredide toplam geri ödemeye bak, teklifleri yan yana koy.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Son kredi teklifinde toplam geri ödeme, çektiğin paranın kaç katı? Abone ol, her gün kısa ve net tek analiz.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    }
+  ]
+}

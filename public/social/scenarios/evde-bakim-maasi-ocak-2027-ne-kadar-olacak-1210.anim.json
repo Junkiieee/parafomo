@@ -1,0 +1,394 @@
+{
+ "slug": "evde-bakim-maasi-ocak-2027-ne-kadar-olacak-1210",
+ "title": "Evde bakım maaşı Ocak 2027'de ne kadar olacak? Tahmin 17.239 TL",
+ "description": "Evde bakım maaşı bir formülle hesaplanıyor: 10.000 × memur aylık katsayısı. Temmuz–Aralık 2026'da 15.755,12 TL olan maaş, memur zammı tahmini %9,42 ile Ocak 2027'de yaklaşık 17.239 TL olabilir. Kesin tutar, Aralık enflasyonu açıklanıp memur katsayısı ilan edilince Ocak başında belli olur.\nKaynak: 2828 s. Kanun ek md. 7; HMB memur katsayı genelgeleri; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nŞartlar ve gelir sınırı: parafomo.com/evde-bakim-maasi/",
+ "tags": [
+  "evde bakım maaşı",
+  "evde bakım maaşı 2027",
+  "evde bakım maaşı ne kadar",
+  "memur katsayısı",
+  "ocak 2027 zam",
+  "bakım maaşı hesaplama"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Ayşe'nin bakım maaşı Ocak'ta bir kez daha artıyor.",
+   "cap": "Ayşe'nin bakım maaşı Ocak'ta bir kez daha artıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Babasına bakıyor, bugün eline 15.755 lira geçiyor.",
+   "cap": "Babasına bakıyor, bugün eline 15.755 TL geçiyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama bu tutar sabit değil, bir formül.",
+   "cap": "Ama bu tutar sabit değil, bir formül."
+  },
+  {
+   "id": "s3",
+   "say": "Formül şu: on bin çarpı memur aylık katsayısı.",
+   "cap": "Formül şu: 10.000 × memur aylık katsayısı."
+  },
+  {
+   "id": "s4",
+   "say": "Bu yüzden memur zammı tahmini, yüzde 9,42, buraya da yansıyor.",
+   "cap": "Bu yüzden memur zammı tahmini, %9,42, buraya da yansıyor."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden Ocak'ta eline yaklaşık 17.239 lira geçecek.",
+   "cap": "Bu yüzden Ocak'ta eline yaklaşık 17.239 TL geçecek."
+  },
+  {
+   "id": "s6",
+   "say": "Asıl şaşırtıcı olan: Temmuz 2024'te bu maaş 9.078 liraydı.",
+   "cap": "Asıl şaşırtıcı olan: Temmuz 2024'te bu maaş 9.078 TL'ydi."
+  },
+  {
+   "id": "s7",
+   "say": "Ama kesin tutar Ocak başında, katsayı ilanıyla belli olur.",
+   "cap": "Ama kesin tutar Ocak başında, katsayı ilanıyla belli olur."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı?",
+   "cap": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Hesabın hazır: bakım maaşı Ocak'ta bir kez daha artıyor.",
+   "cap": "Hesabın hazır: bakım maaşı Ocak'ta bir kez daha artıyor."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "BAKIM MAAŞI",
+   "OCAK'TA ARTIYOR"
+  ],
+  "vurgu": [
+   "bakım maaşı",
+   "formül",
+   "katsayısı",
+   "memur zammı",
+   "Asıl şaşırtıcı",
+   "kesin tutar",
+   "Ocak başında",
+   "hesaplayan"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Ocak 2027",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "artıyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "sayi": {
+     "deger": 15755,
+     "birim": "₺",
+     "kelime": "lira",
+     "y": 520,
+     "not": "Temmuz–Aralık 2026",
+     "say": true
+    },
+    "etiket": "Bugün",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Kaynak: HMB memur katsayı genelgesi; 2828 s. Kanun ek md. 7"
+   },
+   {
+    "line": "s2",
+    "baslik": [
+     "SABİT DEĞİL",
+     "BİR FORMÜL"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "formül",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "baslik": [
+     "10.000 ×",
+     "MEMUR KATSAYISI"
+    ],
+    "sayi": {
+     "deger": 10000,
+     "birim": "₺",
+     "kelime": "bin",
+     "y": 520,
+     "not": "× memur aylık katsayısı",
+     "say": false
+    },
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzluk",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "alt"
+     }
+    ],
+    "kaynak": "Kaynak: 2828 s. Kanun ek md. 7"
+   },
+   {
+    "line": "s4",
+    "adimlar": {
+     "baslik": "MEMUR ZAMMI TAHMİNİ: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Toplu sözleşme",
+       "islem": "2027 1. yarı",
+       "sonuc": "%5",
+       "kelime": "yüzden"
+      },
+      {
+       "etiket": "Enflasyon farkı",
+       "islem": "%11,50'nin %7'yi aşanı",
+       "sonuc": "%4,21",
+       "kelime": "memur"
+      },
+      {
+       "etiket": "Memur zammı tahmini",
+       "islem": "%5 ve %4,21 birlikte",
+       "sonuc": "%9,42",
+       "kelime": "tahmini"
+      }
+     ],
+     "y": 300
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5; TÜİK TÜFE"
+   },
+   {
+    "line": "s5",
+    "sayi": {
+     "deger": 17239,
+     "bas": 15755,
+     "birim": "₺",
+     "kelime": "lira",
+     "y": 520,
+     "not": "Ocak 2027 tahmini",
+     "say": true
+    },
+    "etiket": "Tahmin",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "geçecek",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1065,
+      "olcek": 0.65,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Kaynak: HMB memur katsayı genelgeleri; memur zammı tahmini %9,42"
+   },
+   {
+    "line": "s6",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2024",
+      "deger": 9078
+     },
+     "b": {
+      "etiket": "Ocak 2027 (tahmin)",
+      "deger": 17239
+     },
+     "birim": "₺",
+     "not": "Geçmiş, geleceğin garantisi değil"
+    },
+    "kaynak": "Kaynak: HMB memur katsayı genelgeleri; 2828 s. Kanun ek md. 7"
+   },
+   {
+    "line": "s7",
+    "baslik": [
+     "KESİN TUTAR",
+     "OCAK BAŞINDA"
+    ],
+    "etiket": "Aralık enflasyonu",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "e",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "belli",
+        "eylem": "kucul",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE; HMB memur katsayı genelgesi"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 780,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "ŞARTLAR VE GELİR SINIRI",
+     "parafomo.com/evde-bakim-maasi"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "artıyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1010,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı? Kaynak: 2828 s. Kanun ek md. 7; HMB memur katsayı genelgeleri; TÜİK TÜFE. Şartlar ve gelir sınırı: parafomo.com/evde-bakim-maasi/",
+ "link": "/evde-bakim-maasi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

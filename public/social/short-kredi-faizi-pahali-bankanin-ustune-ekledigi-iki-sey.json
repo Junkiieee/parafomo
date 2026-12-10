@@ -1,0 +1,127 @@
+{
+  "title": "Kredi faizi pahalı: bankanın üstüne eklediği iki şey #Shorts",
+  "description": "Politika faizi bankanın toptan maliyetidir. Kredi faizi ise maliyet ve risk payı eklenmiş perakende fiyattır. Kredi çekerken neye bakman gerektiğini anlatıyor.",
+  "tags": [
+    "kredi faizi",
+    "politika faizi",
+    "TCMB",
+    "kredi",
+    "faiz",
+    "bankacılık",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-kredi-faizi-pahali-bankanin-ustune-ekledigi-iki-sey.mp4",
+  "slug": "kredi-faizi-pahali-bankanin-ustune-ekledigi-iki-sey",
+  "format": "single_concept",
+  "engine": "anim",
+  "teknik": "iso",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 3.302,
+      "cap": "Banka sana merkez faizinden ucuza vermez.",
+      "words": [
+        0.35,
+        0.93,
+        1.17,
+        1.67,
+        2.23,
+        2.65
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.582,
+      "t1": 9.702,
+      "cap": "Politika faizi toptan fiyattır. Banka parayı oradan alır, üstüne maliyet ve risk ekleyip sana satar.",
+      "words": [
+        3.582,
+        4.362,
+        4.722,
+        5.182,
+        6.082,
+        6.382,
+        6.682,
+        7.042,
+        7.462,
+        7.762,
+        8.162,
+        8.362,
+        8.562,
+        8.962,
+        9.162
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 9.982,
+      "t1": 16.414,
+      "cap": "Ama bazı müşteriler borcunu ödemez. Bankanın bu kaybı faize eklenir, düzgün ödeyen de payını taşır.",
+      "words": [
+        9.982,
+        10.482,
+        10.862,
+        11.322,
+        11.802,
+        12.722,
+        13.122,
+        13.322,
+        13.682,
+        14.002,
+        14.862,
+        15.102,
+        15.422,
+        15.622,
+        15.922
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 16.694,
+      "t1": 21.47,
+      "cap": "Fark keyfi değil. Kredide toplam geri ödemeye bak, teklifleri yan yana koy.",
+      "words": [
+        16.694,
+        17.354,
+        17.674,
+        18.354,
+        18.734,
+        19.054,
+        19.294,
+        19.734,
+        20.194,
+        20.674,
+        20.834,
+        21.094
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 21.75,
+      "t1": 28.302,
+      "cap": "Son kredi teklifinde toplam geri ödeme, çektiğin paranın kaç katı? Abone ol, her gün kısa ve net tek analiz.",
+      "words": [
+        21.75,
+        22.29,
+        22.61,
+        23.13,
+        23.51,
+        23.69,
+        24.25,
+        24.65,
+        24.95,
+        25.23,
+        25.83,
+        26.13,
+        26.57,
+        26.71,
+        26.91,
+        27.23,
+        27.37,
+        27.53,
+        27.77
+      ]
+    }
+  ]
+}

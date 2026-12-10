@@ -1,0 +1,103 @@
+{
+  "slug": "kredi-faizi-pahali-bankanin-ustune-ekledigi-iki-sey",
+  "title": "Kredi faizi pahalı: bankanın üstüne eklediği iki şey",
+  "description": "Politika faizi bankanın toptan maliyetidir. Kredi faizi ise maliyet ve risk payı eklenmiş perakende fiyattır. Kredi çekerken neye bakman gerektiğini anlatıyor.",
+  "tags": [
+    "kredi faizi",
+    "politika faizi",
+    "TCMB",
+    "kredi",
+    "faiz",
+    "bankacılık",
+    "parafomo"
+  ],
+  "format": "single_concept",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "KREDİ FAİZİ",
+    "scenes": [
+      {
+        "type": "icon_text",
+        "head": "FAİZİN GERÇEĞİ",
+        "data": {
+          "icon": "bank",
+          "text": "Banka *merkez faizinden* ucuza vermez"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "steps",
+        "head": "FAİZ NEREDEN GELİR",
+        "data": {
+          "items": [
+            "Parayı toptan al",
+            "Maliyet + risk ekle",
+            "Sana sat"
+          ]
+        },
+        "line": "s1"
+      },
+      {
+        "type": "icon_text",
+        "head": "DÜZGÜN ÖDEYEN DE TAŞIR",
+        "data": {
+          "icon": "card",
+          "text": "Ödemeyenin kaybı *faize* eklenir"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "steps",
+        "head": "TEKLİFLERİ KIYASLA",
+        "data": {
+          "items": [
+            "Toplam geri ödemeye bak",
+            "Teklifleri yan yana koy",
+            "En düşüğünü seç"
+          ]
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "SON SORU",
+        "data": {
+          "l1": "KAÇ KATI?",
+          "l2": "ABONE OL",
+          "sub": "HER GÜN KISA VE NET ANALİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Banka sana merkez faizinden ucuza vermez.",
+      "cap": "Banka sana merkez faizinden ucuza vermez."
+    },
+    {
+      "id": "s1",
+      "say": "Politika faizi toptan fiyattır. Banka parayı oradan alır, üstüne maliyet ve risk ekleyip sana satar.",
+      "cap": "Politika faizi toptan fiyattır. Banka parayı oradan alır, üstüne maliyet ve risk ekleyip sana satar."
+    },
+    {
+      "id": "s2",
+      "say": "Ama bazı müşteriler borcunu ödemez. Bankanın bu kaybı faize eklenir, düzgün ödeyen de payını taşır.",
+      "cap": "Ama bazı müşteriler borcunu ödemez. Bankanın bu kaybı faize eklenir, düzgün ödeyen de payını taşır."
+    },
+    {
+      "id": "s3",
+      "say": "Fark keyfi değil. Kredide toplam geri ödemeye bak, teklifleri yan yana koy.",
+      "cap": "Fark keyfi değil. Kredide toplam geri ödemeye bak, teklifleri yan yana koy."
+    },
+    {
+      "id": "s4",
+      "say": "Son kredi teklifinde toplam geri ödeme, çektiğin paranın kaç katı? Abone ol, her gün kısa ve net tek analiz.",
+      "cap": "Son kredi teklifinde toplam geri ödeme, çektiğin paranın kaç katı? Abone ol, her gün kısa ve net tek analiz."
+    }
+  ],
+  "skin": "cutpaper"
+}
