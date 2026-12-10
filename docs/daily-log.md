@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-10
+**Yayınlanan yazı:** [Doğum İzni Kaç Hafta? 2026'da 24 Hafta: Analık ve Babalık İzni](/blog/dogum-izni-kac-hafta-2026-analik-babalik-izni-odenek)
+Seçim kaynağı: fırsat motoru/Trends ("doğum izni" hacim 97, sitede karşılığı yok; kuyruk+backlog boş, takvimdeki TCMB/ABD CPI 10 Ara zaten yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor)
+
 ## 2026-12-09
 **Yayınlanan yazı:** [Kıdem Tazminatı Şartları 2026: İstifa Eden Alabilir mi?](/blog/kidem-tazminati-sartlari-istifa-eden-alabilir-mi)
 Seçim kaynağı: fırsat motoru/zam sezonu ("kıdem tazminatı şartları" hacim 5,1, zirve Aralık ortası; kuyruk+backlog boş, takvimdeki Fed/TCMB/CPI zaten yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor)
