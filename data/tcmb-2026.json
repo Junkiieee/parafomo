@@ -106,7 +106,16 @@
     {
       "range": "10 Aralık",
       "decisionDate": "2026-12-10",
-      "tsiTime": "14:00"
+      "tsiTime": "14:00",
+      "result": {
+        "decision": "hold",
+        "bp": 0,
+        "rate": 36.0,
+        "no": "2026-53",
+        "lending": 39.0,
+        "borrowing": 34.5,
+        "source": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin/2026/DUY2026-53"
+      }
     }
   ],
   "previous": {
