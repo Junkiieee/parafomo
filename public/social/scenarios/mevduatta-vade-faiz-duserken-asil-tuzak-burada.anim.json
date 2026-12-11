@@ -1,0 +1,107 @@
+{
+ "slug": "mevduatta-vade-faiz-duserken-asil-tuzak-burada",
+ "title": "Mevduatta vade: faiz düşerken asıl tuzak burada",
+ "description": "Faiz düşerken kısa vade güvenli görünür ama her yenilemede daha düşük faize bağlanırsın. Vade seçimini enflasyonla kıyaslayarak yapmanın yolu.",
+ "tags": [
+  "mevduat",
+  "vade seçimi",
+  "faiz düşüşü",
+  "enflasyon",
+  "birikim",
+  "ParaFOMO",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "VADE TUZAĞI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Düşen faizde vade seçimi",
+    "data": {
+     "icon": "bank",
+     "text": "Faiz düşerken *kısa vade* seni kurtarmaz"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Kısa vadenin tuzağı",
+    "data": {
+     "items": [
+      "Vade biter",
+      "Faiz düşmüş olur",
+      "Düşüğe bağlanırsın"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Uzun vadenin şartı",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "Kasım enflasyonu, yıllık"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Doğru sıra",
+    "data": {
+     "items": [
+      "Faizi kıyasla",
+      "Yeterliyse kilitle",
+      "Acili vadesiz tut"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "KAÇ GÜN VADEDE?",
+     "l2": "ABONE OL",
+     "sub": "HER GÜN TEK NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Faiz düşerken kısa vade seni kurtarmaz.",
+   "cap": "Faiz düşerken kısa vade seni kurtarmaz."
+  },
+  {
+   "id": "s1",
+   "say": "Çünkü kısa vade her bitişte seni daha düşük faize yeniden bağlar; yüksek oranı kilitleyemezsin.",
+   "cap": "Çünkü kısa vade her bitişte seni daha düşük faize yeniden bağlar; yüksek oranı kilitleyemezsin."
+  },
+  {
+   "id": "s2",
+   "say": "Ama bir şart var: Kasım enflasyonu yıllık %30,08; faiz bunun altındaysa uzun vade de erir.",
+   "cap": "Ama bir şart var: Kasım enflasyonu yıllık %30,08; faiz bunun altındaysa uzun vade de erir."
+  },
+  {
+   "id": "s3",
+   "say": "Doğrusu: bugünkü faizi enflasyonla kıyasla, yeterliyse parayı uzun vadeye kilitle; acil kısmı ayrı, vadesiz tut.",
+   "cap": "Doğrusu: bugünkü faizi enflasyonla kıyasla, yeterliyse parayı uzun vadeye kilitle; acil kısmı ayrı, vadesiz tut."
+  },
+  {
+   "id": "s4",
+   "say": "Senin mevduatın şu an kaç gün vadede? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin mevduatın şu an kaç gün vadede? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "hf"
+}

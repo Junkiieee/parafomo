@@ -1,0 +1,441 @@
+{
+ "slug": "aralik-2026-kira-zammi-ne-kadar-olacak",
+ "title": "Aralık 2026 kira zammı ne kadar olacak? Yasal tavan %31,13",
+ "description": "Aralık 2026'da yenilenen kira sözleşmelerinde ev sahibi kirayı istediği kadar artıramaz: yasal tavan %31,13. Örnek: 20.000 TL kira en fazla 26.226 TL olabilir. Tavan 12 aylık TÜFE ortalamasına baktığı için enflasyon düşerken yıllık orandan yüksek kalır. Sonraki tavan 4 Ocak 2027'de açıklanır.\nKaynak: TÜİK TÜFE 12 aylık ortalama; Türk Borçlar Kanunu md. 344\nKendi hesabını yap: parafomo.com/kira-artis-orani-hesaplama/",
+ "tags": [
+  "kira zammı",
+  "kira artış oranı",
+  "aralık 2026 kira",
+  "kira tavanı",
+  "ev sahibi kiracı",
+  "TÜFE ortalaması",
+  "kira hesaplama"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Ev sahibin bu ay kirayı istediği kadar artıramaz.",
+   "cap": "Ev sahibin bu ay kirayı istediği kadar artıramaz."
+  },
+  {
+   "id": "s1",
+   "say": "Ama gece bir mesaj gelir: kiraya zam var.",
+   "cap": "Ama gece bir mesaj gelir: kiraya zam var."
+  },
+  {
+   "id": "s2",
+   "say": "Bu yüzden telaş yok, tavan kanunla belli.",
+   "cap": "Bu yüzden telaş yok, tavan kanunla belli."
+  },
+  {
+   "id": "s3",
+   "say": "Aralık'ta yenilenen sözleşmede sınır, yüzde otuz bir virgül on üç.",
+   "cap": "Aralık'ta yenilenen sözleşmede sınır, %31,13."
+  },
+  {
+   "id": "s4",
+   "say": "Örnek: kiran yirmi bin lira olsun.",
+   "cap": "Örnek: kiran 20.000 TL olsun."
+  },
+  {
+   "id": "s5",
+   "say": "Yeni kira en fazla yaklaşık yirmi altı bin lira olur.",
+   "cap": "Yeni kira en fazla 26.226 TL olur."
+  },
+  {
+   "id": "s6",
+   "say": "Asıl şaşırtıcı olan: Kasım'da yıllık enflasyon yüzde otuz virgül sıfır sekiz.",
+   "cap": "Asıl şaşırtıcı olan: Kasım'da yıllık enflasyon %30,08."
+  },
+  {
+   "id": "s7",
+   "say": "Ama tavan bir yılın ortalamasına bakar, bu yüzden yüksek kalır.",
+   "cap": "Ama tavan bir yılın ortalamasına bakar, bu yüzden yüksek kalır."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: hesabı yapan mı, hemen evet diyen mi?",
+   "cap": "Sen hangisisin: hesabı yapan mı, hemen evet diyen mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Hesabı yapan bilir: ev sahibi istediği kadar artıramaz.",
+   "cap": "Hesabı yapan bilir: ev sahibi istediği kadar artıramaz."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "EV SAHİBİ",
+   "İSTEDİĞİ KADAR ARTIRAMAZ"
+  ],
+  "vurgu": [
+   "artıramaz",
+   "tavan",
+   "kanunla",
+   "sınır",
+   "Örnek",
+   "en fazla",
+   "ortalamasına",
+   "yüksek kalır",
+   "hesabı"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "artıramaz",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "artıramaz",
+        "ifade": "saskin",
+        "eylem": "kucul",
+        "deger": 0.8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "sohbet": {
+     "baslik": "EV SAHİBİ",
+     "uyeler": "Ev sahibi, sen",
+     "y": 260,
+     "mesajlar": [
+      {
+       "kim": "Ev sahibi",
+       "metin": "Kiraya zam geliyor",
+       "saat": "23:12",
+       "kelime": "gece"
+      },
+      {
+       "ben": true,
+       "metin": "Ne kadar?",
+       "saat": "23:13",
+       "kelime": "mesaj"
+      }
+     ]
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1150,
+      "olcek": 0.5,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "zam",
+        "ifade": "korkmus",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "baslik": [
+     "TBK MD. 344",
+     "KONUT VE ÇATILI İŞ YERİ"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "belli",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "kelime": "telaş",
+      "x": 300,
+      "y": 1100,
+      "olcek": 0.6
+     }
+    ],
+    "kaynak": "Kaynak: Türk Borçlar Kanunu md. 344"
+   },
+   {
+    "line": "s3",
+    "etiket": "Aralık 2026",
+    "sayi": {
+     "deger": 31.13,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "12 aylık TÜFE ortalaması",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "sınır",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344"
+   },
+   {
+    "line": "s4",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 20000,
+     "birim": "₺",
+     "kelime": "yirmi",
+     "y": 520,
+     "not": "bugünkü kira",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "ev",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344"
+   },
+   {
+    "line": "s5",
+    "etiket": "Örnek",
+    "adimlar": {
+     "baslik": "20.000 TL ÖRNEĞİ: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Bugünkü kira",
+       "islem": "Örnek kira",
+       "sonuc": "20.000 TL",
+       "kelime": "Yeni"
+      },
+      {
+       "etiket": "Yasal tavan",
+       "islem": "12 aylık TÜFE ortalaması",
+       "sonuc": "%31,13",
+       "kelime": "kira"
+      },
+      {
+       "etiket": "En fazla yeni kira",
+       "islem": "20.000 TL + %31,13",
+       "sonuc": "26.226 TL",
+       "kelime": "fazla"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344"
+   },
+   {
+    "line": "s6",
+    "etiket": "Kasım 2026",
+    "sayi": {
+     "deger": 30.08,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "yıllık enflasyon",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "enflasyon",
+        "ifade": "saskin",
+        "eylem": "kucul",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE, Kasım 2026"
+   },
+   {
+    "line": "s7",
+    "cubuk": {
+     "a": {
+      "etiket": "Kira tavanı",
+      "deger": 31.13
+     },
+     "b": {
+      "etiket": "Yıllık enflasyon",
+      "deger": 30.08
+     },
+     "birim": "%",
+     "not": "Tavan 12 aylık ortalamaya bakar"
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE 12 aylık ortalama ve yıllık değişim, Kasım 2026"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "baslik": [
+     "SEN HANGİSİSİN?"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "hesabı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "erkek",
+      "ifade": "endiseli",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "evet",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "EV SAHİBİ",
+     "İSTEDİĞİ KADAR ARTIRAMAZ"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "bilir",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "artıramaz",
+        "ifade": "saskin",
+        "eylem": "kucul",
+        "deger": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: hesabı yapan mı, hemen evet diyen mi? Kaynak: TÜİK TÜFE 12 aylık ortalama; Türk Borçlar Kanunu md. 344. Kendi hesabını yap: parafomo.com/kira-artis-orani-hesaplama/",
+ "link": "/kira-artis-orani-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

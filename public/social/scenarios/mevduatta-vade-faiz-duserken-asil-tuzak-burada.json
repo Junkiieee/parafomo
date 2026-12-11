@@ -1,0 +1,59 @@
+{
+  "slug": "mevduatta-vade-faiz-duserken-asil-tuzak-burada",
+  "title": "Mevduatta vade: faiz düşerken asıl tuzak burada",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Faiz düşerken kısa vade güvenli görünür ama her yenilemede daha düşük faize bağlanırsın. Vade seçimini enflasyonla kıyaslayarak yapmanın yolu.",
+  "tags": [
+    "mevduat",
+    "vade seçimi",
+    "faiz düşüşü",
+    "enflasyon",
+    "birikim",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Faiz düşerken kısa vade seni kurtarmaz.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çünkü kısa vade her bitişte seni daha düşük faize yeniden bağlar; yüksek oranı kilitleyemezsin.",
+      "visual": {
+        "type": "object",
+        "query": "calendar"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama bir şart var: Kasım enflasyonu yıllık %30,08; faiz bunun altındaysa uzun vade de erir.",
+      "visual": {
+        "type": "concept",
+        "query": "loss of value"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Doğrusu: bugünkü faizi enflasyonla kıyasla, yeterliyse parayı uzun vadeye kilitle; acil kısmı ayrı, vadesiz tut.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin mevduatın şu an kaç gün vadede? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    }
+  ]
+}

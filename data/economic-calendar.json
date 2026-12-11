@@ -1,17 +1,8 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
-    {
-      "date": "2026-12-07",
-      "time": "1:30pm",
-      "region": "EUR",
-      "impact": "High",
-      "title": "ECB President-Designate Hernandez de Cos Speaks",
-      "source": "forexfactory",
-      "hook": "ECB — euro ve küresel faiz beklentisi."
-    },
     {
       "date": "2026-12-09",
       "time": "7:00pm",

@@ -1,0 +1,126 @@
+{
+  "title": "Mevduatta vade: faiz düşerken asıl tuzak burada #Shorts",
+  "description": "Faiz düşerken kısa vade güvenli görünür ama her yenilemede daha düşük faize bağlanırsın. Vade seçimini enflasyonla kıyaslayarak yapmanın yolu.",
+  "tags": [
+    "mevduat",
+    "vade seçimi",
+    "faiz düşüşü",
+    "enflasyon",
+    "birikim",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-mevduatta-vade-faiz-duserken-asil-tuzak-burada.mp4",
+  "slug": "mevduatta-vade-faiz-duserken-asil-tuzak-burada",
+  "format": "myth",
+  "engine": "anim",
+  "teknik": "hf",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 2.99,
+      "cap": "Faiz düşerken kısa vade seni kurtarmaz.",
+      "words": [
+        0.35,
+        0.95,
+        1.41,
+        1.73,
+        1.98,
+        2.23
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.27,
+      "t1": 9.342,
+      "cap": "Çünkü kısa vade her bitişte seni daha düşük faize yeniden bağlar; yüksek oranı kilitleyemezsin.",
+      "words": [
+        3.27,
+        3.87,
+        4.25,
+        4.53,
+        4.75,
+        5.21,
+        5.41,
+        5.67,
+        5.99,
+        6.33,
+        6.75,
+        7.67,
+        7.97,
+        8.25
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 9.622,
+      "t1": 16.918,
+      "cap": "Ama bir şart var: Kasım enflasyonu yıllık %30,08; faiz bunun altındaysa uzun vade de erir.",
+      "words": [
+        9.622,
+        10.062,
+        10.182,
+        10.442,
+        11.062,
+        11.322,
+        11.982,
+        12.342,
+        14.302,
+        14.722,
+        14.922,
+        15.662,
+        16.002,
+        16.262,
+        16.402
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 17.198,
+      "t1": 25.406,
+      "cap": "Doğrusu: bugünkü faizi enflasyonla kıyasla, yeterliyse parayı uzun vadeye kilitle; acil kısmı ayrı, vadesiz tut.",
+      "words": [
+        17.198,
+        17.998,
+        18.558,
+        19.018,
+        19.818,
+        20.598,
+        21.098,
+        21.478,
+        21.818,
+        22.218,
+        23.078,
+        23.418,
+        23.898,
+        24.518,
+        24.958
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 25.686,
+      "t1": 31.206,
+      "cap": "Senin mevduatın şu an kaç gün vadede? Abone ol, her gün 60 saniyede tek net analiz.",
+      "words": [
+        25.686,
+        26.246,
+        26.866,
+        26.966,
+        27.106,
+        27.346,
+        27.486,
+        28.186,
+        28.606,
+        29.046,
+        29.166,
+        29.346,
+        29.606,
+        30.206,
+        30.426,
+        30.606
+      ]
+    }
+  ]
+}

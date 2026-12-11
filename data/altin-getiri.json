@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-10T06:00+00:00",
+  "updated": "2026-12-11T06:00+00:00",
   "source": "Yahoo Finance (GC=F ons altın, USDTRY=X kur); gram = ons/31.1035 × USDTRY",
-  "gram_tl_now": 6241.68,
+  "gram_tl_now": 6234.05,
   "oz_usd_now": 3801.8,
   "ytd": {
     "label": "Yıl başından beri",
     "gram_tl_then": 5994.79,
-    "gram_tl_now": 6241.68,
-    "return_tl_pct": 4.1,
+    "gram_tl_now": 6234.05,
+    "return_tl_pct": 4.0,
     "oz_usd_then": 4341.1,
     "oz_usd_now": 3801.8,
     "return_usd_pct": -12.4
@@ -17,8 +17,8 @@
       "label": "1 yıl",
       "years": 1,
       "gram_tl_then": 5812.96,
-      "gram_tl_now": 6241.68,
-      "return_tl_pct": 7.4,
+      "gram_tl_now": 6234.05,
+      "return_tl_pct": 7.2,
       "oz_usd_then": 4254.9,
       "oz_usd_now": 3801.8,
       "return_usd_pct": -10.6
@@ -27,8 +27,8 @@
       "label": "3 yıl",
       "years": 3,
       "gram_tl_then": 1896.39,
-      "gram_tl_now": 6241.68,
-      "return_tl_pct": 229.1,
+      "gram_tl_now": 6234.05,
+      "return_tl_pct": 228.7,
       "oz_usd_then": 2038.1,
       "oz_usd_now": 3801.8,
       "return_usd_pct": 86.5
@@ -37,8 +37,8 @@
       "label": "5 yıl",
       "years": 5,
       "gram_tl_then": 724.13,
-      "gram_tl_now": 6241.68,
-      "return_tl_pct": 762.0,
+      "gram_tl_now": 6234.05,
+      "return_tl_pct": 760.9,
       "oz_usd_then": 1773.6,
       "oz_usd_now": 3801.8,
       "return_usd_pct": 114.4
@@ -47,8 +47,8 @@
       "label": "10 yıl",
       "years": 10,
       "gram_tl_then": 128.34,
-      "gram_tl_now": 6241.68,
-      "return_tl_pct": 4763.5,
+      "gram_tl_now": 6234.05,
+      "return_tl_pct": 4757.6,
       "oz_usd_then": 1170.8,
       "oz_usd_now": 3801.8,
       "return_usd_pct": 224.7
@@ -117,6 +117,6 @@
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 4763.5,
+  "headline_return_tl_pct": 4757.6,
   "headline_return_usd_pct": 224.7
 }
