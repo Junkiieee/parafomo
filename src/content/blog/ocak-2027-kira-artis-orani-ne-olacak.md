@@ -74,7 +74,7 @@ Ocak 2027 tavanını belirleyecek tek eksik veri **Aralık 2026 aylık enflasyon
 
 *Hesap: ParaFOMO, TÜİK TÜFE aylık değişimleri (Kasım 2026'ya kadar). Senaryolar tahmin değil, olası aralıktır.*
 
-Yani Aralık'ta aylık enflasyon %0,6 da gelse %2 de gelse, **Ocak 2027 kira artış oranı %31 civarında** kalıyor. Fark en fazla 0,17 puan; 20.000 TL'lik bir kirada bu ayda yaklaşık 34 TL demek.
+Yani Aralık'ta aylık enflasyon %0,6 da gelse %2 de gelse, **Ocak 2027 kira artış oranı %31 civarında** kalıyor. Fark en fazla 0,17 puan; 20.000 TL'lik bir kirada ayda yaklaşık 34 TL demek.
 
 ### Aralık verisi neden oranı az değiştiriyor?
 
@@ -118,7 +118,7 @@ Bu tutarlar **üst sınırdır**; taraflar daha düşük bir artışta anlaşabi
 
 ## Kira zammı ile maaş zammı yarışı
 
-Ocak 2027, kiranın yanı sıra maaşların da güncellendiği ay. Kira tavanı **%31 civarında** sabitlenmişken emekli ve memur zamları Temmuz–Aralık enflasyonuna, asgari ücret ise komisyonun kararına bağlı. Kira artışının maaş artışını geçip geçmeyeceğini birlikte görmek için [2027 zam hesaplama](/2027-zam-hesaplama) aracını kullanabilirsin.
+Ocak 2027, kiranın yanı sıra maaşların da güncellendiği ay. Kira tavanı **%31 civarında** sabitlenmişken emekli zammı Temmuz–Aralık enflasyonuna, memur zammı toplu sözleşme oranı ile enflasyon farkına, asgari ücret ise komisyonun kararına bağlı. Kira artışının maaş artışını geçip geçmeyeceğini birlikte görmek için [2027 zam hesaplama](/2027-zam-hesaplama) aracını kullanabilirsin.
 
 Ocak'ta değişen diğer kalemler (MTV, harçlar, cezalar) için [2027 zam listesi](/blog/2027-zamlari-yeniden-degerleme-orani-rehberi), Aralık verisinin hangi gün açıklanacağı için de [enflasyon takvimi](/enflasyon-takvimi) sayfasına göz atabilirsin. Kasım verisinin nasıl geldiğini merak ediyorsan [Kasım 2026 enflasyon beklentisi](/blog/kasim-2026-enflasyon-beklentisi-3-aralik) yazımız bağlamı veriyor.
 
