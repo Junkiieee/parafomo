@@ -70,7 +70,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--grou
 /* cta */
 .cta-q { position:absolute; left:60px; top:0; width:960px; height:420px; display:flex; flex-direction:column; align-items:center;
   justify-content:center; font-family:'Anton'; line-height:1.12; text-align:center; }
-.cta-q .l2 { margin-top:14px; }
+.cta-q .l2 { margin-top:44px; } /* 14px'te sarı kutu üst satırın Ç/Ş çengelini örtüyordu (#89 "KAÇ" → "KAC") */
 .cta-sub { position:absolute; left:60px; top:440px; width:960px; height:60px; text-align:center; font-family:'PlexMono', monospace;
   font-size:36px; color:var(--muted); letter-spacing:.06em; }
 .abone { position:absolute; left:290px; top:540px; width:500px; height:130px; background:var(--red); border-radius:24px; color:#fff;

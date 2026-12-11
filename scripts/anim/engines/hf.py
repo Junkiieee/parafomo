@@ -197,7 +197,8 @@ class Scene:
         d = self.d
         p, n, sx, dec, cv = val_parts(float(d.get("value", 0)), d.get("unit", ""), d.get("suffix", ""))
         full = p + n + sx
-        fs = anton_fit(full, 960, 320)
+        # 0,6 em: Anton rakamları + % işareti 0,5 em'den geniş — "%30,08" 320 px'te kenarlara değiyordu (#89, 2026-12-11)
+        fs = anton_fit(full, 960, 320, 0.6)
         t = find_t(self.line, num_needles(float(d.get("value", 0))))
         self.enter(f"#{self.id('ic')}", t - 0.6, "opacity: 0, scale: 0.6", {"opacity": 1, "scale": 1}, 0.4, "back.out(1.7)")
         self.enter(f"#{self.id('bv')}", t - 0.9, "opacity: 0, scale: 0.8", {"opacity": 1, "scale": 1}, 0.4)
