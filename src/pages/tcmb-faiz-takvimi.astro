@@ -6,7 +6,8 @@ import { yilDa } from '../data/yil';
 
 type Result = { decision: 'hold' | 'cut' | 'hike'; bp: number; rate: number; prev?: number; lending?: number; borrowing?: number; no: string; source: string };
 type Meeting = { range: string; decisionDate: string; tsiTime: string; result?: Result };
-type TcmbFile = { year: number; previous: { rate: number }; meetings: Meeting[] };
+// partial: TCMB yılın yalnız bir kısmını ilan ettiyse (2027: Ocak–Haziran) → tablo altına pendingNote, SSS sayıyı uydurmaz
+type TcmbFile = { year: number; previous: { rate: number }; meetings: Meeting[]; partial?: boolean; pendingNote?: string };
 // Bütün yılların PPK takvimi (data/tcmb-YYYY.json). Eskiden yalnız 2026 içe aktarılıyordu: 10 Aralık'tan sonra
 // "sıradaki karar" kalmıyor, 2027 dosyası eklense de sayfa görmüyordu (yıl geçişi denetimi 2026-11-03).
 const files = Object.values(import.meta.glob('../../data/tcmb-[0-9][0-9][0-9][0-9].json', { eager: true, import: 'default' }) as Record<string, TcmbFile>)
@@ -57,7 +58,8 @@ const decisionShort = (res: Result) =>
 const statusText = (r: (typeof rows)[number]) =>
   r.isPast ? 'açıklanıyor' : next != null && r.decisionDate === next.decisionDate ? nextCountdownText : `${r.daysUntil} gün`;
 const changes = decidedYil.filter((r) => r.result!.decision !== 'hold');
-const yearChange = rate - tcmb.previous.rate;
+// "Yıl başından bu yana" son kararın yılına göre: 2027 takvimi gösterilirken 2026 değişimi sıfır görünmesin
+const yearChange = rate - (files.find((f) => String(f.year) === lastYil) ?? tcmb).previous.rate;
 const nextCountdownText =
   next == null ? '' : next.daysUntil === 0 ? 'bugün' : next.daysUntil === 1 ? 'yarın' : `${next.daysUntil} gün sonra`;
 
@@ -85,7 +87,9 @@ const faq = [
     : []),
   {
     q: 'Merkez Bankası yılda kaç kez faiz kararı verir?',
-    a: `TCMB Para Politikası Kurulu (PPK) ${tcmb.year} yılında ${rows.length} kez toplanır — genellikle ayda bir, Ağustos ayı hariç. Faiz kararı her toplantının aynı günü, TSİ 14:00 civarında açıklanır.`,
+    a: `${tcmb.partial
+      ? `TCMB Para Politikası Kurulu (PPK) yılda 8 kez toplanır. ${tcmb.year} için şimdiye kadar ${rows.length} toplantı tarihi ilan edildi; kalan tarihler TCMB açıklayınca eklenecek.`
+      : `TCMB Para Politikası Kurulu (PPK) ${tcmb.year} yılında ${rows.length} kez toplanır.`} Faiz kararı her toplantının aynı günü, TSİ 14:00 civarında açıklanır.`,
   },
   {
     q: 'PPK toplantı özeti ne zaman yayımlanır?',
@@ -172,6 +176,7 @@ const jsonLd = {
         </div>
       ))}
     </div>
+    {tcmb.partial && tcmb.pendingNote && <p class="fk-fine"><strong>{tcmb.pendingNote}</strong></p>}
     <p class="fk-fine">
       Faiz kararı PPK toplantısının aynı günü, TSİ 14:00 civarında açıklanır. Kararın gerekçesini
       içeren toplantı özeti karardan ~5 iş günü sonra yayımlanır. Ağustos ayında toplantı yapılmaz.

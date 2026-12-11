@@ -1,0 +1,17 @@
+{
+  "year": 2027,
+  "note": "2027 TCMB Para Politikası Kurulu (PPK) toplantı takvimi — TCMB şimdilik yalnız Ocak–Haziran 2027 tarihlerini ilan etti (tcmb.gov.tr Duyurular/Takvim, 2026-12-11 kontrolü; haber araması aynı 4 tarihi veriyor). Temmuz–Aralık 2027 tarihleri TCMB açıklayınca eklenecek: o zaman 'partial' alanını kaldır. Faiz kararı toplantı günü TSİ 14:00'te açıklanır; özet ~1 hafta sonra.",
+  "source": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/takvim",
+  "partial": true,
+  "pendingNote": "TCMB şimdilik 2027'nin ilk yarısındaki 4 toplantıyı ilan etti; Temmuz–Aralık 2027 tarihleri açıklanınca bu tabloya eklenecek.",
+  "meetings": [
+    { "range": "21 Ocak", "decisionDate": "2027-01-21", "tsiTime": "14:00", "summaryDate": "2027-01-28" },
+    { "range": "18 Mart", "decisionDate": "2027-03-18", "tsiTime": "14:00", "summaryDate": "2027-03-25" },
+    { "range": "22 Nisan", "decisionDate": "2027-04-22", "tsiTime": "14:00", "summaryDate": "2027-04-29" },
+    { "range": "10 Haziran", "decisionDate": "2027-06-10", "tsiTime": "14:00", "summaryDate": "2027-06-17" }
+  ],
+  "previous": {
+    "rate": 36,
+    "note": "2026 sonu politika faizi (10 Aralık 2026 PPK, DUY2026-53)"
+  }
+}

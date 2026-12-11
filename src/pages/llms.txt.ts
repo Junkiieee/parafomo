@@ -8,7 +8,10 @@ import altin from '../../data/altin-fiyat.json';
 import kira from '../../data/kira-artis-2026.json';
 import yd from '../../data/yeniden-degerleme.json';
 import tufe from '../../data/tufe-aylik.json';
-import tcmb from '../../data/tcmb-2026.json';
+// Bütün yılların PPK dosyaları (tcmb-2026.json, tcmb-2027.json …): 2027 kararları gelince son karar oradan okunur
+const tcmbMeetings = Object.values(import.meta.glob('../../data/tcmb-[0-9][0-9][0-9][0-9].json', { eager: true, import: 'default' }) as Record<string, any>)
+  .flatMap((f) => f.meetings ?? [])
+  .sort((a: any, b: any) => a.decisionDate.localeCompare(b.decisionDate));
 import kart from '../../data/kredi-karti-faiz.json';
 
 const U = 'https://parafomo.com';
@@ -31,7 +34,7 @@ function rakamlar(): string[] {
     return `- ${y.hedefYil} yeniden değerleme oranı: ${resmi}; harç, idari para cezası ve vergi tutarlarının artış oranı — ${U}/yeniden-degerleme-orani/`;
   });
   tryAdd(() => {
-    const done = (tcmb as any).meetings.filter((m: any) => m.result?.rate != null);
+    const done = tcmbMeetings.filter((m: any) => m.result?.rate != null);
     const last = done[done.length - 1];
     return last ? `- TCMB politika faizi (${gun(last.decisionDate)} PPK kararı): ${pct(last.result.rate)} — ${U}/tcmb-faiz-takvimi/` : null;
   });

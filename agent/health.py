@@ -338,7 +338,8 @@ def stale_data():
     # Yıl sonu: BÜTÜN yıl dosyalarındaki (+ meetingsYYYY listeleri) son toplantı geçtiyse sonraki yılın takvimi eklenmeli
     # (takvim sayfası "sıradaki karar"ı gösteremez). Sonraki yıl = son toplantının yılı + 1. Eskiden today.year + 1'di:
     # 1 Ocak'tan sonra "data/tcmb-2028.json ekle" diyordu (yıl geçişi denetimi 2026-11-03, af0ec65; ajan uydurma dosya
-    # açabilirdi). Not: tcmb-faiz-takvimi.astro yalnız tcmb-2026.json'u, fed-faiz-takvimi.astro meetings + meetings2027'yi okur.
+    # açabilirdi). Not: tcmb-faiz-takvimi.astro + llms.txt bütün tcmb-YYYY.json'ları glob ile okur (2026-12-11);
+    # fed-faiz-takvimi.astro meetings + meetings2027'yi okur.
     import glob as _glob
     for prefix, label in (("tcmb", "TCMB"), ("fomc", "Fed")):
         dates = []
@@ -349,13 +350,21 @@ def stale_data():
                     dates += [m["decisionDate"] for m in v if isinstance(m, dict) and m.get("decisionDate")]
         if dates and max(dates) < today.isoformat():
             yil = int(max(dates)[:4]) + 1
-            hedef = (f"data/tcmb-{yil}.json ekle ve src/pages/tcmb-faiz-takvimi.astro'yu (şu an yalnız tcmb-2026.json "
-                     f"import ediyor) yeni dosyaya bağla" if prefix == "tcmb" else
+            son_dosya = load(f"{prefix}-{max(dates)[:4]}.json") or {}
+            if prefix == "tcmb" and son_dosya.get("partial"):
+                # TCMB yılın yalnız bir kısmını ilan ettiyse (tcmb-2027.json: Ocak–Haziran) eksik olan aynı yılın kalanıdır
+                out.append(f"TCMB {max(dates)[:4]} ikinci yarı toplantı tarihleri yok (data/tcmb-{max(dates)[:4]}.json "
+                           f"'partial'; son ilan edilen {max(dates)} geçti) → tcmb.gov.tr Duyurular/Takvim'den doğrula, "
+                           f"meetings'e ekle, tam yıl olunca 'partial' + 'pendingNote' alanlarını sil")
+                continue
+            hedef = (f"data/tcmb-{yil}.json ekle (sayfa ve llms.txt tcmb-YYYY.json'ları glob ile okur; yıl kısmi "
+                     f"ilan edildiyse \"partial\": true + \"pendingNote\" koy)" if prefix == "tcmb" else
                      f"data/fomc-2026.json'a meetings{yil} ekle — fed-faiz-takvimi.astro yalnız meetings + meetings2027 "
                      f"okuyor, sayfayı da yeni listeye bağla")
             out.append(f"{label} {yil} toplantı takvimi yok (son toplantı {max(dates)} geçti) → resmî takvimi "
                        f"WebSearch ile doğrula, {hedef}")
-    for name, label in (("fomc-2026.json", "Fed"), ("tcmb-2026.json", "TCMB")):
+    tcmb_yillar = sorted(os.path.basename(p) for p in _glob.glob(os.path.join(ROOT, "data", "tcmb-[0-9][0-9][0-9][0-9].json")))
+    for name, label in [("fomc-2026.json", "Fed")] + [(n, "TCMB") for n in tcmb_yillar]:
         d = load(name)
         if not d:
             continue
