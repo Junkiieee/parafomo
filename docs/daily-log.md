@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-11
+**Yayınlanan yazı:** [Ocak 2027 Kira Artış Oranı Ne Olacak? %31 Civarı](/blog/ocak-2027-kira-artis-orani-ne-olacak)
+Seçim kaynağı: fırsat motoru/zam sezonu ("kira artış oranı" hacim 318, blog karşılığı yok; kuyruk+backlog boş, takvimde ilgili 🔴 olay yok, GSC fırsatları mevcut sayfalarca karşılanıyor)
+
 ## 2026-12-10
 **Yayınlanan yazı:** [Doğum İzni Kaç Hafta? 2026'da 24 Hafta: Analık ve Babalık İzni](/blog/dogum-izni-kac-hafta-2026-analik-babalik-izni-odenek)
 Seçim kaynağı: fırsat motoru/Trends ("doğum izni" hacim 97, sitede karşılığı yok; kuyruk+backlog boş, takvimdeki TCMB/ABD CPI 10 Ara zaten yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor)
