@@ -137,6 +137,8 @@ const bagli = (brut: number, net: number) => ({
   gssSinir: r2(brut / 3),
   evdeBakim: Math.round((kurus(net) * 2) / 3) / 100,
   engelli: Math.round(kurus(net) / 3) / 100,
+  mesem: Math.round(kurus(net) * 0.3) / 100,       // 3308 s. K. md. 25: MESEM 9–11. sınıf en az %30 (net)
+  mesemKalfa: Math.round(kurus(net) * 0.5) / 100,  // kalfalık yeterliğini kazanan 12. sınıf en az %50
 });
 type Bagli = ReturnType<typeof bagli>;
 const B_G = bagli(G.brut, G.net);
@@ -151,6 +153,8 @@ const BAGLI: { k: keyof Bagli; ad: string; nasil: string; href: string }[] = [
   { k: 'gssSinir', ad: 'GSS primini devletin ödediği gelir sınırı (kişi başı)', nasil: 'brüt asgari ücretin üçte biri', href: '/gss-primi-hesaplama/' },
   { k: 'evdeBakim', ad: 'Evde bakım maaşı gelir sınırı (kişi başı)', nasil: 'net asgari ücretin üçte ikisi', href: '/evde-bakim-maasi/' },
   { k: 'engelli', ad: 'Engelli ve 65 yaş aylığı gelir sınırı (kişi başı)', nasil: 'net asgari ücretin üçte biri', href: '/engelli-maasi/' },
+  { k: 'mesem', ad: 'MESEM öğrenci ücreti, 9–11. sınıf (en az)', nasil: "net asgari ücretin %30'u", href: '/mesem-maasi/' },
+  { k: 'mesemKalfa', ad: 'MESEM öğrenci ücreti, 12. sınıf kalfa (en az)', nasil: "net asgari ücretin %50'si", href: '/mesem-maasi/' },
 ];
 
 // Varsayılan: tam ay (30 gün)

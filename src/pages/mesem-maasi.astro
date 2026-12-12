@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import au from '../../data/asgari-ucret.json';
+
+// MESEM (mesleki eğitim merkezi) öğrenci ücreti — 2026-12-12, zam sezonu.
+// Talep: otomatik tamamlama "mesem maaşı 2027 de ne kadar olacak", "… 9.sınıf / 10 sınıf / 12. sınıf", "mesem maaşı
+// devlet desteği", "mesem maaşı ne zaman yatacak 2027" (12 Ara 2026); sitede sayfa yoktu.
+// KURAL YALNIZ KANUNDAN (3308 sayılı Mesleki Eğitim Kanunu, mevzuat.gov.tr metni 12 Ara 2026'da okundu):
+//   • md. 25/1: aday çırak ve çırağa yaşına uygun asgari ücretin %30'undan, kalfalık yeterliğini kazanan MESEM 12. sınıf
+//     öğrencisine asgari ücretin %50'sinden; işletmelerde mesleki eğitim gören (meslek lisesi) öğrenciye asgari ücretin
+//     net tutarının 20+ personelde %30'undan, 20'den az personelde %15'inden aşağı ücret ödenemez (7346 s. K. 21.12.2021
+//     ile %50 kalfa eklendi). Ücretler her türlü vergiden müstesna; sigorta primi asgari ücretin %50'si üzerinden Bakanlık
+//     bütçesinden. md. 26: tatil aylarında bir ay ücretli izin.
+//   • Geçici md. 12: MESEM programındaki öğrencilere ödenebilecek en az ücretin TAMAMI, diğer okullardaki öğrencilerde
+//     20'den az personelde 2/3'ü, 20+ personelde 1/3'ü İşsizlik Sigortası Fonu'ndan Devlet katkısı; her eğitim yılı için
+//     uzatmaya Cumhurbaşkanı yetkili; kamu kurumlarına katkı ödenmez. Taban "net asgari ücret" (geçici md. 12 açıkça
+//     "asgari ücretin net tutarının yüzde otuzu"); 2026 tutarları 8.422,65 / 14.037,75 TL iki kaynakla aynı
+//     (kariyer.net, eleman.net — 12 Ara 2026).
+// RAKAMLAR data/asgari-ucret.json'dan: 2027 asgari ücreti `yeni`ye yazılınca başlık ve tablo kendiliğinden "belli oldu"ya
+// döner; 1 Ocak'ta guncel'e taşınınca yalın moda geçer. Senaryolar /asgari-ucret-hesaplama ile aynı oranlar (%20–40).
+type AuYil = { yil: number; brut?: number | null; net?: number | null; aciklanma?: string };
+const netOf = (y: AuYil) => (y.net ?? Math.round((y.brut ?? 0) * 85) / 100);
+const G = au.guncel as AuYil;
+const yeniHam = au.yeni as AuYil | null;
+const Y = yeniHam && (yeniHam.brut || yeniHam.net) ? yeniHam : null;
+const ONCE = !Y && G.yil < 2027;                 // 2027 asgari ücreti henüz açıklanmadı
+const A = Y ?? G;                                // sayfanın ana yılı
+const NET_A = netOf(A);
+const NET_G = netOf(G);
+const kurus = (n: number) => Math.round(n * 100) / 100;
+const pay = (net: number, oran: number) => kurus((net * oran) / 100);
+const fmt = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt0 = (n: number) => Math.round(n).toLocaleString('tr-TR');
+
+const SENARYO_ORAN = [20, 25, 30, 35, 40];
+const SENARYO = SENARYO_ORAN.map((r) => {
+  const net = kurus((NET_G * (100 + r)) / 100);
+  return { r, net, cirak: pay(net, 30), kalfa: pay(net, 50) };
+});
+const S0 = SENARYO[0];
+const S1 = SENARYO[SENARYO.length - 1];
+
+const SATIRLAR = [
+  { kim: 'MESEM 9, 10 ve 11. sınıf (aday çırak, çırak)', oran: 30, not: 'Tamamı Devlet katkısı' },
+  { kim: 'MESEM 12. sınıf (kalfalık yeterliğini kazanan)', oran: 50, not: 'Tamamı Devlet katkısı' },
+  { kim: 'Meslek lisesi, işletmede eğitim (20+ personel)', oran: 30, not: 'Devlet katkısı 1/3' },
+  { kim: 'Meslek lisesi, işletmede eğitim (20’den az personel)', oran: 15, not: 'Devlet katkısı 2/3' },
+];
+
+const baslik = ONCE
+  ? `MESEM Maaşı 2027 Ne Kadar Olacak? 2026'da ${fmt0(pay(NET_G, 30))} TL, 12. Sınıf ${fmt0(pay(NET_G, 50))} TL`
+  : Y
+    ? `MESEM Maaşı ${A.yil} Belli Oldu: ${fmt0(pay(NET_A, 30))} TL, 12. Sınıf ${fmt0(pay(NET_A, 50))} TL`
+    : `MESEM Maaşı ${A.yil}: ${fmt0(pay(NET_A, 30))} TL, 12. Sınıf ${fmt0(pay(NET_A, 50))} TL`;
+const aciklama = ONCE
+  ? `MESEM öğrencisi 2026'da en az ${fmt(pay(NET_G, 30))} TL, 12. sınıf kalfa ${fmt(pay(NET_G, 50))} TL alır. 2027 tutarı asgari ücretle belli olur: senaryo tablosu, devlet desteği, 3308 sayılı Kanun.`
+  : `MESEM öğrencisi ${A.yil}'de en az ${fmt(pay(NET_A, 30))} TL, 12. sınıf kalfa ${fmt(pay(NET_A, 50))} TL alır. Net asgari ücretin %30'u ve %50'si; devlet desteği, 3308 sayılı Kanun.`;
+
+const faq = [
+  {
+    q: ONCE ? 'MESEM maaşı 2027’de ne kadar olacak?' : `MESEM maaşı ${A.yil}’de ne kadar?`,
+    a: ONCE
+      ? `2027 tutarı, 2027 asgari ücreti açıklanınca belli olur (asgari ücret geçmiş yıllarda 22–27 Aralık arasında açıklandı). MESEM'de 9–11. sınıf öğrencisi net asgari ücretin en az %30'unu, kalfalık yeterliğini kazanan 12. sınıf öğrencisi en az %50'sini alır. Asgari ücret %${S0.r} artarsa 9–11. sınıf ${fmt0(S0.cirak)} TL, %${S1.r} artarsa ${fmt0(S1.cirak)} TL olur; bunlar senaryodur, tahmin değil.`
+      : `${A.yil} net asgari ücreti ${fmt(NET_A)} TL. MESEM 9–11. sınıf öğrencisi en az ${fmt(pay(NET_A, 30))} TL, kalfalık yeterliğini kazanan 12. sınıf öğrencisi en az ${fmt(pay(NET_A, 50))} TL alır.`,
+  },
+  {
+    q: 'MESEM maaşı 2026’da ne kadar?',
+    a: `2026 net asgari ücreti ${fmt(NET_G)} TL. MESEM 9, 10 ve 11. sınıf öğrencisi en az ${fmt(pay(NET_G, 30))} TL, 12. sınıf kalfa öğrencisi en az ${fmt(pay(NET_G, 50))} TL alır.`,
+  },
+  {
+    q: '9, 10 ve 11. sınıf MESEM maaşı farklı mı?',
+    a: 'Hayır. Kanun aday çırak ve çırak için tek bir taban koyar: asgari ücretin %30’u. 9, 10 ve 11. sınıfta taban aynıdır. Fark 12. sınıfta başlar: kalfalık yeterliğini kazanan öğrenciye en az %50 ödenir. İşletme sözleşmeyle tabandan fazlasını da ödeyebilir.',
+  },
+  {
+    q: 'MESEM maaşını devlet mi ödüyor?',
+    a: 'Ücreti işletme öder. Mesleki eğitim merkezi programındaki öğrenciler için kanundaki en az ücretin tamamı, İşsizlik Sigortası Fonu’ndan işletmeye Devlet katkısı olarak verilir (3308 sayılı Kanun geçici md. 12). Bu katkıyı her eğitim yılı için uzatma yetkisi Cumhurbaşkanı’ndadır; kamu kurumlarına katkı ödenmez. Öğrenciye en az ücretin ödenmesi ise kanunun 25. maddesinde yazılı bir zorunluluktur.',
+  },
+  {
+    q: 'MESEM maaşından vergi ya da SGK kesilir mi?',
+    a: 'Vergi kesilmez: aday çırak, çırak ve öğrencilere ödenen ücretler her türlü vergiden müstesnadır (md. 25). Öğrencinin sigorta primi asgari ücretin %50’si üzerinden Milli Eğitim Bakanlığı bütçesinden ödenir; ücretinden SGK primi düşülmez.',
+  },
+  {
+    q: 'MESEM maaşı ne zaman yatar?',
+    a: 'Ödeme günü işletmeyle yapılan sözleşmeye göre değişir; kanunda tek bir gün yoktur. Yeni asgari ücret 1 Ocak’ta yürürlüğe girdiği için Ocak ayı ücreti yeni tabana göre ödenir.',
+  },
+  {
+    q: 'MESEM öğrencisi yazın da maaş alır mı?',
+    a: 'Kanuna göre işletmeler aday çırak, çırak ve işletmede eğitim gören öğrencilere her yıl tatil aylarında bir ay ücretli izin verir (md. 26). İzin dışındaki çalışma ve ödeme düzeni sözleşmeye bağlıdır.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Ana Sayfa', url: '/' },
+  { name: '2027 Zam Hesaplama', url: '/2027-zam-hesaplama/' },
+  { name: 'MESEM Maaşı', url: '/mesem-maasi/' },
+];
+---
+
+<BaseLayout title={baslik} description={aciklama} faq={faq} breadcrumbs={breadcrumbs}>
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <p class="eyebrow">Mesleki eğitim · MESEM öğrenci ücreti</p>
+      <h1>{ONCE ? 'MESEM Maaşı 2027 Ne Kadar Olacak?' : `MESEM Maaşı ${A.yil}`}</h1>
+      <GuncellemeSatiri kaynak="3308 sayılı Mesleki Eğitim Kanunu md. 25 ve geçici md. 12; asgari ücret (ÇSGB)" />
+      <p class="lede">
+        {ONCE
+          ? <>MESEM öğrencisi 2026'da en az <strong>{fmt(pay(NET_G, 30))} TL</strong>, 12. sınıf kalfa öğrencisi en az <strong>{fmt(pay(NET_G, 50))} TL</strong> alıyor. 2027 tutarı, Aralık sonunda açıklanacak asgari ücretle belli olacak.</>
+          : <>{A.yil}'de MESEM öğrencisi en az <strong>{fmt(pay(NET_A, 30))} TL</strong>, 12. sınıf kalfa öğrencisi en az <strong>{fmt(pay(NET_A, 50))} TL</strong> alıyor (net asgari ücret {fmt(NET_A)} TL).</>}
+      </p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><span class="k">9, 10, 11. sınıf ({A.yil})</span><span class="v">{fmt0(pay(NET_A, 30))} TL</span><span class="s">Net asgari ücretin %30'u</span></div>
+      <div class="stat"><span class="k">12. sınıf kalfa ({A.yil})</span><span class="v">{fmt0(pay(NET_A, 50))} TL</span><span class="s">Net asgari ücretin %50'si</span></div>
+    </div>
+
+    {ZAM_SEZONU && ONCE && <ZamAlarmiKisa metin="2027 asgari ücreti açıklanınca yeni MESEM maaşı e-postana gelsin" />}
+
+    {ONCE && (
+      <section class="table-block" id="2027">
+        <h2>MESEM maaşı 2027: asgari ücret senaryoları</h2>
+        <table class="rate-table">
+          <thead><tr><th>Asgari ücret artışı</th><th>Net asgari ücret</th><th>9–11. sınıf (%30)</th><th>12. sınıf (%50)</th></tr></thead>
+          <tbody>
+            <tr class="gecti"><td>2026 (yürürlükte)</td><td>{fmt(NET_G)} TL</td><td>{fmt(pay(NET_G, 30))} TL</td><td>{fmt(pay(NET_G, 50))} TL</td></tr>
+            {SENARYO.map((s) => (
+              <tr><td>%{s.r} artarsa</td><td>{fmt0(s.net)} TL</td><td><strong>{fmt0(s.cirak)} TL</strong></td><td><strong>{fmt0(s.kalfa)} TL</strong></td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="table-note">
+          Senaryo, tahmin değil: 2027 asgari ücreti açıklanmadı. Oranlar <a href="/asgari-ucret-hesaplama/">asgari ücret hesaplama</a>
+          sayfasıyla aynı. Asgari ücret açıklandığı gün bu tablo kesin tutarla değişir. Tutarlar kanundaki en az ücrettir;
+          işletme sözleşmeyle daha fazlasını ödeyebilir.
+        </p>
+      </section>
+    )}
+
+    <section class="table-block" id="tablo">
+      <h2>Kim ne kadar alır? ({A.yil})</h2>
+      <table class="rate-table">
+        <thead><tr><th>Öğrenci</th><th>Taban</th><th>Aylık en az</th><th>Devlet katkısı</th></tr></thead>
+        <tbody>
+          {SATIRLAR.map((s) => (
+            <tr><td>{s.kim}</td><td>%{s.oran}</td><td><strong>{fmt(pay(NET_A, s.oran))} TL</strong></td><td>{s.not}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="table-note">
+        Kaynak: 3308 sayılı Mesleki Eğitim Kanunu md. 25 (7346 sayılı Kanun'la 21.12.2021'de 12. sınıf kalfa için %50
+        eklendi) ve geçici md. 12. Taban, net asgari ücret ({A.yil}: {fmt(NET_A)} TL) üzerinden.
+      </p>
+    </section>
+
+    <section class="prose-block">
+      <h2>MESEM maaşı nasıl hesaplanır?</h2>
+      <p>
+        Hesap tek adımlı: <strong>net asgari ücret × oran</strong>. Mesleki eğitim merkezinde 9, 10 ve 11. sınıftaki aday
+        çırak ve çırak için oran en az <strong>%30</strong>, kalfalık yeterliğini kazanan 12. sınıf öğrencisi için en az
+        <strong>%50</strong>. 2026'da net asgari ücret {fmt(NET_G)} TL olduğu için {fmt(NET_G)} × 0,30 = {fmt(pay(NET_G, 30))} TL
+        ve {fmt(NET_G)} × 0,50 = {fmt(pay(NET_G, 50))} TL ediyor. Oranlar kanunda sabit; tutarı her yıl değiştiren tek şey
+        asgari ücret.
+      </p>
+
+      <h2>2027 MESEM maaşı ne zaman belli olur?</h2>
+      <p>
+        {ONCE
+          ? <>2027 asgari ücreti açıklandığı gün. Asgari ücret son yıllarda 22–27 Aralık arasında açıklandı (2026 ücreti 23 Aralık 2025'te). Açıklandığı gün bu sayfadaki tutarlar kendiliğinden güncellenir ve Ocak 2027 ücreti yeni tabanla ödenir.</>
+          : <>{A.yil} asgari ücreti açıklandı; tutarlar yukarıda. Yeni taban 1 Ocak'tan itibaren geçerlidir.</>}
+      </p>
+
+      <h2>Devlet desteği devam ediyor mu?</h2>
+      <p>
+        Kanuna göre MESEM programındaki öğrencilere ödenecek en az ücretin <strong>tamamı</strong>, İşsizlik Sigortası
+        Fonu'ndan işletmeye Devlet katkısı olarak verilir. Meslek lisesinde işletmede eğitim gören öğrencilerde bu katkı,
+        20'den az personeli olan işletmede en az ücretin üçte ikisi, 20 ve üzerinde personeli olanda üçte biridir. Katkıyı her
+        eğitim yılı için uzatma yetkisi Cumhurbaşkanı'ndadır ve kamu kurumlarına ödenmez (geçici md. 12). Destek ne olursa
+        olsun, öğrenciye kanundaki en az ücreti ödeme yükümlülüğü işletmededir (md. 25).
+      </p>
+
+      <h2>Vergi, sigorta ve izin</h2>
+      <p>
+        MESEM ücretinden <strong>vergi kesilmez</strong>: aday çırak, çırak ve öğrenci ücretleri her türlü vergiden
+        müstesnadır. Sigorta primi asgari ücretin %50'si üzerinden Milli Eğitim Bakanlığı bütçesinden ödenir. İşletme her yıl
+        tatil aylarında bir ay ücretli izin verir (md. 26). Eğitim sırasında işyerinin kusuruyla olan iş kazası ve meslek
+        hastalığından işveren sorumludur.
+      </p>
+      <p class="cta-line">
+        Asgari ücretin brüt ve neti, 2027 senaryoları → <a href="/asgari-ucret-hesaplama/">asgari ücret hesaplama</a>.
+        Asgari ücretle birlikte değişen işsizlik maaşı → <a href="/issizlik-maasi-hesaplama/">işsizlik maaşı hesaplama</a>.
+        Bütün Ocak 2027 zamları → <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a>.
+      </p>
+    </section>
+
+    {ZAM_SEZONU && (ONCE
+      ? <ZamAlarmi baslik="2027 asgari ücreti açıklanınca yeni MESEM maaşı e-postana gelsin" metin="Asgari ücret Aralık sonunda açıklandığı gün tek e-posta: yeni tutar ve bu sayfanın güncel hesabına bağlantı. Bülten ya da reklam yok." />
+      : <ZamAlarmi />)}
+
+    <section class="faq-block">
+      <h2>Sıkça Sorulan Sorular</h2>
+      {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+
+    {!ZAM_SEZONU && <Newsletter />}
+  </div>
+
+  <style>
+    .calc-wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    .calc-head { text-align: center; margin-bottom: 1.6rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
+    .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+    .stat .v { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; }
+    .stat .s { font-size: 0.78rem; color: var(--text-muted); }
+    .table-block { margin-top: 2.5rem; overflow-x: auto; }
+    .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .rate-table tr.gecti td { color: var(--text-muted); }
+    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
+    .prose-block, .faq-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block p { color: var(--text-soft); line-height: 1.7; }
+    .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
+    .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+    .faq-block summary { font-weight: 600; cursor: pointer; color: var(--text); list-style: none; }
+    .faq-block summary::-webkit-details-marker { display: none; }
+    .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
+    .faq-block details[open] summary::after { content: '−'; }
+    .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
+    @media (max-width: 680px) { .rate-table { font-size: 0.85rem; } .stat .v { font-size: 1.5rem; } }
+  </style>
+</BaseLayout>

@@ -79,6 +79,7 @@ const ZAM: { slug: string; ad: string; deger: string }[] = [
   { slug: 'ogretmen-maasi', ad: 'Öğretmen maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
   { slug: 'polis-maasi', ad: 'Polis maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
   { slug: 'issizlik-maasi-hesaplama', ad: 'İşsizlik maaşı', deger: 'hesapla' },
+  { slug: 'mesem-maasi', ad: 'MESEM maaşı', deger: 'tablo' },
   // Karar 11363 md.3: kamu işçisi ikinci taksit 18 Aralık 2026 (maden 23 Aralık); geçince genel "tarihler"
   { slug: 'ilave-tediye', ad: 'İlave tediye', deger: new Date() < new Date('2026-12-19T00:00:00+03:00') ? '18 Aralık' : 'tarihler' },
   // Açıklandıysa yeni yıl; Ekim–Aralık beklenen yıl "Aralık'ta"; diğer aylar yürürlükteki yılın neti (1 Ocak devrinden
