@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-12T08:53:06Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-13T08:54:40Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -20,14 +20,13 @@
 ### Viral format — **explore** (yeterli veri yok, rotasyon sürüyor)
 
 - `shock_number` — skor 953.899, örnek 1
-- `event_result` — skor 299.568, örnek 1
+- `news_reaction` — skor 55.194, örnek 1
 - `myth` — skor 50.568, örnek 1
-- `news_reaction` — skor 33.461, örnek 2
 
 ### Viral yayın slotu — **explore** (yeterli veri yok, rotasyon sürüyor)
 
 - `2` — skor 953.899, örnek 1
-- `manual` — skor 122.164, örnek 3
+- `manual` — skor 55.194, örnek 1
 - `3` — skor 50.568, örnek 1
 
 ## Konu sinyalleri
@@ -41,11 +40,11 @@
 - borsa-istanbul-nedir-seans-saatleri-pazarlar-takas — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 304, sıra 7.7
-- `tefas` — gös 264, sıra 11.4
-- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 198, sıra 9.9
+- `dolar mı euro mu daha çok kazandırır` — gös 309, sıra 7.7
+- `tefas` — gös 258, sıra 11.2
+- `ocak ayında evde bakım maaşı ne kadar olacak` — gös 196, sıra 9.9
 - `euro mu dolar mı daha çok kazandırır` — gös 187, sıra 7.0
 - `evde bakım maaşı ne kadar oldu 2027` — gös 152, sıra 8.4
-- `2027 noter ücreti` — gös 113, sıra 7.0
-- `dolar artarsa euro da artar mı` — gös 39, sıra 7
-- `1 yıllık dolar artış oranı yüzde kaç` — gös 34, sıra 9.1
+- `2027 noter ücreti` — gös 122, sıra 6.6
+- `dolar mı euro mu daha çok artıyor` — gös 41, sıra 8.1
+- `dolar artarsa euro da artar mı` — gös 41, sıra 7.2
