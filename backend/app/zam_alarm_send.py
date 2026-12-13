@@ -95,6 +95,7 @@ SAYFALAR = {
     "/polis-maasi/": "Polis maaşı",
     "/ilave-tediye/": "İlave tediye ödeme tarihleri",
     "/mesem-maasi/": "MESEM maaşı",
+    "/hemsire-maasi/": "Hemşire maaşı",
 }
 _KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9-]+/)")
 _SAYFA_HTML, _SAYFA_TXT = "<!--SAYFA-->", "{SAYFA}"

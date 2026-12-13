@@ -79,6 +79,7 @@ export const DATA_PAGES = {
   // Meslek sayfaları: ek ders göstergeleri ve rütbe tutarları data/meslek-maaslari.json'dan (2026-12-04).
   'ogretmen-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
   'polis-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
+  'hemsire-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
   'bedelli-askerlik-ucreti': ['tufe-aylik.json', 'emekli-memur.json'],
   'zam-alarmi': TUFE,
   'bayram-ikramiyesi': ['emekli-memur.json'],

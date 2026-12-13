@@ -84,5 +84,36 @@
  "maasFarki14": {
   "kaynak": "3472 sayılı Kanun md. 1: memur aylıkları her ayın 15'inde ödenir; md. 3 '15 Aralık/14 Ocak dönemleri' (mevzuat.gov.tr). 657 sayılı DMK md. 164: aylıklar peşin ödenir. HMB KBS 2025 Personel Ödemeleri Yeni Yıl İşlemleri Kılavuzu A.10: 'Katsayı artışından kaynaklanan 14 günlük fark maaş hesaplama işlemi Ocak ayının 15'inden sonra harcama birimlerinin kullanımına açılacaktır'; hesap 1–14 Ocak dönemi eski katsayıyla ödenen personel için yapılır. HMB Mali ve Sosyal Haklar Genelgesi Sıra No 1 (06.01.2026): '1/1/2026-14/1/2026 tarihleri arasındaki fark tutarları ise hesaplanmalarını müteakiben ödenecektir'.",
   "dogrulama": "2026-12-04"
+ },
+ "hemsire": {
+  "donem": "2026-07",
+  "not": "Kamuda kadrolu hemşirenin net görev aylığı. Haber tablolarının varsayımı (Ekonomist 03.07.2026 dipnotu): aile ve çocuk yardımı dahil; bölgesel ödeme, döner sermaye, nöbet ücreti, vekalet ve yabancı dil tazminatı hariç. Hesap ailesi polis tablosuyla aynı (aynı tablolarda polis memuru 8/1 = 92.618).",
+  "kalemler": [
+   {
+    "id": "hemsire-5-1",
+    "ad": "Hemşire, üniversite mezunu",
+    "derece": "5/1",
+    "kisa": "haber tablolarındaki örnek derece",
+    "onceki": 74770,
+    "tutar": 84845,
+    "kaynak": "Temmuz 2026: Ekonomist (03.07.2026, 'Temmuz-Aralık 2026 Net Görev Aylığı') ve Diken (03.07.2026) aynı 84.845 TL; Ocak 2026 74.770 TL Ekonomist, Diken, Sözcü ve GZT'de aynı. Farklı: Sözcü 84.871, GZT 84.879 (= 74.770 × 1,1352 basit çarpım). Polis ve öğretmen satırlarıyla aynı hesap ailesi (bu tablolarda polis memuru 92.618) seçildi.",
+    "dogrulama": "2026-12-13"
+   },
+   {
+    "id": "hemsire-8-1",
+    "ad": "Yeni başlayan hemşire (lisans)",
+    "derece": "8/1",
+    "tutar": null,
+    "neden": "Kaynaklar çelişiyor: Habertürk 76.323 TL; sağlık personeli siteleri 81.634 TL (aynı metin birden çok sitede kopya, bağımsız değil); Kamuajans 81.634'ü 7/3 derecesine yazıyor ve %14 tahminle hesaplanmış (71.608 × 1,14). ≥2 bağımsız kaynakta aynı 8/1 rakamı yok.",
+    "dogrulama": "2026-12-13"
+   },
+   {
+    "id": "hemsire-lise",
+    "ad": "Lise mezunu hemşire",
+    "tutar": null,
+    "neden": "71.307 TL yalnız birbirinin kopyası sağlık personeli sitelerinde; Kamuajans 7/3 için 76.690 TL veriyor. Bağımsız iki kaynakta aynı rakam yok.",
+    "dogrulama": "2026-12-13"
+   }
+  ]
  }
 }

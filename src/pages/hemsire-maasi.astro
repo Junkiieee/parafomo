@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import em from '../../data/emekli-memur.json';
+import ms from '../../data/meslek-maaslari.json';
+import { yilDa } from '../data/yil';
+// Ocak zammı /memur-zammi-hesaplama ile ORTAK modülde (aynı TÜFE, aynı toplu sözleşme) — burada tekrar hesaplanmaz.
+import { memurProj, remaining, cumKnown, knownKeys, PERIOD, TS_H2_2026, TS_H1_2027 } from '../data/zam2027';
+
+// Hemşire maaşı (2026-12-13, zam sezonu; otomatik tamamlama: "hemşire maaşı 2027 ocak", "2027 hemşire maaşı ne kadar
+// olacak", "ocakta hemşire maaşı ne kadar olacak"; sitede karşılığı yoktu). /polis-maasi ile aynı kural: tutar yalnız
+// ≥2 bağımsız kaynak AYNI Temmuz 2026 net rakamını veriyorsa yazılır (data/meslek-maaslari.json → hemsire; kaynaklar
+// ve elenen rakamlar orada). Çelişen satırlarda (8/1 başlangıç, lise mezunu) rakam yok; hesaplayıcı kişinin kendi
+// net maaşıyla çalışır. Ocak 2027 = Temmuz 2026 tutarı × (1 + memur zammı); PERIOD ilerleyince JSON da yenilenmeli.
+type Kalem = { id: string; ad: string; derece?: string; kisa?: string; onceki?: number; tutar: number | null; kaynak?: string; neden?: string };
+const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const ayAd = (k: string) => AYLAR[+k.slice(5) - 1];
+const ayYil = (k: string) => `${ayAd(k)} ${k.slice(0, 4)}`;
+
+const H = ms.hemsire;
+if (H.donem !== PERIOD[0]) console.warn(`[hemsire-maasi] tutar dönemi ${H.donem}, zam dönemi ${PERIOD[0]}: Ocak tahmini yanlış döneme uygulanıyor — data/meslek-maaslari.json'u güncelle`);
+const KALEM = H.kalemler as Kalem[];
+const HM = KALEM.find((r) => r.id === 'hemsire-5-1' && r.tutar != null);
+const ME = em.enDusukMemurEmeklisi;
+const ZAM = memurProj.zam;
+const final = remaining === 0;
+const zEt = final ? 'kesinleşen' : 'tahmini';
+const yak = final ? '' : 'yaklaşık ';
+const ocak = (t: number) => t * (1 + ZAM);
+const DONEM = ayYil(H.donem);
+const DONEM_DA = DONEM + yilDa(H.donem.slice(0, 4));
+const ME_DA = ayYil(ME.baslangic) + yilDa(ME.baslangic.slice(0, 4));
+const kalan = PERIOD.slice(knownKeys.length).map(ayAd);
+const kalanAd = kalan.length <= 2 ? kalan.join(' ve ') : `${kalan[0]}–${kalan[kalan.length - 1]}`;
+const aciklananAd = knownKeys.length ? `${ayAd(PERIOD[0])}–${ayAd(knownKeys[knownKeys.length - 1])} ${PERIOD[0].slice(0, 4)}` : '';
+const etiket = (r: Kalem) => (r.derece ? `${r.ad} (${r.derece})` : r.ad);
+const PRESET: Record<string, number> = Object.fromEntries(KALEM.filter((r) => r.tutar != null).map((r) => [r.id, r.tutar as number]));
+const NOT: Record<string, string> = Object.fromEntries(KALEM.map((r) => [r.id, r.tutar != null
+  ? `Kutudaki ${fmt(r.tutar)} TL ${r.derece} derecenin haber tablosundaki tutarıdır; kendi bordronuzdaki net maaşı yazabilirsiniz.`
+  : 'Bu satır için kaynaklar farklı tutar veriyor. Bordronuzdaki net maaşı yazın; zam oranı bütün hemşirelerde aynıdır.']));
+NOT.sozlesmeli = 'Sözleşmeli (4/B) hemşireler de kamu görevlileri toplu sözleşmesi kapsamındadır ve aynı oranda zam alır. Bordronuzdaki net ücreti yazın.';
+NOT.emekli = 'Emekli hemşire Emekli Sandığı (4/c) emeklisidir ve memur emeklileriyle aynı oranda zam alır. Kendi aylığınızı yazın.';
+const ORNEK = [70000, 80000, 90000, 100000, 110000];
+
+const faq = [
+  {
+    q: final ? 'Hemşire maaşı Ocak 2027’de ne kadar oldu?' : 'Hemşire maaşı Ocak 2027’de ne kadar olacak?',
+    a: `Kamudaki hemşirelerin maaşı memur katsayılarıyla hesaplanır ve Ocak 2027’de bütün memurlarla aynı oranda artar: ${zEt} zam %${nf(ZAM * 100)}.${HM ? ` ${DONEM_DA} ${fmt(HM.tutar as number)} TL alan 5/1 derecedeki üniversite mezunu hemşirenin maaşı Ocak 2027’de ${final ? `${fmt(ocak(HM.tutar as number))} TL oldu` : `yaklaşık ${fmt(ocak(HM.tutar as number))} TL olur`}.` : ''}${final ? '' : ' Kesin oran Aralık enflasyonu açıklanınca (Ocak 2027 başı) belli olur.'}`,
+  },
+  {
+    q: 'Yeni başlayan hemşire maaşı ne kadar?',
+    a: 'Yeni başlayan lisans mezunu hemşire için haber ve meslek sitelerinde farklı tutarlar geçiyor (8/1 derece için 76 bin TL ile 82 bin TL arası); aynı rakamı veren iki bağımsız kaynak bulamadığımız için tablo rakamı yazmıyoruz. Zam oranı bütün hemşirelerde aynıdır: bordronuzdaki net maaşı hesaplayıcıya girin, Ocak 2027 tutarınızı görün.',
+  },
+  {
+    q: 'Hemşire maaşına döner sermaye ve nöbet dahil mi?',
+    a: 'Hayır. Tablolardaki tutar net görev aylığıdır: aile ve çocuk yardımı dahil, döner sermaye ek ödemesi, nöbet (icap) ücreti ve bölgesel ödemeler hariç. Döner sermaye kurumun gelirine ve performansa göre değişir; Ocak zammı yalnız aylık kısmına uygulanır.',
+  },
+  {
+    q: 'Sözleşmeli hemşire de aynı zammı alır mı?',
+    a: `Evet. Sözleşmeli (4/B) hemşireler kamu görevlileri toplu sözleşmesi kapsamındadır; ücretleri kadrolu memurlarla aynı oranda, Ocak 2027’de ${yak}%${nf(ZAM * 100)} artar.`,
+  },
+  {
+    q: 'Emekli hemşire maaşı Ocak 2027’de ne kadar artar?',
+    a: `Kamudan emekli hemşireler Emekli Sandığı (4/c) emeklisidir ve memur emeklileriyle aynı oranda, ${yak}%${nf(ZAM * 100)} zam alır. En düşük memur emeklisi aylığı ${ME_DA} ${fmt(ME.tutar)} TL’dir.`,
+  },
+  {
+    q: 'Hemşire maaş zammı nasıl hesaplanır?',
+    a: `İki parçadan oluşur: toplu sözleşme zammı ve enflasyon farkı. 8. Dönem Toplu Sözleşme’de 2026’nın ikinci yarısı için %${TS_H2_2026}, 2027’nin ilk yarısı için %${TS_H1_2027} zam var. Temmuz–Aralık 2026 enflasyonu %${TS_H2_2026}’yi aşarsa aşan kısım Ocak’ta enflasyon farkı olarak eklenir. İki oran çarpılır: Ocak zammı = (1 + fark) × ${nf(1 + TS_H1_2027 / 100)} − 1.`,
+  },
+  {
+    q: 'Hemşirelere 14 günlük maaş farkı ödenir mi?',
+    a: 'Evet. Memur maaşları her ayın 15’inde peşin ödenir (3472 sayılı Kanun). 15 Aralık’ta yatan maaşın 1–14 Ocak kısmı eski katsayıyla ödenmiş olur; bu 14 günün zam farkı sonradan ayrıca ödenir.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Ana Sayfa', url: '/' },
+  { name: 'Memur Zammı Hesaplama', url: '/memur-zammi-hesaplama/' },
+  { name: 'Hemşire Maaşı 2027', url: '/hemsire-maasi/' },
+];
+---
+
+<BaseLayout
+  title={`Hemşire Maaşı Ocak 2027: Ne Kadar ${final ? 'Oldu' : 'Olacak'}? (Tablo, Hesaplama)`}
+  description={`Hemşire maaşı Ocak 2027'de ${final ? '' : 'tahmini '}%${nf(ZAM * 100)} zamla ne kadar ${final ? 'oldu' : 'olacak'}?${HM ? ` 5/1 hemşire ${fmt(HM.tutar as number)} TL → ${yak}${fmt(ocak(HM.tutar as number))} TL.` : ''} Sözleşmeli, emekli hemşire ve hesaplama.`}
+  faq={faq}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <p class="eyebrow">Memur · Ocak 2027</p>
+      <h1>Hemşire Maaşı Ocak 2027: Ne Kadar {final ? 'Oldu' : 'Olacak'}?</h1>
+      <GuncellemeSatiri kaynak="TÜİK, Hazine ve Maliye Bakanlığı, haber maaş tabloları" />
+      <p class="lede">
+        Kamudaki hemşirelerin maaşı memur katsayılarıyla hesaplanır; Ocak 2027 için <strong>{zEt} zam %{nf(ZAM * 100)}</strong>.
+        {HM && (final
+          ? <>{`${DONEM_DA} ${fmt(HM.tutar as number)}`} TL alan 5/1 hemşirenin maaşı Ocak'ta <strong>{fmt(ocak(HM.tutar as number))} TL</strong> oldu.</>
+          : <>{`${DONEM_DA} ${fmt(HM.tutar as number)}`} TL alan 5/1 hemşire Ocak'ta yaklaşık <strong>{fmt(ocak(HM.tutar as number))} TL</strong> alır.</>)}
+      </p>
+    </header>
+    <ZamAlarmiKisa />
+
+    <div class="stats">
+      <div class="stat"><span class="k">Ocak 2027 zammı ({final ? 'kesin' : 'tahmin'})</span><span class="v">%{nf(ZAM * 100)}</span><span class="s">toplu sözleşme %{TS_H1_2027} + enflasyon farkı</span></div>
+      {HM && <div class="stat"><span class="k">Hemşire 5/1, {DONEM}</span><span class="v">₺{fmt(HM.tutar as number)}</span><span class="s">net, aile yardımı dahil</span></div>}
+      {HM && <div class="stat"><span class="k">Hemşire 5/1, Ocak 2027 ({final ? 'kesin' : 'tahmin'})</span><span class="v">₺{fmt(ocak(HM.tutar as number))}</span><span class="s">aylık +₺{fmt(ocak(HM.tutar as number) - (HM.tutar as number))}</span></div>}
+    </div>
+
+    <section class="table-block" id="hesapla">
+      <h2>Hemşire maaşımı hesapla</h2>
+      <div class="calc-grid">
+        <form class="calc-inputs" autocomplete="off">
+          <label>
+            <span>Durum</span>
+            <select id="in-kalem">
+              {KALEM.map((r) => <option value={r.id}>{etiket(r)}</option>)}
+              <option value="sozlesmeli">Sözleşmeli (4/B) hemşire</option>
+              <option value="emekli">Emekli hemşire</option>
+            </select>
+          </label>
+          <label>
+            <span>Bugünkü net maaşınız (₺)</span>
+            <input type="number" id="in-maas" value={HM ? HM.tutar : ''} min="0" step="100" inputmode="numeric" placeholder="ör. 80000" />
+          </label>
+          <p class="hint">Net tutarı son maaş bordronuzda görebilirsiniz (döner sermaye ve nöbet hariç). Bütün hemşireler aynı oranda zam alır; fark yalnız bugünkü tutardadır.</p>
+        </form>
+        <div class="calc-results" aria-live="polite">
+          <div class="result-main">
+            <span class="result-label">Ocak 2027 {final ? 'yeni' : 'tahmini'} maaş</span>
+            <span class="result-value" id="out-new">—</span>
+          </div>
+          <div class="result-split">
+            <div class="split-item"><span class="split-label">Zam ({final ? 'kesin' : 'tahmin'})</span><span class="split-val" id="out-zam">—</span></div>
+            <div class="split-item"><span class="split-label">Aylık artış</span><span class="split-val" id="out-fark">—</span></div>
+          </div>
+          <p class="result-note" id="out-note"></p>
+        </div>
+      </div>
+      <p class="table-note">
+        {final ? 'Zam oranı' : 'Zam tahmini'} <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a> sayfasıyla aynı veriden gelir.
+        {!final && <>{aciklananAd ? `${aciklananAd} enflasyonu açıklandı (%${nf(cumKnown * 100)}); ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Kesin oran Ocak 2027 başında belli olur.</>}
+        Ocak'ta vergi dilimi başa döndüğü için ilk aylarda net maaş bu hesaptan biraz yüksek olabilir.
+      </p>
+    </section>
+
+    <section class="table-block">
+      <h2>Hemşire maaşı tablosu: {DONEM} → Ocak 2027</h2>
+      <table class="rate-table">
+        <thead><tr><th>Hemşire (derece)</th><th>Ocak 2026</th><th>{DONEM}</th><th>Ocak 2027 ({final ? 'kesin oranla' : 'tahmin'})</th></tr></thead>
+        <tbody>
+          {KALEM.map((r) => r.tutar != null
+            ? <tr><td>{etiket(r)}{r.kisa && <span class="alt">{r.kisa}</span>}</td><td>{r.onceki ? `₺${fmt(r.onceki)}` : '—'}</td><td>₺{fmt(r.tutar)}</td><td class={final ? '' : 'tahmin'}>{final ? '' : '≈ '}₺{fmt(ocak(r.tutar))}</td></tr>
+            : <tr><td>{etiket(r)}</td><td>—</td><td>—</td><td><a href="#hesapla">kendi maaşınızla hesaplayın</a></td></tr>)}
+        </tbody>
+      </table>
+      <p class="table-note">
+        Net görev aylığı; haber tablolarının varsayımıyla aile ve çocuk yardımı dahil, döner sermaye, nöbet ücreti ve bölgesel
+        ödemeler hariç. Rakam yalnız en az iki bağımsız kaynağın aynı tutarı verdiği satırda var (Ekonomist ve Diken, 3 Temmuz 2026).
+        Bazı tablolarda 5/1 için 84.871 TL ya da 84.879 TL geçiyor; fark hesaplama varsayımından. Yeni başlayan (8/1) ve lise mezunu
+        hemşire için kaynaklar farklı tutar veriyor; kendi net maaşınızı hesaplayıcıya girin. Ocak 2027 sütunu {final ? 'kesinleşen' : 'tahmini'} %{nf(ZAM * 100)} zamla hesaplandı.
+      </p>
+    </section>
+
+    <section class="table-block">
+      <h2>Örnek: bugünkü maaşa göre Ocak 2027</h2>
+      <table class="rate-table">
+        <thead><tr><th>Bugünkü net maaş (örnek)</th><th>Ocak 2027 ({final ? 'kesin' : 'tahmin'})</th><th>Aylık artış</th></tr></thead>
+        <tbody>
+          {ORNEK.map((m) => (<tr><td>₺{fmt(m)}</td><td>{final ? '' : '≈ '}₺{fmt(ocak(m))}</td><td>+₺{fmt(m * ZAM)}</td></tr>))}
+        </tbody>
+      </table>
+      <p class="table-note">Tutarlar örnektir, belirli bir derecenin maaşı değildir. Kendi maaşınız için yukarıdaki hesaplayıcıyı kullanın.</p>
+    </section>
+
+    <ZamAlarmi konu="hemşire maaşı" />
+
+    <section class="prose-block">
+      <h2>Hemşire maaşına Ocak zammı nasıl yapılır?</h2>
+      <p>
+        Kamuda çalışan hemşireler 657 sayılı Devlet Memurları Kanunu'na tabidir. Maaşları aylık, taban aylık ve yan ödeme
+        katsayılarıyla hesaplanır. Hazine ve Maliye Bakanlığı her Ocak ve Temmuz'da bu katsayıları zam oranında artırır.
+        Ocak 2027 zammı toplu sözleşmedeki <strong>%{TS_H1_2027}</strong> ile Temmuz–Aralık 2026 enflasyonunun
+        %{TS_H2_2026}'yi aşan kısmının (enflasyon farkı) çarpımıdır.
+        {final
+          ? ` Altı ayın enflasyonu açıklandı: Ocak 2027 zammı %${nf(ZAM * 100)} olarak kesinleşti.`
+          : <> {aciklananAd ? `${aciklananAd} enflasyonu %${nf(cumKnown * 100)} oldu; ` : ''}{kalanAd} için son üç ayın ortalaması varsayıldı. Bu yüzden oran şimdilik tahmindir.</>}
+      </p>
+      <h2>Döner sermaye ve nöbet ücreti zamlanır mı?</h2>
+      <p>
+        Hemşirenin eline geçen toplam para görev aylığı, döner sermaye ek ödemesi ve nöbet ücretinden oluşur. Ocak zammı görev
+        aylığına uygulanır. Döner sermaye kurumun gelirine ve kişinin performans puanına göre her ay değişir; bu yüzden
+        tablolarda yer almaz. Bordronuzda “net ödenen” yerine görev aylığı kısmını hesaplayıcıya girerseniz sonuç daha doğru olur.
+      </p>
+      <h2 id="emekli-hemsire">Emekli hemşire maaşı Ocak 2027</h2>
+      <p>
+        Kamudan emekli hemşireler Emekli Sandığı (4/c) emeklisidir ve memur emeklileriyle aynı oranda, {yak}<strong>%{nf(ZAM * 100)}</strong> zam alır.
+        Hizmet süresi kişiden kişiye değiştiği için kendi aylığınızı hesaplayıcıda “Emekli hemşire”yi seçerek girin.
+        En düşük memur emeklisi aylığı {ME_DA} {fmt(ME.tutar)} TL'dir (→ <a href="/en-dusuk-emekli-maasi/">en düşük emekli maaşı</a>).
+        Özel hastaneden emekli olanlar SSK (4/a) emeklisidir; onların zammı için → <a href="/emekli-zammi-hesaplama/">emekli zammı hesaplama</a>.
+      </p>
+      <p class="cta-line">
+        Tüm memurlar için → <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a>.
+        Öğretmenler için → <a href="/ogretmen-maasi/">öğretmen maaşı 2027</a>.
+        Polisler için → <a href="/polis-maasi/">polis maaşı 2027</a>.
+        Zam farkının ne zaman yattığı → <a href="/ogretmen-maasi/#14-gunluk-fark">14 günlük maaş farkı</a>.
+        Emekli, asgari ücret ve kira artışı birlikte → <a href="/2027-zam-hesaplama/">2027 zam hesaplama</a>.
+      </p>
+    </section>
+
+    <section class="faq-block">
+      <h2>Sıkça Sorulan Sorular</h2>
+      {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+
+    {!ZAM_SEZONU && <Newsletter />}
+  </div>
+
+  <script is:inline define:vars={{ Z: ZAM, FINAL: final, PRESET, NOT }}>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const nf0 = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+      const p2 = (x) => (x * 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const hazir = Object.values(PRESET);
+      function update() {
+        const m = Math.max(0, +$('in-maas').value || 0);
+        $('out-zam').textContent = '%' + p2(Z);
+        $('out-note').textContent = NOT[$('in-kalem').value] || '';
+        if (!m) { $('out-new').textContent = '—'; $('out-fark').textContent = '—'; return; }
+        const yeni = m * (1 + Z);
+        $('out-new').textContent = (FINAL ? '' : '≈ ') + '₺' + nf0.format(Math.round(yeni));
+        $('out-fark').textContent = '+₺' + nf0.format(Math.round(yeni - m));
+      }
+      $('in-kalem').addEventListener('change', () => {
+        const kutu = $('in-maas');
+        if (!kutu.value || hazir.includes(+kutu.value)) kutu.value = PRESET[$('in-kalem').value] ?? '';
+        update();
+      });
+      $('in-maas').addEventListener('input', update);
+      update();
+    })();
+  </script>
+
+  <style>
+    .calc-wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    .calc-head { text-align: center; margin-bottom: 1.6rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); margin: 0 0 0.4rem; }
+    .calc-head h1 { font-size: var(--step-4); margin: 0 0 0.6rem; line-height: 1.1; }
+    .lede { color: var(--text-soft); font-size: var(--step-1); max-width: 640px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.2rem; box-shadow: var(--shadow-soft); }
+    .stat .k { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+    .stat .v { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; color: var(--brand-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat .s { font-size: 0.78rem; color: var(--text-muted); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.4rem; box-shadow: var(--shadow-soft); }
+    .calc-inputs { display: flex; flex-direction: column; gap: 0.9rem; margin: 0; }
+    .calc-inputs label { display: flex; flex-direction: column; gap: 0.35rem; }
+    .calc-inputs span { font-size: 0.85rem; font-weight: 600; color: var(--text-soft); }
+    .calc-inputs input, .calc-inputs select { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--text); padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); width: 100%; max-width: 100%; }
+    .calc-inputs input:focus, .calc-inputs select:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .hint { font-size: 0.78rem; color: var(--text-muted); margin: 0; line-height: 1.45; }
+    .calc-results { display: flex; flex-direction: column; justify-content: center; gap: 1rem; background: var(--brand-tint); border-radius: var(--radius); padding: 1.2rem; }
+    .result-main { display: flex; flex-direction: column; gap: 0.2rem; }
+    .result-label { font-size: 0.85rem; color: var(--text-soft); font-weight: 600; }
+    .result-value { font-family: var(--font-serif); font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem); font-weight: 600; color: var(--brand-ink); line-height: 1.05; }
+    .result-split { display: flex; flex-direction: column; gap: 0.5rem; }
+    .split-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem; }
+    .split-label { font-size: 0.85rem; color: var(--text-soft); }
+    .split-val { font-weight: 700; font-size: 0.98rem; }
+    .result-note { font-size: 0.8rem; color: var(--brand-ink); margin: 0; font-weight: 500; }
+    .table-block { margin-top: 2.5rem; overflow-x: auto; }
+    .table-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    .rate-table th, .rate-table td { text-align: left; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .rate-table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .rate-table td.tahmin { color: var(--text-muted); font-style: italic; }
+    .rate-table .alt { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .table-note { font-size: 0.82rem; color: var(--text-muted); margin: 0.8rem 0 0; line-height: 1.5; }
+    .prose-block, .faq-block { margin-top: 2.5rem; }
+    .prose-block h2, .faq-block h2 { font-size: var(--step-2); margin: 0 0 0.8rem; }
+    .prose-block p { color: var(--text-soft); line-height: 1.7; }
+    .prose-block h2:not(:first-child) { margin-top: 1.8rem; }
+    .cta-line { background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--brand-2); }
+    .faq-block details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+    .faq-block summary { font-weight: 600; cursor: pointer; color: var(--text); list-style: none; }
+    .faq-block summary::-webkit-details-marker { display: none; }
+    .faq-block summary::after { content: '+'; float: right; color: var(--brand-2); font-weight: 700; }
+    .faq-block details[open] summary::after { content: '−'; }
+    .faq-block details p { color: var(--text-soft); line-height: 1.7; margin: 0.7rem 0 0; }
+    @media (max-width: 680px) { .stats, .calc-grid { grid-template-columns: 1fr; } }
+  </style>
+</BaseLayout>
