@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-14
+**Yayınlanan yazı:** [Halka Arz Sonuçları Nasıl Öğrenilir? Kaç Lot Düştü?](/blog/halka-arz-sonuclari-nasil-ogrenilir-kac-lot-dustu)
+Seçim kaynağı: fırsat motoru ("halka arz sonuçları" hacim 6,2 YENI_YAZI; kuyruk+backlog boş, 1-3 gün içi 🔴 olaylar izinli aile dışı, GSC fırsatları ve zam sezonu adayları mevcut sayfalarca karşılanıyor)
+
 ## 2026-12-11
 **Yayınlanan yazı:** [Ocak 2027 Kira Artış Oranı Ne Olacak? %31 Civarı](/blog/ocak-2027-kira-artis-orani-ne-olacak)
 Seçim kaynağı: fırsat motoru/zam sezonu ("kira artış oranı" hacim 318, blog karşılığı yok; kuyruk+backlog boş, takvimde ilgili 🔴 olay yok, GSC fırsatları mevcut sayfalarca karşılanıyor)
