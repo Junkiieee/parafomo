@@ -1,89 +1,8 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
-    {
-      "date": "2026-12-09",
-      "time": "7:00pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Federal Funds Rate",
-      "source": "forexfactory",
-      "hook": "Fed faiz kararı — 'Fed faizi TL ve borsayı nasıl etkiler' explainer'ı."
-    },
-    {
-      "date": "2026-12-09",
-      "time": "7:00pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "FOMC Economic Projections",
-      "source": "forexfactory",
-      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
-    },
-    {
-      "date": "2026-12-09",
-      "time": "7:00pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "FOMC Statement",
-      "source": "forexfactory",
-      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
-    },
-    {
-      "date": "2026-12-09",
-      "time": "7:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "FOMC Press Conference",
-      "source": "forexfactory",
-      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
-    },
-    {
-      "date": "2026-12-10",
-      "region": "TR",
-      "impact": "High",
-      "title": "TCMB faiz kararı (PPK)",
-      "hook": "Faiz kararı explainer'ı.",
-      "time": "",
-      "source": "tcmb"
-    },
-    {
-      "date": "2026-12-10",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Core CPI m/m",
-      "source": "forexfactory",
-      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
-    },
-    {
-      "date": "2026-12-10",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Core CPI y/y",
-      "source": "forexfactory",
-      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
-    },
-    {
-      "date": "2026-12-10",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "CPI m/m",
-      "source": "forexfactory",
-      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
-    },
-    {
-      "date": "2026-12-10",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "CPI y/y",
-      "source": "forexfactory",
-      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
-    },
     {
       "date": "2026-12-11",
       "time": "7:00am",
@@ -94,6 +13,60 @@
       "hook": "Büyüme verisi — küresel görünüm."
     },
     {
+      "date": "2026-12-15",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Core PPI m/m",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "PPI m/m",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "7:00am",
+      "region": "GBP",
+      "impact": "High",
+      "title": "Unemployment Rate",
+      "source": "forexfactory",
+      "hook": "İşsizlik verisi — büyüme ve faiz beklentisi."
+    },
+    {
+      "date": "2026-12-16",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Core Retail Sales m/m",
+      "source": "forexfactory",
+      "hook": "Perakende satışlar — tüketim ve büyüme sinyali."
+    },
+    {
+      "date": "2026-12-16",
+      "time": "1:30pm",
+      "region": "USD",
+      "impact": "High",
+      "title": "Retail Sales m/m",
+      "source": "forexfactory",
+      "hook": "Perakende satışlar — tüketim ve büyüme sinyali."
+    },
+    {
+      "date": "2026-12-16",
+      "time": "7:00am",
+      "region": "GBP",
+      "impact": "High",
+      "title": "CPI y/y",
+      "source": "forexfactory",
+      "hook": "Enflasyon verisi — dolar/euro yönü ve küresel faiz beklentisi."
+    },
+    {
       "date": "2026-12-17",
       "region": "TR",
       "impact": "Medium",
@@ -101,6 +74,87 @@
       "hook": "Karar gerekçesi yorumu.",
       "time": "",
       "source": "tcmb"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "12:00pm",
+      "region": "GBP",
+      "impact": "High",
+      "title": "Monetary Policy Summary",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-17",
+      "time": "12:00pm",
+      "region": "GBP",
+      "impact": "High",
+      "title": "MPC Official Bank Rate Votes",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-17",
+      "time": "12:00pm",
+      "region": "GBP",
+      "impact": "High",
+      "title": "Official Bank Rate",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-17",
+      "time": "1:15pm",
+      "region": "EUR",
+      "impact": "High",
+      "title": "Main Refinancing Rate",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-17",
+      "time": "1:15pm",
+      "region": "EUR",
+      "impact": "High",
+      "title": "Monetary Policy Statement",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-17",
+      "time": "1:45pm",
+      "region": "EUR",
+      "impact": "High",
+      "title": "ECB Press Conference",
+      "source": "forexfactory",
+      "hook": "ECB — euro ve küresel faiz beklentisi."
+    },
+    {
+      "date": "2026-12-18",
+      "time": "3:30am",
+      "region": "JPY",
+      "impact": "High",
+      "title": "BOJ Policy Rate",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-18",
+      "time": "3:30am",
+      "region": "JPY",
+      "impact": "High",
+      "title": "Monetary Policy Statement",
+      "source": "forexfactory",
+      "hook": ""
+    },
+    {
+      "date": "2026-12-18",
+      "time": "6:30am",
+      "region": "JPY",
+      "impact": "High",
+      "title": "BOJ Press Conference",
+      "source": "forexfactory",
+      "hook": ""
     },
     {
       "date": "2027-01-04",
