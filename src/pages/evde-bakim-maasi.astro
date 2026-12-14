@@ -69,6 +69,7 @@ const TARIHCE = [...seri].reverse();
 
 // Bir sonraki dönem tahmini: zam modülü yürürlükteki katsayıdan sonraki zammı hesaplıyorsa (PERIOD[0] === DONEM).
 const TAHMIN_VAR = PERIOD[0] === DONEM;
+const VIDEO_GOSTER = false; // 2026-12-14 tek değişken denemesi (aşağıdaki KisaVideo notuna bak)
 const HEDEF = sonrakiAy(PERIOD[PERIOD.length - 1]);      // '2027-01'
 const HEDEF_AD = ayYil(HEDEF);                            // 'Ocak 2027'
 const HEDEF_YIL = +HEDEF.slice(0, 4);
@@ -357,8 +358,9 @@ const breadcrumbs = [
       </section>
     )}
 
-    {/* 2026-12-07: video cevaptan (tahmin tablosu) SONRA — önce cevap; 26 Kas sıra kaybından sonra sayfa düzeni sadeleştirildi */}
-    {TAHMIN_VAR && !KESIN_ZAM && (
+    {/* 2026-12-14 TEK DEĞİŞKEN DENEMESİ: video + VideoObject kaldırıldı (25 Kas'ta eklendi, 26 Kas'tan beri sıra kaybı; 7 Ara'daki
+        taşıma düzeltmedi). 21 Ara'da GSC ile ölç; düzelme yoksa geri aç (VIDEO_GOSTER = true). */}
+    {VIDEO_GOSTER && TAHMIN_VAR && !KESIN_ZAM && (
       <KisaVideo
         id="3uMiRkGPCQM"
         baslik="Evde bakım maaşı Ocak 2027'de ne kadar olacak? (tahmin)"
