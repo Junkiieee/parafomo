@@ -1,0 +1,59 @@
+{
+  "slug": "trafik-cezasi-faizle-degil-bu-oranla-artiyor",
+  "title": "Trafik cezası faizle değil, bu oranla artıyor",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Faiz kararı ne olursa olsun trafik cezaları yeniden değerleme oranıyla artar. 2027 için bu oran %27,83; 1.000 liralık ceza 1.278,30 liraya çıkar.",
+  "tags": [
+    "trafik cezası",
+    "yeniden değerleme oranı",
+    "faiz kararı",
+    "2027 zam",
+    "kişisel finans",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Faiz inince cezalar da düşmez.",
+      "visual": {
+        "type": "object",
+        "query": "green traffic light"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Merkez bankası faizi indirse bile trafik cezası faize bağlı değil; yeniden değerleme oranıyla zamlanır.",
+      "visual": {
+        "type": "object",
+        "query": "traffic ticket"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "2027 için oran yüzde 27,83. Faiz kararı ne olursa olsun, ceza kanunen o kadar artıyor.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani 1.000 liralık ceza 1.278,30 liraya çıkar. Faizi bekleme, kurala uy; en ucuz yol bu.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Sence faiz kararı cebini en çok nerede vuruyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "green traffic light"
+      }
+    }
+  ]
+}

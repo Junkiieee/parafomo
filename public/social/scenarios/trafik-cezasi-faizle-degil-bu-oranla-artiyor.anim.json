@@ -1,0 +1,112 @@
+{
+ "slug": "trafik-cezasi-faizle-degil-bu-oranla-artiyor",
+ "title": "Trafik cezası faizle değil, bu oranla artıyor",
+ "description": "Faiz kararı ne olursa olsun trafik cezaları yeniden değerleme oranıyla artar. 2027 için bu oran %27,83; 1.000 liralık ceza 1.278,30 liraya çıkar.",
+ "tags": [
+  "trafik cezası",
+  "yeniden değerleme oranı",
+  "faiz kararı",
+  "2027 zam",
+  "kişisel finans",
+  "ParaFOMO",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "TRAFİK CEZASI ZAMMI",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Faiz kararı ceza belirlemez",
+    "data": {
+     "icon": "percent",
+     "text": "Faiz inse de *cezalar* düşmez"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "steps",
+    "head": "Ceza neye bağlı?",
+    "data": {
+     "items": [
+      "Faiz indirilir",
+      "Cezaya etkisi yok",
+      "Değerleme zamlar"
+     ]
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Kanunen sabit artış",
+    "data": {
+     "icon": "percent",
+     "value": 27.83,
+     "unit": "%",
+     "suffix": "",
+     "label": "2027 yeniden değerleme oranı"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "compare",
+    "head": "Cezanın yeni hali",
+    "data": {
+     "a": {
+      "label": "Bugünkü ceza",
+      "value": 1000
+     },
+     "b": {
+      "label": "2027 cezası",
+      "value": 1278.3
+     },
+     "unit": "₺",
+     "note": "ZAM GELİYOR"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Senin cevabın ne?",
+    "data": {
+     "l1": "Faiz en çok",
+     "l2": "nerede vuruyor?",
+     "sub": "HER GÜN 60 SANİYE · ABONE OL"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Faiz inince cezalar da düşmez.",
+   "cap": "Faiz inince cezalar da düşmez."
+  },
+  {
+   "id": "s1",
+   "say": "Merkez bankası faizi indirse bile trafik cezası faize bağlı değil; yeniden değerleme oranıyla zamlanır.",
+   "cap": "Merkez bankası faizi indirse bile trafik cezası faize bağlı değil; yeniden değerleme oranıyla zamlanır."
+  },
+  {
+   "id": "s2",
+   "say": "2027 için oran yüzde 27,83. Faiz kararı ne olursa olsun, ceza kanunen o kadar artıyor.",
+   "cap": "2027 için oran yüzde 27,83. Faiz kararı ne olursa olsun, ceza kanunen o kadar artıyor."
+  },
+  {
+   "id": "s3",
+   "say": "Yani 1.000 liralık ceza 1.278,30 liraya çıkar. Faizi bekleme, kurala uy; en ucuz yol bu.",
+   "cap": "Yani 1.000 liralık ceza 1.278,30 liraya çıkar. Faizi bekleme, kurala uy; en ucuz yol bu."
+  },
+  {
+   "id": "s4",
+   "say": "Sence faiz kararı cebini en çok nerede vuruyor? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Sence faiz kararı cebini en çok nerede vuruyor? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

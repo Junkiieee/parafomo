@@ -1,0 +1,64 @@
+{
+  "slug": "faiz-yetmiyor-100-bin-lira-5-080-tl-acikta-kaliyor",
+  "title": "Faiz yetmiyor: 100 bin lira 5.080 TL açıkta kalıyor",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "Faiz enflasyonun altında kalırsa para büyür ama alım gücü küçülür. Yüzde 25 faizli 100 bin liralık örnek, yüzde 30,08 yıllık enflasyonla karşılaştırılıyor.\nKaynak/hesap: 100.000 x 1,25 = 125.000 TL (örnek yüzde 25 faiz); 100.000 x 1,3008 = 130.080 TL (TÜFE yıllık %30,08); 130.080 - 125.000 = 5.080 TL · senaryodaki hesap; TÜİK TÜFE Kasım 2026 yıllık %30,08 (yüzde 25 faiz varsayımsal örnektir)",
+  "tags": [
+    "reelfaiz",
+    "enflasyon",
+    "mevduat",
+    "birikim",
+    "TÜFE",
+    "alımgücü",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "Yüzde 25 faizle bile 5.080 TL kaybediyorsun.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Örnek: 100 bin lira, yüzde 25 faiz, yıl sonu 125 bin. Asıl hesap market tarafında.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama yıllık enflasyon yüzde 30,08: bir yıl önce 100 bin liralık sepet şimdi 130.080 lira.",
+      "visual": {
+        "type": "object",
+        "query": "shopping cart groceries"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Faiz enflasyonun altındaysa paran büyür ama alım gücün küçülür; faizi her zaman enflasyonla kıyasla.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin paran enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "5.080 TL",
+    "calc": "100.000 x 1,25 = 125.000 TL (örnek yüzde 25 faiz); 100.000 x 1,3008 = 130.080 TL (TÜFE yıllık %30,08); 130.080 - 125.000 = 5.080 TL",
+    "source": "senaryodaki hesap; TÜİK TÜFE Kasım 2026 yıllık %30,08 (yüzde 25 faiz varsayımsal örnektir)"
+  }
+}

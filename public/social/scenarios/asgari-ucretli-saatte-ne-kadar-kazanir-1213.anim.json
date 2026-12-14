@@ -1,0 +1,379 @@
+{
+ "slug": "asgari-ucretli-saatte-ne-kadar-kazanir-1213",
+ "title": "Asgari ücretli saatte ne kadar kazanır? Cevap 124,78 TL",
+ "description": "Gece vardiyasında çalışan Elif, asgari ücretini ilk kez saate ve dakikaya böldü. 2026 net asgari ücret, yasal 225 saatlik aylık çalışma süresine bölününce saatte 124,78 TL, dakikada yaklaşık 2,08 TL ediyor. Elif'in bu rakamla ne yaptığı ise hesabın kendisinden daha şaşırtıcı.\nKaynak: Net asgari ücret Resmî Gazete; saat ücreti = aylık / 225 (Asgari Ücret Yönetmeliği, haftalık 45 saat)\nKendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "tags": [
+  "asgari ücret",
+  "asgari ücret saatlik",
+  "saat ücreti hesaplama",
+  "asgari ücret 2026",
+  "dakika ücreti",
+  "maaş hesaplama",
+  "para hikâyeleri"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Gece vardiyasında Elif, bir dakikasının fiyatını buldu.",
+   "cap": "Gece vardiyasında Elif, bir dakikasının fiyatını buldu."
+  },
+  {
+   "id": "s1",
+   "say": "Ay sonunda eline 2026'nın net asgari ücreti geçiyor.",
+   "cap": "Ay sonunda eline 2026'nın net asgari ücreti geçiyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama bu parayı hiç saate, dakikaya bölmemişti.",
+   "cap": "Ama bu parayı hiç saate, dakikaya bölmemişti."
+  },
+  {
+   "id": "s3",
+   "say": "Bu yüzden yasal hesabı yaptı: ayda 225 saat.",
+   "cap": "Bu yüzden yasal hesabı yaptı: ayda 225 saat."
+  },
+  {
+   "id": "s4",
+   "say": "Sonuç: bir saatinin değeri yaklaşık 124 lira.",
+   "cap": "Sonuç: bir saatinin değeri yaklaşık 124,78 TL."
+  },
+  {
+   "id": "s5",
+   "say": "Yani her dakikası yaklaşık 2 lira.",
+   "cap": "Yani her dakikası yaklaşık 2,08 TL."
+  },
+  {
+   "id": "s6",
+   "say": "Ama bu rakam onu üzmedi, tam tersine uyandırdı.",
+   "cap": "Ama bu rakam onu üzmedi, tam tersine uyandırdı."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: artık her harcamayı kaç dakika diye tartıyor.",
+   "cap": "Asıl şaşırtıcı olan: artık her harcamayı kaç dakika diye tartıyor."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: hesaplayan mı, hiç bölmeyen mi?",
+   "cap": "Sen hangisisin: hesaplayan mı, hiç bölmeyen mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Çünkü dakikasının fiyatını bilen, parasını da kendisi yönetir.",
+   "cap": "Çünkü dakikasının fiyatını bilen, parasını da kendisi yönetir."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "BİR DAKİKANIN",
+   "FİYATI BELLİ"
+  ],
+  "vurgu": [
+   "dakikasının",
+   "fiyatını",
+   "saate",
+   "yasal",
+   "saatinin",
+   "dakikası",
+   "uyandırdı",
+   "tartıyor",
+   "yönetir"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "fiyatını",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "etiket": "Örnek · Gece vardiyası",
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1100,
+      "olcek": 0.6
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "zipla"
+     }
+    ],
+    "sayi": {
+     "deger": 28075.5,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "eline",
+     "y": 520,
+     "not": "2026 net asgari ücret",
+     "say": true
+    },
+    "etiket": "Örnek",
+    "kaynak": "Kaynak: Resmî Gazete, 2026 net asgari ücret"
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "saate",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Saatte kaç lira?",
+     "Hiç hesaplamadı"
+    ]
+   },
+   {
+    "line": "s3",
+    "sayi": {
+     "deger": 225,
+     "bas": 0,
+     "birim": "saat",
+     "kelime": "ayda",
+     "y": 520,
+     "not": "Haftalık 45 saatten aylık",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Asgari Ücret Yönetmeliği (haftalık 45 saat, aylık 225 saat)"
+   },
+   {
+    "line": "s4",
+    "adimlar": {
+     "baslik": "2026 SAAT ÜCRETİ: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Aylık net maaş",
+       "islem": "2026 asgari ücret",
+       "sonuc": "28.075,50 TL",
+       "kelime": "Sonuç"
+      },
+      {
+       "etiket": "Aylık çalışma saati",
+       "islem": "Haftada 45 saat",
+       "sonuc": "225 saat",
+       "kelime": "bir"
+      },
+      {
+       "etiket": "Saat ücreti",
+       "islem": "28.075,50 ÷ 225",
+       "sonuc": "124,78 TL",
+       "kelime": "saatinin"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: Resmî Gazete; saat ücreti = aylık / 225"
+   },
+   {
+    "line": "s5",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "dakikası",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 2.08,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "dakikası",
+     "y": 500,
+     "not": "Dakikada, yaklaşık",
+     "say": true
+    },
+    "etiket": "Dakikada",
+    "kaynak": "Kaynak: Resmî Gazete; saat ücreti / 60 dakika"
+   },
+   {
+    "line": "s6",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "uyandırdı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Hüzün değil",
+     "Farkındalık"
+    ]
+   },
+   {
+    "line": "s7",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     }
+    ],
+    "dekor": [
+     {
+      "d": "simit",
+      "adet": 3,
+      "x": 300,
+      "y": 1080,
+      "olcek": 0.6
+     },
+     {
+      "d": "cay",
+      "adet": 2,
+      "kalan": 1,
+      "kelime": "tartıyor",
+      "x": 300,
+      "y": 1120,
+      "olcek": 0.5
+     }
+    ],
+    "baslik": [
+     "Bu kaç dakika?"
+    ]
+   },
+   {
+    "line": "s8",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 810,
+      "olcek": 0.8,
+      "giris": "yok"
+     }
+    ],
+    "baslik": [
+     "Hesaplayan mı?",
+     "Hiç bölmeyen mi?"
+    ],
+    "soru": true
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "k",
+      "k": "kumbara",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "yönetir",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "Dakikanın fiyatı",
+     "Senin elinde"
+    ]
+   }
+  ]
+ },
+ "comment": "Kendi saat ücretini hiç hesapladın mı, yoksa bu video ilk mi oldu? 2026 net asgari ücret 28.075,50 TL; aylık 225 saate bölününce saatte 124,78 TL ediyor. Kaynak: Resmî Gazete, Asgari Ücret Yönetmeliği. Kendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "link": "/asgari-ucret-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

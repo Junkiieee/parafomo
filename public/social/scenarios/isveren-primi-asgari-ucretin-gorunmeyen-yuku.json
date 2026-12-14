@@ -1,0 +1,59 @@
+{
+  "slug": "isveren-primi-asgari-ucretin-gorunmeyen-yuku",
+  "title": "İşveren primi: asgari ücretin görünmeyen yükü",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Asgari ücret brüt 33.030,00 TL, net 28.075,50 TL. İşveren bunun üstüne SGK ve işsizlik primi öder, çalışan kesintisi ise ayrıdır. Bordrodaki kalemler tek tek açıklanıyor.",
+  "tags": [
+    "asgari ücret",
+    "SGK primi",
+    "işsizlik sigortası",
+    "işveren maliyeti",
+    "bordro",
+    "2026 asgari ücret",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "İşveren sana verdiğinden çok daha fazlasını ödüyor.",
+      "visual": {
+        "type": "object",
+        "query": "wallet full of cash"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Brüt 33.030 liranın üstüne işveren SGK için yüzde 21,75, işsizlik için yüzde 2 daha öder.",
+      "visual": {
+        "type": "object",
+        "query": "payroll document calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama sende kesinti yüzde 14 SGK, yüzde 1 işsizlik; eline net 28.075,50 lira geçer.",
+      "visual": {
+        "type": "object",
+        "query": "receipt paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Bordroda kalemleri kontrol et: imalatta Hazine 5 puan, diğer işlerde 2 puan teşvik karşılar.",
+      "visual": {
+        "type": "object",
+        "query": "calculator and documents"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Bordronda hangi kalemi hiç merak etmemiştin? Abone ol, her gün tek net analiz cebine gelsin.",
+      "visual": {
+        "type": "object",
+        "query": "wallet full of cash"
+      }
+    }
+  ]
+}

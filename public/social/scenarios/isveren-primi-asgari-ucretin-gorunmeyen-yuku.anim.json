@@ -1,0 +1,120 @@
+{
+ "slug": "isveren-primi-asgari-ucretin-gorunmeyen-yuku",
+ "title": "İşveren primi: asgari ücretin görünmeyen yükü",
+ "description": "Asgari ücret brüt 33.030,00 TL, net 28.075,50 TL. İşveren bunun üstüne SGK ve işsizlik primi öder, çalışan kesintisi ise ayrıdır. Bordrodaki kalemler tek tek açıklanıyor.",
+ "tags": [
+  "asgari ücret",
+  "SGK primi",
+  "işsizlik sigortası",
+  "işveren maliyeti",
+  "bordro",
+  "2026 asgari ücret",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "BORDRO ANALİZİ",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Görünmeyen maliyet",
+    "data": {
+     "icon": "cash",
+     "text": "İşveren sana verdiğinden *çok daha fazlasını* ödüyor"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "bars",
+    "head": "İşverenin ek yükü",
+    "data": {
+     "items": [
+      {
+       "label": "SGK",
+       "value": 21.75
+      },
+      {
+       "label": "İşsizlik",
+       "value": 2
+      }
+     ],
+     "unit": "%",
+     "suffix": "",
+     "hl": 0
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Kesintiden sonra kalan",
+    "data": {
+     "icon": "cash",
+     "value": 28075.5,
+     "unit": "₺",
+     "suffix": "",
+     "label": "Eline geçen net maaş"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "compare",
+    "head": "Hazine teşviki",
+    "data": {
+     "a": {
+      "label": "İmalat",
+      "value": 5
+     },
+     "b": {
+      "label": "Diğer işler",
+      "value": 2
+     },
+     "unit": "puan",
+     "note": "TEŞVİK FARKI"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıradaki analiz",
+    "data": {
+     "l1": "ABONE OL",
+     "l2": "TEK NET ANALİZ",
+     "sub": "BORDRO ANALİZİ · ÜCRETSİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "İşveren sana verdiğinden çok daha fazlasını ödüyor.",
+   "cap": "İşveren sana verdiğinden çok daha fazlasını ödüyor."
+  },
+  {
+   "id": "s1",
+   "say": "Brüt 33.030 liranın üstüne işveren SGK için yüzde 21,75, işsizlik için yüzde 2 daha öder.",
+   "cap": "Brüt 33.030 liranın üstüne işveren SGK için yüzde 21,75, işsizlik için yüzde 2 daha öder."
+  },
+  {
+   "id": "s2",
+   "say": "Ama sende kesinti yüzde 14 SGK, yüzde 1 işsizlik; eline net 28.075,50 lira geçer.",
+   "cap": "Ama sende kesinti yüzde 14 SGK, yüzde 1 işsizlik; eline net 28.075,50 lira geçer."
+  },
+  {
+   "id": "s3",
+   "say": "Bordroda kalemleri kontrol et: imalatta Hazine 5 puan, diğer işlerde 2 puan teşvik karşılar.",
+   "cap": "Bordroda kalemleri kontrol et: imalatta Hazine 5 puan, diğer işlerde 2 puan teşvik karşılar."
+  },
+  {
+   "id": "s4",
+   "say": "Bordronda hangi kalemi hiç merak etmemiştin? Abone ol, her gün tek net analiz cebine gelsin.",
+   "cap": "Bordronda hangi kalemi hiç merak etmemiştin? Abone ol, her gün tek net analiz cebine gelsin."
+  }
+ ],
+ "skin": "iso",
+ "engine": "hf"
+}

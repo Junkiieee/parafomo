@@ -1,0 +1,378 @@
+{
+ "slug": "hemsire-maasi-ocak-2027-ne-kadar-olacak",
+ "title": "Hemşire maaşı Ocak 2027'de ne kadar olacak? Tahmin 92.834 TL",
+ "description": "Üniversite mezunu hemşirenin net görev aylığı Temmuz 2026'da 84.845 TL. Ocak 2027 için tahmini memur zammı %9,42, yani maaş yaklaşık 92.834 TL olur. Bu tutara aile ve çocuk yardımı dahil; nöbet, döner sermaye ve bölge ödemesi hariç. Sözleşmeli (4/B) ve emekli hemşire de aynı oranda zam alır. Kesin oran, Ocak başında açıklanacak Aralık enflasyonuyla belli olacak.\nKaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/hemsire-maasi/",
+ "tags": [
+  "hemşire maaşı",
+  "hemşire maaşı 2027",
+  "memur zammı ocak 2027",
+  "hemşire zammı",
+  "memur maaşı",
+  "enflasyon farkı",
+  "parafomo"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Hemşire Zeynep'in Ocak maaşı tek bir rakama bağlı.",
+   "cap": "Hemşire Zeynep'in Ocak maaşı tek bir rakama bağlı."
+  },
+  {
+   "id": "s1",
+   "say": "Bordroda net seksen dört bin sekiz yüz kırk beş lira.",
+   "cap": "Bordroda net 84.845 TL."
+  },
+  {
+   "id": "s2",
+   "say": "Ama Ocak'ta zam geliyor, oranı henüz kesin değil.",
+   "cap": "Ama Ocak'ta zam geliyor, oranı henüz kesin değil."
+  },
+  {
+   "id": "s3",
+   "say": "Bu yüzden hesap iki parça: yüzde 5 toplu sözleşme.",
+   "cap": "Bu yüzden hesap iki parça: %5 toplu sözleşme."
+  },
+  {
+   "id": "s4",
+   "say": "Enflasyon farkı eklenince tahmini zam yüzde dokuz virgül kırk iki.",
+   "cap": "Enflasyon farkı eklenince tahmini zam %9,42."
+  },
+  {
+   "id": "s5",
+   "say": "Yani Ocak maaşı tahminen doksan iki bin sekiz yüz otuz dört.",
+   "cap": "Yani Ocak maaşı tahminen 92.834 TL."
+  },
+  {
+   "id": "s6",
+   "say": "Ama nöbet, döner sermaye ve bölge ödemesi bu tutara dahil değil.",
+   "cap": "Ama nöbet, döner sermaye ve bölge ödemesi bu tutara dahil değil."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: o tek rakam Aralık enflasyonu. Ocak başında açıklanacak.",
+   "cap": "Asıl şaşırtıcı olan: o tek rakam Aralık enflasyonu. Ocak başında açıklanacak."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: Ocak başını bekleyen mi, şimdiden hesaplayan mı?",
+   "cap": "Sen hangisisin: Ocak başını bekleyen mi, şimdiden hesaplayan mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Tek rakam gelmeden, kendi maaşını sitede şimdiden hesapla.",
+   "cap": "Tek rakam gelmeden, kendi maaşını sitede şimdiden hesapla."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "OCAK MAAŞI",
+   "TEK RAKAMA BAĞLI"
+  ],
+  "vurgu": [
+   "Zeynep",
+   "tek rakam",
+   "zam",
+   "Ama",
+   "enflasyon",
+   "Aralık",
+   "dahil değil",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "rakama",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "etiket": "Nöbet çıkışı"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "Bordroda",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 84845,
+     "birim": "₺",
+     "kelime": "net",
+     "y": 520,
+     "not": "Net görev aylığı (5/1, üniversite)",
+     "say": true
+    },
+    "etiket": "Temmuz 2026",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026)"
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "kesin",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "sag"
+     }
+    ],
+    "baslik": [
+     "OCAK ZAMMI",
+     "HENÜZ KESİN DEĞİL"
+    ]
+   },
+   {
+    "line": "s3",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt"
+     }
+    ],
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "2027 1. yarı toplu sözleşme",
+     "say": true
+    },
+    "etiket": "1. parça",
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme"
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "eklenince",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 9.42,
+     "bas": 5,
+     "birim": "%",
+     "kelime": "zam",
+     "y": 520,
+     "not": "Tahmini memur zammı",
+     "say": true
+    },
+    "etiket": "Tahmini",
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme; TÜİK TÜFE; HMB memur katsayıları (tahmin)"
+   },
+   {
+    "line": "s5",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 84845
+     },
+     "b": {
+      "etiket": "Ocak 2027 (tahmini)",
+      "deger": 92834
+     },
+     "birim": "₺",
+     "not": "Aile ve çocuk yardımı dahil"
+    },
+    "etiket": "Tahmini",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları"
+   },
+   {
+    "line": "s6",
+    "liste": {
+     "sol": {
+      "baslik": "DAHİL",
+      "kalemler": [
+       "Görev aylığı",
+       "Aile yardımı",
+       "Çocuk yardımı"
+      ]
+     },
+     "sag": {
+      "baslik": "HARİÇ",
+      "kalemler": [
+       "~Nöbet ücreti",
+       "~Döner sermaye",
+       "~Bölge ödemesi"
+      ]
+     },
+     "kelime": "nöbet",
+     "y": 300
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1120,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026)"
+   },
+   {
+    "line": "s7",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "SON SÖZ",
+     "ARALIK ENFLASYONU"
+    ],
+    "etiket": "Ocak başı",
+    "kaynak": "Kaynak: TÜİK TÜFE"
+   },
+   {
+    "line": "s8",
+    "vs": {
+     "sol": {
+      "k": "kadin",
+      "etiket": "Bekleyen",
+      "deger": "Ocak başı"
+     },
+     "sag": {
+      "k": "erkek",
+      "etiket": "Hesaplayan",
+      "deger": "Şimdiden"
+     }
+    }
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "TEK RAKAM GELMEDEN",
+     "KENDİN HESAPLA"
+    ],
+    "etiket": "parafomo.com"
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Ocak başında Aralık enflasyonunu bekleyen mi, maaşını şimdiden hesaplayan mı? Kaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Kendi hesabını yap: parafomo.com/hemsire-maasi/",
+ "link": "/hemsire-maasi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

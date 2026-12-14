@@ -1,0 +1,365 @@
+{
+ "slug": "en-dusuk-memur-emeklisi-ayligi-ocak-2027-ne-kadar-olacak",
+ "title": "En düşük memur emeklisi aylığı Ocak 2027'de ne kadar olacak? Tahmin 34.496 TL",
+ "description": "Memur emeklisinin Ocak zammı iki parçadan oluşuyor: sabit toplu sözleşme zammı ve enflasyon farkı. SSK/Bağ-Kur emeklisinin zammı ise tek parça, 6 aylık enflasyonun tamamı. Tahmini hesapla en düşük memur emeklisi aylığı Ocak 2027'de yaklaşık 34.496 TL. Kesin oran Aralık enflasyonu Ocak başında açıklanınca belli olur.\nKaynak: Habertürk ve Politikam Temmuz 2026 zamlı maaşlar; HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "tags": [
+  "memur emeklisi zammı",
+  "en düşük memur emeklisi aylığı",
+  "Ocak 2027 zam",
+  "emekli maaşı",
+  "enflasyon farkı",
+  "memur zammı hesaplama",
+  "toplu sözleşme"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Hasan amcanın Ocak zammı iki parçadan oluşuyor.",
+   "cap": "Hasan amcanın Ocak zammı iki parçadan oluşuyor."
+  },
+  {
+   "id": "s1",
+   "say": "Ama SSK'lı komşusu Ali amcanın zammı tek parça.",
+   "cap": "Ama SSK'lı komşusu Ali amcanın zammı tek parça."
+  },
+  {
+   "id": "s2",
+   "say": "Bugün en düşük aylık otuz bir bin beş yüz yirmi yedi lira.",
+   "cap": "Bugün en düşük aylık 31.527 TL."
+  },
+  {
+   "id": "s3",
+   "say": "Birinci parça sabit: toplu sözleşmeden yüzde 5.",
+   "cap": "Birinci parça sabit: toplu sözleşmeden %5."
+  },
+  {
+   "id": "s4",
+   "say": "Ama ikinci parça enflasyona bağlı: tahmini yüzde dört virgül yirmi bir.",
+   "cap": "Ama ikinci parça enflasyona bağlı: tahmini %4,21."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden ikisi çarpılınca zam yaklaşık yüzde dokuz virgül kırk iki.",
+   "cap": "Bu yüzden ikisi çarpılınca zam yaklaşık %9,42."
+  },
+  {
+   "id": "s6",
+   "say": "Aylığı yaklaşık otuz dört bin dört yüz doksan altı liraya çıkıyor.",
+   "cap": "Aylığı yaklaşık 34.496 TL'ye çıkıyor."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: kesin oranı Aralık enflasyonu belirleyecek.",
+   "cap": "Asıl şaşırtıcı olan: kesin oranı Aralık enflasyonu belirleyecek."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: tek parça zamcı mı, iki parça zamcı mı?",
+   "cap": "Sen hangisisin: tek parça zamcı mı, iki parça zamcı mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Aylığını hesaplayıcıya gir, kendi iki parçanı şimdi gör.",
+   "cap": "Aylığını hesaplayıcıya gir, kendi iki parçanı şimdi gör."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "OCAK ZAMMI",
+   "İKİ PARÇA"
+  ],
+  "vurgu": [
+   "iki parça",
+   "tek parça",
+   "SSK",
+   "toplu sözleşme",
+   "enflasyona",
+   "Aralık",
+   "hesaplayıcıya",
+   "en düşük aylık"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "hasan",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "iki",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1100,
+      "olcek": 0.6
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "vs": {
+     "sol": {
+      "k": "emekli",
+      "etiket": "HASAN · MEMUR",
+      "deger": "2 parça"
+     },
+     "sag": {
+      "k": "emekli",
+      "etiket": "ALİ · SSK",
+      "deger": "Tek parça"
+     }
+    }
+   },
+   {
+    "line": "s2",
+    "oyuncular": [
+     {
+      "id": "hasan",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt"
+     }
+    ],
+    "etiket": "Temmuz 2026",
+    "sayi": {
+     "deger": 31527,
+     "bas": 27772,
+     "birim": "₺",
+     "kelime": "aylık",
+     "y": 520,
+     "not": "En düşük memur emeklisi aylığı",
+     "say": true
+    },
+    "kaynak": "Kaynak: Habertürk, Politikam – Temmuz 2026 zamlı maaşlar"
+   },
+   {
+    "line": "s3",
+    "oyuncular": [
+     {
+      "id": "zarf",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "zipla"
+     }
+    ],
+    "baslik": [
+     "1. PARÇA",
+     "SABİT"
+    ],
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "sözleşmeden",
+     "y": 520,
+     "not": "2027 1. yarı toplu sözleşme",
+     "say": true
+    },
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5"
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "enf",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "enflasyona",
+        "ifade": "mutlu",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "2. PARÇA",
+     "ENFLASYON FARKI"
+    ],
+    "etiket": "Tahmin",
+    "sayi": {
+     "deger": 4.21,
+     "birim": "%",
+     "kelime": "tahmini",
+     "y": 520,
+     "not": "6 aylık enflasyonun sınırı aşan kısmı",
+     "say": true
+    },
+    "kaynak": "Kaynak: TÜİK TÜFE; HMB memur katsayıları (tahmin)"
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "adimlar": {
+     "baslik": "OCAK 2027 ZAMMI: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Toplu sözleşme",
+       "islem": "Sabit parça",
+       "sonuc": "%5",
+       "kelime": "yüzden"
+      },
+      {
+       "etiket": "Enflasyon farkı",
+       "islem": "Sınırı aşan kısım",
+       "sonuc": "%4,21",
+       "kelime": "ikisi"
+      },
+      {
+       "etiket": "Toplam zam",
+       "islem": "İki parça çarpılır",
+       "sonuc": "%9,42",
+       "kelime": "çarpılınca"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme; TÜİK TÜFE; HMB (tahmin)"
+   },
+   {
+    "line": "s6",
+    "etiket": "Tahmin",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 31527
+     },
+     "b": {
+      "etiket": "Ocak 2027",
+      "deger": 34496
+     },
+     "birim": "₺",
+     "not": "En düşük memur emeklisi aylığı (tahmin)"
+    },
+    "kaynak": "Kaynak: Habertürk, Politikam; HMB memur katsayıları (tahmin)"
+   },
+   {
+    "line": "s7",
+    "oyuncular": [
+     {
+      "id": "hasan",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "enf",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "KESİN ORAN",
+     "OCAK BAŞINDA"
+    ],
+    "etiket": "Aralık enflasyonu"
+   },
+   {
+    "line": "s8",
+    "oyuncular": [
+     {
+      "id": "hasan",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sol"
+     },
+     {
+      "id": "ali",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sag"
+     }
+    ],
+    "baslik": [
+     "TEK PARÇA MI",
+     "İKİ PARÇA MI?"
+    ],
+    "soru": true
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "hasan",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.867,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "gör",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "KENDİ İKİ PARÇAN",
+     "HESAPLAYICIDA"
+    ],
+    "etiket": "parafomo.com"
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: tek parça zamlı SSK/Bağ-Kur emeklisi mi, iki parça zamlı memur emeklisi mi? Kaynak: Habertürk ve Politikam Temmuz 2026 zamlı maaşlar; HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Kendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "link": "/memur-zammi-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

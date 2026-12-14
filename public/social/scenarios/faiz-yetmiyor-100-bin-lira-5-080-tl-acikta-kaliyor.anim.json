@@ -1,0 +1,120 @@
+{
+ "slug": "faiz-yetmiyor-100-bin-lira-5-080-tl-acikta-kaliyor",
+ "title": "Faiz yetmiyor: 100 bin lira 5.080 TL açıkta kalıyor",
+ "description": "Faiz enflasyonun altında kalırsa para büyür ama alım gücü küçülür. Yüzde 25 faizli 100 bin liralık örnek, yüzde 30,08 yıllık enflasyonla karşılaştırılıyor.\nKaynak/hesap: 100.000 x 1,25 = 125.000 TL (örnek yüzde 25 faiz); 100.000 x 1,3008 = 130.080 TL (TÜFE yıllık %30,08); 130.080 - 125.000 = 5.080 TL · senaryodaki hesap; TÜİK TÜFE Kasım 2026 yıllık %30,08 (yüzde 25 faiz varsayımsal örnektir)",
+ "tags": [
+  "reelfaiz",
+  "enflasyon",
+  "mevduat",
+  "birikim",
+  "TÜFE",
+  "alımgücü",
+  "parafomo"
+ ],
+ "format": "shock_number",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "REEL GETİRİ TUZAĞI",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Faiz yetmeyebilir",
+    "data": {
+     "icon": "coins",
+     "value": 5080,
+     "unit": "₺",
+     "suffix": "",
+     "label": "Faizle bile kaybettiğin tutar"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "bars",
+    "head": "Faizle paran büyüyor",
+    "data": {
+     "items": [
+      {
+       "label": "Başlangıç",
+       "value": 100
+      },
+      {
+       "label": "Yıl sonu",
+       "value": 125
+      }
+     ],
+     "unit": "₺",
+     "suffix": "bin",
+     "hl": 1
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Asıl hesap markette",
+    "data": {
+     "a": {
+      "label": "Bir yıl önce sepet",
+      "value": 100000
+     },
+     "b": {
+      "label": "Şimdi sepet",
+      "value": 130080
+     },
+     "unit": "₺",
+     "note": "%30,08 ZAM"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "icon_text",
+    "head": "Alım gücü erir",
+    "data": {
+     "icon": "percent",
+     "text": "Faiz *enflasyonun* altındaysa alım gücün erir"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Önde misin,",
+     "l2": "geride mi?",
+     "sub": "ABONE OL · HER GÜN 60 SANİYE"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Yüzde 25 faizle bile 5.080 TL kaybediyorsun.",
+   "cap": "Yüzde 25 faizle bile 5.080 TL kaybediyorsun."
+  },
+  {
+   "id": "s1",
+   "say": "Örnek: 100 bin lira, yüzde 25 faiz, yıl sonu 125 bin. Asıl hesap market tarafında.",
+   "cap": "Örnek: 100 bin lira, yüzde 25 faiz, yıl sonu 125 bin. Asıl hesap market tarafında."
+  },
+  {
+   "id": "s2",
+   "say": "Ama yıllık enflasyon yüzde 30,08: bir yıl önce 100 bin liralık sepet şimdi 130.080 lira.",
+   "cap": "Ama yıllık enflasyon yüzde 30,08: bir yıl önce 100 bin liralık sepet şimdi 130.080 lira."
+  },
+  {
+   "id": "s3",
+   "say": "Faiz enflasyonun altındaysa paran büyür ama alım gücün küçülür; faizi her zaman enflasyonla kıyasla.",
+   "cap": "Faiz enflasyonun altındaysa paran büyür ama alım gücün küçülür; faizi her zaman enflasyonla kıyasla."
+  },
+  {
+   "id": "s4",
+   "say": "Senin paran enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Senin paran enflasyonun önünde mi, arkasında mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}

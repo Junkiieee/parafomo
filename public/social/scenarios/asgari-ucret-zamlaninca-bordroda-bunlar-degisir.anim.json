@@ -1,0 +1,123 @@
+{
+  "slug": "asgari-ucret-zamlaninca-bordroda-bunlar-degisir",
+  "title": "Asgari ücret zamlanınca bordroda bunlar değişir",
+  "description": "Asgari ücret açıklanınca çalışan kesintileri ve işveren payı onun üzerinden hesaplanır. Kira artışı ise ona bağlı değil, TÜFE ortalamasına bağlı.",
+  "tags": [
+    "asgari ücret",
+    "SGK primi",
+    "işveren maliyeti",
+    "kira artış tavanı",
+    "bordro",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "format": "single_concept",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "ASGARİ ÜCRET CETVELİ",
+    "scenes": [
+      {
+        "type": "icon_text",
+        "head": "Etkisi maaşın ötesinde",
+        "data": {
+          "icon": "cash",
+          "text": "Asgari ücret sadece *maaşı* değiştirmez"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "compare",
+        "head": "Çalışandan kesilenler",
+        "data": {
+          "a": {
+            "label": "SGK",
+            "value": 14
+          },
+          "b": {
+            "label": "İşsizlik",
+            "value": 1
+          },
+          "unit": "%",
+          "note": "ÇALIŞAN KESİNTİSİ"
+        },
+        "line": "s1"
+      },
+      {
+        "type": "bars",
+        "head": "İşverenin payı daha büyük",
+        "data": {
+          "items": [
+            {
+              "label": "SGK",
+              "value": 21.75
+            },
+            {
+              "label": "İşsizlik",
+              "value": 2
+            },
+            {
+              "label": "Teşvik",
+              "value": 5
+            }
+          ],
+          "unit": "%",
+          "suffix": "",
+          "hl": 0
+        },
+        "line": "s2"
+      },
+      {
+        "type": "big_number",
+        "head": "Kira asgari ücrete bağlı değil",
+        "data": {
+          "icon": "house",
+          "value": 31.13,
+          "unit": "%",
+          "suffix": "",
+          "label": "Aralık kira artış tavanı (TÜFE)"
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Bordronu sorgula",
+        "data": {
+          "l1": "Hangi kalem",
+          "l2": "en çok kesiliyor?",
+          "sub": "ABONE OL · HER GÜN 60 SANİYE"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Asgari ücret sadece maaşı değiştirmez.",
+      "cap": "Asgari ücret sadece maaşı değiştirmez."
+    },
+    {
+      "id": "s1",
+      "say": "Asgari ücret bir cetvel: brüt 33.030,00 TL üzerinden SGK yüzde 14, işsizlik yüzde 1 kesilir.",
+      "cap": "Asgari ücret bir cetvel: brüt 33.030,00 TL üzerinden SGK yüzde 14, işsizlik yüzde 1 kesilir."
+    },
+    {
+      "id": "s2",
+      "say": "Ama işverenin payı daha büyük: SGK yüzde 21,75, işsizlik yüzde 2. Hazine teşviki imalatta 5 puan.",
+      "cap": "Ama işverenin payı daha büyük: SGK yüzde 21,75, işsizlik yüzde 2. Hazine teşviki imalatta 5 puan."
+    },
+    {
+      "id": "s3",
+      "say": "Kira ise bağlı değil: Aralık tavanı yüzde 31,13, yani TÜFE ortalaması; asgari ücret değil.",
+      "cap": "Kira ise bağlı değil: Aralık tavanı yüzde 31,13, yani TÜFE ortalaması; asgari ücret değil."
+    },
+    {
+      "id": "s4",
+      "say": "Senin bordronda hangi kalem en çok kesiliyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "cap": "Senin bordronda hangi kalem en çok kesiliyor? Abone ol, her gün 60 saniyede tek net analiz."
+    }
+  ],
+  "skin": "cutpaper"
+}

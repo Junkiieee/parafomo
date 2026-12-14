@@ -1,0 +1,116 @@
+{
+  "slug": "asgari-ucret-zamlaninca-bordroda-bunlar-degisir",
+  "title": "Asgari ücret zamlanınca bordroda bunlar değişir",
+  "file": "/root/parafomo/public/social/short-asgari-ucret-zamlaninca-bordroda-bunlar-degisir.mp4",
+  "duration": 35.326,
+  "music": "Visions - Patrick Jordan Patrikios.mp3",
+  "link": null,
+  "lines": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 2.87,
+      "cap": "Asgari ücret sadece maaşı değiştirmez.",
+      "words": [
+        0.35,
+        0.99,
+        1.29,
+        1.63,
+        2.09
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.15,
+      "t1": 11.286,
+      "cap": "Asgari ücret bir cetvel: brüt 33.030,00 TL üzerinden SGK yüzde 14, işsizlik yüzde 1 kesilir.",
+      "words": [
+        3.15,
+        3.85,
+        4.13,
+        4.31,
+        5.05,
+        5.27,
+        7.07,
+        7.29,
+        7.89,
+        8.53,
+        9.05,
+        9.77,
+        10.25,
+        10.59,
+        10.67
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 11.566,
+      "t1": 20.566,
+      "cap": "Ama işverenin payı daha büyük: SGK yüzde 21,75, işsizlik yüzde 2. Hazine teşviki imalatta 5 puan.",
+      "words": [
+        11.566,
+        12.046,
+        12.586,
+        12.926,
+        13.086,
+        13.786,
+        14.426,
+        14.966,
+        16.726,
+        17.166,
+        17.506,
+        18.206,
+        18.606,
+        19.186,
+        19.726,
+        20.026
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 20.846,
+      "t1": 27.758,
+      "cap": "Kira ise bağlı değil: Aralık tavanı yüzde 31,13, yani TÜFE ortalaması; asgari ücret değil.",
+      "words": [
+        20.846,
+        21.366,
+        21.626,
+        22.006,
+        22.686,
+        22.986,
+        23.346,
+        23.666,
+        24.866,
+        25.066,
+        25.446,
+        26.486,
+        26.866,
+        27.186
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 28.038,
+      "t1": 33.726,
+      "cap": "Senin bordronda hangi kalem en çok kesiliyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "words": [
+        28.038,
+        28.618,
+        29.198,
+        29.598,
+        29.858,
+        29.938,
+        30.138,
+        30.878,
+        31.158,
+        31.638,
+        31.758,
+        31.898,
+        32.138,
+        32.698,
+        32.998,
+        33.138
+      ]
+    }
+  ]
+}

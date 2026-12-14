@@ -1,0 +1,59 @@
+{
+  "slug": "asgari-ucret-zamlaninca-bordroda-bunlar-degisir",
+  "title": "Asgari ücret zamlanınca bordroda bunlar değişir",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Asgari ücret açıklanınca çalışan kesintileri ve işveren payı onun üzerinden hesaplanır. Kira artışı ise ona bağlı değil, TÜFE ortalamasına bağlı.",
+  "tags": [
+    "asgari ücret",
+    "SGK primi",
+    "işveren maliyeti",
+    "kira artış tavanı",
+    "bordro",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Asgari ücret sadece maaşı değiştirmez.",
+      "visual": {
+        "type": "object",
+        "query": "wallet with cash"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Asgari ücret bir cetvel: brüt 33.030,00 TL üzerinden SGK yüzde 14, işsizlik yüzde 1 kesilir.",
+      "visual": {
+        "type": "object",
+        "query": "ruler measuring calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama işverenin payı daha büyük: SGK yüzde 21,75, işsizlik yüzde 2. Hazine teşviki imalatta 5 puan.",
+      "visual": {
+        "type": "object",
+        "query": "payroll paper receipt"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kira ise bağlı değil: Aralık tavanı yüzde 31,13, yani TÜFE ortalaması; asgari ücret değil.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin bordronda hangi kalem en çok kesiliyor? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "wallet with cash"
+      }
+    }
+  ]
+}
