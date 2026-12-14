@@ -592,7 +592,7 @@ Sitedeki ilgili sayfa (açıklama ve "link" alanında kullan): {('parafomo.com' 
 
 {SAHNE}
 
-Son bölümlerin başlıkları (aynı olay ve sonu tekrarlama): {"; ".join(gecmis_basliklar[-6:]) or "yok"}
+Son bölümlerin başlıkları (aynı olay ve sonu tekrarlama): {"; ".join(gecmis_basliklar[-12:]) or "yok"}
 {duzeltme}
 ÇIKTI: YALNIZ geçerli JSON (açıklama, kod bloğu işareti yok), şu şemada:
 {SEMA}"""
@@ -929,6 +929,12 @@ def main():
             continue
         link_duzelt(spec, p)
         hatalar = kontrol(spec, p)
+        # 2026-12-14: sezonda 9 paket ~9 günde bir döner; istem yalnız son başlıkları gösterdiği için #96 = #64'ün başlığı
+        # birebir geldi. Yayınlanmış bir başlığın aynısı YouTube'da tekrar içerik gibi durur → açıyı başlığa taşı.
+        bas = re.sub(r"\s*#shorts\s*$", "", str(spec.get("title", "")), flags=re.I).strip().casefold()
+        if bas and bas in {re.sub(r"\s*#shorts\s*$", "", b, flags=re.I).strip().casefold() for b in gecmis.get("basliklar", [])}:
+            hatalar.append(f"başlık daha önce yayınlandı ('{spec.get('title')}'): bu videonun açısını (ikilem/karakter/neden) "
+                           "başlığa taşıyan YENİ bir başlık yaz; rakam aynı kalabilir")
         print(f"[hikaye] tur {tur + 1}: {len(hatalar)} sorun", "; ".join(hatalar[:6]))
         if not hatalar:
             break
