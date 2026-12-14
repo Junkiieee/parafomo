@@ -94,7 +94,7 @@ Aşağıdaki tablo, 2026'da talep toplayan arzlardan seçilmiş 12'sinin bireyse
 | [VEYAS](/halka-arz/turker-vangolu-enerji-yatirim-a-s/) | 12-14 Ağustos | 136,00 TL | 364.592 | 43 | 5.848 TL |
 | [MASFN](/halka-arz/masfen-enerji-a-s/) | 22-24 Temmuz | 45,68 TL | 1.089.645 | 62 | 2.832 TL |
 | [KARCL](/halka-arz/kardemir-celik-sanayi-a-s/) | 22-24 Temmuz | 35,00 TL | 813.950 | 63 | 2.205 TL |
-| [ALBTN](/halka-arz/albayrak-hazir-beton-san-ve-tic-a-s/) | 22-23 Temmuz | 38,60 TL | 547.978 | 127 | 4.902 TL |
+| [ALBTN](/halka-arz/albayrak-hazir-beton-san-ve-tic-a-s/) | 22-23 Temmuz | 38,60 TL | 549.211 | 127 | 4.902 TL |
 | [BETAE](/halka-arz/beta-enerji-ve-teknoloji-a-s/) | 23-25 Haziran | 40,00 TL | 1.103.933 | 28 | 1.120 TL |
 | [AAGYO](/halka-arz/agaoglu-avrasya-gayrimenkul-yatirim-ortakligi-a-s/) | 1-3 Nisan | 21,10 TL | 917.000 | 121 | 2.553 TL |
 | [MCARD](/halka-arz/metropal-kurumsal-hizmetler-a-s/) | 2-4 Mart | 80,00 TL | 964.747 | 9 | 720 TL |
@@ -110,7 +110,7 @@ Aşağıdaki tablo, 2026'da talep toplayan arzlardan seçilmiş 12'sinin bireyse
 - **Yılın ikinci yarısında tutar arttı:** Ocak-Mayıs arasındaki 15 arzda kişi başı ortalama tutar yaklaşık 1.118 TL iken Haziran-Eylül arasındaki 20 arzda yaklaşık 2.639 TL'ye çıktı. Bunun nedeni hem arz büyüklüklerinin artması hem de katılımcı sayısının biraz düşmesi (807 binden 712 bine).
 - **Eylül'den beri yeni arz yok:** Son tamamlanan arz NETGL (Eylül 2026). 14 Aralık itibarıyla takvimde **30 şirket** "tarih bekleniyor" durumunda.
 
-Yüksek katılım, kişi başı düşen tutarın sınırlı kalması demek. Üstelik lotun düşmesi kazanç garantisi değildir: [2026 halka arz getirileri yazımızda](/blog/halka-arz-kazandirir-mi-2026-halka-arz-getirileri) gösterdiğimiz gibi bu yıl arzların önemli bir kısmı arz fiyatının altına indi.
+Yüksek katılım, kişi başı düşen tutarın sınırlı kalması demek. Üstelik lotun düşmesi kazanç garantisi değildir: [2026 halka arz getirileri yazımızda](/blog/halka-arz-kazandirir-mi-2026-halka-arz-getirileri) gösterdiğimiz gibi bu yıl talep toplayan 35 arzdan yalnızca 8'i bugün arz fiyatının üzerinde işlem görüyor.
 
 ## Sonuç açıklandıktan sonra ne yapmalısın?
 
@@ -120,7 +120,7 @@ Sonuçlar açıklandığında şu adımları kontrol etmek işini kolaylaştır�
 2. **Blokenin çözüldüğünü doğrula:** Hisseye dönüşmeyen tutar çoğu kurumda aynı gün ya da ertesi iş günü serbest kalır. Fon veya hisse teminatı kullandıysan teminatın çözüldüğünü kontrol et.
 3. **İlk işlem gününü öğren:** Borsa İstanbul duyurusunda ilan edilir; [Borsa İstanbul seans saatleri](/blog/borsa-istanbul-nedir-seans-saatleri-pazarlar-takas) ve açılış seansının işleyişini önceden bilmek faydalı olur.
 4. **Kararını önceden ver:** Hisseyi tutmak mı satmak mı istediğine, şirketin izahnamesine ve kendi risk toleransına göre işlem günü gelmeden karar ver. Aceleyle verilen piyasa emirleri ilk dakikalardaki oynaklıkta beklenmedik fiyatlardan gerçekleşebilir.
-5. **Satmama taahhüdünü ve fiyat istikrarını bil:** Ortakların satmama taahhüdü ve aracı kurumun fiyat istikrarı süresi (2026'da en sık 30 gün; bazı arzlarda 15 gün, bazılarında hiç planlanmadı) izahnamede yazar; şirket sayfalarımızda da özetlenir.
+5. **Satmama taahhüdünü ve fiyat istikrarını bil:** Ortakların satmama taahhüdü ve aracı kurumun fiyat istikrarı süresi (2026'da en sık 30 gün; bazı arzlarda 10-15 gün, bazılarında hiç planlanmadı) izahnamede yazar; şirket sayfalarımızda da özetlenir.
 
 ## Sık yapılan hatalar
 
