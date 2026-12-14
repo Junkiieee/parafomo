@@ -402,6 +402,29 @@ def paketler():
                              "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
                              "Kendi maaşını sitedeki hemşire maaşı hesaplayıcısına girebilirsin"],
                     "kaynak": "Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9c3) meslek meslek Ocak 2027 tablosu (2026-12-14: kapak sayfasında "Düz memurluk maaşları" listesi 299K, tayinsepeti
+    #      banka tablosu 737K; sezonda 9 paket ~9 günde tekrar ediyordu). Yalnız yukarıdaki doğrulanmış satırlar.
+    satir = []
+    if og:
+        satir.append(("Öğretmen (1/4, kadrolu)", og["tutar"]))
+    def etiket(on, r):
+        ad = r["ad"] if on.lower() in r["ad"].lower() else f"{on} {r['ad']}"
+        return f"{ad} ({r.get('derece', '')})"
+    satir += [(etiket("Polis", r), r["tutar"]) for r in rut[:2]]
+    satir += [(etiket("Hemşire", r), r["tutar"]) for r in hem[:1]]
+    if len(satir) >= 3:
+        out.append({"id": "meslek-tablo", "aile": "meslek", "link": "/memur-zammi-hesaplama/",
+                    "konu": "Öğretmen, polis, hemşire: Ocak 2027'de kim ne kadar alacak (tahmin tablosu)", "kalip": "merak",
+                    "tema": "alacakaranlik",
+                    "veri": [f"{ad} net maaşı: Temmuz 2026 {fmt(t)} TL → Ocak 2027 tahmini yaklaşık {fmt(t * (1 + memur_zam))} TL"
+                             for ad, t in satir] +
+                            [f"Hepsine aynı oran: memur zammı tahmini %{fmt(memur_zam * 100, 2)} = %5 toplu sözleşme × enflasyon farkı %{fmt(fark * 100, 2)}",
+                             "Bu videoda bir TABLO sahnesi kullan: meslek satırları, Temmuz 2026 ve Ocak 2027 tahmini sütunları",
+                             "Tutarlar haber tablolarının varsayımıyla (aile yardımı dahil); ek ders, nöbet, fazla mesai ve bölge ödemesi kişiye göre değişir",
+                             bekleyen_satir,
+                             "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
+                             "Kendi maaşını sitedeki memur zammı hesaplayıcısına girebilirsin"],
+                    "kaynak": "Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
     # 9d) en düşük memur emeklisi aylığı Ocak 2027 (memur emeklisi memur zammı kadar artar; emekli-memur.json enDusukMemurEmeklisi)
     mem = em_.get("enDusukMemurEmeklisi")
     if mem:
