@@ -49,6 +49,10 @@ def env(tmp_path, monkeypatch):
     }), encoding="utf-8")
     months = [{"ay": f"2026-{m:02d}", "aylik": 1.0, "yillik": 30} for m in range(7, 13)]
     (data / "tufe-aylik.json").write_text(json.dumps({"months": months}), encoding="utf-8")
+    (data / "kira-artis-2026.json").write_text(json.dumps({
+        "guncelAy": "Ocak 2027", "guncelOran": 31.05,
+        "gecmis": [{"ay": "Ocak 2027", "oran": 31.05}, {"ay": "Aralık 2026", "oran": 31.13}],
+    }), encoding="utf-8")
     dash = tmp_path / "dash"
     dash.mkdir()
     monkeypatch.setattr(z, "DATA", data)
@@ -236,3 +240,20 @@ def test_each_subscriber_gets_link_back_to_signup_page(env):
     for m in FakeSMTP.sent:   # yer tutucular hiçbir e-postada kalmaz
         assert "{SAYFA}" not in m.get_body(("plain",)).get_content()
         assert "<!--SAYFA-->" not in m.get_body(("html",)).get_content()
+
+
+def test_memur_emekli_mail_has_kira_and_waits_for_it(env):
+    """Kira yazısındaki form Ocak kira tavanını vaat ediyor (2026-12-15): e-postada satır var; veri yoksa gitmez."""
+    _kapi(env, True)
+    _abone("kira@example.com", source="zam-alarmi:/blog/ocak-2027-kira-artis-orani-ne-olacak/")
+    (env["data"] / "kira-artis-2026.json").write_text(json.dumps({
+        "guncelAy": "Aralık 2026", "guncelOran": 31.13, "gecmis": [{"ay": "Aralık 2026", "oran": 31.13}]}),
+        encoding="utf-8")
+    assert z.main(["--olay", "memur-emekli-2027"]) == 2 and FakeSMTP.sent == []
+    (env["data"] / "kira-artis-2026.json").write_text(json.dumps({
+        "guncelAy": "Ocak 2027", "guncelOran": 31.05, "gecmis": [{"ay": "Ocak 2027", "oran": 31.05}]}),
+        encoding="utf-8")
+    assert z.main(["--olay", "memur-emekli-2027"]) == 0
+    txt = FakeSMTP.sent[0].get_body(("plain",)).get_content()
+    assert "Ocak 2027 kira artış tavanı: %31,05" in txt
+    assert "Kaydolduğun sayfa (Ocak 2027 kira artış oranı): https://parafomo.com/blog/ocak-2027-kira-artis-orani-ne-olacak/" in txt

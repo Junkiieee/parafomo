@@ -5,7 +5,7 @@ import BaseLayout from './BaseLayout.astro';
 import FormatDate from '../components/FormatDate.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
-import { ZAM_SEZONU, zamKonulu } from '../data/zam-sezonu';
+import { ZAM_SEZONU, zamKonulu, zamAlarmiYazi } from '../data/zam-sezonu';
 import AppCTA from '../components/AppCTA.astro';
 import PostCard from '../components/PostCard.astro';
 import EventResult from '../components/EventResult.astro';
@@ -135,7 +135,7 @@ const breadcrumbs = [
     </div>
 
     <AppCTA app="portfoy" campaign="blog" />
-    {zamAlarmi ? <ZamAlarmi /> : <Newsletter compact />}
+    {zamAlarmi ? <ZamAlarmi {...zamAlarmiYazi(post.id, tags ?? [])} /> : <Newsletter compact />}
 
     {related.length > 0 && (
       <section class="related">

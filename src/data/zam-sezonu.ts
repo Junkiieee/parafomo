@@ -15,3 +15,17 @@ export function zamKonulu(slug: string, tags: string[] = []): boolean {
   const metin = ' ' + [slug.replace(/-/g, ' '), ...tags.map(lower)].join(' | ') + ' ';
   return /[\s|](zam(?!an)|maa[sş]|emekli(?!lik)|memur|asgari [üu]cret)/.test(metin);
 }
+
+/** Konuya özel zam alarmı başlığı (2026-12-15). Ocak kira artış oranı, emekli/memur zammıyla aynı TÜİK bülteninde
+ *  (Aralık TÜFE'si) açıklanır; memur-emekli e-postası kira tavanını da yazar (backend/app/zam_alarm_send.py _kira,
+ *  kira verisi gelmeden e-posta gitmez). Kira yazısını okuyana genel "zamlar" değil kendi sorusu vaat edilir. */
+export function zamAlarmiYazi(slug: string, tags: string[] = []): { baslik?: string; metin?: string } {
+  const metin = ' ' + [slug.replace(/-/g, ' '), ...tags.map(lower)].join(' | ') + ' ';
+  if (/kira art[ıi][sş]/.test(metin)) {
+    return {
+      baslik: 'Ocak 2027 kira artış oranı açıklandığı gün e-postana gelsin',
+      metin: 'TÜİK Aralık enflasyonunu açıkladığı gün (4 Ocak bekleniyor) tek e-posta: Ocak 2027 kira artış tavanı, aynı gün kesinleşen emekli ve memur zammı ve kira hesaplama bağlantısı. Bülten ya da reklam yok.',
+    };
+  }
+  return {};
+}

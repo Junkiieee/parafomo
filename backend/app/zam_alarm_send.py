@@ -96,8 +96,9 @@ SAYFALAR = {
     "/ilave-tediye/": "İlave tediye ödeme tarihleri",
     "/mesem-maasi/": "MESEM maaşı",
     "/hemsire-maasi/": "Hemşire maaşı",
+    "/blog/ocak-2027-kira-artis-orani-ne-olacak/": "Ocak 2027 kira artış oranı",
 }
-_KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9-]+/)")
+_KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9/-]+/)")
 _SAYFA_HTML, _SAYFA_TXT = "<!--SAYFA-->", "{SAYFA}"
 
 
@@ -165,7 +166,21 @@ def _memur_emekli(yil: int) -> dict:
     ts_h2, ts_h1 = _ts_orani(f"TS_H2_{yil - 1}"), _ts_orani(f"TS_H1_{yil}")
     fark = max(0.0, (1 + ssk / 100) / (1 + ts_h2 / 100) - 1) * 100
     memur = ((1 + fark / 100) * (1 + ts_h1 / 100) - 1) * 100
-    return {"yil": yil, "ssk": ssk, "memur": memur, "fark": fark, "ts": ts_h1}
+    return {"yil": yil, "ssk": ssk, "memur": memur, "fark": fark, "ts": ts_h1, "kira": _kira(yil)}
+
+
+def _kira(yil: int) -> float:
+    """Ocak <yıl> kira artış tavanı (12 aylık TÜFE ortalaması) — aynı TÜİK bülteninde açıklanır.
+    Kira yazısındaki form bunu vaat ediyor (src/data/zam-sezonu.ts zamAlarmiYazi): veri gelmeden e-posta gitmez
+    (release-watch 3 gün boyunca 10 dakikada bir yeniden tetikler; kira-artis-update.py TEDB'den yazar)."""
+    d = _load("kira-artis-2026.json")
+    ay = f"Ocak {yil}"
+    oran = next((g.get("oran") for g in d.get("gecmis", []) if g.get("ay") == ay), None)
+    if oran is None and d.get("guncelAy") == ay:
+        oran = d.get("guncelOran")
+    if oran is None:
+        raise VeriYok(f"{ay} kira artış oranı data/kira-artis-2026.json'da yok (TEDB/TÜİK henüz işlenmedi)")
+    return float(oran)
 
 
 def olay_verisi(olay: str) -> dict:
@@ -208,6 +223,9 @@ def build(olay: str, v: dict) -> tuple[str, str, str]:
             f"• Memur ve memur emeklisi: {_pct(v['memur'])} (%{_tr_num(v['ts'], 0)} toplu sözleşme + "
             f"{_pct(v['fark'])} enflasyon farkı)",
         ]
+        if v.get("kira") is not None:
+            satirlar.append(f"• Ocak {y} kira artış tavanı: {_pct(v['kira'])} (12 aylık TÜFE ortalaması; "
+                            f"kira hesabı: {_utm('/kira-artis-orani-hesaplama/', olay)})")
         link, link_ad = _utm("/emekli-zammi-hesaplama/", olay), "Yeni emekli aylığını hesapla"
         ek = f"Memur maaşını hesaplamak için: {_utm('/memur-zammi-hesaplama/', olay)}"
     alt = ("Zam alarmına kaydolduğun için bu tek e-postayı aldın; haftalık bülten ya da reklam göndermiyoruz. "
