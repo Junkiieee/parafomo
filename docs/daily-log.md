@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-15
+**Yayınlanan yazı:** [Fazla Mesai Ücreti Nasıl Hesaplanır? 2026 Hesaplama Rehberi](/blog/fazla-mesai-ucreti-nasil-hesaplanir-2026)
+Seçim kaynağı: fırsat motoru ("fazla mesai hesaplama" hacim 7,0 YENI_YAZI; kuyruk+backlog boş, 1-3 gün içi 🔴 olaylar izinli aile dışı (ECB/BoE/BOJ, ABD PPI/perakende), GSC fırsatları mevcut sayfalarca karşılanıyor; asgari ücret 2026 verisiyle örnekler)
+
 ## 2026-12-14
 **Yayınlanan yazı:** [Halka Arz Sonuçları Nasıl Öğrenilir? Kaç Lot Düştü?](/blog/halka-arz-sonuclari-nasil-ogrenilir-kac-lot-dustu)
 Seçim kaynağı: fırsat motoru ("halka arz sonuçları" hacim 6,2 YENI_YAZI; kuyruk+backlog boş, 1-3 gün içi 🔴 olaylar izinli aile dışı, GSC fırsatları ve zam sezonu adayları mevcut sayfalarca karşılanıyor)
