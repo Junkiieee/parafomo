@@ -1,0 +1,126 @@
+{
+  "title": "Asgari ücret: işverenin kasasından çıkan gerçek tutar #Shorts",
+  "description": "2026 asgari ücretinde brüt 33.030 TL, net 28.075,50 TL. İşveren payı eklenince toplam maliyet yaklaşık 40.875 TL olur ve işverenin harcadığı her 100 liradan çalışana yaklaşık 69 lira kalır.\nKaynak/hesap: İşveren maliyeti: 33.030 x 1,2375 = 40.874,625 TL; çalışanın neti 28.075,50 / 40.874,625 = yaklaşık %68,7; fark 12.799,125 TL · 2026 asgari ücret resmî verileri (brüt 33.030,00 TL, net 28.075,50 TL; çalışan SGK %14 + işsizlik %1; işveren SGK %21,75 + işsizlik %2, teşviksiz) ve senaryodaki hesap",
+  "tags": [
+    "asgari ücret",
+    "net maaş",
+    "brüt maaş",
+    "işveren maliyeti",
+    "SGK",
+    "2026 asgari ücret",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-asgari-ucret-isverenin-kasasindan-cikan-gercek-tutar.mp4",
+  "slug": "asgari-ucret-isverenin-kasasindan-cikan-gercek-tutar",
+  "format": "shock_number",
+  "engine": "anim",
+  "teknik": "dossier",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 3.422,
+      "cap": "İşverenin 100 lirasından sana 69 kalıyor.",
+      "words": [
+        0.35,
+        1.07,
+        1.27,
+        1.87,
+        2.15,
+        2.43
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.702,
+      "t1": 12.318,
+      "cap": "Brüt 33.030 TL'nin üstüne işveren yüzde 23,75 prim ekler; bu yaklaşık 7.845 TL eder.",
+      "words": [
+        3.702,
+        4.302,
+        5.072,
+        5.842,
+        6.242,
+        6.722,
+        7.102,
+        8.142,
+        8.662,
+        9.362,
+        9.442,
+        9.962,
+        11.282,
+        11.722
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 12.598,
+      "t1": 22.51,
+      "cap": "Çalışandan yüzde 15 kesilir, net 28.075,50 TL kalır. Ama işverenin maliyeti yaklaşık 40.875 TL.",
+      "words": [
+        12.598,
+        13.258,
+        13.738,
+        14.018,
+        14.958,
+        15.078,
+        17.198,
+        17.498,
+        18.318,
+        18.598,
+        19.158,
+        19.758,
+        20.278,
+        21.638
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 22.79,
+      "t1": 29.702,
+      "cap": "Arada kalan yaklaşık 12.800 TL kesinti ve primdir. Teşvik alan işverende bu fark biraz küçülür.",
+      "words": [
+        22.79,
+        23.45,
+        23.79,
+        24.33,
+        25.33,
+        25.67,
+        26.33,
+        26.43,
+        27.17,
+        27.55,
+        27.77,
+        28.31,
+        28.53,
+        28.77,
+        29.03
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 29.982,
+      "t1": 35.862,
+      "cap": "Maaşının ne kadarı sana kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "words": [
+        29.982,
+        30.462,
+        30.622,
+        30.962,
+        31.142,
+        31.702,
+        31.822,
+        32.402,
+        32.802,
+        33.122,
+        33.582,
+        33.722,
+        33.962,
+        34.262,
+        34.882,
+        35.162,
+        35.342
+      ]
+    }
+  ]
+}

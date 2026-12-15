@@ -1,0 +1,64 @@
+{
+  "slug": "asgari-ucret-isverenin-kasasindan-cikan-gercek-tutar",
+  "title": "Asgari ücret: işverenin kasasından çıkan gerçek tutar",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "2026 asgari ücretinde brüt 33.030 TL, net 28.075,50 TL. İşveren payı eklenince toplam maliyet yaklaşık 40.875 TL olur ve işverenin harcadığı her 100 liradan çalışana yaklaşık 69 lira kalır.\nKaynak/hesap: İşveren maliyeti: 33.030 x 1,2375 = 40.874,625 TL; çalışanın neti 28.075,50 / 40.874,625 = yaklaşık %68,7; fark 12.799,125 TL · 2026 asgari ücret resmî verileri (brüt 33.030,00 TL, net 28.075,50 TL; çalışan SGK %14 + işsizlik %1; işveren SGK %21,75 + işsizlik %2, teşviksiz) ve senaryodaki hesap",
+  "tags": [
+    "asgari ücret",
+    "net maaş",
+    "brüt maaş",
+    "işveren maliyeti",
+    "SGK",
+    "2026 asgari ücret",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "İşverenin 100 lirasından sana 69 kalıyor.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Brüt 33.030 TL'nin üstüne işveren yüzde 23,75 prim ekler; bu yaklaşık 7.845 TL eder.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çalışandan yüzde 15 kesilir, net 28.075,50 TL kalır. Ama işverenin maliyeti yaklaşık 40.875 TL.",
+      "visual": {
+        "type": "object",
+        "query": "receipt paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Arada kalan yaklaşık 12.800 TL kesinti ve primdir. Teşvik alan işverende bu fark biraz küçülür.",
+      "visual": {
+        "type": "concept",
+        "query": "loss"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Maaşının ne kadarı sana kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "100 liranın 69'u",
+    "calc": "İşveren maliyeti: 33.030 x 1,2375 = 40.874,625 TL; çalışanın neti 28.075,50 / 40.874,625 = yaklaşık %68,7; fark 12.799,125 TL",
+    "source": "2026 asgari ücret resmî verileri (brüt 33.030,00 TL, net 28.075,50 TL; çalışan SGK %14 + işsizlik %1; işveren SGK %21,75 + işsizlik %2, teşviksiz) ve senaryodaki hesap"
+  }
+}

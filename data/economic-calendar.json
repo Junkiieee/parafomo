@@ -1,17 +1,8 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
-    {
-      "date": "2026-12-11",
-      "time": "7:00am",
-      "region": "GBP",
-      "impact": "High",
-      "title": "GDP m/m",
-      "source": "forexfactory",
-      "hook": "Büyüme verisi — küresel görünüm."
-    },
     {
       "date": "2026-12-15",
       "time": "1:30pm",

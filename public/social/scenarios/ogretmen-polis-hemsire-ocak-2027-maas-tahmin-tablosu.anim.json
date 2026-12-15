@@ -1,0 +1,402 @@
+{
+ "slug": "ogretmen-polis-hemsire-ocak-2027-maas-tahmin-tablosu",
+ "title": "Öğretmen, polis, hemşire Ocak 2027'de ne kadar alacak? Hepsine %9,42",
+ "description": "Öğretmen, polis ve hemşire Ocak 2027'de aynı oranda zam alacak, ama ellerine geçen lira aynı değil. Tahmini %9,42'lik zam, %5 toplu sözleşme ile %4,21 enflasyon farkının birleşiminden çıkıyor. Kesin oran Ocak başında Aralık enflasyonu açıklanınca belli olur. Tutarlar haber tablolarının varsayımıyla (aile yardımı dahil); ek ders, nöbet, fazla mesai ve bölge ödemesi kişiye göre değişir.\nKaynak: Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "tags": [
+  "memur zammı",
+  "öğretmen maaşı",
+  "polis maaşı",
+  "hemşire maaşı",
+  "Ocak 2027 memur zammı",
+  "memur maaş tablosu",
+  "enflasyon farkı"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Öğretmen, polis, hemşire: Ocak'ta hepsine aynı zam.",
+   "cap": "Öğretmen, polis, hemşire: Ocak'ta hepsine aynı zam."
+  },
+  {
+   "id": "s1",
+   "say": "Ama bu oran tek sayı değil, iki sayının birleşimi.",
+   "cap": "Ama bu oran tek sayı değil, iki sayının birleşimi."
+  },
+  {
+   "id": "s2",
+   "say": "Biri toplu sözleşmedeki yüzde 5.",
+   "cap": "Biri toplu sözleşmedeki %5."
+  },
+  {
+   "id": "s3",
+   "say": "Ama yanına enflasyon farkı ekleniyor: yüzde 4,21.",
+   "cap": "Ama yanına enflasyon farkı ekleniyor: %4,21."
+  },
+  {
+   "id": "s4",
+   "say": "Bu yüzden tahmini zam yüzde 9,42 çıkıyor.",
+   "cap": "Bu yüzden tahmini zam %9,42 çıkıyor."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden tabloda öğretmen yaklaşık 91.093 lira alıyor.",
+   "cap": "Bu yüzden tabloda öğretmen yaklaşık 91.093 TL alıyor."
+  },
+  {
+   "id": "s6",
+   "say": "Ama kesin oranı Ocak başında Aralık enflasyonu belirleyecek.",
+   "cap": "Ama kesin oranı Ocak başında Aralık enflasyonu belirleyecek."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: aynı oran, büyük maaşa daha çok lira ekliyor.",
+   "cap": "Asıl şaşırtıcı olan: aynı oran, büyük maaşa daha çok lira ekliyor."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: öğretmen mi, polis mi, hemşire mi?",
+   "cap": "Sen hangisisin: öğretmen mi, polis mi, hemşire mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Kendi maaşını hesaplayıcıya gir, aynı zam sana ne katıyor, gör.",
+   "cap": "Kendi maaşını hesaplayıcıya gir, aynı zam sana ne katıyor, gör."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "HEPSİNE",
+   "AYNI ZAM"
+  ],
+  "vurgu": [
+   "aynı zam",
+   "toplu sözleşmedeki",
+   "enflasyon farkı",
+   "tahmini",
+   "tabloda",
+   "Aralık",
+   "şaşırtıcı",
+   "daha çok lira",
+   "hangisisin",
+   "hesaplayıcıya"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Ocak 2027",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 220,
+      "y": 1000,
+      "olcek": 0.5,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "aynı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 540,
+      "y": 980,
+      "olcek": 0.5,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "zam",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 860,
+      "y": 1000,
+      "olcek": 0.5,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "zam",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "TEK ORAN DEĞİL",
+     "İKİ SAYI"
+    ],
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.85,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "iki",
+        "ifade": "normal",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "sözleşmedeki",
+     "y": 520,
+     "not": "2027 1. yarı toplu sözleşme",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "alt"
+     }
+    ],
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5"
+   },
+   {
+    "line": "s3",
+    "sayi": {
+     "deger": 4.21,
+     "birim": "%",
+     "kelime": "enflasyon",
+     "y": 520,
+     "not": "Enflasyon farkı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "ekleniyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE; HMB memur katsayıları"
+   },
+   {
+    "line": "s4",
+    "sayi": {
+     "deger": 9.42,
+     "bas": 5,
+     "birim": "%",
+     "kelime": "zam",
+     "y": 520,
+     "not": "%5 toplu sözleşme × %4,21 enflasyon farkı",
+     "say": true
+    },
+    "etiket": "Tahmin",
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5; TÜİK TÜFE; HMB memur katsayıları"
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "adimlar": {
+     "baslik": "OCAK 2027 TAHMİN TABLOSU",
+     "adimlar": [
+      {
+       "etiket": "Hemşire (5/1)",
+       "islem": "Temmuz 2026: 84.845 TL",
+       "sonuc": "92.834 TL",
+       "kelime": "yüzden"
+      },
+      {
+       "etiket": "Polis memuru (8/1)",
+       "islem": "Temmuz 2026: 92.618 TL",
+       "sonuc": "101.339 TL",
+       "kelime": "tabloda"
+      },
+      {
+       "etiket": "Öğretmen (1/4)",
+       "islem": "Temmuz 2026: 83.254 TL",
+       "sonuc": "91.093 TL",
+       "kelime": "öğretmen"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); net, aile yardımı dahil; ek ders, nöbet, fazla mesai, bölge ödemesi hariç"
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "KESİN ORAN",
+     "ARALIK ENFLASYONUNDA"
+    ],
+    "etiket": "Ocak başı",
+    "oyuncular": [
+     {
+      "id": "e",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1030,
+      "olcek": 0.75,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "Aralık",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE (Aralık verisi Ocak başında açıklanır)"
+   },
+   {
+    "line": "s7",
+    "cubuk": {
+     "a": {
+      "etiket": "Öğretmen",
+      "deger": 91093
+     },
+     "b": {
+      "etiket": "Polis memuru",
+      "deger": 101339
+     },
+     "birim": "₺",
+     "not": "Aynı %9,42, farklı lira"
+    },
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; Ocak 2027 tahmini %9,42"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "baslik": [
+     "SEN HANGİSİSİN?"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "öğretmen",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "hemşire",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "AYNI ZAM",
+     "SANA NE KATIYOR?"
+    ],
+    "etiket": "Hesaplayıcı",
+    "oyuncular": [
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.75,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "gör",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: öğretmen mi, polis mi, hemşire mi? Aynı zam sana ne kadar katıyor, yoruma yaz. Kaynak: Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Kendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "link": "/memur-zammi-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

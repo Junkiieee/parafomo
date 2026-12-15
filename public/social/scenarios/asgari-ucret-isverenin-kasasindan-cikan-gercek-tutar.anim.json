@@ -1,0 +1,123 @@
+{
+ "slug": "asgari-ucret-isverenin-kasasindan-cikan-gercek-tutar",
+ "title": "Asgari ücret: işverenin kasasından çıkan gerçek tutar",
+ "description": "2026 asgari ücretinde brüt 33.030 TL, net 28.075,50 TL. İşveren payı eklenince toplam maliyet yaklaşık 40.875 TL olur ve işverenin harcadığı her 100 liradan çalışana yaklaşık 69 lira kalır.\nKaynak/hesap: İşveren maliyeti: 33.030 x 1,2375 = 40.874,625 TL; çalışanın neti 28.075,50 / 40.874,625 = yaklaşık %68,7; fark 12.799,125 TL · 2026 asgari ücret resmî verileri (brüt 33.030,00 TL, net 28.075,50 TL; çalışan SGK %14 + işsizlik %1; işveren SGK %21,75 + işsizlik %2, teşviksiz) ve senaryodaki hesap",
+ "tags": [
+  "asgari ücret",
+  "net maaş",
+  "brüt maaş",
+  "işveren maliyeti",
+  "SGK",
+  "2026 asgari ücret",
+  "parafomo"
+ ],
+ "format": "shock_number",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "MAAŞ GERÇEĞİ",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "İşverenin cebinden çıkan",
+    "data": {
+     "icon": "coins",
+     "value": 69,
+     "unit": "₺",
+     "suffix": "",
+     "label": "100 liranın sana kalan kısmı"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "bars",
+    "head": "Brüt maaşın üstüne eklenen",
+    "data": {
+     "items": [
+      {
+       "label": "Brüt maaş",
+       "value": 33030
+      },
+      {
+       "label": "İşveren primi",
+       "value": 7845
+      }
+     ],
+     "unit": "₺",
+     "suffix": "",
+     "hl": 1
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Sana kalan, işverene maliyet",
+    "data": {
+     "a": {
+      "label": "Net maaş",
+      "value": 28075.5
+     },
+     "b": {
+      "label": "İşveren maliyeti",
+      "value": 40875
+     },
+     "unit": "₺",
+     "note": "ARADA UÇURUM VAR"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "big_number",
+    "head": "Kesinti ve prim farkı",
+    "data": {
+     "icon": "cash",
+     "value": 12800,
+     "unit": "₺",
+     "suffix": "",
+     "label": "Arada kalan kesinti ve prim"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "NETİN NE KADAR?",
+     "l2": "HESAPLADIN MI?",
+     "sub": "HER GÜN 60 SANİYEDE NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "İşverenin 100 lirasından sana 69 kalıyor.",
+   "cap": "İşverenin 100 lirasından sana 69 kalıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Brüt 33.030 TL'nin üstüne işveren yüzde 23,75 prim ekler; bu yaklaşık 7.845 TL eder.",
+   "cap": "Brüt 33.030 TL'nin üstüne işveren yüzde 23,75 prim ekler; bu yaklaşık 7.845 TL eder."
+  },
+  {
+   "id": "s2",
+   "say": "Çalışandan yüzde 15 kesilir, net 28.075,50 TL kalır. Ama işverenin maliyeti yaklaşık 40.875 TL.",
+   "cap": "Çalışandan yüzde 15 kesilir, net 28.075,50 TL kalır. Ama işverenin maliyeti yaklaşık 40.875 TL."
+  },
+  {
+   "id": "s3",
+   "say": "Arada kalan yaklaşık 12.800 TL kesinti ve primdir. Teşvik alan işverende bu fark biraz küçülür.",
+   "cap": "Arada kalan yaklaşık 12.800 TL kesinti ve primdir. Teşvik alan işverende bu fark biraz küçülür."
+  },
+  {
+   "id": "s4",
+   "say": "Maaşının ne kadarı sana kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Maaşının ne kadarı sana kalıyor, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}
