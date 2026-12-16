@@ -53,12 +53,12 @@ const SATIRLAR = [
 ];
 
 const baslik = ONCE
-  ? `MESEM Maaşı 2027 Ne Kadar Olacak? 2026'da ${fmt0(pay(NET_G, 30))} TL, 12. Sınıf ${fmt0(pay(NET_G, 50))} TL`
+  ? `2027 MESEM Maaşı Ne Kadar Olacak? Senaryolar: ${fmt0(S0.cirak)}–${fmt0(S1.cirak)} TL`
   : Y
     ? `MESEM Maaşı ${A.yil} Belli Oldu: ${fmt0(pay(NET_A, 30))} TL, 12. Sınıf ${fmt0(pay(NET_A, 50))} TL`
     : `MESEM Maaşı ${A.yil}: ${fmt0(pay(NET_A, 30))} TL, 12. Sınıf ${fmt0(pay(NET_A, 50))} TL`;
 const aciklama = ONCE
-  ? `MESEM öğrencisi 2026'da en az ${fmt(pay(NET_G, 30))} TL, 12. sınıf kalfa ${fmt(pay(NET_G, 50))} TL alır. 2027 tutarı asgari ücretle belli olur: senaryo tablosu, devlet desteği, 3308 sayılı Kanun.`
+  ? `Asgari ücret %${S0.r}–${S1.r} artarsa 2027 MESEM maaşı ${fmt0(S0.cirak)}–${fmt0(S1.cirak)} TL, 12. sınıf ${fmt0(S0.kalfa)}–${fmt0(S1.kalfa)} TL (senaryo). 2026'da ${fmt0(pay(NET_G, 30))} TL; kesin tutar asgari ücretle belli olur.`
   : `MESEM öğrencisi ${A.yil}'de en az ${fmt(pay(NET_A, 30))} TL, 12. sınıf kalfa ${fmt(pay(NET_A, 50))} TL alır. Net asgari ücretin %30'u ve %50'si; devlet desteği, 3308 sayılı Kanun.`;
 
 const faq = [
