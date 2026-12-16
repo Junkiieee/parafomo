@@ -1,0 +1,59 @@
+{
+  "slug": "asgari-ucret-ve-dolar-rakam-degil-deger-onemli",
+  "title": "Asgari ücret ve dolar: rakam değil değer önemli",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Asgari ücretin dolar karşılığına bakmak neden gerekli? Koşu bandı metaforuyla nominal rakam ile alım gücü farkı ve 2026 verileri.",
+  "tags": [
+    "asgari ücret",
+    "dolar",
+    "enflasyon",
+    "alım gücü",
+    "2026 asgari ücret",
+    "maaş",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Asgari ücretin rakamı büyüyor, değeri değil.",
+      "visual": {
+        "type": "object",
+        "query": "full leather wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Maaş koşu bandında yürümek gibi: sen hızlandıkça bant da hızlanıyor, yıllık enflasyon yüzde 30,08.",
+      "visual": {
+        "type": "object",
+        "query": "treadmill"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama tuzak şu: net 28.075,50 lira tek başına bir şey söylemez, değer ölçüsü şart.",
+      "visual": {
+        "type": "object",
+        "query": "payslip paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Zammın yıllık yüzde 30,08'in altındaysa alım gücün düşmüştür; maaşı dolar ve sepetle de ölç.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Maaşın geçen yıl kaç dolardı, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "full leather wallet"
+      }
+    }
+  ]
+}

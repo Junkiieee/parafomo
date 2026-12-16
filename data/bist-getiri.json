@@ -1,43 +1,43 @@
 {
-  "updated": "2026-12-15T06:00+00:00",
+  "updated": "2026-12-16T06:00+00:00",
   "source": "Yahoo Finance (XU100.IS BIST 100 endeksi, aylık kapanış)",
-  "bist_now": 10776.0,
+  "bist_now": 10888.3,
   "ytd": {
     "label": "Yıl başından beri",
     "bist_then": 11261.5,
-    "bist_now": 10776.0,
-    "return_tl_pct": -4.3
+    "bist_now": 10888.3,
+    "return_tl_pct": -3.3
   },
   "periods": [
     {
       "label": "1 yıl",
       "years": 1,
       "bist_then": 10898.7,
-      "bist_now": 10776.0,
-      "return_tl_pct": -1.1
+      "bist_now": 10888.3,
+      "return_tl_pct": -0.1
     },
     {
       "label": "3 yıl",
       "years": 3,
-      "bist_then": 7948.6,
-      "bist_now": 10776.0,
-      "return_tl_pct": 35.6
+      "bist_then": 7470.2,
+      "bist_now": 10888.3,
+      "return_tl_pct": 45.8
     },
     {
       "label": "5 yıl",
       "years": 5,
       "bist_then": 1809.7,
-      "bist_now": 10776.0,
-      "return_tl_pct": 495.5
+      "bist_now": 10888.3,
+      "return_tl_pct": 501.7
     },
     {
       "label": "10 yıl",
       "years": 10,
       "bist_then": 739.95,
-      "bist_now": 10776.0,
-      "return_tl_pct": 1356.3
+      "bist_now": 10888.3,
+      "return_tl_pct": 1371.5
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 1356.3
+  "headline_return_tl_pct": 1371.5
 }

@@ -1,0 +1,104 @@
+{
+ "slug": "asgari-ucret-ve-dolar-rakam-degil-deger-onemli",
+ "title": "Asgari ücret ve dolar: rakam değil değer önemli",
+ "description": "Asgari ücretin dolar karşılığına bakmak neden gerekli? Koşu bandı metaforuyla nominal rakam ile alım gücü farkı ve 2026 verileri.",
+ "tags": [
+  "asgari ücret",
+  "dolar",
+  "enflasyon",
+  "alım gücü",
+  "2026 asgari ücret",
+  "maaş",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ASGARİ ÜCRET",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Rakam mı, değer mi?",
+    "data": {
+     "icon": "cash",
+     "text": "Rakam büyüyor, *değer* büyümüyor"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "big_number",
+    "head": "Maaş koşu bandında",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "YILLIK ENFLASYON"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Tuzak: tek rakam",
+    "data": {
+     "icon": "cash",
+     "text": "Net *28.075,50* lira tek başına yetmez"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Alım gücünü nasıl ölçersin?",
+    "data": {
+     "items": [
+      "Zammı enflasyonla kıyasla",
+      "Maaşı dolarla ölç",
+      "Maaşı sepetle ölç"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Hesapladın mı?",
+    "data": {
+     "l1": "KAÇ DOLARDI?",
+     "l2": "HESAPLADIN MI?",
+     "sub": "GÜNDE 60 SANİYE · TEK ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Asgari ücretin rakamı büyüyor, değeri değil.",
+   "cap": "Asgari ücretin rakamı büyüyor, değeri değil."
+  },
+  {
+   "id": "s1",
+   "say": "Maaş koşu bandında yürümek gibi: sen hızlandıkça bant da hızlanıyor, yıllık enflasyon yüzde 30,08.",
+   "cap": "Maaş koşu bandında yürümek gibi: sen hızlandıkça bant da hızlanıyor, yıllık enflasyon yüzde 30,08."
+  },
+  {
+   "id": "s2",
+   "say": "Ama tuzak şu: net 28.075,50 lira tek başına bir şey söylemez, değer ölçüsü şart.",
+   "cap": "Ama tuzak şu: net 28.075,50 lira tek başına bir şey söylemez, değer ölçüsü şart."
+  },
+  {
+   "id": "s3",
+   "say": "Zammın yıllık yüzde 30,08'in altındaysa alım gücün düşmüştür; maaşı dolar ve sepetle de ölç.",
+   "cap": "Zammın yıllık yüzde 30,08'in altındaysa alım gücün düşmüştür; maaşı dolar ve sepetle de ölç."
+  },
+  {
+   "id": "s4",
+   "say": "Maaşın geçen yıl kaç dolardı, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Maaşın geçen yıl kaç dolardı, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}
