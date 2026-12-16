@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-16
+**Yayınlanan yazı:** [MTV Sorgulama ve Ödeme 2027: e-Devlet, GİB ve Plakadan](/blog/mtv-sorgulama-ve-odeme-2027-e-devlet-gib-plaka)
+Seçim kaynağı: talep radarı/zam sezonu (autocomplete 'mtv sorgulama' kümesi kapsanmıyordu; kuyruk+backlog boş, 1-3 gün 🔴 olaylar (ECB/BoE/BOJ, ABD perakende) izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; /mtv-hesaplama'dan ayrı niyet: sorgulama+ödeme, 2027 son günler, %27,83 / %18,95 senaryoları)
+
 ## 2026-12-15
 **Yayınlanan yazı:** [Fazla Mesai Ücreti Nasıl Hesaplanır? 2026 Hesaplama Rehberi](/blog/fazla-mesai-ucreti-nasil-hesaplanir-2026)
 Seçim kaynağı: fırsat motoru ("fazla mesai hesaplama" hacim 7,0 YENI_YAZI; kuyruk+backlog boş, 1-3 gün içi 🔴 olaylar izinli aile dışı (ECB/BoE/BOJ, ABD PPI/perakende), GSC fırsatları mevcut sayfalarca karşılanıyor; asgari ücret 2026 verisiyle örnekler)
