@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-15T08:53:15Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-16T08:54:52Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -26,19 +26,19 @@
 ## Konu sinyalleri
 
 **En iyi blog sayfaları:**
-- ocak-2027-kira-artis-orani-ne-olacak — skor 55
+- ocak-2027-kira-artis-orani-ne-olacak — skor 80
 - abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin — skor 30
-- abd-ekim-2026-perakende-satislar-fed-dolar-altin — skor 20
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
 - vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
 - evlilik-kredisi-2026-sartlar-tutar-geri-odeme — skor 5
+- borsa-istanbul-nedir-seans-saatleri-pazarlar-takas — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 311, sıra 7.7
-- `tefas` — gös 246, sıra 10.6
-- `euro mu dolar mı daha çok kazandırır` — gös 181, sıra 6.9
+- `dolar mı euro mu daha çok kazandırır` — gös 337, sıra 7.7
+- `tefas` — gös 247, sıra 10.3
+- `euro mu dolar mı daha çok kazandırır` — gös 180, sıra 6.9
 - `evde bakım maaşı ne kadar oldu 2027` — gös 152, sıra 8.4
-- `2027 noter ücreti` — gös 127, sıra 6.8
-- `ocak 2027 kira artış oranı` — gös 81, sıra 8.3
-- `2027 kira artış oranı yüzde kaç` — gös 52, sıra 10.2
-- `dolar mı euro mu daha çok artıyor` — gös 43, sıra 8.2
+- `2027 noter ücreti` — gös 149, sıra 6.9
+- `2027 kira artış oranı yüzde kaç` — gös 116, sıra 10.0
+- `ocak 2027 kira artış oranı tahmini` — gös 105, sıra 7.1
+- `fed toplantı tarihleri 2026` — gös 85, sıra 9.7
