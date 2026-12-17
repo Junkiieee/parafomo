@@ -1,6 +1,6 @@
 ---
-title: "Ocak 2027 Kira Artış Oranı Ne Olacak? %31 Civarı"
-description: "Ocak 2027 kira artış oranı ne olacak? Kasım verisiyle tavan %31,0–31,2 bandında; Aralık enflasyonu oranı neden az değiştirir, örnek kira tablosu ve yasal kurallar."
+title: "Ocak 2027 Kira Artış Oranı Yüzde Kaç? Tahmin: %31,0–31,2"
+description: "2027 kira artış oranı yüzde kaç olacak? Kasım verisiyle Ocak tavanı tahmini %31,0–31,2 bandında; Aralık enflasyonu oranı neden az değiştirir, örnek kira tablosu ve yasal kurallar."
 pubDate: 2026-12-11
 category: "Kişisel Finans"
 tags: ["kira artış oranı", "ocak 2027 kira artış oranı", "kira zammı 2027", "12 aylık TÜFE ortalaması", "kiracı hakları", "enflasyon"]
