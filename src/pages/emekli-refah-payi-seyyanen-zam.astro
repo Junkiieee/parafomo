@@ -20,7 +20,7 @@ const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigi
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
 const TABAN = em.enDusukEmekliAyligi.tutar;               // 23.552 (Temmuz 2026'dan beri, kanunla)
 const ZAM = remaining === 0 ? cumKnown : sskProj;          // Ocak 2027 enflasyon farkı (kesin ya da tahmini)
-const DURUM_TARIHI = '14 Aralık 2026';  // 14 Ara kontrol: Resmî Gazete'de düzenleme yok (RG bekçisi), Aralık'ta teklif haberi yok
+const DURUM_TARIHI = '17 Aralık 2026';  // 17 Ara kontrol: Resmî Gazete'de düzenleme yok, TBMM'de teklif metni yok; basında "800 milyar TL, 60-30-10" formülü (resmî değil)
 
 const yeni = (p: number, rp = 0, sy = 0) => p * (1 + ZAM) * (1 + rp / 100) + sy;
 const MAASLAR = [TABAN, 30000, 40000];
@@ -36,13 +36,17 @@ const SENARYO = [
 // %5 refah payı ile 2.500 TL seyyanen hangi aylıkta eşitlenir? P·(1+ZAM)·0,05 = 2.500
 const esik = 2500 / ((1 + ZAM) * 0.05);
 
-const title = 'Emekliye Refah Payı ve Seyyanen Zam 2027: Maaş Kaç TL Olur?';
-const description = `Ocak 2027'de refah payı ya da seyyanen zam gelirse emekli maaşın kaç TL olur? Resmî karar yok (${DURUM_TARIHI}); ${known.length} ayda enflasyon %${nf(cumKnown * 100)}. Hesapla.`;
+const title = 'Emekliye Refah Payı Ne Kadar Verilecek? 2027 Maaş Hesaplama';
+const description = `Emekliye refah payı ne kadar, ne zaman verilecek? Resmî karar, TBMM'de teklif yok (${DURUM_TARIHI}). Refah payı ya da seyyanen zamla Ocak 2027 maaşını hesapla.`;
 
 const faq = [
   {
     q: 'Emekliye Ocak 2027\'de refah payı verilecek mi?',
     a: `${DURUM_TARIHI} itibarıyla resmî bir karar yok. Çalışma ve Sosyal Güvenlik Bakanı 3 Kasım 2026'da TBMM Plan ve Bütçe Komisyonu'nda, yasal artışların üzerine ek iyileştirme çalışması yürütüldüğünü ve bunun Ocak 2027'den itibaren uygulanmasının hedeflendiğini söyledi; oran ya da tutar açıklanmadı. Haberlerde geçen %5–15 aralığı resmî değildir.`,
+  },
+  {
+    q: 'Emekliye refah payı ne kadar ve ne zaman verilecek?',
+    a: `Tutar da tarih de resmî olarak açıklanmadı. Basında 800 milyar TL'lik bir kaynağın %60'ının bütün emeklilere eşit, %30'unun prim gün sayısına göre, %10'unun 65 yaş üstüne dağıtılacağı bir formül konuşuluyor; bu resmî bir açıklama değil. Böyle bir artış kanunla yapılır ve ${DURUM_TARIHI} itibarıyla TBMM'ye sunulmuş bir teklif ya da Resmî Gazete'de bir düzenleme yok. Kesin tutar kanun yayımlanınca belli olur; o gün bu sayfayı güncelliyoruz.`,
   },
   {
     q: 'Emekliye seyyanen zam ne kadar olacak?',
@@ -74,10 +78,11 @@ const updatedLabel = new Date(tufe.updated + 'T12:00:00').toLocaleDateString('tr
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Senaryo hesaplayıcı · Ocak 2027</p>
-      <h1>Refah Payı ve Seyyanen Zam Gelirse Emekli Maaşı Kaç TL Olur?</h1>
+      <h1>Emekliye Refah Payı Ne Kadar Verilecek? Maaşın Kaç TL Olur?</h1>
       <p class="lede">
         <strong>Durum ({DURUM_TARIHI}): resmî karar yok.</strong> Bakan 3 Kasım'da TBMM'de Ocak 2027'den itibaren
-        yasal zamların üzerine ek iyileştirme hedeflendiğini söyledi; oran ya da tutar açıklanmadı.
+        yasal zamların üzerine ek iyileştirme hedeflendiğini söyledi; oran ya da tutar açıklanmadı. Basındaki
+        "800 milyar TL" formülü de resmî değil; TBMM'de teklif yok.
         Kesinleşen: {ilkAy}–{sonAy} enflasyon farkı <strong>%{nf(cumKnown * 100)}</strong>, en düşük aylık
         <strong>{fmt(TABAN)} TL</strong>. Aylığını gir, senaryoyu sen seç.
       </p>
