@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-17
+**Yayınlanan yazı:** [AGİ Var mı? Asgari Geçim İndirimi Kalktı mı, Yerine Ne Geldi?](/blog/agi-var-mi-asgari-gecim-indirimi-kalkti-mi)
+Seçim kaynağı: talep radarı/zam sezonu (autocomplete 'agi var mı' kümesi kapsanmıyordu; kuyruk+backlog boş, 1-3 gün 🔴 olaylar (ECB/BoE/BOJ) izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; 2026 istisna 4.462,03 TL + Ocak 2027 senaryoları)
+
 ## 2026-12-16
 **Yayınlanan yazı:** [MTV Sorgulama ve Ödeme 2027: e-Devlet, GİB ve Plakadan](/blog/mtv-sorgulama-ve-odeme-2027-e-devlet-gib-plaka)
 Seçim kaynağı: talep radarı/zam sezonu (autocomplete 'mtv sorgulama' kümesi kapsanmıyordu; kuyruk+backlog boş, 1-3 gün 🔴 olaylar (ECB/BoE/BOJ, ABD perakende) izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; /mtv-hesaplama'dan ayrı niyet: sorgulama+ödeme, 2027 son günler, %27,83 / %18,95 senaryoları)
