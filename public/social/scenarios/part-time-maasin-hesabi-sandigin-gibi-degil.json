@@ -1,0 +1,59 @@
+{
+  "slug": "part-time-maasin-hesabi-sandigin-gibi-degil",
+  "title": "Part-time maaşın hesabı sandığın gibi değil",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Part-time çalışanın asgari ücreti tam zamanlıya göre orantılı yatar. Saatlik ücretin düşmediğini ve SGK prim günlerinin neden önemli olduğunu anlatıyor.",
+  "tags": [
+    "part-time",
+    "kısmi süreli çalışma",
+    "asgari ücret",
+    "SGK",
+    "prim günü",
+    "maaş hesabı",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Yarım gün çalışsan da tam maaş alırsın.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "28.075,50 net lira tam zamanlı içindir; yarım çalışana orantılı, yani yarısı yatar.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama saatlik ücret asla düşemez: yarım çalışıp yarısından azını alıyorsan, işveren sana eksik ödüyor.",
+      "visual": {
+        "type": "object",
+        "query": "receipt paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Sözleşmeye saati yazdır, SGK'da prim gün sayına bak; gün eksik kalırsa emeklilik uzar.",
+      "visual": {
+        "type": "object",
+        "query": "smartphone banking app"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Yakınında part-time çalışan var mı, ona göster. Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    }
+  ]
+}

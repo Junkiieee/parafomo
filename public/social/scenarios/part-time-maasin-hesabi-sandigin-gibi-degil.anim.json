@@ -1,0 +1,104 @@
+{
+ "slug": "part-time-maasin-hesabi-sandigin-gibi-degil",
+ "title": "Part-time maaşın hesabı sandığın gibi değil",
+ "description": "Part-time çalışanın asgari ücreti tam zamanlıya göre orantılı yatar. Saatlik ücretin düşmediğini ve SGK prim günlerinin neden önemli olduğunu anlatıyor.",
+ "tags": [
+  "part-time",
+  "kısmi süreli çalışma",
+  "asgari ücret",
+  "SGK",
+  "prim günü",
+  "maaş hesabı",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "PART-TIME MAAŞ",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Yarım gün, tam maaş?",
+    "data": {
+     "icon": "cash",
+     "text": "*Yarım gün* çalışsan da *tam maaş* alırsın"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "big_number",
+    "head": "Tam zamanlı maaş",
+    "data": {
+     "icon": "cash",
+     "value": 28075.5,
+     "unit": "₺",
+     "suffix": "",
+     "label": "Tam zamanlı net maaş"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Saatlik ücret sabit",
+    "data": {
+     "icon": "percent",
+     "text": "Saatlik ücret *asla düşemez*, eksikse *eksik ödeme*"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Haklarını koru",
+    "data": {
+     "items": [
+      "Sözleşmeye saat yaz",
+      "SGK primine bak",
+      "Eksik gün uzatır"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Part-time çalışan var mı?",
+    "data": {
+     "l1": "Part-time bilene",
+     "l2": "göster, abone ol",
+     "sub": "HER GÜN 60 SANİYE · NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Yarım gün çalışsan da tam maaş alırsın.",
+   "cap": "Yarım gün çalışsan da tam maaş alırsın."
+  },
+  {
+   "id": "s1",
+   "say": "28.075,50 net lira tam zamanlı içindir; yarım çalışana orantılı, yani yarısı yatar.",
+   "cap": "28.075,50 net lira tam zamanlı içindir; yarım çalışana orantılı, yani yarısı yatar."
+  },
+  {
+   "id": "s2",
+   "say": "Ama saatlik ücret asla düşemez: yarım çalışıp yarısından azını alıyorsan, işveren sana eksik ödüyor.",
+   "cap": "Ama saatlik ücret asla düşemez: yarım çalışıp yarısından azını alıyorsan, işveren sana eksik ödüyor."
+  },
+  {
+   "id": "s3",
+   "say": "Sözleşmeye saati yazdır, SGK'da prim gün sayına bak; gün eksik kalırsa emeklilik uzar.",
+   "cap": "Sözleşmeye saati yazdır, SGK'da prim gün sayına bak; gün eksik kalırsa emeklilik uzar."
+  },
+  {
+   "id": "s4",
+   "say": "Yakınında part-time çalışan var mı, ona göster. Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Yakınında part-time çalışan var mı, ona göster. Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

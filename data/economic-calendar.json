@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
@@ -155,6 +155,15 @@
       "title": "TÜİK enflasyon (TÜFE) verisi",
       "source": "tuik-rule",
       "hook": "Ocak emekli ve memur zammı bu veriyle kesinleşir — yılın en çok aranan günlerinden: /emekli-zammi-hesaplama, /memur-zammi-hesaplama sonuç kutuları + açıklama kartı/Short hazır olsun."
+    },
+    {
+      "date": "2027-01-21",
+      "region": "TR",
+      "impact": "High",
+      "title": "TCMB faiz kararı (PPK)",
+      "hook": "Yılın ilk faiz kararı — Aralık enflasyonu ve Ocak zamlarından sonra; faiz kararı explainer'ı.",
+      "time": "",
+      "source": "tcmb"
     }
   ]
 }
