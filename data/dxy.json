@@ -1,55 +1,55 @@
 {
   "_aciklama": "Dolar Endeksi (DXY) ve bileşenleri. Yahoo Finance. Site günlük rebuild'de tazelenir; anlık/kesin işlem değeri değildir, göstergedir.",
   "_kaynak": "Yahoo Finance (ICE US Dollar Index DX-Y.NYB)",
-  "guncellenme": "2026-12-17T15:30:05+03:00",
-  "guncellemeEtiket": "17 Aralık 2026, 15:30",
-  "dxy": 106.334,
-  "dxyChange": -0.27,
+  "guncellenme": "2026-12-17T17:30:25+03:00",
+  "guncellemeEtiket": "17 Aralık 2026, 17:30",
+  "dxy": 106.294,
+  "dxyChange": -0.31,
   "dxyPrev": 106.62,
-  "usdtry": 51.291,
-  "usdtryChange": 0.11,
+  "usdtry": 51.302,
+  "usdtryChange": 0.13,
   "components": [
     {
       "symbol": "EURUSD=X",
       "label": "Euro (EUR)",
       "weight": 57.6,
-      "rate": 1.0703,
-      "change": -0.53
+      "rate": 1.0701,
+      "change": -0.54
     },
     {
       "symbol": "USDJPY=X",
       "label": "Japon Yeni (JPY)",
       "weight": 13.6,
-      "rate": 161.843,
-      "change": 0.03
+      "rate": 161.408,
+      "change": -0.24
     },
     {
       "symbol": "GBPUSD=X",
       "label": "İngiliz Sterlini (GBP)",
       "weight": 11.9,
-      "rate": 1.2749,
-      "change": -0.71
+      "rate": 1.2736,
+      "change": -0.81
     },
     {
       "symbol": "USDCAD=X",
       "label": "Kanada Doları (CAD)",
       "weight": 9.1,
-      "rate": 1.445,
-      "change": 0.18
+      "rate": 1.4459,
+      "change": 0.25
     },
     {
       "symbol": "USDSEK=X",
       "label": "İsveç Kronu (SEK)",
       "weight": 4.2,
-      "rate": 10.5856,
-      "change": 0.46
+      "rate": 10.5976,
+      "change": 0.58
     },
     {
       "symbol": "USDCHF=X",
       "label": "İsviçre Frangı (CHF)",
       "weight": 3.6,
-      "rate": 0.8689,
-      "change": 0.1
+      "rate": 0.8708,
+      "change": 0.32
     }
   ]
 }
