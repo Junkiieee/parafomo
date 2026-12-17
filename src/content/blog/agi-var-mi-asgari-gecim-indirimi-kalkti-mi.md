@@ -39,7 +39,7 @@ Bu yüzden internette "AGİ hâlâ var mı", "asgari ücrette AGİ var mı", "me
 |---|---|---|
 | Hukuki dayanak | GVK md. 32 | GVK md. 23 + Damga Vergisi Kanunu |
 | Neye göre hesaplanır | Brüt asgari ücretin %50-85'i × %15 | Asgari ücretin vergi matrahına isabet eden gelir vergisi + brüt asgari ücretin damga vergisi |
-| Medeni durum / çocuk | Etkiler (bekâr %50, eş %10, çocuk %7,5-10) | Etkilemez, herkese aynı |
+| Medeni durum / çocuk | Etkiler (bekâr %50, eş %10, çocuk başına %5-10) | Etkilemez, herkese aynı |
 | Damga vergisi | Kapsamaz | Kapsar |
 | 2021 / 2026 aylık tutar (bekâr) | 268,31 TL (2021) | 4.462,03 TL (Ocak 2026) |
 | Yıl içinde değişir mi | Hayır | Evet, vergi dilimi yükseldikçe artar |
@@ -64,7 +64,7 @@ Bu yüzden internette "AGİ hâlâ var mı", "asgari ücrette AGİ var mı", "me
 | Temmuz | 4.537,75 TL | 250,70 TL | 4.788,45 TL |
 | Ağustos – Aralık | 5.615,10 TL | 250,70 TL | 5.865,80 TL |
 
-Bu yüzden asgari ücretli bir çalışanın net maaşı yıl boyunca sabit kalırken, asgari ücretin üzerinde kazananların istisnası yılın ikinci yarısında artar ve dilim atlamasının etkisini kısmen yumuşatır.
+Asgari ücretlinin vergisi her ay tamamen istisnayla karşılandığı için net maaşı yıl boyunca sabit kalır; asgari ücretin üzerinde kazananlarda ise yılın ikinci yarısında artan istisna, dilim atlamasının etkisini kısmen yumuşatır.
 
 ## Bordroda istisna nasıl görünür? Örnek hesap
 
@@ -117,7 +117,7 @@ AGİ'yi geri getiren bir kanun teklifi ya da resmî açıklama yok. 2027'de değ
 | %25 | 35.094,38 TL | 41.287,50 TL | 5.577,53 TL |
 | %30 | 36.498,15 TL | 42.939,00 TL | 5.800,63 TL |
 
-Bunlar senaryo hesabıdır. 2027 gelir vergisi dilimleri de yeniden değerleme oranıyla yükselecek ve 31 Aralık'ta Resmî Gazete'de yayımlanacak tebliğle kesinleşecek ([2027 zamları ve yeniden değerleme rehberi](/blog/2027-zamlari-yeniden-degerleme-orani-rehberi)); dilim sınırları değişirse istisnanın yılın ikinci yarısındaki artış zamanlaması da değişir.
+Bunlar senaryo hesabıdır. 2027 gelir vergisi dilimleri de yeniden değerleme oranıyla yükselecek ve Aralık sonunda Resmî Gazete'de yayımlanması beklenen tebliğle kesinleşecek ([2027 zamları ve yeniden değerleme rehberi](/blog/2027-zamlari-yeniden-degerleme-orani-rehberi)); dilim sınırları değişirse istisnanın yılın ikinci yarısındaki artış zamanlaması da değişir.
 
 ## Bordronu kontrol etmek için 4 adım
 
