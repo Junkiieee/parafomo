@@ -85,7 +85,7 @@ Son dört yılın rakamlarına bakınca brüt-net ilişkisinin değişmediğini 
 | 2025 | 26.005,50 TL | 22.104,67 TL | 3.900,83 TL | %30 |
 | 2026 | 33.030,00 TL | 28.075,50 TL | 4.954,50 TL | %27 |
 
-Not: 2023'te Temmuz'da bir ara zam yapılmış, brüt 13.414,50 TL'ye çıkmıştı. Tablodaki 2023 satırı Ocak tutarıdır.
+Not: 2023'te Temmuz'da bir ara zam yapılmış, brüt 13.414,50 TL'ye çıkmıştı. Tablodaki 2023 satırı Ocak tutarıdır; 2024'teki %49'luk artış ise Temmuz 2023 netine (11.402,32 TL) göre hesaplanmıştır.
 
 ## Brüt asgari ücret 2027'de ne kadar olabilir?
 
@@ -100,7 +100,7 @@ Aşağıdaki tablo bir tahmin değil; "şu oranda artış gelirse brüt ve net n
 | %30 | 42.939,00 TL | 36.498,15 TL | 53.137,01 TL |
 | %35 | 44.590,50 TL | 37.901,92 TL | 55.180,74 TL |
 
-Bir karşılaştırma ölçütü olarak: Kasım 2026 itibarıyla yıllık TÜFE **%30,08**. Son yıllarda komisyon artışı çoğunlukla açıklanan yıl sonu enflasyonuna yakın ya da onun biraz üzerinde belirledi. Ancak karar tamamen komisyonun ve hükümetin elindedir; Kasım enflasyonu yalnızca bir referans noktasıdır.
+Bir karşılaştırma ölçütü olarak: Kasım 2026 itibarıyla yıllık [TÜFE](/enflasyon-takvimi) **%30,08**. Son iki yılda artış, gerçekleşen yıl sonu enflasyonunun altında kaldı: 2025 için %30 zam yapılırken 2024 yıl sonu TÜFE %44,38; 2026 için %27 zam yapılırken 2025 yıl sonu TÜFE %30,89 oldu. Ancak karar tamamen komisyonun ve hükümetin elindedir; Kasım enflasyonu yalnızca bir referans noktasıdır.
 
 ## Brüt asgari ücret hangi ödemeleri belirler?
 
@@ -108,8 +108,8 @@ Brüt asgari ücret sadece bordroda kalmaz; birçok ödeme ve prim doğrudan ona
 
 - **İşsizlik maaşı:** Ödenek, brüt kazancın yüzde 40'ı kadardır ama brüt asgari ücretin yüzde 80'ini geçemez. Tutarı [işsizlik maaşı hesaplama](/issizlik-maasi-hesaplama) aracında görebilirsiniz.
 - **SGK prim tabanı ve tavanı:** Prime esas kazancın alt sınırı brüt asgari ücret, üst sınırı ise bunun 9 katıdır.
-- **Bağ-Kur ve isteğe bağlı sigorta:** En düşük prim, brüt asgari ücret üzerinden hesaplanır.
-- **GSS primi:** Kendi GSS primini ödeyenlerin aylık primi brüt asgari ücretin yüzde 6'sıdır; hanede kişi başı geliri brüt asgari ücretin üçte birinin altında kalanların primini devlet öder.
+- **Bağ-Kur ve isteğe bağlı sigorta:** En düşük prim, brüt asgari ücret üzerinden hesaplanır ([Bağ-Kur primi hesaplama](/bagkur-primi-hesaplama)).
+- **GSS primi:** Kendi GSS primini ödeyenlerin aylık primi brüt asgari ücretin yüzde 6'sıdır ([GSS primi hesaplama](/gss-primi-hesaplama)); hanede kişi başı geliri brüt asgari ücretin üçte birinin altında kalanların primini devlet öder.
 - **Kıdem ve ihbar tazminatı:** Asgari ücretle çalışanın tazminatı brüt ücret üzerinden hesaplanır. Ayrıntılar için [kıdem tazminatı hesaplama](/kidem-tazminati-hesaplama).
 
 ## Brüt maaşınızı kontrol etmek için 4 adım
