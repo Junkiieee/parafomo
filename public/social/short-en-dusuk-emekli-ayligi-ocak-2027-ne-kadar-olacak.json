@@ -1,0 +1,193 @@
+{
+  "title": "En düşük emekli aylığı Ocak 2027'de ne kadar olacak? Örnek: 26.260 TL #Shorts",
+  "description": "Ocak 2027 SSK/Bağ-Kur zammının %9,49'luk kısmı Temmuz–Kasım enflasyonuyla kesinleşti. Aralık için aylık %1,84 varsayılırsa zam yaklaşık %11,50 olur. En düşük aylık bugün 23.552 TL; zam tabana kendiliğinden yansımaz, taban kanunla belirlenir. Taban da %11,50 artırılırsa yaklaşık 26.260 TL olur (senaryo). Refah payı ve seyyanen zam için resmî karar yok (18 Aralık 2026).\nKaynak: TÜİK TÜFE; Resmî Gazete Temmuz 2026; Parafomo emekli zammı hesaplayıcısı\nKendi hesabını yap: parafomo.com/emekli-zammi-hesaplama/",
+  "tags": [
+    "emekli zammı",
+    "ocak 2027 emekli zammı",
+    "en düşük emekli aylığı",
+    "ssk bağkur zammı",
+    "enflasyon farkı",
+    "emekli aylığı hesaplama"
+  ],
+  "file": "/root/parafomo/public/social/short-en-dusuk-emekli-ayligi-ocak-2027-ne-kadar-olacak.mp4",
+  "slug": "en-dusuk-emekli-ayligi-ocak-2027-ne-kadar-olacak",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 2.954,
+      "cap": "Emekli zammının büyük kısmı çoktan belli oldu.",
+      "words": [
+        0.05,
+        0.61,
+        1.03,
+        1.29,
+        1.77,
+        2.19,
+        2.41
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.234,
+      "t1": 6.93,
+      "cap": "Ama Hasan amca hâlâ takvime bakıyor. Bir parça eksik.",
+      "words": [
+        3.234,
+        3.714,
+        4.014,
+        4.314,
+        4.734,
+        5.194,
+        5.974,
+        6.074,
+        6.454
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 7.21,
+      "t1": 11.386,
+      "cap": "Temmuz'dan Kasım'a enflasyon %9,49 birikti.",
+      "words": [
+        7.21,
+        8.07,
+        8.47,
+        9.11,
+        10.41
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 11.666,
+      "t1": 14.066,
+      "cap": "Bu yüzden zammın bu kısmı artık kesin.",
+      "words": [
+        11.666,
+        12.046,
+        12.306,
+        12.866,
+        12.966,
+        13.306,
+        13.526
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 14.346,
+      "t1": 18.522,
+      "cap": "Ama Aralık enflasyonunu henüz kimse bilmiyor. Ocak başında açıklanacak.",
+      "words": [
+        14.346,
+        14.746,
+        15.106,
+        15.746,
+        16.026,
+        16.286,
+        16.986,
+        17.226,
+        17.666
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 18.802,
+      "t1": 22.186,
+      "cap": "Örnek olarak Aralık'a %1,84 diyelim.",
+      "words": [
+        18.802,
+        19.362,
+        19.642,
+        20.442,
+        21.242
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 22.466,
+      "t1": 25.37,
+      "cap": "Bu yüzden zam yaklaşık %11,50 olur.",
+      "words": [
+        22.466,
+        22.766,
+        23.046,
+        23.366,
+        23.946,
+        24.886
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 25.65,
+      "t1": 30.546,
+      "cap": "Asıl şaşırtıcı olan en düşük aylık. Bugün 23.552 TL.",
+      "words": [
+        25.65,
+        26.21,
+        26.77,
+        26.97,
+        27.25,
+        27.55,
+        28.17,
+        28.53,
+        30.13
+      ]
+    },
+    {
+      "id": "s8",
+      "t0": 30.826,
+      "t1": 36.394,
+      "cap": "Taban kanunla belirlenir. Aynı oranda artırılırsa yaklaşık 26.260 TL olur.",
+      "words": [
+        30.826,
+        31.286,
+        31.746,
+        32.546,
+        32.846,
+        33.186,
+        33.906,
+        34.446,
+        35.666,
+        35.946
+      ]
+    },
+    {
+      "id": "s9",
+      "t0": 36.674,
+      "t1": 40.538,
+      "cap": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı?",
+      "words": [
+        36.674,
+        37.114,
+        38.154,
+        38.434,
+        38.874,
+        39.214,
+        39.574,
+        40.174
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 40.818,
+      "t1": 44.802,
+      "cap": "Hesabı şimdiden yapabilirsin; zammın büyük kısmı çoktan belli.",
+      "words": [
+        40.818,
+        41.498,
+        41.918,
+        42.818,
+        43.278,
+        43.478,
+        43.938,
+        44.278
+      ]
+    }
+  ],
+  "link": "/emekli-zammi-hesaplama/",
+  "comment": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı? Kesin kısım %9,49; Aralık için %1,84 varsayımıyla zam yaklaşık %11,50 olur (örnek). Kaynak: TÜİK TÜFE; Resmî Gazete Temmuz 2026. Kendi hesabını yap: parafomo.com/emekli-zammi-hesaplama/",
+  "series": "Para Hikâyeleri"
+}

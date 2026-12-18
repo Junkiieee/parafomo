@@ -1,0 +1,64 @@
+{
+  "slug": "kira-zammi-maasindan-ne-kadar-goturuyor-hesapla",
+  "title": "Kira zammı maaşından ne kadar götürüyor, hesapla",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "20 bin TL kiraya yüzde 31,13 tavan zammı gelince aylık fark 6.226 TL oluyor. Bu da 2026 net asgari ücretin yaklaşık yüzde 22'si.\nKaynak/hesap: 20.000 x 1,3113 = 26.226 TL; 26.226 - 20.000 = 6.226 TL; 6.226 / 28.075,50 = yaklaşık %22 · Kira artış tavanı Aralık 2026 %31,13 (12 aylık TÜFE ortalaması); 2026 net asgari ücret 28.075,50 TL; 20 bin TL kira örnek varsayım",
+  "tags": [
+    "asgari ücret",
+    "kira zammı",
+    "kira artış tavanı",
+    "enflasyon",
+    "TÜFE",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "Kira zammı, asgari ücretin beşte birini yiyor.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "20 bin TL kira, yüzde 31,13 tavan zammıyla 26.226 TL oluyor; aylık fark 6.226 TL.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama net asgari ücret 28.075,50 TL; sadece zam farkı bile maaşın yaklaşık yüzde 22'si.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yenilemeden önce tavanı hesapla; yüzde 31,13'ten fazlasını ödemek zorunda değilsin, pazarlıkta bunu söyle.",
+      "visual": {
+        "type": "object",
+        "query": "signing rental contract with pen"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Sence maaşının kaçta biri kiraya gidiyor? Abone ol, her gün 60 saniyede tek net rakamı hesaplayalım.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "asgari ücretin beşte biri (yaklaşık yüzde 22)",
+    "calc": "20.000 x 1,3113 = 26.226 TL; 26.226 - 20.000 = 6.226 TL; 6.226 / 28.075,50 = yaklaşık %22",
+    "source": "Kira artış tavanı Aralık 2026 %31,13 (12 aylık TÜFE ortalaması); 2026 net asgari ücret 28.075,50 TL; 20 bin TL kira örnek varsayım"
+  }
+}

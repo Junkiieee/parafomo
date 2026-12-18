@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
@@ -122,7 +122,7 @@
     },
     {
       "date": "2026-12-18",
-      "time": "3:30am",
+      "time": "2:53am",
       "region": "JPY",
       "impact": "High",
       "title": "BOJ Policy Rate",
@@ -131,7 +131,7 @@
     },
     {
       "date": "2026-12-18",
-      "time": "3:30am",
+      "time": "2:53am",
       "region": "JPY",
       "impact": "High",
       "title": "Monetary Policy Statement",

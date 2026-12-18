@@ -1,0 +1,126 @@
+{
+  "slug": "kira-zammi-maasindan-ne-kadar-goturuyor-hesapla",
+  "title": "Kira zammı maaşından ne kadar götürüyor, hesapla",
+  "description": "20 bin TL kiraya yüzde 31,13 tavan zammı gelince aylık fark 6.226 TL oluyor. Bu da 2026 net asgari ücretin yaklaşık yüzde 22'si.\nKaynak/hesap: 20.000 x 1,3113 = 26.226 TL; 26.226 - 20.000 = 6.226 TL; 6.226 / 28.075,50 = yaklaşık %22 · Kira artış tavanı Aralık 2026 %31,13 (12 aylık TÜFE ortalaması); 2026 net asgari ücret 28.075,50 TL; 20 bin TL kira örnek varsayım",
+  "tags": [
+    "asgari ücret",
+    "kira zammı",
+    "kira artış tavanı",
+    "enflasyon",
+    "TÜFE",
+    "ParaFOMO",
+    "parafomo"
+  ],
+  "format": "shock_number",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "KİRA ZAMMI TAVANI",
+    "scenes": [
+      {
+        "type": "big_number",
+        "head": "Kira maaşı eritiyor",
+        "data": {
+          "icon": "house",
+          "value": 22,
+          "unit": "%",
+          "suffix": "",
+          "label": "Kira zammı maaşın beşte biri"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "layers",
+        "head": "Zamlı kira hesabı",
+        "data": {
+          "total": {
+            "label": "Yeni kira",
+            "value": 26226
+          },
+          "parts": [
+            {
+              "label": "Eski kira",
+              "value": 20000,
+              "hl": false
+            },
+            {
+              "label": "Aylık fark",
+              "value": 6226,
+              "hl": true
+            }
+          ],
+          "unit": "₺"
+        },
+        "line": "s1"
+      },
+      {
+        "type": "compare",
+        "head": "Maaşa oranı",
+        "data": {
+          "a": {
+            "label": "Net asgari ücret",
+            "value": 28075.5
+          },
+          "b": {
+            "label": "Zam farkı",
+            "value": 6226
+          },
+          "unit": "₺",
+          "note": "MAAŞIN %22'Sİ"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "steps",
+        "head": "Yenilemeden önce yap",
+        "data": {
+          "items": [
+            "Tavanı hesapla",
+            "%31,13'ü aşma",
+            "Pazarlıkta söyle"
+          ]
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Sence kaçta biri?",
+        "data": {
+          "l1": "KAÇTA BİRİ KİRA?",
+          "l2": "ABONE OL",
+          "sub": "HER GÜN 60 SANİYEDE TEK RAKAM"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Kira zammı, asgari ücretin beşte birini yiyor.",
+      "cap": "Kira zammı, asgari ücretin beşte birini yiyor."
+    },
+    {
+      "id": "s1",
+      "say": "20 bin TL kira, yüzde 31,13 tavan zammıyla 26.226 TL oluyor; aylık fark 6.226 TL.",
+      "cap": "20 bin TL kira, yüzde 31,13 tavan zammıyla 26.226 TL oluyor; aylık fark 6.226 TL."
+    },
+    {
+      "id": "s2",
+      "say": "Ama net asgari ücret 28.075,50 TL; sadece zam farkı bile maaşın yaklaşık yüzde 22'si.",
+      "cap": "Ama net asgari ücret 28.075,50 TL; sadece zam farkı bile maaşın yaklaşık yüzde 22'si."
+    },
+    {
+      "id": "s3",
+      "say": "Yenilemeden önce tavanı hesapla; yüzde 31,13'ten fazlasını ödemek zorunda değilsin, pazarlıkta bunu söyle.",
+      "cap": "Yenilemeden önce tavanı hesapla; yüzde 31,13'ten fazlasını ödemek zorunda değilsin, pazarlıkta bunu söyle."
+    },
+    {
+      "id": "s4",
+      "say": "Sence maaşının kaçta biri kiraya gidiyor? Abone ol, her gün 60 saniyede tek net rakamı hesaplayalım.",
+      "cap": "Sence maaşının kaçta biri kiraya gidiyor? Abone ol, her gün 60 saniyede tek net rakamı hesaplayalım."
+    }
+  ],
+  "skin": "cutpaper"
+}

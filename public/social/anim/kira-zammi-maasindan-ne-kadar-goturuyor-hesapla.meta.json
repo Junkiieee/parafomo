@@ -1,0 +1,115 @@
+{
+  "slug": "kira-zammi-maasindan-ne-kadar-goturuyor-hesapla",
+  "title": "Kira zammı maaşından ne kadar götürüyor, hesapla",
+  "file": "/root/parafomo/public/social/short-kira-zammi-maasindan-ne-kadar-goturuyor-hesapla.mp4",
+  "duration": 35.974,
+  "music": "Lion - Dyalla.mp3",
+  "link": null,
+  "lines": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 3.11,
+      "cap": "Kira zammı, asgari ücretin beşte birini yiyor.",
+      "words": [
+        0.35,
+        0.77,
+        1.31,
+        1.69,
+        2.11,
+        2.43,
+        2.69
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.39,
+      "t1": 12.822,
+      "cap": "20 bin TL kira, yüzde 31,13 tavan zammıyla 26.226 TL oluyor; aylık fark 6.226 TL.",
+      "words": [
+        3.39,
+        3.91,
+        4.09,
+        4.41,
+        5.21,
+        5.53,
+        6.59,
+        6.91,
+        7.39,
+        8.87,
+        9.23,
+        10.15,
+        10.67,
+        10.85,
+        12.29
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 13.102,
+      "t1": 20.446,
+      "cap": "Ama net asgari ücret 28.075,50 TL; sadece zam farkı bile maaşın yaklaşık yüzde 22'si.",
+      "words": [
+        13.102,
+        13.542,
+        13.742,
+        14.162,
+        14.402,
+        16.302,
+        17.102,
+        17.402,
+        17.742,
+        18.142,
+        18.282,
+        18.742,
+        19.182,
+        19.522
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 20.726,
+      "t1": 27.59,
+      "cap": "Yenilemeden önce tavanı hesapla; yüzde 31,13'ten fazlasını ödemek zorunda değilsin, pazarlıkta bunu söyle.",
+      "words": [
+        20.726,
+        21.426,
+        21.806,
+        22.206,
+        22.986,
+        23.306,
+        24.386,
+        24.906,
+        25.226,
+        25.566,
+        26.346,
+        26.886,
+        27.006
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 27.87,
+      "t1": 34.374,
+      "cap": "Sence maaşının kaçta biri kiraya gidiyor? Abone ol, her gün 60 saniyede tek net rakamı hesaplayalım.",
+      "words": [
+        27.87,
+        28.67,
+        29.17,
+        29.55,
+        29.69,
+        30.09,
+        30.79,
+        31.09,
+        31.47,
+        31.61,
+        31.79,
+        32.03,
+        32.67,
+        32.97,
+        33.15,
+        33.55
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-17T06:00+00:00",
+  "updated": "2026-12-18T06:00+00:00",
   "source": "Yahoo Finance (USDTRY=X kur, aylık kapanış)",
-  "usdtry_now": 51.2349,
+  "usdtry_now": 51.256,
   "ytd": {
     "label": "Yıl başından beri",
     "usdtry_then": 42.952,
-    "usdtry_now": 51.2349,
+    "usdtry_now": 51.256,
     "return_tl_pct": 19.3
   },
   "periods": [
@@ -13,31 +13,31 @@
       "label": "1 yıl",
       "years": 1,
       "usdtry_then": 42.952,
-      "usdtry_now": 51.2349,
+      "usdtry_now": 51.256,
       "return_tl_pct": 19.3
     },
     {
       "label": "3 yıl",
       "years": 3,
       "usdtry_then": 29.5198,
-      "usdtry_now": 51.2349,
+      "usdtry_now": 51.256,
       "return_tl_pct": 73.6
     },
     {
       "label": "5 yıl",
       "years": 5,
       "usdtry_then": 13.2905,
-      "usdtry_now": 51.2349,
-      "return_tl_pct": 285.5
+      "usdtry_now": 51.256,
+      "return_tl_pct": 285.7
     },
     {
       "label": "10 yıl",
       "years": 10,
       "usdtry_then": 3.525,
-      "usdtry_now": 51.2349,
-      "return_tl_pct": 1353.5
+      "usdtry_now": 51.256,
+      "return_tl_pct": 1354.1
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 1353.5
+  "headline_return_tl_pct": 1354.1
 }
