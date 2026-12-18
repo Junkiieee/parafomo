@@ -83,6 +83,8 @@ Kredi kartı faizinin üst sınırını TCMB belirler ve tavan **dönem borcunun
 | 180.000 TL üzeri | %4,25 | %4,55 |
 | Nakit çekim (tutar fark etmez) | %4,25 | %4,55 |
 
+> **Güncel oran ve 2027 değişikliği:** Oranlar her ay yeniden ilan edilir; bu ayın tavanları [kredi kartı faiz hesaplama](/kredi-karti-faiz-hesaplama/) sayfasında. TCMB Tebliği 2026/14 (Resmî Gazete, 18 Aralık 2026) ile **1 Ocak 2027'den itibaren kademe sınırları 40.000 TL ve 200.000 TL** olur (önce 30.000 ve 180.000 TL).
+
 İki faiz türünün farkı:
 
 - **Akdi faiz:** Asgari tutarı ödediysen, kalan borca uygulanır.

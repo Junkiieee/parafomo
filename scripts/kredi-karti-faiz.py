@@ -39,12 +39,15 @@ def main():
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
         old = {}
+    # Kademe sınırları (dönem borcu): Tebliğ 2020/16 m.4; TCMB Tebliğ 2026/14 (RG 18.12.2026)
+    # 1.1.2027'den itibaren 30 bin/180 bin → 40 bin/200 bin TL.
+    u1, u2 = (40000, 200000) if gecerli >= "2027-01-01" else (30000, 180000)
     data = {
         "gecerli": gecerli,
         "referans": v[0],
         "tl": [
-            {"ust": 30000, "akdi": v[1], "gecikme": v[2]},
-            {"ust": 180000, "akdi": v[3], "gecikme": v[4]},
+            {"ust": u1, "akdi": v[1], "gecikme": v[2]},
+            {"ust": u2, "akdi": v[3], "gecikme": v[4]},
             {"ust": None, "akdi": v[5], "gecikme": v[6]},
         ],
         "nakit": {"akdi": v[7], "gecikme": v[8]},

@@ -13,6 +13,11 @@ const AY = `${AYLAR[+kk.gecerli.slice(5, 7) - 1]} ${kk.gecerli.slice(0, 4)}`;
 const KONTROL = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(kk.kontrol + 'T00:00:00Z'));
 const T = kk.tl;
 const A = kk.asgari;
+const fmtK = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(n);
+const U1 = fmtK(T[0].ust!), U2 = fmtK(T[1].ust!);
+// TCMB Tebliğ 2026/14 (RG 18.12.2026): kademe sınırları 1.1.2027'den itibaren 40.000 / 200.000 TL.
+// Veri Ocak 2027 oranlarına geçince (scripts/kredi-karti-faiz.py) bu not kendiliğinden kalkar.
+const YENI_KADEME = kk.gecerli < '2027-01-01';
 
 const fmt = (n: number) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 const fmt0 = (n: number) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n));
@@ -46,7 +51,11 @@ const TK12 = TK[TK.length - 1];
 const faq = [
   {
     q: `Kredi kartı faiz oranı ${AY}’da kaç?`,
-    a: `TCMB’nin ${AY} için belirlediği azami aylık akdi faiz: dönem borcu 30.000 TL altında ${pct(T[0].akdi)}, 30.000–180.000 TL arasında ${pct(T[1].akdi)}, 180.000 TL üzerinde ${pct(T[2].akdi)}. Gecikme faizi sırasıyla ${pct(T[0].gecikme)}, ${pct(T[1].gecikme)}, ${pct(T[2].gecikme)}. Nakit çekimde akdi ${pct(kk.nakit.akdi)}. Bankalar bu oranların altında kalmak şartıyla kendi oranını belirler.`,
+    a: `TCMB’nin ${AY} için belirlediği azami aylık akdi faiz: dönem borcu ${U1} TL altında ${pct(T[0].akdi)}, ${U1}–${U2} TL arasında ${pct(T[1].akdi)}, ${U2} TL üzerinde ${pct(T[2].akdi)}. Gecikme faizi sırasıyla ${pct(T[0].gecikme)}, ${pct(T[1].gecikme)}, ${pct(T[2].gecikme)}. Nakit çekimde akdi ${pct(kk.nakit.akdi)}. Bankalar bu oranların altında kalmak şartıyla kendi oranını belirler.${YENI_KADEME ? ' 1 Ocak 2027’den itibaren kademe sınırları 40.000 TL ve 200.000 TL’ye çıkıyor (TCMB Tebliği 2026/14, Resmî Gazete 18.12.2026).' : ''}`,
+  },
+  {
+    q: 'Kredi kartı faiz kademeleri 2027’de değişiyor mu?',
+    a: `Evet. 18 Aralık 2026 tarihli Resmî Gazete’de yayımlanan TCMB Tebliği (Sayı: 2026/14) ile 1 Ocak 2027’den itibaren en düşük faiz kademesi dönem borcu 40.000 TL’nin altı (önce 30.000 TL), orta kademe 40.000–200.000 TL (önce 30.000–180.000 TL), en yüksek kademe 200.000 TL’nin üzeri olur. Oranların kendisini TCMB her ay ayrıca ilan eder.`,
   },
   {
     q: 'Kredi kartı faizine vergi ekleniyor mu?',
@@ -100,11 +109,14 @@ const breadcrumbs = [
     </header>
 
     <div class="rate-box">
-      <div><span>30.000 TL altı</span><strong>{pct(T[0].akdi)}</strong><small>gecikme {pct(T[0].gecikme)}</small></div>
-      <div><span>30.000–180.000 TL</span><strong>{pct(T[1].akdi)}</strong><small>gecikme {pct(T[1].gecikme)}</small></div>
-      <div><span>180.000 TL üzeri</span><strong>{pct(T[2].akdi)}</strong><small>gecikme {pct(T[2].gecikme)}</small></div>
+      <div><span>{U1} TL altı</span><strong>{pct(T[0].akdi)}</strong><small>gecikme {pct(T[0].gecikme)}</small></div>
+      <div><span>{U1}–{U2} TL</span><strong>{pct(T[1].akdi)}</strong><small>gecikme {pct(T[1].gecikme)}</small></div>
+      <div><span>{U2} TL üzeri</span><strong>{pct(T[2].akdi)}</strong><small>gecikme {pct(T[2].gecikme)}</small></div>
     </div>
     <p class="rate-cap">Aylık azami akdi faiz, dönem borcuna göre · TCMB, {AY} · vergiler hariç</p>
+    {YENI_KADEME && (
+      <p class="rate-cap"><strong>2027 değişikliği:</strong> 1 Ocak 2027’den itibaren kademe sınırları 40.000 TL ve 200.000 TL olur (TCMB Tebliği 2026/14, Resmî Gazete 18.12.2026).</p>
+    )}
 
     <div class="calc-grid">
       <form class="calc-inputs" id="calc-form" autocomplete="off">
@@ -159,9 +171,9 @@ const breadcrumbs = [
       <table class="rate-table">
         <thead><tr><th>İşlem / dönem borcu</th><th>Akdi faiz (aylık)</th><th>Gecikme faizi (aylık)</th><th>Akdi + vergi</th></tr></thead>
         <tbody>
-          <tr><td>TL — 30.000 TL altında</td><td>{pct(T[0].akdi)}</td><td>{pct(T[0].gecikme)}</td><td>{pct(efektif(T[0].akdi))}</td></tr>
-          <tr><td>TL — 30.000–180.000 TL arasında</td><td>{pct(T[1].akdi)}</td><td>{pct(T[1].gecikme)}</td><td>{pct(efektif(T[1].akdi))}</td></tr>
-          <tr><td>TL — 180.000 TL üzerinde (ve kurumsal kartlar)</td><td>{pct(T[2].akdi)}</td><td>{pct(T[2].gecikme)}</td><td>{pct(efektif(T[2].akdi))}</td></tr>
+          <tr><td>TL — {U1} TL altında</td><td>{pct(T[0].akdi)}</td><td>{pct(T[0].gecikme)}</td><td>{pct(efektif(T[0].akdi))}</td></tr>
+          <tr><td>TL — {U1}–{U2} TL arasında</td><td>{pct(T[1].akdi)}</td><td>{pct(T[1].gecikme)}</td><td>{pct(efektif(T[1].akdi))}</td></tr>
+          <tr><td>TL — {U2} TL üzerinde (ve kurumsal kartlar)</td><td>{pct(T[2].akdi)}</td><td>{pct(T[2].gecikme)}</td><td>{pct(efektif(T[2].akdi))}</td></tr>
           <tr><td>Nakit çekim / kredili mevduat hesabı</td><td>{pct(kk.nakit.akdi)}</td><td>{pct(kk.nakit.gecikme)}</td><td>{pct(efektif(kk.nakit.akdi))}</td></tr>
           <tr><td>Yabancı para işlemler</td><td>{pct(kk.yp.akdi)}</td><td>{pct(kk.yp.gecikme)}</td><td>—</td></tr>
         </tbody>
@@ -200,7 +212,7 @@ const breadcrumbs = [
         </tbody>
       </table>
       <p class="table-note">
-        Örnek hesap: TCMB’nin {AY} azami akdi faizi {pct(T[0].akdi)} (30.000 TL altı dönem borcu) + %30 vergi, eşit taksit
+        Örnek hesap: TCMB’nin {AY} azami akdi faizi {pct(T[0].akdi)} ({U1} TL altı dönem borcu) + %30 vergi, eşit taksit
         yöntemiyle: taksit = tutar × i ÷ (1 − (1 + i)<sup>−n</sup>), i = aylık faiz × 1,30. Bankanız daha düşük oran
         uygulayabilir; kesin tutar taksitlendirme ekranında yazar. Uzun vadeli bir planı
         <a href="/ihtiyac-kredisi-hesaplama/">ihtiyaç kredisi hesaplama</a> ile karşılaştırın.
@@ -232,7 +244,7 @@ const breadcrumbs = [
         %15 BSMV eklenir ve tutar bir sonraki ekstreye yansır.
       </p>
       <p>
-        <strong>Hangi oran?</strong> Kademe, kart limitinize değil dönem borcunuza göre belirlenir: 30.000 TL altı borçta
+        <strong>Hangi oran?</strong> Kademe, kart limitinize değil dönem borcunuza göre belirlenir: {U1} TL altı borçta
         en düşük oran uygulanır. Asgari ödeme oranı ise limite bağlıdır (limit {fmt0(A.esik)} TL ve altı %{A.alt},
         üzeri %{A.ust}). Borcu kapatmakta zorlanıyorsanız bankanız referans oranı aşmayan faizle yapılandırma sunabilir.
       </p>

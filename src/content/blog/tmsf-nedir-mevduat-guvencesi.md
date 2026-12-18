@@ -1,15 +1,17 @@
 ---
-title: "TMSF Nedir? Bankadaki Paranız Ne Kadar Güvende?"
-description: "TMSF mevduat güvencesi nedir, limiti ne kadar, hangi hesaplar kapsanıyor? Banka batarsa ne olur? Türkiye mevduat sigortasını anlatan eksiksiz rehber."
+title: "TMSF Nedir? Güvence Limiti 2027'de 1,6 Milyon TL"
+description: "TMSF mevduat güvencesi 2027'de her bankada kişi başı 1.600.000 TL (2026: 1,2 milyon). Hangi hesaplar kapsanıyor, banka batarsa ne olur? Eksiksiz rehber."
 pubDate: 2026-08-22
-updatedDate: 2026-10-22
+updatedDate: 2026-12-18
 category: "Kişisel Finans"
 tags: ["tmsf", "mevduat güvencesi", "mevduat sigortası", "banka güvencesi", "finansal güvenlik", "tasarruf"]
 readingTime: 7
 featured: false
 faq:
   - q: "TMSF güvence limiti ne kadardır?"
-    a: "2026 yılında TMSF, her banka için kişi başı 1.200.000 TL'ye kadar olan mevduatı güvence altına alıyor. Bu tutar her yıl başında yeniden değerleme oranı dikkate alınarak güncellenir; güncel rakam için TMSF'nin resmi web sitesini kontrol edin."
+    a: "2026 yılında TMSF, her banka için kişi başı 1.200.000 TL'ye kadar olan mevduatı güvence altına alıyor. 1 Ocak 2027'den itibaren limit 1.600.000 TL'ye çıkıyor (TMSF Fon Kurulu Kararı 2026/880, Resmî Gazete 18.12.2026). Tutar her yıl başında yeniden değerleme oranı dikkate alınarak güncellenir."
+  - q: "TMSF güvence limiti 2027'de ne kadar?"
+    a: "2027 takvim yılı başından geçerli olmak üzere sigortaya tabi mevduat ve katılım fonu tutarı her bankada kişi başı 1.600.000 TL'dir (2026'da 1.200.000 TL). Karar 18 Aralık 2026 tarihli Resmî Gazete'de yayımlandı."
   - q: "Döviz mevduatı TMSF kapsamında mı?"
     a: "Evet, döviz cinsinden mevduat hesapları TMSF güvencesi kapsamındadır. Güvence, hesabın TL karşılığı üzerinden hesaplanır ve aynı bankadaki TL, döviz ve altın mevduatı birlikte 1.200.000 TL limitine tabidir."
   - q: "Banka batarsa paramı ne zaman alırım?"
@@ -48,6 +50,8 @@ TMSF, BDDK (Bankacılık Düzenleme ve Denetleme Kurumu) denetimi altında bağ�
 Benzer sistemler dünyanın birçok ülkesinde mevcuttur: ABD'de FDIC, Avrupa Birliği'nde DGS, İngiltere'de FSCS. Temel amaç aynıdır — sistematik bir bankacılık paniğini önlemek ve tasarruf sahiplerinin güvenini korumak.
 
 ## TMSF Güvence Limiti Ne Kadar?
+
+> **2027 güncellemesi:** TMSF Fon Kurulu'nun 2026/880 sayılı kararıyla (Resmî Gazete, 18 Aralık 2026) güvence limiti **1 Ocak 2027'den itibaren 1.600.000 TL** olur. Aşağıdaki örnekler 31 Aralık 2026'ya kadar geçerli 1.200.000 TL limitiyle hesaplanmıştır.
 
 2026 yılında TMSF güvencesi, **her banka için kişi başı 1.200.000 TL** ile sınırlıdır (2025'te 950.000 TL'ydi). Yani tek bir bankadaki toplam mevduatınız 1.200.000 TL'yi aşarsa, fazlası güvence dışında kalır.
 
@@ -132,7 +136,7 @@ Türkiye'nin TMSF sistemi, küresel örneklerle kıyaslandığında benzer bir m
 
 | Ülke / Bölge | Sistem | Güvence Limiti |
 |-------------|--------|----------------|
-| Türkiye | TMSF | 1.200.000 TL (2026) |
+| Türkiye | TMSF | 1.200.000 TL (2026) · 1.600.000 TL (2027) |
 | Avrupa Birliği | DGS | 100.000 EUR |
 | ABD | FDIC | 250.000 USD |
 | İngiltere | FSCS | 85.000 GBP |
