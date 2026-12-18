@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-18
+**Yayınlanan yazı:** [Brüt Asgari Ücret 2026 Ne Kadar? Netten Farkı ve 2027](/blog/brut-asgari-ucret-2026-ne-kadar-netten-farki)
+Seçim kaynağı: fırsat motoru/zam sezonu ("brüt asgari ücret" hacim 76,9 YENI_YAZI; kuyruk+backlog boş, 1-3 gün 🔴 olay yalnız BOJ (izinli aile dışı), GSC fırsatları mevcut sayfalarca karşılanıyor; brüt→net, işveren maliyeti, 2027 %20-35 senaryoları)
+
 ## 2026-12-17
 **Yayınlanan yazı:** [AGİ Var mı? Asgari Geçim İndirimi Kalktı mı, Yerine Ne Geldi?](/blog/agi-var-mi-asgari-gecim-indirimi-kalkti-mi)
 Seçim kaynağı: talep radarı/zam sezonu (autocomplete 'agi var mı' kümesi kapsanmıyordu; kuyruk+backlog boş, 1-3 gün 🔴 olaylar (ECB/BoE/BOJ) izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; 2026 istisna 4.462,03 TL + Ocak 2027 senaryoları)
