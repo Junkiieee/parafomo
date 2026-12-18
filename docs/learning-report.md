@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-17T08:53:17Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-18T08:53:12Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -26,19 +26,19 @@
 ## Konu sinyalleri
 
 **En iyi blog sayfaları:**
-- ocak-2027-kira-artis-orani-ne-olacak — skor 90
+- ocak-2027-kira-artis-orani-ne-olacak — skor 95
 - abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin — skor 30
 - mevduat-faiz-oranlari-2026-son-1-yil — skor 10
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
 - vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
-- evlilik-kredisi-2026-sartlar-tutar-geri-odeme — skor 5
+- borsa-istanbul-nedir-seans-saatleri-pazarlar-takas — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 346, sıra 7.8
-- `tefas` — gös 242, sıra 10.2
-- `euro mu dolar mı daha çok kazandırır` — gös 181, sıra 7.0
-- `2027 noter ücreti` — gös 161, sıra 6.7
+- `dolar mı euro mu daha çok kazandırır` — gös 344, sıra 7.8
+- `euro mu dolar mı daha çok kazandırır` — gös 177, sıra 6.9
+- `2027 noter ücreti` — gös 175, sıra 6.5
 - `evde bakım maaşı ne kadar oldu 2027` — gös 153, sıra 8.6
-- `ocak 2027 kira artış oranı tahmini` — gös 120, sıra 7.4
-- `2027 kira artış oranı yüzde kaç` — gös 116, sıra 10.0
-- `2027 mesem maaşı ne kadar olacak` — gös 87, sıra 9.9
+- `ocak 2027 kira artış oranı tahmini` — gös 123, sıra 7.5
+- `2027 kira artış oranı yüzde kaç` — gös 118, sıra 10.0
+- `2027 mesem maaşı ne kadar olacak` — gös 97, sıra 9.9
+- `ocak 2027 kira artış oranı` — gös 84, sıra 8.3
