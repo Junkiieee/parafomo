@@ -1,40 +1,49 @@
 {
-  "fetched_utc": "2026-12-18T08:46:25Z",
+  "fetched_utc": "2026-12-19T08:46:36Z",
   "hold_sec": 3.0,
   "n": 6,
-  "median_hold_3s": 1.186,
+  "median_hold_3s": 1.198,
   "avd_gate_pct": 65.0,
-  "median_avg_view_pct": 77.2,
-  "gate_pass_share": 0.5,
-  "gate_pass_n": 3,
-  "gate_breakdown_n": 34,
+  "median_avg_view_pct": 77.4,
+  "gate_pass_share": 0.667,
+  "gate_pass_n": 4,
+  "gate_breakdown_n": 35,
   "gate_by_format": {
+    "single_concept": {
+      "n": 5,
+      "median_avd": 0.0,
+      "gate_pass_n": 2,
+      "gate_pass_share": 0.4
+    },
+    "para_hikayesi": {
+      "n": 19,
+      "median_avd": 60.7,
+      "gate_pass_n": 9,
+      "gate_pass_share": 0.474
+    },
     "myth": {
       "n": 4,
-      "median_avd": 0.0,
+      "median_avd": 39.4,
       "gate_pass_n": 1,
       "gate_pass_share": 0.25
     },
-    "para_hikayesi": {
-      "n": 18,
-      "median_avd": 61.9,
-      "gate_pass_n": 8,
-      "gate_pass_share": 0.444
-    },
-    "single_concept": {
-      "n": 4,
-      "median_avd": 77.2,
-      "gate_pass_n": 2,
-      "gate_pass_share": 0.5
-    },
     "shock_number": {
-      "n": 5,
+      "n": 4,
       "median_avd": 0.0,
       "gate_pass_n": 0,
       "gate_pass_share": 0.0
     }
   },
   "videos": [
+    {
+      "id": "youtube:OFoR3vftgOc",
+      "video_id": "OFoR3vftgOc",
+      "duration_sec": 41,
+      "hold_3s": 1.062,
+      "rel_perf_3s": 0.609,
+      "avg_view_pct": 77.4,
+      "published_utc": "2026-12-16T16:01:52Z"
+    },
     {
       "id": "youtube:8ZCZuDPtC8A",
       "video_id": "8ZCZuDPtC8A",
@@ -48,9 +57,9 @@
       "id": "youtube:7GQRFHkUcBg",
       "video_id": "7GQRFHkUcBg",
       "duration_sec": 44,
-      "hold_3s": 1.186,
-      "rel_perf_3s": 0.655,
-      "avg_view_pct": 84.6,
+      "hold_3s": 1.198,
+      "rel_perf_3s": 0.683,
+      "avg_view_pct": 86.2,
       "published_utc": "2026-12-11T16:01:46Z"
     },
     {
@@ -79,15 +88,6 @@
       "rel_perf_3s": 0.526,
       "avg_view_pct": 105.5,
       "published_utc": "2026-12-09T19:28:40Z"
-    },
-    {
-      "id": "youtube:tTCT6GeuR9g",
-      "video_id": "tTCT6GeuR9g",
-      "duration_sec": 42,
-      "hold_3s": 1.132,
-      "rel_perf_3s": 0.455,
-      "avg_view_pct": 59.2,
-      "published_utc": "2026-12-09T16:01:44Z"
     }
   ]
 }
