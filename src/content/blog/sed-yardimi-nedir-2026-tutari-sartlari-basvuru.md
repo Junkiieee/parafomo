@@ -59,7 +59,7 @@ Hesabı yaparken şunlara dikkat et:
 
 ### Ocak 2027'de SED ne kadar olacak?
 
-SED için ayrıca bir zam kararı çıkmıyor. Tutarlar memur aylık katsayısına bağlı olduğu için **memur maaşıyla aynı oranda, her Ocak ve Temmuz'da kendiliğinden** artıyor. Ocak 2027'deki artış toplu sözleşme zammı ve 2026'nın ikinci yarısındaki enflasyon farkıyla belirlenecek. Güncel tahmini [memur zammı hesaplama](/memur-zammi-hesaplama) sayfamızda görebilir, aynı oranı yukarıdaki tabloya uygulayabilirsin. Memur aylığının nasıl oluştuğunu merak ediyorsan [ek gösterge rehberimize](/blog/ek-gosterge-nedir-3600-ek-gosterge-memur-maasi) bakabilirsin.
+SED için ayrıca bir zam kararı çıkmıyor. Tutarlar memur aylık katsayısına bağlı olduğu için **memur maaşıyla aynı oranda, her Ocak ve Temmuz'da kendiliğinden** artıyor. Ocak 2027'deki artış toplu sözleşme zammı ve 2026'nın ikinci yarısındaki enflasyon farkıyla belirlenecek. Her kademe için Ocak 2027 tahminini güncel enflasyon verisiyle [SED yardımı Ocak 2027 tablosunda](/sed-yardimi/) görebilirsin; oranın kaynağı [memur zammı hesaplama](/memur-zammi-hesaplama) sayfası. Memur aylığının nasıl oluştuğunu merak ediyorsan [ek gösterge rehberimize](/blog/ek-gosterge-nedir-3600-ek-gosterge-memur-maasi) bakabilirsin.
 
 ## SED yardımı şartları: kimler alabilir?
 

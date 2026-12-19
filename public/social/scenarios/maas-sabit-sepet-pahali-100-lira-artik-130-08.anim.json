@@ -1,0 +1,112 @@
+{
+ "slug": "maas-sabit-sepet-pahali-100-lira-artik-130-08",
+ "title": "Maaş sabit, sepet pahalı: 100 lira artık 130,08",
+ "description": "Kasım TÜFE'si aylık %1,11 ve yıllık %30,08. Net asgari ücretin alım gücü sepet üzerinden anlatılıyor, maaşını ölçmek için basit bir yöntem veriliyor.",
+ "tags": [
+  "asgari ücret",
+  "enflasyon",
+  "TÜFE",
+  "alım gücü",
+  "market sepeti",
+  "maaş",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "SEPET ENFLASYONU",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Maaş yerinde sayıyor",
+    "data": {
+     "icon": "cash",
+     "text": "Maaş *sabit*, sepet her ay *şişiyor*"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "big_number",
+    "head": "Kasım'ın aylık faturası",
+    "data": {
+     "icon": "percent",
+     "value": 1.11,
+     "unit": "%",
+     "suffix": "",
+     "label": "Net maaşta yaklaşık 312 lira"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Asıl mesele yıllık",
+    "data": {
+     "a": {
+      "label": "Geçen yıl",
+      "value": 100
+     },
+     "b": {
+      "label": "Bugün",
+      "value": 130.08
+     },
+     "unit": "₺",
+     "note": "AYNI SEPET"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Zam gelince ne yapmalı?",
+    "data": {
+     "items": [
+      "Yüzdeye bakma",
+      "Kaç gün yeter, bak",
+      "Ay ay not et"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Sepetin kaç lira",
+     "l2": "büyüdü? Yorumla",
+     "sub": "HER GÜN TEK NET HESAP"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Maaşın sabit kalıyor, sepetin her ay şişiyor.",
+   "cap": "Maaşın sabit kalıyor, sepetin her ay şişiyor."
+  },
+  {
+   "id": "s1",
+   "say": "Kasım'da fiyatlar yüzde 1,11 arttı; 28.075,50 liralık net maaşta bu yaklaşık 312 lira demek.",
+   "cap": "Kasım'da fiyatlar yüzde 1,11 arttı; 28.075,50 liralık net maaşta bu yaklaşık 312 lira demek."
+  },
+  {
+   "id": "s2",
+   "say": "Ama asıl mesele yıllık: geçen yıl 100 liraya aldığın sepet bugün 130,08 lira tutuyor.",
+   "cap": "Ama asıl mesele yıllık: geçen yıl 100 liraya aldığın sepet bugün 130,08 lira tutuyor."
+  },
+  {
+   "id": "s3",
+   "say": "Zam gelince yüzdeye değil, sepetin kaç gün yettiğine bak; harcamalarını ay ay not et.",
+   "cap": "Zam gelince yüzdeye değil, sepetin kaç gün yettiğine bak; harcamalarını ay ay not et."
+  },
+  {
+   "id": "s4",
+   "say": "Senin sepetin geçen yıla göre kaç lira büyüdü? Yorumla. Abone ol, her gün tek net hesap.",
+   "cap": "Senin sepetin geçen yıla göre kaç lira büyüdü? Yorumla. Abone ol, her gün tek net hesap."
+  }
+ ],
+ "skin": "iso",
+ "engine": "hf"
+}

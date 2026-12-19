@@ -96,6 +96,7 @@ SAYFALAR = {
     "/ilave-tediye/": "İlave tediye ödeme tarihleri",
     "/mesem-maasi/": "MESEM maaşı",
     "/hemsire-maasi/": "Hemşire maaşı",
+    "/sed-yardimi/": "SED yardımı",
     "/blog/ocak-2027-kira-artis-orani-ne-olacak/": "Ocak 2027 kira artış oranı",
 }
 _KAYNAK_RE = re.compile(r"zam-alarmi:(/[a-z0-9/-]+/)")

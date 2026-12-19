@@ -1,0 +1,59 @@
+{
+  "slug": "maas-sabit-sepet-pahali-100-lira-artik-130-08",
+  "title": "Maaş sabit, sepet pahalı: 100 lira artık 130,08",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Kasım TÜFE'si aylık %1,11 ve yıllık %30,08. Net asgari ücretin alım gücü sepet üzerinden anlatılıyor, maaşını ölçmek için basit bir yöntem veriliyor.",
+  "tags": [
+    "asgari ücret",
+    "enflasyon",
+    "TÜFE",
+    "alım gücü",
+    "market sepeti",
+    "maaş",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Maaşın sabit kalıyor, sepetin her ay şişiyor.",
+      "visual": {
+        "type": "object",
+        "query": "full grocery basket fresh vegetables"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kasım'da fiyatlar yüzde 1,11 arttı; 28.075,50 liralık net maaşta bu yaklaşık 312 lira demek.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama asıl mesele yıllık: geçen yıl 100 liraya aldığın sepet bugün 130,08 lira tutuyor.",
+      "visual": {
+        "type": "object",
+        "query": "receipt paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Zam gelince yüzdeye değil, sepetin kaç gün yettiğine bak; harcamalarını ay ay not et.",
+      "visual": {
+        "type": "object",
+        "query": "notebook and pen"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin sepetin geçen yıla göre kaç lira büyüdü? Yorumla. Abone ol, her gün tek net hesap.",
+      "visual": {
+        "type": "object",
+        "query": "full grocery basket fresh vegetables"
+      }
+    }
+  ]
+}

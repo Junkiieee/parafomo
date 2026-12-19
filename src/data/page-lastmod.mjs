@@ -80,6 +80,7 @@ export const DATA_PAGES = {
   'ogretmen-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
   'polis-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
   'hemsire-maasi': ['tufe-aylik.json', 'emekli-memur.json', 'meslek-maaslari.json'],
+  'sed-yardimi': ['tufe-aylik.json', 'emekli-memur.json'],
   'bedelli-askerlik-ucreti': ['tufe-aylik.json', 'emekli-memur.json'],
   'zam-alarmi': TUFE,
   'bayram-ikramiyesi': ['emekli-memur.json'],

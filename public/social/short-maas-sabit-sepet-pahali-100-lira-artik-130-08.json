@@ -1,0 +1,125 @@
+{
+  "title": "Maaş sabit, sepet pahalı: 100 lira artık 130,08 #Shorts",
+  "description": "Kasım TÜFE'si aylık %1,11 ve yıllık %30,08. Net asgari ücretin alım gücü sepet üzerinden anlatılıyor, maaşını ölçmek için basit bir yöntem veriliyor.",
+  "tags": [
+    "asgari ücret",
+    "enflasyon",
+    "TÜFE",
+    "alım gücü",
+    "market sepeti",
+    "maaş",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-maas-sabit-sepet-pahali-100-lira-artik-130-08.mp4",
+  "slug": "maas-sabit-sepet-pahali-100-lira-artik-130-08",
+  "format": "single_concept",
+  "engine": "anim",
+  "teknik": "hf",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 3.614,
+      "cap": "Maaşın sabit kalıyor, sepetin her ay şişiyor.",
+      "words": [
+        0.35,
+        1.03,
+        1.45,
+        2.03,
+        2.49,
+        2.69,
+        2.91
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.894,
+      "t1": 11.67,
+      "cap": "Kasım'da fiyatlar yüzde 1,11 arttı; 28.075,50 liralık net maaşta bu yaklaşık 312 lira demek.",
+      "words": [
+        3.894,
+        4.694,
+        5.114,
+        5.494,
+        5.974,
+        6.714,
+        8.514,
+        8.934,
+        9.094,
+        9.554,
+        9.734,
+        10.234,
+        10.934,
+        11.194
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 11.95,
+      "t1": 18.382,
+      "cap": "Ama asıl mesele yıllık: geçen yıl 100 liraya aldığın sepet bugün 130,08 lira tutuyor.",
+      "words": [
+        11.95,
+        12.43,
+        12.75,
+        13.13,
+        13.89,
+        14.25,
+        14.45,
+        14.69,
+        15.01,
+        15.41,
+        15.73,
+        16.09,
+        17.31,
+        17.75
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 18.662,
+      "t1": 23.87,
+      "cap": "Zam gelince yüzdeye değil, sepetin kaç gün yettiğine bak; harcamalarını ay ay not et.",
+      "words": [
+        18.662,
+        19.162,
+        19.542,
+        19.962,
+        20.442,
+        20.842,
+        21.022,
+        21.262,
+        21.722,
+        22.162,
+        22.862,
+        23.142,
+        23.282,
+        23.462
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 24.15,
+      "t1": 29.982,
+      "cap": "Senin sepetin geçen yıla göre kaç lira büyüdü? Yorumla. Abone ol, her gün tek net hesap.",
+      "words": [
+        24.15,
+        24.93,
+        25.39,
+        25.71,
+        25.89,
+        26.05,
+        26.33,
+        26.53,
+        27.13,
+        28.09,
+        28.37,
+        28.81,
+        28.93,
+        29.15,
+        29.35,
+        29.49
+      ]
+    }
+  ]
+}
