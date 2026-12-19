@@ -327,6 +327,22 @@ def paketler():
                          "Kesin tutar Ocak başında memur katsayısı ilan edilince belli olur",
                          "Şartlar ve gelir sınırı sitedeki evde bakım maaşı sayfasında"],
                 "kaynak": "2828 s. Kanun ek md. 7; HMB memur katsayı genelgeleri; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9a1) SED yardımı Ocak 2027 (2026-12-19: yeni /sed-yardimi/; autocomplete "sed yardımı ocak 2027 ne kadar olacak" 6 öneri).
+    #      Tutar = 9.500 (1500 + 8000 ek gösterge) × memur aylık katsayısı × kademe oranı (SED Yönetmeliği; sayfayla aynı hesap).
+    sed_taban = 9500 * kats
+    sed_k = [("okul öncesi çocuk", 0.5), ("1-8. sınıf", 0.75), ("lise", 0.8), ("üniversite", 0.9)]
+    out.append({"id": "sosyal-sed", "aile": "sosyal", "olay": bilinen[-1], "link": "/sed-yardimi/",
+                "konu": "SED yardımı Ocak 2027'de ne kadar olacak", "kalip": "merak", "tema": "alacakaranlik",
+                "veri": [f"SED yardımı {ad}: Temmuz–Aralık 2026 {fmt(sed_taban * o, 2)} TL → Ocak 2027 tahmini yaklaşık {fmt(sed_taban * o * (1 + memur_zam))} TL"
+                         for ad, o in sed_k] +
+                        [f"SED tutarı = en yüksek devlet memuru aylığı (9.500 × memur katsayısı = {fmt(sed_taban, 2)} TL) × kademe oranı (%50 / %75 / %80 / %90); ayrı zam kararı çıkmaz, memur zammıyla artar",
+                         f"Memur zammı tahmini %{fmt(memur_zam * 100, 2)} = %5 toplu sözleşme × enflasyon farkı %{fmt(fark * 100, 2)}",
+                         "Bakanlık Temmuz 2026'da çocuk başına ORTALAMA SED'in 9.723 TL'den 11.038 TL'ye çıktığını açıkladı (ortalama, tek çocuğun tutarı değil)",
+                         "Aynı haneden en fazla 2 çocuk SED alabilir (7578 s. Kanun); tutar üst sınırdır, sosyal incelemeye göre düşebilir",
+                         bekleyen_satir,
+                         "Kesin tutar Ocak başında memur katsayısı ilan edilince belli olur",
+                         "Kademe tablosu ve hesaplayıcı sitedeki SED yardımı sayfasında"],
+                "kaynak": "SED Hizmetleri Hakkında Yönetmelik (RG 03.03.2015); ASHB Temmuz 2026 duyurusu; HMB memur katsayı genelgeleri; TÜİK TÜFE"})
     # 9a2) engelli ve 65 yaş aylığı Ocak 2027 (2026-12-04 zam sezonu: /engelli-maasi/ GSC 28 günde 757 gösterim, 45 tık).
     #      2022 s. Kanun aylığı = Y(G×K) + Y(%5×Y(G×K)), kuruşla — /engelli-maasi/ sayfasıyla aynı hesap ve aynı veri
     #      (data/sosyal-aylik-2026.json; 2026-10-18 ASHB broşürüyle birebir: 5.793,31 / 8.689,97 / 7.257,36).
