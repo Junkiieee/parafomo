@@ -1,19 +1,19 @@
 {
-  "fetched_utc": "2026-12-19T08:46:36Z",
+  "fetched_utc": "2026-12-20T08:46:25Z",
   "hold_sec": 3.0,
-  "n": 6,
-  "median_hold_3s": 1.198,
+  "n": 5,
+  "median_hold_3s": 1.154,
   "avd_gate_pct": 65.0,
-  "median_avg_view_pct": 77.4,
-  "gate_pass_share": 0.667,
-  "gate_pass_n": 4,
-  "gate_breakdown_n": 35,
+  "median_avg_view_pct": 73.9,
+  "gate_pass_share": 0.6,
+  "gate_pass_n": 3,
+  "gate_breakdown_n": 34,
   "gate_by_format": {
-    "single_concept": {
+    "myth": {
       "n": 5,
-      "median_avd": 0.0,
-      "gate_pass_n": 2,
-      "gate_pass_share": 0.4
+      "median_avd": 39.4,
+      "gate_pass_n": 1,
+      "gate_pass_share": 0.2
     },
     "para_hikayesi": {
       "n": 19,
@@ -21,14 +21,14 @@
       "gate_pass_n": 9,
       "gate_pass_share": 0.474
     },
-    "myth": {
+    "single_concept": {
       "n": 4,
-      "median_avd": 39.4,
+      "median_avd": 0.0,
       "gate_pass_n": 1,
       "gate_pass_share": 0.25
     },
     "shock_number": {
-      "n": 4,
+      "n": 3,
       "median_avd": 0.0,
       "gate_pass_n": 0,
       "gate_pass_share": 0.0
@@ -39,27 +39,27 @@
       "id": "youtube:OFoR3vftgOc",
       "video_id": "OFoR3vftgOc",
       "duration_sec": 41,
-      "hold_3s": 1.062,
-      "rel_perf_3s": 0.609,
-      "avg_view_pct": 77.4,
+      "hold_3s": 1.048,
+      "rel_perf_3s": 0.588,
+      "avg_view_pct": 73.9,
       "published_utc": "2026-12-16T16:01:52Z"
     },
     {
       "id": "youtube:8ZCZuDPtC8A",
       "video_id": "8ZCZuDPtC8A",
       "duration_sec": 43,
-      "hold_3s": 1.167,
-      "rel_perf_3s": 0.412,
-      "avg_view_pct": 49.1,
+      "hold_3s": 1.154,
+      "rel_perf_3s": 0.405,
+      "avg_view_pct": 49.2,
       "published_utc": "2026-12-14T16:02:03Z"
     },
     {
       "id": "youtube:7GQRFHkUcBg",
       "video_id": "7GQRFHkUcBg",
       "duration_sec": 44,
-      "hold_3s": 1.198,
-      "rel_perf_3s": 0.683,
-      "avg_view_pct": 86.2,
+      "hold_3s": 1.162,
+      "rel_perf_3s": 0.673,
+      "avg_view_pct": 83.2,
       "published_utc": "2026-12-11T16:01:46Z"
     },
     {
@@ -79,15 +79,6 @@
       "rel_perf_3s": 0.246,
       "avg_view_pct": 47.8,
       "published_utc": "2026-12-10T16:00:46Z"
-    },
-    {
-      "id": "youtube:bCByiqvYVdk",
-      "video_id": "bCByiqvYVdk",
-      "duration_sec": 31,
-      "hold_3s": 1.5,
-      "rel_perf_3s": 0.526,
-      "avg_view_pct": 105.5,
-      "published_utc": "2026-12-09T19:28:40Z"
     }
   ]
 }
