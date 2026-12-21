@@ -1,0 +1,112 @@
+{
+ "slug": "mtv-ve-harc-zammi-tavan-27-83-kesin-zam-degil",
+ "title": "MTV ve harç zammı: tavan %27,83, kesin zam değil",
+ "description": "2027 yeniden değerleme oranı %27,83. MTV ve harçta Cumhurbaşkanı daha düşük oran uygulayabilir; 2026'da %25,49 yerine %18,95 uygulandı.",
+ "tags": [
+  "MTV",
+  "yeniden değerleme",
+  "harç",
+  "2027",
+  "asgari ücret",
+  "vergi",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "MTV YENİDEN DEĞERLEME",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Araç vergin otomatik artmıyor",
+    "data": {
+     "icon": "car",
+     "value": 27.83,
+     "unit": "%",
+     "suffix": "",
+     "label": "2027 yeniden değerleme oranı"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "icon_text",
+    "head": "Oran sadece üst sınır",
+    "data": {
+     "icon": "percent",
+     "text": "Bu oran *tavan*, uygulanan daha *düşük* olabilir"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "2026'da tam bu yaşandı",
+    "data": {
+     "a": {
+      "label": "Hesaplanan",
+      "value": 25.49
+     },
+     "b": {
+      "label": "Uygulanan",
+      "value": 18.95
+     },
+     "unit": "%",
+     "note": "FARK CEBİNDE"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Bütçeni tavana göre yap",
+    "data": {
+     "items": [
+      "Tavanı baz al: %27,83",
+      "İndirim çıkabilir",
+      "Fark sende kalsın"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Hesabı sen yap",
+    "data": {
+     "l1": "TAVAN MI?",
+     "l2": "İNDİRİM Mİ?",
+     "sub": "ABONE OL · HER GÜN KISA HESAP"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Araç vergin otomatik %27,83 artmıyor.",
+   "cap": "Araç vergin otomatik %27,83 artmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "2027 yeniden değerleme oranı %27,83 ama bu sadece üst sınır, Cumhurbaşkanı daha düşük oran uygulayabiliyor.",
+   "cap": "2027 yeniden değerleme oranı %27,83 ama bu sadece üst sınır, Cumhurbaşkanı daha düşük oran uygulayabiliyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama 2026'da tam bu oldu: %25,49 yerine sadece %18,95 uygulandı, fark cebinde kaldı.",
+   "cap": "Ama 2026'da tam bu oldu: %25,49 yerine sadece %18,95 uygulandı, fark cebinde kaldı."
+  },
+  {
+   "id": "s3",
+   "say": "Yani %27,83 tavan, kesin zam değil. Bütçeni tavana göre yap, indirim çıkarsa artı kalsın.",
+   "cap": "Yani %27,83 tavan, kesin zam değil. Bütçeni tavana göre yap, indirim çıkarsa artı kalsın."
+  },
+  {
+   "id": "s4",
+   "say": "Senin vergin tavandan mı, indirimli oranla mı hesaplanacak? Abone ol, her gün kısa ve net bir hesap göster.",
+   "cap": "Senin vergin tavandan mı, indirimli oranla mı hesaplanacak? Abone ol, her gün kısa ve net bir hesap göster."
+  }
+ ],
+ "skin": "iso",
+ "engine": "dossier"
+}

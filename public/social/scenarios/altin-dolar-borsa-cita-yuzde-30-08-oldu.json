@@ -1,0 +1,64 @@
+{
+  "slug": "altin-dolar-borsa-cita-yuzde-30-08-oldu",
+  "title": "Altın, dolar, borsa: çıta yüzde 30,08 oldu",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "2026'da altın, dolar, borsa ya da mevduat kazandırdı mı? Ölçü yıllık enflasyon: TÜİK'e göre kasımda yüzde 30,08. Bunu geçmeyen getiri, alım gücünü kaybettirir.\nKaynak/hesap: 100.000 x 1,3008 = 130.080 TL · TÜİK TÜFE, Kasım 2026 yıllık değişim (%30,08); aylık %1,11",
+  "tags": [
+    "altın",
+    "dolar",
+    "borsa",
+    "mevduat",
+    "enflasyon",
+    "yatırım",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "Kazandırmak için çıta yüzde 30,08.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Bir yıl önce 100 bin liraya aldığın sepet, bugün yaklaşık 130 bin 80 lira.",
+      "visual": {
+        "type": "object",
+        "query": "grocery basket"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama aylık enflasyon kasımda yüzde 1,11 geldi; yani çıta durmuyor, her ay yukarı kayıyor.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Altın, dolar, borsa, mevduat: hangisi yüzde 30,08'i geçtiyse kazandırdı, geçemediyse paranı eritti.",
+      "visual": {
+        "type": "gold",
+        "query": "gold bullion bars"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Elindeki varlık bu çıtayı geçti mi? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins stack"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "yüzde 30,08",
+    "calc": "100.000 x 1,3008 = 130.080 TL",
+    "source": "TÜİK TÜFE, Kasım 2026 yıllık değişim (%30,08); aylık %1,11"
+  }
+}

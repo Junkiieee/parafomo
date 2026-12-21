@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-18T06:01+00:00",
+  "updated": "2026-12-21T06:00+00:00",
   "source": "Yahoo Finance (BTC-USD, USDTRY=X; aylık kapanış); BTC TL = BTC-USD × USDTRY",
-  "btc_tl_now": 2254676.58,
-  "btc_usd_now": 43988.54,
+  "btc_tl_now": 2418512.02,
+  "btc_usd_now": 47046.84,
   "max_drawdown_usd_pct": -75.6,
   "max_drawdown_usd_from": "2017-12",
   "max_drawdown_usd_to": "2019-01",
@@ -10,59 +10,59 @@
   "max_drawdown_tl_from": "2017-12",
   "max_drawdown_tl_to": "2019-01",
   "ath_usd_monthly_close": 115758.2,
-  "from_ath_usd_pct": -62.0,
+  "from_ath_usd_pct": -59.4,
   "ytd": {
     "label": "Yıl başından beri",
     "btc_tl_then": 3758677.49,
-    "btc_tl_now": 2254676.58,
-    "return_tl_pct": -40.0,
+    "btc_tl_now": 2418512.02,
+    "return_tl_pct": -35.7,
     "btc_usd_then": 87508.83,
-    "btc_usd_now": 43988.54,
-    "return_usd_pct": -49.7
+    "btc_usd_now": 47046.84,
+    "return_usd_pct": -46.2
   },
   "periods": [
     {
       "label": "1 yıl",
       "btc_tl_then": 3758677.49,
-      "btc_tl_now": 2254676.58,
-      "return_tl_pct": -40.0,
+      "btc_tl_now": 2418512.02,
+      "return_tl_pct": -35.7,
       "btc_usd_then": 87508.83,
-      "btc_usd_now": 43988.54,
-      "return_usd_pct": -49.7,
+      "btc_usd_now": 47046.84,
+      "return_usd_pct": -46.2,
       "years": 1
     },
     {
       "label": "3 yıl",
       "btc_tl_then": 1247659.89,
-      "btc_tl_now": 2254676.58,
-      "return_tl_pct": 80.7,
+      "btc_tl_now": 2418512.02,
+      "return_tl_pct": 93.8,
       "btc_usd_then": 42265.19,
-      "btc_usd_now": 43988.54,
-      "return_usd_pct": 4.1,
+      "btc_usd_now": 47046.84,
+      "return_usd_pct": 11.3,
       "years": 3
     },
     {
       "label": "5 yıl",
       "btc_tl_then": 615435.8,
-      "btc_tl_now": 2254676.58,
-      "return_tl_pct": 266.4,
+      "btc_tl_now": 2418512.02,
+      "return_tl_pct": 293.0,
       "btc_usd_then": 46306.45,
-      "btc_usd_now": 43988.54,
-      "return_usd_pct": -5.0,
+      "btc_usd_now": 47046.84,
+      "return_usd_pct": 1.6,
       "years": 5
     },
     {
       "label": "10 yıl",
       "btc_tl_then": 3397.19,
-      "btc_tl_now": 2254676.58,
-      "return_tl_pct": 66268.8,
+      "btc_tl_now": 2418512.02,
+      "return_tl_pct": 71091.5,
       "btc_usd_then": 963.74,
-      "btc_usd_now": 43988.54,
-      "return_usd_pct": 4464.3,
+      "btc_usd_now": 47046.84,
+      "return_usd_pct": 4781.7,
       "years": 10
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 66268.8,
-  "headline_return_usd_pct": 4464.3
+  "headline_return_tl_pct": 71091.5,
+  "headline_return_usd_pct": 4781.7
 }

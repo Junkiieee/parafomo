@@ -1,0 +1,112 @@
+{
+ "slug": "altin-dolar-borsa-cita-yuzde-30-08-oldu",
+ "title": "Paran kazandırdı mı? Çıta yüzde 30,08",
+ "description": "2026'da altın, dolar, borsa ya da mevduat kazandırdı mı? Ölçü yıllık enflasyon: TÜİK'e göre kasımda yüzde 30,08. Bunu geçmeyen getiri, alım gücünü kaybettirir.\nKaynak/hesap: 100.000 x 1,3008 = 130.080 TL · TÜİK TÜFE, Kasım 2026 yıllık değişim (%30,08); aylık %1,11",
+ "tags": [
+  "altın",
+  "dolar",
+  "borsa",
+  "mevduat",
+  "enflasyon",
+  "yatırım",
+  "parafomo"
+ ],
+ "format": "shock_number",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ENFLASYON ÇITASI",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Kazandırmanın çıtası",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "Yıllık enflasyon: geçilmesi gereken çıta"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "compare",
+    "head": "Aynı sepet, bir yıl sonra",
+    "data": {
+     "a": {
+      "label": "Bir yıl önce",
+      "value": 100000
+     },
+     "b": {
+      "label": "Bugün",
+      "value": 130080
+     },
+     "unit": "₺",
+     "note": "%30,08 ARTIŞ"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "big_number",
+    "head": "Çıta her ay yükseliyor",
+    "data": {
+     "icon": "calendar",
+     "value": 1.11,
+     "unit": "%",
+     "suffix": "",
+     "label": "Kasım ayı aylık enflasyon"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "icon_text",
+    "head": "Altın, dolar, borsa, mevduat",
+    "data": {
+     "icon": "chart",
+     "text": "Çıtayı geçen *kazandırdı*, geçemeyen *eritti*"
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Çıtayı geçtin mi?",
+    "data": {
+     "l1": "ABONE OL",
+     "l2": "HER GÜN 60 SANİYE",
+     "sub": "TEK NET ANALİZ · ÜCRETSİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Kazandırmak için çıta yüzde 30,08.",
+   "cap": "Kazandırmak için çıta yüzde 30,08."
+  },
+  {
+   "id": "s1",
+   "say": "Bir yıl önce 100 bin liraya aldığın sepet, bugün yaklaşık 130 bin 80 lira.",
+   "cap": "Bir yıl önce 100 bin liraya aldığın sepet, bugün yaklaşık 130 bin 80 lira."
+  },
+  {
+   "id": "s2",
+   "say": "Ama aylık enflasyon kasımda yüzde 1,11 geldi; yani çıta durmuyor, her ay yukarı kayıyor.",
+   "cap": "Ama aylık enflasyon kasımda yüzde 1,11 geldi; yani çıta durmuyor, her ay yukarı kayıyor."
+  },
+  {
+   "id": "s3",
+   "say": "Altın, dolar, borsa, mevduat: hangisi yüzde 30,08'i geçtiyse kazandırdı, geçemediyse paranı eritti.",
+   "cap": "Altın, dolar, borsa, mevduat: hangisi yüzde 30,08'i geçtiyse kazandırdı, geçemediyse paranı eritti."
+  },
+  {
+   "id": "s4",
+   "say": "Elindeki varlık bu çıtayı geçti mi? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Elindeki varlık bu çıtayı geçti mi? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

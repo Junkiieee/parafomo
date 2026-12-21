@@ -1,14 +1,14 @@
 {
  "_aciklama": "Google Autocomplete (tr) önerileri; covered = site slug'larıyla kaba eşleşme. Kapsanmayanlar = potansiyel yeni sayfa/yazı konusu — talebi GSC/rakiple doğrula.",
- "generated_utc": "2026-12-16T08:46:48Z",
+ "generated_utc": "2026-12-20T08:46:35Z",
  "uncovered_top": [
   "emekli zammı ne kadar oldu son dakika",
   "memur zammı enflasyon farkı",
+  "memur zammı enflasyon farkı kaç oldu",
   "memur zammı enflasyon farkı 2026",
-  "memur zammı enflasyon farkı ne kadar oldu",
   "memur zammı enflasyon farkı 2027",
-  "memur zammı enflasyon farkı nasıl hesaplanır",
   "memur zammı enflasyon farkı nasıl hesaplanıyor",
+  "memur zammı enflasyon farkı nasıl hesaplanır",
   "memur zammı enflasyon farkı 2025",
   "memur zammı enflasyon farkı ne kadar",
   "memur zammı enflasyon farkı nedir",
@@ -19,18 +19,14 @@
   "mtv ne kadar artacak",
   "asgari ücret net ne kadardır",
   "asgari ücret net ne kadar günlük",
-  "agi var mı",
-  "agi var mı yok mu",
-  "agi hala var mı",
-  "kenenin ağı var mı",
-  "memura agi var mı",
   "agı yapay zeka var mı",
-  "asgari ücrette agi var mı",
   "tüm bölgelerde demiryolu ağı var mıdır",
   "asgari ücret 2027 son dakika",
+  "asgari ücret 2027 zam oranı yüzde kaç",
+  "asgari ücret 2027 zam oranı",
   "mtv 2027 tablosu",
-  "mtv 2027 ne zaman",
   "mtv 2027 zam oranı",
+  "mtv 2027 ne zaman",
   "mtv 2027 elektrik",
   "2027 mtv fiyatları",
   "2027 mtv ücretleri",
@@ -41,7 +37,11 @@
   "altın fiyatı ne zaman düşecek",
   "altın fiyatı ne zaman çıkar",
   "altın fiyatı ne zaman artacak",
-  "altın fiyatı ne zaman düşer"
+  "altın fiyatı ne zaman düşer",
+  "altın fiyatı ne zaman",
+  "altın fiyatı ne zaman düştü",
+  "altın fiyatı ne zaman güncellenir",
+  "dolar mı altın mı almalı son dakika"
  ],
  "seeds": [
   {
@@ -97,11 +97,11 @@
      "covered": false
     },
     {
-     "q": "memur zammı enflasyon farkı 2026",
+     "q": "memur zammı enflasyon farkı kaç oldu",
      "covered": false
     },
     {
-     "q": "memur zammı enflasyon farkı ne kadar oldu",
+     "q": "memur zammı enflasyon farkı 2026",
      "covered": false
     },
     {
@@ -109,11 +109,11 @@
      "covered": false
     },
     {
-     "q": "memur zammı enflasyon farkı nasıl hesaplanır",
+     "q": "memur zammı enflasyon farkı nasıl hesaplanıyor",
      "covered": false
     },
     {
-     "q": "memur zammı enflasyon farkı nasıl hesaplanıyor",
+     "q": "memur zammı enflasyon farkı nasıl hesaplanır",
      "covered": false
     },
     {
@@ -232,11 +232,11 @@
      "covered": true
     },
     {
-     "q": "asgari ücret net ne kadar oldu",
+     "q": "asgari ücret net ne kadar 2026",
      "covered": true
     },
     {
-     "q": "asgari ücret net ne kadar 2026",
+     "q": "asgari ücret net ne kadar oldu",
      "covered": true
     },
     {
@@ -248,23 +248,23 @@
      "covered": false
     },
     {
-     "q": "asgari ücret net ne kadar günlük",
-     "covered": false
-    },
-    {
      "q": "asgari ücret net ne kadar 2027",
      "covered": true
+    },
+    {
+     "q": "asgari ücret net ne kadar günlük",
+     "covered": false
     },
     {
      "q": "asgari ücret net ne kadar olacak 2027",
      "covered": true
     },
     {
-     "q": "asgari ücret net ne kadar oldu 2026",
+     "q": "asgari ücret net ne kadar olur",
      "covered": true
     },
     {
-     "q": "asgari ücret net ne kadar olur",
+     "q": "asgari ücret net ne kadar oldu 2026",
      "covered": true
     }
    ]
@@ -274,23 +274,23 @@
    "suggestions": [
     {
      "q": "agi var mı",
-     "covered": false
+     "covered": true
     },
     {
      "q": "agi var mı yok mu",
-     "covered": false
+     "covered": true
     },
     {
      "q": "agi hala var mı",
-     "covered": false
+     "covered": true
     },
     {
      "q": "kenenin ağı var mı",
-     "covered": false
+     "covered": true
     },
     {
      "q": "memura agi var mı",
-     "covered": false
+     "covered": true
     },
     {
      "q": "agı yapay zeka var mı",
@@ -298,7 +298,7 @@
     },
     {
      "q": "asgari ücrette agi var mı",
-     "covered": false
+     "covered": true
     },
     {
      "q": "tüm bölgelerde demiryolu ağı var mıdır",
@@ -314,15 +314,11 @@
      "covered": true
     },
     {
-     "q": "asgari ücret 2027 tahmini",
-     "covered": true
-    },
-    {
      "q": "asgari ücret 2027 ne kadar olacak",
      "covered": true
     },
     {
-     "q": "asgari ücret 2027 ne zaman açıklanacak",
+     "q": "asgari ücret 2027 tahmini",
      "covered": true
     },
     {
@@ -330,15 +326,7 @@
      "covered": true
     },
     {
-     "q": "asgari ücret 2027 toplantı",
-     "covered": true
-    },
-    {
-     "q": "asgari ücret 2027 son dakika",
-     "covered": false
-    },
-    {
-     "q": "asgari ücret 2027 ne kadar",
+     "q": "asgari ücret 2027 ne kadar oldu",
      "covered": true
     },
     {
@@ -346,7 +334,19 @@
      "covered": true
     },
     {
-     "q": "asgari ücret 2027 2 toplantı",
+     "q": "asgari ücret 2027 son dakika",
+     "covered": false
+    },
+    {
+     "q": "asgari ücret 2027 zam oranı yüzde kaç",
+     "covered": false
+    },
+    {
+     "q": "asgari ücret 2027 zam oranı",
+     "covered": false
+    },
+    {
+     "q": "asgari ücret 2027 son toplantı ne zaman",
      "covered": true
     }
    ]
@@ -363,19 +363,19 @@
      "covered": true
     },
     {
-     "q": "mtv 2027 tablosu",
-     "covered": false
-    },
-    {
      "q": "mtv 2027 ne kadar",
      "covered": true
     },
     {
-     "q": "mtv 2027 ne zaman",
+     "q": "mtv 2027 tablosu",
      "covered": false
     },
     {
      "q": "mtv 2027 zam oranı",
+     "covered": false
+    },
+    {
+     "q": "mtv 2027 ne zaman",
      "covered": false
     },
     {
@@ -449,12 +449,16 @@
      "covered": false
     },
     {
-     "q": "dolar mı altın mı",
+     "q": "dolar mı altın mı alınmalı",
      "covered": true
     },
     {
      "q": "dolar mı altın mı almak mantıklı",
      "covered": false
+    },
+    {
+     "q": "dolar mı altın mı",
+     "covered": true
     },
     {
      "q": "dolar mı altın mı euro mu hangi yatırım daha karlı",
@@ -465,20 +469,12 @@
      "covered": true
     },
     {
-     "q": "dolar mı altın mı alınmalı",
-     "covered": true
-    },
-    {
      "q": "dolar mı altın mı daha karlı",
      "covered": false
     },
     {
      "q": "dolar mı altın mı daha çok kazandırır",
      "covered": false
-    },
-    {
-     "q": "dolar mı altın mı faiz mi",
-     "covered": true
     },
     {
      "q": "dolar mı altın mı gümüş mü",
@@ -514,12 +510,12 @@
      "covered": true
     },
     {
-     "q": "mevduat faizi oranı",
-     "covered": true
-    },
-    {
      "q": "mevduat faizi en yüksek banka",
      "covered": false
+    },
+    {
+     "q": "mevduat faizi oranı",
+     "covered": true
     },
     {
      "q": "mevduat faizi ne kadar",
@@ -559,7 +555,7 @@
      "covered": true
     },
     {
-     "q": "halka arz olacak hisseler",
+     "q": "halka arz var mı",
      "covered": true
     },
     {
@@ -567,7 +563,7 @@
      "covered": true
     },
     {
-     "q": "halka arz var mı",
+     "q": "halka arz olacak hisseler",
      "covered": true
     },
     {
@@ -584,15 +580,19 @@
      "covered": true
     },
     {
-     "q": "emekli zammı son dakika",
-     "covered": false
+     "q": "emekli zammı 2027",
+     "covered": true
+    },
+    {
+     "q": "emekli zammı hesaplama",
+     "covered": true
     },
     {
      "q": "emekli zammı belli oldu mu",
      "covered": true
     },
     {
-     "q": "emekli zammı 2027",
+     "q": "emekli zammı ne kadar",
      "covered": true
     },
     {
@@ -600,15 +600,11 @@
      "covered": false
     },
     {
-     "q": "emekli zammı ne kadar",
-     "covered": true
-    },
-    {
      "q": "emekli zammı ne kadar olacak",
      "covered": true
     },
     {
-     "q": "emekli zammında son durum",
+     "q": "emekli zammı son dakika",
      "covered": false
     },
     {
@@ -629,6 +625,10 @@
      "covered": true
     },
     {
+     "q": "kira artış oranı 2026",
+     "covered": true
+    },
+    {
      "q": "kira artış oranı hesaplama",
      "covered": true
     },
@@ -637,11 +637,11 @@
      "covered": true
     },
     {
-     "q": "kira artış oranı eylül 2026",
+     "q": "kira artış oranı ekim 2026",
      "covered": true
     },
     {
-     "q": "kira artış oranı ekim 2026",
+     "q": "kira artış oranı eylül 2026",
      "covered": true
     },
     {
@@ -653,15 +653,11 @@
      "covered": true
     },
     {
-     "q": "kira artış oranı 2026",
-     "covered": true
-    },
-    {
-     "q": "kira artış oranı aralık",
-     "covered": true
-    },
-    {
      "q": "kira artış oranı ekim",
+     "covered": true
+    },
+    {
+     "q": "kira artış oranı aralık 2026",
      "covered": true
     }
    ]
@@ -686,10 +682,6 @@
      "covered": true
     },
     {
-     "q": "vergi dilimi 2027",
-     "covered": true
-    },
-    {
      "q": "vergi dilimi oranları",
      "covered": true
     },
@@ -708,6 +700,10 @@
     {
      "q": "vergi dilimine nasıl girilir",
      "covered": false
+    },
+    {
+     "q": "vergi dilimi nasıl hesaplanır",
+     "covered": false
     }
    ]
   },
@@ -719,11 +715,11 @@
      "covered": true
     },
     {
-     "q": "yeniden değerleme oranı",
+     "q": "yeniden değerleme oranı 2026",
      "covered": true
     },
     {
-     "q": "yeniden değerleme oranı 2026",
+     "q": "yeniden değerleme oranı",
      "covered": true
     },
     {
@@ -776,16 +772,12 @@
      "covered": true
     },
     {
-     "q": "faiz kararı ne olur",
-     "covered": true
-    },
-    {
-     "q": "faiz kararı saat kaçta",
-     "covered": false
-    },
-    {
      "q": "faiz kararı ne zaman açıklanıyor",
      "covered": false
+    },
+    {
+     "q": "faiz kararı ne olur",
+     "covered": true
     },
     {
      "q": "faiz kararı beklentisi",
@@ -796,7 +788,11 @@
      "covered": true
     },
     {
-     "q": "faiz kararı abd",
+     "q": "faiz kararı ne zaman açıklanacak 2026",
+     "covered": false
+    },
+    {
+     "q": "faiz kararı ne zaman fed",
      "covered": true
     }
    ]
@@ -871,7 +867,7 @@
      "covered": true
     },
     {
-     "q": "kıdem tazminatı hesaplama 2026",
+     "q": "kıdem tazminatı tavanı 2026",
      "covered": true
     },
     {
@@ -879,11 +875,11 @@
      "covered": true
     },
     {
-     "q": "kıdem tazminatı tavanı 2026",
+     "q": "kıdem tazminatı nedir",
      "covered": true
     },
     {
-     "q": "kıdem tazminatı nedir",
+     "q": "kıdem tazminatı hesaplama 2026",
      "covered": true
     },
     {
@@ -912,11 +908,11 @@
      "covered": true
     },
     {
-     "q": "temettü takvimi",
+     "q": "temettü nedir",
      "covered": true
     },
     {
-     "q": "temettü nedir",
+     "q": "temettü takvimi",
      "covered": true
     },
     {
@@ -944,7 +940,7 @@
      "covered": false
     },
     {
-     "q": "temettü ödemesi nedir",
+     "q": "temettü hesaplama",
      "covered": false
     }
    ]
@@ -981,15 +977,15 @@
      "covered": false
     },
     {
-     "q": "borsa yorum",
-     "covered": false
-    },
-    {
      "q": "borsa yorumları son dakika",
      "covered": false
     },
     {
      "q": "borsa istanbul mesleki ve teknik anadolu lisesi",
+     "covered": false
+    },
+    {
+     "q": "borsa haram mı",
      "covered": false
     }
    ]

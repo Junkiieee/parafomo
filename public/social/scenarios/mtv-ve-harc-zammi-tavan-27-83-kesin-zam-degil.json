@@ -1,0 +1,59 @@
+{
+  "slug": "mtv-ve-harc-zammi-tavan-27-83-kesin-zam-degil",
+  "title": "MTV ve harç zammı: tavan %27,83, kesin zam değil",
+  "category": "MİT",
+  "format": "myth",
+  "description": "2027 yeniden değerleme oranı %27,83. MTV ve harçta Cumhurbaşkanı daha düşük oran uygulayabilir; 2026'da %25,49 yerine %18,95 uygulandı.",
+  "tags": [
+    "MTV",
+    "yeniden değerleme",
+    "harç",
+    "2027",
+    "asgari ücret",
+    "vergi",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Araç vergin otomatik %27,83 artmıyor.",
+      "visual": {
+        "type": "object",
+        "query": "new car keys"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "2027 yeniden değerleme oranı %27,83 ama bu sadece üst sınır, Cumhurbaşkanı daha düşük oran uygulayabiliyor.",
+      "visual": {
+        "type": "object",
+        "query": "calculator and tax document"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama 2026'da tam bu oldu: %25,49 yerine sadece %18,95 uygulandı, fark cebinde kaldı.",
+      "visual": {
+        "type": "concept",
+        "query": "difference gap percentage"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Yani %27,83 tavan, kesin zam değil. Bütçeni tavana göre yap, indirim çıkarsa artı kalsın.",
+      "visual": {
+        "type": "object",
+        "query": "wallet with cash"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin vergin tavandan mı, indirimli oranla mı hesaplanacak? Abone ol, her gün kısa ve net bir hesap göster.",
+      "visual": {
+        "type": "object",
+        "query": "new car keys"
+      }
+    }
+  ]
+}

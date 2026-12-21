@@ -1,0 +1,181 @@
+{
+  "title": "Kira zammı neden enflasyondan yüksek? Cevap %31,13 #Shorts",
+  "description": "Kasım 2026'da yıllık enflasyon %30,08, Aralık kira artış tavanı ise %31,13. Sebebi şu: tavan, son 12 ayın TÜFE ortalamasına bakar. Bu yüzden eski pahalı aylar hesabın içinde kalır. Örnek: 20.000 TL kira en fazla 26.226 TL olabilir. Sonraki tavan 2027-01-04 tarihinde açıklanır.\nKaynak: TÜİK TÜFE 12 aylık ortalama; Türk Borçlar Kanunu md. 344\nKendi hesabını yap: parafomo.com/kira-artis-orani-hesaplama/",
+  "tags": [
+    "kira zammı",
+    "kira artış oranı",
+    "aralık 2026 kira zammı",
+    "kira tavanı",
+    "tüfe 12 aylık ortalama",
+    "ev sahibi kiracı",
+    "enflasyon"
+  ],
+  "file": "/root/parafomo/public/social/short-kira-zammi-neden-enflasyondan-yuksek-aralik-2026.mp4",
+  "slug": "kira-zammi-neden-enflasyondan-yuksek-aralik-2026",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.674,
+      "cap": "Enflasyon %30, kira tavanın ise ondan yüksek.",
+      "words": [
+        0.05,
+        0.95,
+        1.71,
+        1.99,
+        2.39,
+        2.61,
+        2.93
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.954,
+      "t1": 8.37,
+      "cap": "Ama ev sahibi bu gece yazdı: zam %31,13.",
+      "words": [
+        3.954,
+        4.394,
+        4.634,
+        5.034,
+        5.234,
+        5.414,
+        6.194,
+        6.434
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 8.65,
+      "t1": 12.394,
+      "cap": "Oysa Kasım'da yıllık enflasyon %30,08'di.",
+      "words": [
+        8.65,
+        9.21,
+        9.67,
+        10.03,
+        10.67
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 12.674,
+      "t1": 16.106,
+      "cap": "Bu yüzden Zeynep, kendisine haksızlık yapıldığını sandı.",
+      "words": [
+        12.674,
+        13.074,
+        13.354,
+        14.094,
+        14.614,
+        15.114,
+        15.574
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 16.386,
+      "t1": 19.338,
+      "cap": "Ama tavan, son bir yılın ortalamasına bakar.",
+      "words": [
+        16.386,
+        16.746,
+        17.106,
+        17.546,
+        17.786,
+        18.186,
+        18.846
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 19.618,
+      "t1": 22.762,
+      "cap": "Bu yüzden eski pahalı aylar hâlâ hesabın içinde.",
+      "words": [
+        19.618,
+        19.958,
+        20.218,
+        20.678,
+        20.998,
+        21.318,
+        21.778,
+        22.238
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 23.042,
+      "t1": 28.01,
+      "cap": "Örnek: kira 20.000 TL. En fazla 26.226 TL olur.",
+      "words": [
+        23.042,
+        23.882,
+        24.202,
+        24.722,
+        25.182,
+        25.362,
+        25.662,
+        27.262,
+        27.482
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 28.29,
+      "t1": 31.914,
+      "cap": "Asıl şaşırtıcı olan: tavan aylardır her ay biraz iniyor.",
+      "words": [
+        28.29,
+        28.85,
+        29.39,
+        29.91,
+        30.17,
+        30.69,
+        30.83,
+        31.05,
+        31.29
+      ]
+    },
+    {
+      "id": "s8",
+      "t0": 32.194,
+      "t1": 36.25,
+      "cap": "Sen hangisisin: hemen imzalayan mı, hesabı kontrol eden mi?",
+      "words": [
+        32.194,
+        32.614,
+        33.494,
+        33.694,
+        34.314,
+        34.774,
+        35.174,
+        35.574,
+        35.794
+      ]
+    },
+    {
+      "id": "s9",
+      "t0": 36.53,
+      "t1": 40.634,
+      "cap": "Artık biliyorsun: tavan son 12 ayın ortalamasıyla yavaş iner.",
+      "words": [
+        36.53,
+        37.13,
+        37.87,
+        38.09,
+        38.37,
+        38.77,
+        39.13,
+        39.83,
+        40.13
+      ]
+    }
+  ],
+  "link": "/kira-artis-orani-hesaplama/",
+  "comment": "Sen hangisisin: zam mesajını görünce hemen imzalayan mı, önce hesabı kontrol eden mi? Kaynak: TÜİK TÜFE 12 aylık ortalama; TBK md. 344. Kendi kiranın tavanını hesapla: parafomo.com/kira-artis-orani-hesaplama/",
+  "series": "Para Hikâyeleri"
+}

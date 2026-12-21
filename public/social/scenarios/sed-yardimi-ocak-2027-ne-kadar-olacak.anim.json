@@ -1,0 +1,393 @@
+{
+ "slug": "sed-yardimi-ocak-2027-ne-kadar-olacak",
+ "title": "SED yardımı Ocak 2027'de ne kadar olacak? 1-8. sınıf tahmini 12.282 TL",
+ "description": "SED yardımına Ocak'ta ayrı bir zam kararı çıkmaz; tutar en yüksek devlet memuru aylığına bağlıdır ve memur zammıyla artar. Memur zammı tahmini %9,42 ile 1-8. sınıf tavanı 11.225,52 TL'den yaklaşık 12.282 TL'ye çıkar. Bu rakamlar tahmindir ve üst sınırdır. Kesin tutar Ocak başında memur katsayısı ilan edilince belli olur; sosyal inceleme tutarı düşürebilir. Aynı haneden en fazla 2 çocuk SED alabilir.\nKaynak: SED Hizmetleri Hakkında Yönetmelik (RG 03.03.2015); ASHB Temmuz 2026 duyurusu; HMB memur katsayı genelgeleri; TÜİK TÜFE\nKendi hesabını yap: parafomo.com/sed-yardimi/",
+ "tags": [
+  "SED yardımı",
+  "SED yardımı 2027",
+  "SED zammı Ocak 2027",
+  "memur katsayısı",
+  "sosyal ekonomik destek",
+  "SED yardımı ne kadar",
+  "memur zammı 2027"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "SED yardımına Ocak'ta ayrı bir zam kararı çıkmıyor.",
+   "cap": "SED yardımına Ocak'ta ayrı bir zam kararı çıkmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Ama Zeynep'in zarfı yine de büyüyecek.",
+   "cap": "Ama Zeynep'in zarfı yine de büyüyecek."
+  },
+  {
+   "id": "s2",
+   "say": "Oğlu ortaokulda; tavan şimdilik on bir bin iki yüz küsur lira.",
+   "cap": "Oğlu ortaokulda; bugünkü tavan 11.225,52 TL."
+  },
+  {
+   "id": "s3",
+   "say": "Sır şu: bu tutar en yüksek memur aylığına bağlı.",
+   "cap": "Sır şu: bu tutar en yüksek memur aylığına bağlı."
+  },
+  {
+   "id": "s4",
+   "say": "Bu yüzden memura zam gelince zarf da büyüyor.",
+   "cap": "Bu yüzden memura zam gelince zarf da büyüyor."
+  },
+  {
+   "id": "s5",
+   "say": "Ocak için memur zammı tahmini yüzde dokuz virgül kırk iki.",
+   "cap": "Ocak için memur zammı tahmini %9,42."
+  },
+  {
+   "id": "s6",
+   "say": "Bu yüzden tavan yaklaşık on iki bin iki yüz seksen iki.",
+   "cap": "Bu yüzden tavan yaklaşık 12.282 TL olur."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan şu. Duyurulan on bir bin otuz sekiz, yalnız ortalama.",
+   "cap": "Asıl şaşırtıcı olan şu. Duyurulan 11.038 TL, yalnız ortalama."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: tavanı hesaplayan mı, ortalamaya güvenen mi?",
+   "cap": "Sen hangisisin: tavanı hesaplayan mı, ortalamaya güvenen mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Ayrı zam kararı yok. Katsayı gelince tutarını sen hesapla.",
+   "cap": "Ayrı zam kararı yok. Katsayı gelince tutarını sen hesapla."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "SED'E AYRI",
+   "ZAM YOK"
+  ],
+  "vurgu": [
+   "ayrı bir zam",
+   "zarfı",
+   "tavan",
+   "memur aylığına",
+   "büyüyor",
+   "ortalama",
+   "Katsayı",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "çıkmıyor",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "zipla"
+     }
+    ],
+    "etiket": "Ocak 2027"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.6,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "büyüyecek",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "etiket": "1-8. sınıf · Temmuz–Aralık 2026",
+    "sayi": {
+     "deger": 11225.52,
+     "birim": "₺",
+     "kelime": "tavan",
+     "y": 520,
+     "not": "Çocuk başına üst sınır",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1060,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: SED Hizmetleri Hakkında Yönetmelik (RG 03.03.2015); HMB memur katsayı genelgesi"
+   },
+   {
+    "line": "s3",
+    "baslik": [
+     "EN YÜKSEK",
+     "MEMUR AYLIĞI"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "zarf",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.65,
+      "giris": "sol"
+     },
+     {
+      "id": "b",
+      "k": "evsahibi",
+      "ifade": "normal",
+      "x": 760,
+      "y": 960,
+      "olcek": 0.667,
+      "giris": "sag"
+     }
+    ],
+    "etiket": "SED = memur aylığı × kademe"
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "alt"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 990,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "büyüyor",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.9
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "sayi": {
+     "deger": 9.42,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "yüzde",
+     "y": 520,
+     "not": "%5 toplu sözleşme × %4,21 enflasyon farkı",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: HMB memur katsayı genelgeleri; TÜİK TÜFE (Aralık enflasyonu Ocak başında açıklanır)"
+   },
+   {
+    "line": "s6",
+    "etiket": "Tahmin",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz–Aralık 2026",
+      "deger": 11225.52
+     },
+     "b": {
+      "etiket": "Ocak 2027 tahmini",
+      "deger": 12282
+     },
+     "birim": "₺",
+     "not": "1-8. sınıf, çocuk başına üst sınır"
+    },
+    "kaynak": "Kaynak: SED Hizmetleri Hakkında Yönetmelik; HMB memur katsayı genelgeleri (tahmin)"
+   },
+   {
+    "line": "s7",
+    "etiket": "Ortalama, senin tutarın değil",
+    "sayi": {
+     "deger": 11038,
+     "bas": 9723,
+     "birim": "₺",
+     "kelime": "Duyurulan",
+     "y": 520,
+     "not": "Çocuk başına ortalama SED",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "ortalama",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: ASHB Temmuz 2026 duyurusu"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1000,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1010,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "baslik": [
+     "AYRI ZAM YOK",
+     "KATSAYIYA BAK"
+    ],
+    "etiket": "Ocak başı",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 990,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "Katsayı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.7
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Ocak'ta katsayı ilan edilince tavanı kendin hesaplayan mı, duyurulan ortalamaya güvenen mi? Not: rakamlar tahmin ve üst sınırdır; kesin tutar memur katsayısıyla belli olur.\nKaynak: SED Hizmetleri Hakkında Yönetmelik (RG 03.03.2015); ASHB Temmuz 2026 duyurusu; HMB memur katsayı genelgeleri; TÜİK TÜFE\nKademe tablosu ve hesaplayıcı: parafomo.com/sed-yardimi/",
+ "link": "/sed-yardimi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}
