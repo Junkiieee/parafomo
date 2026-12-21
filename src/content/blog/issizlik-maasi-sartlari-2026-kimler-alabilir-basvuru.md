@@ -93,7 +93,7 @@ Başvuru için ayrıca dilekçe gerekmez; işverenin SGK'ya verdiği işten ayr�
 4. **Başvuruyu gönder** ve başvuru sonucunu aynı ekrandan takip et. İŞKUR şahsen il/hizmet merkezine gelinerek de başvuru kabul eder.
 5. **İş arayan kaydını aktif tut.** Ödenek, yeni bir işe hazır olduğunu kaydettirmene bağlıdır.
 
-Başvurular, başvuru yaptığın ayı izleyen ayın sonuna kadar sonuçlandırılır ve ödenek **her ayın 5'inde** aylık olarak ödenir (Bakanlık tarihi öne çekebilir).
+Kanuna göre ödenek, başvuru tarihini izleyen ayın sonundan başlayarak aylık ödenir; uygulamada ödemeler genellikle **her ayın ilk günlerinde** (çoğunlukla 5'i civarında) hesaba geçer.
 
 ### 30 gün kuralını kaçırırsan ne olur?
 
@@ -119,14 +119,14 @@ Hesap kuralı şöyle: aylık ödenek, son 4 ayın ortalama brüt kazancının *
 
 ## İşsizlik maaşı hangi durumlarda kesilir?
 
-Ödenek almaya başladıktan sonra da kurallara uymak gerekir. 4447 md. 51'e göre şu durumlarda ödenek kesilir:
+Ödenek almaya başladıktan sonra da kurallara uymak gerekir. 4447 md. 48'e göre şu durumlarda ödenek kesilir:
 
 - İŞKUR'un teklif ettiği, **mesleğine uygun**, son işinin ücret ve koşullarına yakın ve oturduğun belediye sınırları içindeki bir işi haklı neden olmadan reddedersen,
 - **Gelir getiren bir işte çalıştığın** ya da yaşlılık aylığı aldığın tespit edilirse,
 - İŞKUR'un önerdiği meslek eğitimini haklı neden olmadan reddeder ya da devam etmezsen,
 - İŞKUR çağrılarına zamanında yanıt vermez, istenen belgeleri süresinde teslim etmezsen.
 
-Son iki durumda gerekçe ortadan kalkınca ödeme yeniden başlar ama başta belirlenen toplam sürenin sonunu geçemez. Ödenek aldığın süre boyunca genel sağlık sigortası primin de İşsizlik Sigortası Fonu'ndan ödenir, yani sağlık hizmetinden yararlanmaya devam edersin.
+Çağrıya yanıt vermeme ve belge teslim etmeme gibi durumlarda gerekçe ortadan kalkınca ödeme genellikle yeniden başlar ama başta belirlenen toplam sürenin sonunu geçemez. Ödenek aldığın süre boyunca genel sağlık sigortası primin de İşsizlik Sigortası Fonu'ndan ödenir, yani sağlık hizmetinden yararlanmaya devam edersin.
 
 ## Başvurudan önce kontrol listesi
 
