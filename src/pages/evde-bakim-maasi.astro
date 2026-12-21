@@ -69,7 +69,7 @@ const TARIHCE = [...seri].reverse();
 
 // Bir sonraki dönem tahmini: zam modülü yürürlükteki katsayıdan sonraki zammı hesaplıyorsa (PERIOD[0] === DONEM).
 const TAHMIN_VAR = PERIOD[0] === DONEM;
-const VIDEO_GOSTER = false; // 2026-12-14 tek değişken denemesi (aşağıdaki KisaVideo notuna bak)
+const VIDEO_GOSTER = true; // F31 (14–21 Ara) video kaldırma: gösterim +28%, site geneli +23% → etkisiz, video geri açıldı
 const HEDEF = sonrakiAy(PERIOD[PERIOD.length - 1]);      // '2027-01'
 const HEDEF_AD = ayYil(HEDEF);                            // 'Ocak 2027'
 const HEDEF_YIL = +HEDEF.slice(0, 4);
