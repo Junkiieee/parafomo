@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-21
+**Yayınlanan yazı:** [İşsizlik Maaşı Şartları 2026: Kimler Alır, Nasıl Başvurulur?](/blog/issizlik-maasi-sartlari-2026-kimler-alabilir-basvuru)
+Seçim kaynağı: fırsat motoru/zam sezonu ("işsizlik maaşı şartları" hacim 38,2, zirve Aralık; kuyruk+backlog boş, 1-3 gün 🔴 olaylar ABD PCE/GSYH + BOJ izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; 4447 md. 48/50/51'den şartlar, çıkış kodları, e-Devlet başvurusu)
+
 ## 2026-12-18
 **Yayınlanan yazı:** [Brüt Asgari Ücret 2026 Ne Kadar? Netten Farkı ve 2027](/blog/brut-asgari-ucret-2026-ne-kadar-netten-farki)
 Seçim kaynağı: fırsat motoru/zam sezonu ("brüt asgari ücret" hacim 76,9 YENI_YAZI; kuyruk+backlog boş, 1-3 gün 🔴 olay yalnız BOJ (izinli aile dışı), GSC fırsatları mevcut sayfalarca karşılanıyor; brüt→net, işveren maliyeti, 2027 %20-35 senaryoları)
