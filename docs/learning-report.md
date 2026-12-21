@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-20T08:54:40Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-21T08:53:11Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -30,15 +30,15 @@
 - abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin — skor 30
 - mevduat-faiz-oranlari-2026-son-1-yil — skor 10
 - pce-gdp-ekim-2026-fed-aralik-dolar-altin — skor 5
-- vadeli-mevduat-nedir-vadesiz-farki-vade-bozma — skor 5
 - abd-kasim-2026-cpi-verisi-fed-dolar-altin — skor 5
+- borsa-istanbul-nedir-seans-saatleri-pazarlar-takas — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 354, sıra 7.7
-- `2027 noter ücreti` — gös 200, sıra 6.6
-- `euro mu dolar mı daha çok kazandırır` — gös 163, sıra 7.0
-- `ocak 2027 kira artış oranı tahmini` — gös 126, sıra 7.7
+- `dolar mı euro mu daha çok kazandırır` — gös 367, sıra 7.6
+- `2027 noter ücreti` — gös 212, sıra 6.7
+- `euro mu dolar mı daha çok kazandırır` — gös 156, sıra 7.0
+- `ocak 2027 kira artış oranı tahmini` — gös 127, sıra 7.7
 - `2027 kira artış oranı yüzde kaç` — gös 123, sıra 10.0
 - `2027 mesem maaşı ne kadar olacak` — gös 99, sıra 9.9
 - `ocak 2027 kira artış oranı` — gös 84, sıra 8.3
-- `doğum yardımına zam gelecek mi 2027` — gös 67, sıra 9.7
+- `doğum yardımına zam gelecek mi 2027` — gös 70, sıra 9.6
