@@ -1,0 +1,60 @@
+{
+  "slug": "2027-asgari-ucret-belli-oldu-net-36-521-tl",
+  "title": "2027 asgari ücret belli oldu: net 36.521 TL",
+  "category": "AÇIKLANDI",
+  "format": "event_result",
+  "description": "2027 asgari ücreti 22.12.2026'da açıklandı: net 36.521,00 TL, brüt 42.965,88 TL. 2026'ya göre net artış yüzde 30,08.",
+  "tags": [
+    "asgari ücret",
+    "2027 asgari ücret",
+    "asgari ücret belli oldu",
+    "36.521 TL",
+    "net asgari ücret",
+    "brüt asgari ücret",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "AÇIKLANDI",
+      "spoken": "2027 asgari ücreti net 36.521 lira oldu.",
+      "visual": {
+        "type": "building",
+        "query": "Ministry of Labour and Social Security Ankara"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "2026'da net 28.075,50 liraydı, şimdi 36.521,00 TL. Net artış yüzde 30,08.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Bordroda brüt 42.965,88 TL yazacak, ama cebine giren net 36.521,00 TL olacak. Aradaki fark kesintiler.",
+      "visual": {
+        "type": "object",
+        "query": "payslip paper"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kira ve market giderini şimdiden yaz, bütçeni 36.521 liralık yeni maaşa göre kur.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Bu zam cebinde gerçekten ne kadar kalacak, hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "building",
+        "query": "Ministry of Labour and Social Security Ankara"
+      }
+    }
+  ],
+  "link": "/asgari-ucret-hesaplama/"
+}

@@ -1,0 +1,123 @@
+{
+  "slug": "2027-asgari-ucret-belli-oldu-net-36-521-tl",
+  "title": "2027 asgari ücret belli oldu: net 36.521 TL",
+  "description": "2027 asgari ücreti 22.12.2026'da açıklandı: net 36.521,00 TL, brüt 42.965,88 TL. 2026'ya göre net artış yüzde 30,08.",
+  "tags": [
+    "asgari ücret",
+    "2027 asgari ücret",
+    "asgari ücret belli oldu",
+    "36.521 TL",
+    "net asgari ücret",
+    "brüt asgari ücret",
+    "parafomo"
+  ],
+  "format": "event_result",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "2027 ASGARİ ÜCRET",
+    "scenes": [
+      {
+        "type": "big_number",
+        "head": "Yeni net asgari ücret",
+        "data": {
+          "icon": "cash",
+          "value": 36521,
+          "unit": "₺",
+          "suffix": "",
+          "label": "2027 net asgari ücret"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "bars",
+        "head": "Bir yılda net maaş",
+        "data": {
+          "items": [
+            {
+              "label": "2026",
+              "value": 28075.5
+            },
+            {
+              "label": "2027",
+              "value": 36521
+            }
+          ],
+          "unit": "₺",
+          "suffix": "",
+          "hl": 1
+        },
+        "line": "s1"
+      },
+      {
+        "type": "compare",
+        "head": "Bordro ile cep arasında",
+        "data": {
+          "a": {
+            "label": "Brüt",
+            "value": 42965.88
+          },
+          "b": {
+            "label": "Net",
+            "value": 36521
+          },
+          "unit": "₺",
+          "note": "ARADA KESİNTİLER"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "steps",
+        "head": "Bütçeni şimdiden kur",
+        "data": {
+          "items": [
+            "Kirayı yaz",
+            "Marketi yaz",
+            "Bütçeni kur"
+          ]
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Hesapladın mı?",
+        "data": {
+          "l1": "ZAM CEBİNDE",
+          "l2": "NE KADAR KALIR?",
+          "sub": "HER GÜN 60 SANİYEDE TEK NET ANALİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "2027 asgari ücreti net 36.521 lira oldu.",
+      "cap": "2027 asgari ücreti net 36.521 lira oldu."
+    },
+    {
+      "id": "s1",
+      "say": "2026'da net 28.075,50 liraydı, şimdi 36.521,00 TL. Net artış yüzde 30,08.",
+      "cap": "2026'da net 28.075,50 liraydı, şimdi 36.521,00 TL. Net artış yüzde 30,08."
+    },
+    {
+      "id": "s2",
+      "say": "Bordroda brüt 42.965,88 TL yazacak, ama cebine giren net 36.521,00 TL olacak. Aradaki fark kesintiler.",
+      "cap": "Bordroda brüt 42.965,88 TL yazacak, ama cebine giren net 36.521,00 TL olacak. Aradaki fark kesintiler."
+    },
+    {
+      "id": "s3",
+      "say": "Kira ve market giderini şimdiden yaz, bütçeni 36.521 liralık yeni maaşa göre kur.",
+      "cap": "Kira ve market giderini şimdiden yaz, bütçeni 36.521 liralık yeni maaşa göre kur."
+    },
+    {
+      "id": "s4",
+      "say": "Bu zam cebinde gerçekten ne kadar kalacak, hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "cap": "Bu zam cebinde gerçekten ne kadar kalacak, hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz."
+    }
+  ],
+  "link": "/asgari-ucret-hesaplama/",
+  "skin": "iso"
+}
