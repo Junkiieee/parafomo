@@ -1,15 +1,65 @@
 {
  "_aciklama": "Asgari ücret — /asgari-ucret-hesaplama tek kaynağı. guncel = yürürlükteki yıl; yeni = Aralık'ta açıklanan gelecek yıl (null → henüz açıklanmadı). Yeni tutar açıklanınca: yeni = {yil, brut, net, aciklanma (YYYY-MM-DD), kaynak: [≥2 URL]} yaz (brut veya net yeterli; diğeri brut×0,85 ile hesaplanır — asgari ücret 2022'den beri gelir ve damga vergisinden istisna, kesinti yalnız SGK %14 + işsizlik %1). 1 Ocak'ta yeni → guncel'e taşınır, eski guncel gecmis'e eklenir.",
  "_kaynak": "Resmî Gazete / ÇSGB (2026 tutarları: Alomaliye, EY, ÇSGB — doğrulandı 2026-08); işveren oranları 2026: SGK işveren %21,75 + işsizlik işveren %2 = 40.874,63 ₺ (Kolay İK, Hesapkurdu, Av. Kazım Ceylan — doğrulandı 2026-10-18)",
- "updated": "2026-10-18",
- "guncel": {"yil": 2026, "brut": 33030.00, "net": 28075.50, "aciklanma": "2025-12-23"},
- "yeni": null,
- "oranlar": {"sgkIsci": 14, "issizlikIsci": 1, "sgkIsveren": 21.75, "issizlikIsveren": 2, "tesvikImalat": 5, "tesvikDiger": 2, "yil": 2026},
- "destek": {"yil": 2026, "tutar": 1270},
+ "updated": "2026-12-22",
+ "guncel": {
+  "yil": 2026,
+  "brut": 33030.0,
+  "net": 28075.5,
+  "aciklanma": "2025-12-23"
+ },
+ "yeni": {
+  "yil": 2027,
+  "brut": 42965.88,
+  "net": 36521.0,
+  "aciklanma": "2026-12-22",
+  "kaynak": [
+   "Gazete Oksijen: 2027 asgari ücreti belli oldu: Net 36 bin 521 lira - Gazete Oksijen <https://news.google.com/rss/articles/CBMilAFBVV95cUxQUVd4eEdIazRyZk5SR0ZmS0t3U0FidWdyTHVNazI3SWpEUHdHV3dnb19XX0lqZzZGNFZzYXloVmVaWGRpTTVWZmdSV0JsTlY2Qm9RdUxTUC1KQ1pRcTY4WkJnbTdjWC1uc3B6UUE4d0lHZ0g2QXhkU1JsU21JelNBbmpjLURuMVdNb0traHo1U21NZXl5?oc=5>",
+   "CGTN Türk: 2027 \"Asgari Ücret\" belli oldu: Net 36.521 TL - CGTN Türk <https://news.google.com/rss/articles/CBMifEFVX3lxTE1IdXI0cDFmS3dFTFpwOFJsLW5JZ0d4d3dxMmVPQVN1cmJUTzQ0eGFIdnNsN1V5b2VydzlFUUlrS0dEMWQzeE5zVTJmQk94RmJtUDc2dWk5ZmRDWDRFNUNaYldSb1ZmZm12NTloZy1KUVdfc1hvNC03c1pKR3A?oc=5>",
+   "hibya.com: 2027 yılı asgari ücreti 36 bin 521 TL oldu - hibya.com <https://news.google.com/rss/articles/CBMid0FVX3lxTFBqS0RYMXQ0R1VUbWFvbFdpSm42Z3h0VDg1T0VldWdVbmpuMFVQeTB2azI4TFRURTc5ZUJ6YlpZcl9DNjFfMVhVcVJ3cGRLaU9JelNZX2Fqa2Jtb2xSZVNVRmwyRWdYUThrOEdYQXZrV3BfdDUzellB?oc=5>",
+   "dokuz8HABER: 2027 yılı asgari ücreti açıklandı: Net 36 bin 521 lira - dokuz8HABER <https://news.google.com/rss/articles/CBMigwFBVV95cUxPR2dBQUZGaVZ3NjQ4eW8waE1ySTJoNTZGbldWaXRfZ0hqVFFWa1Q3aml4U1NiZUNJb01oTGN4QTNUQWIzOXR0RXNMNzRnR2JpZWlwVlAwY0JrWnNMcndxVHI5WVUtbXRITFo2bXNJYkVQQURIbFR1M1p0WjJYQ1gyaDBSZ9IBiAFBVV95cUxOZUhTNnJPNmZwdXVkc1N5akpYMkVBWWpKaHdCZUhXN2N4VFV0QXdONGx2RjNCQXZIWlhJWURZb3FKbG1XZnN0aFFmdnNfMVgxemM3VTA2Vjl5YmdwOFhsMVYwcUc3WnJxZS1wSEJvV1laUlRCbnpER014WVBMNHotV2JHd2ttb1NI?oc=5>",
+   "Eskişehir Ekspres: Son dakika… 2027 asgari ücreti açıklandı: 36 bin 521 TL - Eskişehir Ekspres <https://news.google.com/rss/articles/CBMijwFBVV95cUxNemtWdGVJbWVidXJOZzZzNzBxQllWaVdxeGpEY3gtLUFEc0xod3FJdHM2UHBTUjhLRTRTMlhXSlFJZDhfMGhQZG5RNWNiakRJY3BKZkZnSUxpTEphb3lzTzJvU2NMelVwZ1loR3lIM2JPelotc2FUMTVYUGxwaDJVNTVQRWZvYXZkS2VRNmVPYw?oc=5>",
+   "Kahramanmaraş Manşet Gazetesi: 2027 yılı asgari ücreti 36 bin 521 TL oldu - Kahramanmaraş Manşet Gazetesi <https://news.google.com/rss/articles/CBMiekFVX3lxTFBTME1VOWtHY2MycWVVZDM4QmJ6ZlpqalhMeGM3WkViTEVvbUNyb3FwQ3hTVWM3MXZzODltRlF0b1hGYnkycGIzQ0VXYUtwVGVMVzlzSmZ0ZHVRb0N6S0dZMzdtbG1mS00xalhkdVg5V3JfRFJlVGZSc3ln?oc=5>"
+  ],
+  "otomatik": true
+ },
+ "oranlar": {
+  "sgkIsci": 14,
+  "issizlikIsci": 1,
+  "sgkIsveren": 21.75,
+  "issizlikIsveren": 2,
+  "tesvikImalat": 5,
+  "tesvikDiger": 2,
+  "yil": 2026
+ },
+ "destek": {
+  "yil": 2026,
+  "tutar": 1270
+ },
  "gecmis": [
-  {"yil": 2026, "tarih": "23 Aralık 2025", "net": 28075.50, "artis": 27},
-  {"yil": 2025, "tarih": "24 Aralık 2024", "net": 22104.00, "artis": 30},
-  {"yil": 2024, "tarih": "27 Aralık 2023", "net": 17002.00, "artis": 49},
-  {"yil": 2023, "tarih": "22 Aralık 2022", "net": 8506.80, "artis": 54.66}
+  {
+   "yil": 2026,
+   "tarih": "23 Aralık 2025",
+   "net": 28075.5,
+   "artis": 27
+  },
+  {
+   "yil": 2025,
+   "tarih": "24 Aralık 2024",
+   "net": 22104.0,
+   "artis": 30
+  },
+  {
+   "yil": 2024,
+   "tarih": "27 Aralık 2023",
+   "net": 17002.0,
+   "artis": 49
+  },
+  {
+   "yil": 2023,
+   "tarih": "22 Aralık 2022",
+   "net": 8506.8,
+   "artis": 54.66
+  }
  ]
 }
