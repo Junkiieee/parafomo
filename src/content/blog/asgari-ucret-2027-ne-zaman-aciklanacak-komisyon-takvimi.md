@@ -1,16 +1,17 @@
 ---
 title: "Asgari Ücret 2027 Ne Zaman Açıklanacak? Komisyon Takvimi"
-description: "Asgari ücret 2027 ne zaman açıklanacak? Komisyon Aralık'ta toplanıyor. Geçmiş açıklama tarihleri, süreç, brüt-net senaryo tablosu ve zamma bağlı kalemler."
+description: "Asgari ücret 2027 ne zaman açıklanacak? Komisyon 9 ve 15 Aralık'ta toplandı, karar çıkmadı. Geçmiş açıklama tarihleri, brüt-net senaryo tablosu, bağlı kalemler."
 pubDate: 2026-12-01
+updatedDate: 2026-12-22
 category: "Kişisel Finans"
 tags: ["asgari ücret 2027", "asgari ücret ne zaman açıklanacak", "Asgari Ücret Tespit Komisyonu", "brüt asgari ücret", "2027 zamları", "net maaş"]
 readingTime: 7
 featured: false
 faq:
   - q: "Asgari ücret 2027 ne zaman açıklanacak?"
-    a: "Kesin tarih henüz ilan edilmedi. Çalışma Bakanı Vedat Işıkhan 3 Kasım 2026'da komisyonun Aralık'ta toplanacağını söyledi. Son dört yılda yeni tutar 22-27 Aralık arasında açıklandı; 2027 tutarının da Aralık'ın son iki haftasında belli olması ve 1 Ocak 2027'de yürürlüğe girmesi bekleniyor."
+    a: "Kesin tarih henüz ilan edilmedi. Komisyon 9 Aralık ve 15 Aralık 2026'da toplandı; iki toplantıda da rakam açıklanmadı (22 Aralık itibarıyla). Son dört yılda yeni tutar 22-27 Aralık arasında açıklandı; 2027 tutarının da Aralık'ın son iki haftasında belli olması ve 1 Ocak 2027'de yürürlüğe girmesi bekleniyor."
   - q: "Asgari Ücret Tespit Komisyonu ne zaman toplanacak?"
-    a: "Bakanlık Aralık 2026'yı işaret etti ama ilk toplantının günü resmî olarak duyurulmadı. Basına yansıyan bilgilere göre önceki yıllarda ilk toplantı Aralık'ın ilk yarısında yapıldı (2024'te 10 Aralık, 2025'te 12 Aralık) ve karar genellikle birkaç toplantının ardından açıklandı."
+    a: "Komisyon 2027 asgari ücreti için ilk toplantısını 9 Aralık 2026'da, ikincisini 15 Aralık 2026'da Çalışma ve Sosyal Güvenlik Bakanlığı'nda yaptı. 22 Aralık itibarıyla üçüncü toplantının günü resmî olarak duyurulmadı. Önceki yıllarda karar genellikle 3-4 toplantının ardından açıklandı."
   - q: "2026 brüt ve net asgari ücret ne kadar?"
     a: "2026 yılında asgari ücret aylık brüt 33.030 TL, net 28.075,50 TL'dir. Brütten yalnızca %14 SGK işçi payı ve %1 işsizlik sigortası işçi payı kesilir; asgari ücret gelir ve damga vergisinden istisnadır."
   - q: "Asgari ücrete yüzde 25 zam gelirse ne kadar olur?"
@@ -19,14 +20,15 @@ faq:
     a: "Kanunda ara zam zorunluluğu yoktur; komisyon yılda bir kez de toplanabilir. Son ara zam 2023 Temmuz'unda yapıldı; 2024, 2025 ve 2026'da ara zam verilmedi."
 ---
 
-**Asgari ücret 2027 ne zaman açıklanacak?** Aralık ayına girerken milyonlarca çalışanın ve işverenin ilk sorusu bu. Kısa cevap: Asgari Ücret Tespit Komisyonu **Aralık 2026'da** toplanacak, ancak ilk toplantının günü henüz resmî olarak duyurulmadı. Geçmiş yıllara bakılırsa yeni tutar Aralık'ın son iki haftasında açıklanıp **1 Ocak 2027'de** yürürlüğe girecek. Bu yazıda sürecin nasıl işlediğini, geçmiş açıklama tarihlerini, olası zam oranlarına göre brüt ve net tutarları, asgari ücrete bağlı diğer kalemleri tablolarla anlatıyoruz.
+**Asgari ücret 2027 ne zaman açıklanacak?** Aralık ayına girerken milyonlarca çalışanın ve işverenin ilk sorusu bu. Kısa cevap (22 Aralık 2026): Asgari Ücret Tespit Komisyonu **9 ve 15 Aralık'ta** toplandı, henüz rakam açıklanmadı; üçüncü toplantının günü resmî olarak duyurulmadı. Geçmiş yıllara bakılırsa yeni tutar Aralık'ın son iki haftasında açıklanıp **1 Ocak 2027'de** yürürlüğe girecek. Bu yazıda sürecin nasıl işlediğini, geçmiş açıklama tarihlerini, olası zam oranlarına göre brüt ve net tutarları, asgari ücrete bağlı diğer kalemleri tablolarla anlatıyoruz.
 
 ## Asgari ücret 2027 ne zaman açıklanacak? Bilinenler
 
 Şu ana kadar kesinleşen bilgiler şunlar:
 
 - Çalışma ve Sosyal Güvenlik Bakanı **Vedat Işıkhan**, 3 Kasım 2026'da TBMM Plan ve Bütçe Komisyonu'nda komisyonun **Aralık ayında** toplanacağını açıkladı.
-- 1 Aralık 2026 itibarıyla ilk toplantının **tarihi ve saati resmî olarak ilan edilmedi**. Basında dolaşan tarihler (ör. "7-11 Aralık haftası") tahmindir.
+- Komisyon ilk toplantısını **9 Aralık 2026'da**, ikincisini **15 Aralık 2026'da** Çalışma ve Sosyal Güvenlik Bakanlığı'nda yaptı. İkinci toplantıda Bakanlık makroekonomik görünüm, enflasyon ve iş gücü piyasası verilerini sundu; rakam açıklanmadı.
+- 22 Aralık 2026 itibarıyla üçüncü toplantının **günü resmî olarak duyurulmadı**. Basında dolaşan tarih ve tutarlar tahmindir.
 - Yeni tutarın yılbaşından önce belirlenmesi ve **Resmî Gazete'de** yayımlanarak 1 Ocak 2027'de yürürlüğe girmesi bekleniyor.
 
 Kesin tarih için tek güvenilir kaynak Çalışma ve Sosyal Güvenlik Bakanlığı'nın duyurusudur. Sosyal medyada "asgari ücret açıklandı" diye dolaşan rakamlara, Bakanlık açıklaması gelmeden itibar etmemek gerekir.
@@ -42,7 +44,7 @@ Takvimi tahmin etmenin en iyi yolu geçmişe bakmak. Son dört yılda yeni asgar
 | 2024 | 27 Aralık 2023 | 17.002 TL | %49 |
 | 2023 | 22 Aralık 2022 | 8.506,80 TL | %54,66 |
 
-Basına yansıyan bilgilere göre ilk toplantılar da benzer bir ritim izledi: 2025 tutarı için komisyon ilk kez **10 Aralık 2024'te**, 2026 tutarı için **12 Aralık 2025'te** toplandı. Bu desen sürerse 2027 için ilk toplantının Aralık'ın ilk yarısında, kararın ise **22-27 Aralık** civarında açıklanması olasıdır. Bu bir örüntüdür, resmî takvim değildir.
+Basına yansıyan bilgilere göre ilk toplantılar da benzer bir ritim izledi: 2025 tutarı için komisyon ilk kez **10 Aralık 2024'te**, 2026 tutarı için **12 Aralık 2025'te** toplandı. 2027 için de desen tuttu: ilk toplantı **9 Aralık 2026'da** yapıldı. Desen sürerse kararın **22-27 Aralık** civarında açıklanması olasıdır. Bu bir örüntüdür, resmî takvim değildir.
 
 ## Asgari Ücret Tespit Komisyonu nasıl çalışır?
 
@@ -121,7 +123,7 @@ Kanun ara zammı zorunlu tutmaz; komisyon yılda bir ya da iki kez toplanabilir.
 
 ## Özet
 
-- Asgari Ücret Tespit Komisyonu **Aralık 2026'da** toplanacak; ilk toplantı tarihi henüz resmî olarak ilan edilmedi.
+- Asgari Ücret Tespit Komisyonu **9 ve 15 Aralık 2026'da** toplandı; 22 Aralık itibarıyla rakam açıklanmadı.
 - Son dört yılda yeni tutar **22-27 Aralık** arasında açıklandı; 2027 tutarı da 1 Ocak 2027'de yürürlüğe girecek.
 - 2026'da brüt asgari ücret **33.030 TL**, net **28.075,50 TL**; %25 zamla net 35.094 TL, %30 zamla 36.498 TL olur (senaryo).
 - SGK prim tabanı, işsizlik maaşı tavanı ve borçlanma tutarları da asgari ücretle birlikte değişir.

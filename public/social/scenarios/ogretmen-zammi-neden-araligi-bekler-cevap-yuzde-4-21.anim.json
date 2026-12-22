@@ -1,0 +1,409 @@
+{
+ "slug": "ogretmen-zammi-neden-araligi-bekler-cevap-yuzde-4-21",
+ "title": "Öğretmen zammı neden hep Aralık'ı bekler? Cevap %4,21",
+ "description": "Öğretmen maaşının Ocak 2027 zammı iki parçadan oluşuyor: %5 toplu sözleşme ve tahmini %4,21 enflasyon farkı. İkisi birleşince tahmini zam %9,42 oluyor. 1/4 dereceli bir öğretmenin net maaşı Temmuz 2026'daki 83.254 TL'den yaklaşık 91.093 TL'ye çıkıyor. Kesin oran Aralık enflasyonu açıklanınca, Ocak başında belli olacak; kişinin tutarı derece, kademe ve aile yardımına göre değişir.\nKaynak: Temmuz 2026 öğretmen maaş tabloları (İstiklal, Politikam); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/ogretmen-maasi/",
+ "tags": [
+  "öğretmen maaşı",
+  "öğretmen zammı 2027",
+  "ocak 2027 memur zammı",
+  "enflasyon farkı",
+  "toplu sözleşme",
+  "emekli öğretmen maaşı",
+  "öğretmen maaşı hesaplama"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Öğretmen zammının son parçası Aralık'ta saklı.",
+   "cap": "Öğretmen zammının son parçası Aralık'ta saklı."
+  },
+  {
+   "id": "s1",
+   "say": "Ayşe öğretmen Temmuz'dan beri 83.254 lira alıyor.",
+   "cap": "Ayşe öğretmen Temmuz'dan beri 83.254 TL alıyor."
+  },
+  {
+   "id": "s2",
+   "say": "Ama Ocak zammı iki parçadan oluşuyor. İlki toplu sözleşme, yüzde 5.",
+   "cap": "Ama Ocak zammı iki parçadan oluşuyor. İlki toplu sözleşme, %5."
+  },
+  {
+   "id": "s3",
+   "say": "İkinci parça ise enflasyon farkı, tahmini yüzde 4,21.",
+   "cap": "İkinci parça ise enflasyon farkı, tahmini %4,21."
+  },
+  {
+   "id": "s4",
+   "say": "İkisi birleşince tahmini zam yüzde 9,42 oluyor.",
+   "cap": "İkisi birleşince tahmini zam %9,42 oluyor."
+  },
+  {
+   "id": "s5",
+   "say": "Yani Ocak'ta maaş yaklaşık 91.093 lira olur.",
+   "cap": "Yani Ocak'ta maaş yaklaşık 91.093 TL olur."
+  },
+  {
+   "id": "s6",
+   "say": "Asıl şaşırtıcı olan, Aralık enflasyonu henüz açıklanmadı.",
+   "cap": "Asıl şaşırtıcı olan, Aralık enflasyonu henüz açıklanmadı."
+  },
+  {
+   "id": "s7",
+   "say": "Kesin oran Ocak başında, o açıklamayla belli olacak.",
+   "cap": "Kesin oran Ocak başında, o açıklamayla belli olacak."
+  },
+  {
+   "id": "s8",
+   "say": "Emekli öğretmen Hasan bey de aynı oranla artıyor.",
+   "cap": "Emekli öğretmen Hasan bey de aynı oranla artıyor."
+  },
+  {
+   "id": "s9",
+   "say": "Sen hangisisin: Aralık'ı bekleyen mi, hesabı şimdi yapan mı?",
+   "cap": "Sen hangisisin: Aralık'ı bekleyen mi, hesabı şimdi yapan mı?"
+  },
+  {
+   "id": "s10",
+   "say": "Kendi derecenle hesapla; son parça zaten Aralık'ta saklı.",
+   "cap": "Kendi derecenle hesapla; son parça zaten Aralık'ta saklı."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "ZAM",
+   "ARALIK'TA SAKLI"
+  ],
+  "vurgu": [
+   "son parçası",
+   "saklı",
+   "toplu sözleşme",
+   "enflasyon farkı",
+   "birleşince",
+   "açıklanmadı",
+   "Ocak başında",
+   "aynı oranla",
+   "hesapla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Aralık 2026",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "saklı",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "sayi": {
+     "deger": 83254,
+     "birim": "₺",
+     "kelime": "Temmuz'dan",
+     "y": 520,
+     "not": "1/4 derece, net, eş yardımı dahil"
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Temmuz 2026 öğretmen maaş tabloları (İstiklal, Politikam)"
+   },
+   {
+    "line": "s2",
+    "sayi": {
+     "deger": 5,
+     "birim": "%",
+     "kelime": "sözleşme",
+     "y": 520,
+     "not": "1. parça: toplu sözleşme"
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme"
+   },
+   {
+    "line": "s3",
+    "sayi": {
+     "deger": 4.21,
+     "birim": "%",
+     "kelime": "enflasyon",
+     "y": 520,
+     "not": "2. parça: sınırı aşan enflasyon"
+    },
+    "etiket": "Tahmin",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "sag"
+     },
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: TÜİK TÜFE; HMB memur katsayıları"
+   },
+   {
+    "line": "s4",
+    "adimlar": {
+     "baslik": "OCAK ZAMMI: 3 ADIM",
+     "adimlar": [
+      {
+       "etiket": "Toplu sözleşme",
+       "islem": "1. parça",
+       "sonuc": "%5",
+       "kelime": "İkisi"
+      },
+      {
+       "etiket": "Enflasyon farkı",
+       "islem": "2. parça, tahmin",
+       "sonuc": "%4,21",
+       "kelime": "birleşince"
+      },
+      {
+       "etiket": "Tahmini memur zammı",
+       "islem": "İki parça birleşir",
+       "sonuc": "%9,42",
+       "kelime": "tahmini"
+      }
+     ],
+     "y": 300
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme"
+   },
+   {
+    "line": "s5",
+    "sayi": {
+     "deger": 91093,
+     "bas": 83254,
+     "birim": "₺",
+     "kelime": "maaş",
+     "y": 520,
+     "not": "Ocak 2027 tahmini",
+     "say": true
+    },
+    "etiket": "Tahmin",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "olur",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Temmuz 2026 öğretmen maaş tabloları; HMB memur katsayıları"
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "ARALIK ENFLASYONU",
+     "HENÜZ YOK"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "enflasyon",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "açıklanmadı",
+        "eylem": "titre",
+        "deger": 0.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "etiket": "Ocak başı",
+    "baslik": [
+     "KESİN ORAN",
+     "O GÜN BELLİ"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1020,
+      "olcek": 0.85,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s8",
+    "vs": {
+     "sol": {
+      "k": "kadin",
+      "etiket": "Öğretmen",
+      "deger": "%9,42"
+     },
+     "sag": {
+      "k": "emekli",
+      "etiket": "Emekli öğretmen",
+      "deger": "%9,42"
+     }
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: HMB memur katsayıları"
+   },
+   {
+    "line": "s9",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 300,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "emekli",
+      "ifade": "normal",
+      "x": 780,
+      "y": 1020,
+      "olcek": 0.55,
+      "giris": "sag"
+     }
+    ]
+   },
+   {
+    "line": "s10",
+    "baslik": [
+     "KENDİ DERECENLE",
+     "HESAPLA"
+    ],
+    "etiket": "parafomo.com",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "hesapla",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 1050,
+      "olcek": 0.6,
+      "giris": "yok"
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: Aralık enflasyonunu bekleyen mi, hesabı şimdi yapan mı? Kaynak: Temmuz 2026 öğretmen maaş tabloları (İstiklal, Politikam); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Kendi hesabını yap: parafomo.com/ogretmen-maasi/",
+ "link": "/ogretmen-maasi/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}
