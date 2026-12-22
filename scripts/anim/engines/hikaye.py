@@ -499,6 +499,9 @@ body { font-family: 'InterP', system-ui, sans-serif; color: #fff; }
 #kanca.soru .kutu { background: #d7263d; color: #fff; padding: 2px 22px; border-radius: 16px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
 #kanca.soru .vz { color: #ffe04d; }
+#kanca .dizi { font-family: inherit; font-weight: 800; font-size: 46px; letter-spacing: 6px; color: #f4c26b; margin-bottom: 18px; text-shadow: none; }
+#kanca .bolumr { display: block; width: fit-content; margin: 34px auto 0; font-family: inherit; font-weight: 800; font-size: 44px; letter-spacing: 3px;
+  color: #fff; border: 4px solid rgba(255,255,255,.85); border-radius: 14px; padding: 6px 26px; background: rgba(0,0,0,.35); text-shadow: none; }
 .capg { position: absolute; left: 50px; right: 50px; top: 1330px; text-align: center; }
 .capin { display: inline-block; font-weight: 700; font-size: 78px; line-height: 1.12; letter-spacing: -1px;
   text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
@@ -622,6 +625,13 @@ def compose(spec, lines, dur):
         else:
             kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
                           + "<br>".join(_vurgula(x) for x in kanca[:2]) + "</div>")
+        # bolum (katalog #17, 22 Ara): dizi kapağı — kancanın üstünde dizi adı, altında "BÖLÜM 01" rozeti.
+        # data.bolum = {"dizi": "ZAM DEFTERİ", "no": 1}; aynı karakterle süren hikâye serisi için.
+        b = data.get("bolum") or {}
+        if b.get("no"):
+            ust = f'<div class="dizi">{H_.escape(str(b.get("dizi", "")))}</div>' if b.get("dizi") else ""
+            alt = f'<div class="bolumr">BÖLÜM {int(b["no"]):02d}</div>'
+            kanca_html = kanca_html.replace('data-track-index="7">', 'data-track-index="7">' + ust, 1)[:-len("</div>")] + alt + "</div>"
         js.append("tl.fromTo('#kanca', { scale: 1.08 }, { scale: 1, duration: 0.5, ease: 'power2.out' }, 0);")
         js.append("tl.to('#kanca', { opacity: 0, y: -40, duration: 0.25, ease: 'power2.in' }, 2.1);")
     # toz parçacıkları (sabit tohum → her render aynı)
