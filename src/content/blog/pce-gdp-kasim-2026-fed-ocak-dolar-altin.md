@@ -32,7 +32,7 @@ ABD Ekonomik Analiz Bürosu (BEA) aynı sabah iki rapor yayımlıyor ([BEA Ekim 
 | **Personal Income and Outlays** (PCE fiyat endeksi) | Kasım 2026 | Ekim: manşet %3,8, çekirdek %3,3 (yıllık) | Fed'in %2 hedefi bu endekse göre ölçülür |
 | **GDP (Third Estimate)** | 2026 3. çeyrek | İkinci tahmin: yıllıklandırılmış %4,3 | Büyümenin gücü, faiz artışlarına dayanıklılık |
 
-PCE, GSYH hesabındaki kişisel tüketim harcamalarından türetildiği için iki rapor aynı gün geliyor. Büyüme verisinin nasıl okunduğunu merak ediyorsan [GDP (GSYİH) nedir, nasıl yorumlanır?](/blog/gdp-gsyih-nedir-nasil-yorumlanir) yazısı temeli anlatıyor. PCE ile CPI arasındaki farkı ise [çekirdek CPI nedir](/blog/cekirdek-cpi-nedir-fed-enflasyon-gostergesi) yazısında bulabilirsin.
+PCE, GSYH hesabındaki kişisel tüketim harcamalarıyla aynı veri setinden türetiliyor; bu dönemde BEA iki raporu aynı gün yayımlıyor. Büyüme verisinin nasıl okunduğunu merak ediyorsan [GDP (GSYİH) nedir, nasıl yorumlanır?](/blog/gdp-gsyih-nedir-nasil-yorumlanir) yazısı temeli anlatıyor. PCE ile CPI arasındaki farkı ise [çekirdek CPI nedir](/blog/cekirdek-cpi-nedir-fed-enflasyon-gostergesi) yazısında bulabilirsin.
 
 ## Son ABD PCE Verisi Ne Söyledi? (Ekim 2026)
 
