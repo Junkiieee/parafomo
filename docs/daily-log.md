@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-22
+**Yayınlanan yazı:** [ABD PCE Verisi 23 Aralık: Kasım Enflasyonu, Fed Ocak, Altın](/blog/pce-gdp-kasim-2026-fed-ocak-dolar-altin)
+Seçim kaynağı: takvim (23 Aralık 🔴 ABD Core PCE + Final GDP; kuyruk+backlog boş, GSC fırsatları mevcut sayfalarca karşılanıyor, zam sezonu blog adayları mevcut yazılarla çakışıyordu; BEA/Fed resmî rakamları curl ile: Ekim çekirdek PCE %3,3, Q3 GDP %4,3, Fed 9 Ara %4,00-4,25 + 2027 medyanı %4,6)
+
 ## 2026-12-21
 **Yayınlanan yazı:** [İşsizlik Maaşı Şartları 2026: Kimler Alır, Nasıl Başvurulur?](/blog/issizlik-maasi-sartlari-2026-kimler-alabilir-basvuru)
 Seçim kaynağı: fırsat motoru/zam sezonu ("işsizlik maaşı şartları" hacim 38,2, zirve Aralık; kuyruk+backlog boş, 1-3 gün 🔴 olaylar ABD PCE/GSYH + BOJ izinli aile dışı, GSC fırsatları mevcut sayfalarca karşılanıyor; 4447 md. 48/50/51'den şartlar, çıkış kodları, e-Devlet başvurusu)
