@@ -1,0 +1,104 @@
+{
+ "slug": "reel-getiri-2026-nin-kazanani-bu-hesapla-cikar",
+ "title": "Reel getiri: 2026'nın kazananı bu hesapla çıkar",
+ "description": "Enflasyondan arındırılmış getiri, koşu bandı metaforuyla anlatılıyor: yıllık TÜFE %30,08 olduğu için kazanmak için bu hızı geçmek gerekiyor.",
+ "tags": [
+  "reel getiri",
+  "enflasyon",
+  "TÜFE",
+  "yüzde 30,08",
+  "birikim",
+  "yatırım",
+  "parafomo"
+ ],
+ "format": "single_concept",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ENFLASYON TUZAĞI",
+  "scenes": [
+   {
+    "type": "big_number",
+    "head": "Kazanç gibi görünür",
+    "data": {
+     "icon": "percent",
+     "value": 30,
+     "unit": "%",
+     "suffix": "",
+     "label": "Kazandın sandığın getiri"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "icon_text",
+    "head": "Koşu bandı etkisi",
+    "data": {
+     "icon": "chart",
+     "text": "Fiyatlar bant gibi *geri kayıyor*, kazanan hızı geçen"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "icon_text",
+    "head": "Vitrin yanıltır",
+    "data": {
+     "icon": "piggy",
+     "text": "Hesap büyüse bile *bandın gerisinde* kalabilirsin"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Gerçek getiri formülü",
+    "data": {
+     "items": [
+      "GETİRİ − %30,08",
+      "Artıysa: kazandın",
+      "Eksiyse: oyalandın"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Bandı kim geçti?",
+     "l2": "2026'da cebinde",
+     "sub": "HER GÜN 60 SANİYE · ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Yüzde 30 kazanmak, kazanmak değil.",
+   "cap": "Yüzde 30 kazanmak, kazanmak değil."
+  },
+  {
+   "id": "s1",
+   "say": "Koşu bandı gibi: fiyatlar yıllık yüzde 30,08 hızla geri kayıyor. Kazanan, bu hızı geçen.",
+   "cap": "Koşu bandı gibi: fiyatlar yıllık yüzde 30,08 hızla geri kayıyor. Kazanan, bu hızı geçen."
+  },
+  {
+   "id": "s2",
+   "say": "Ama vitrindeki rakam yanıltır: hesabın yüzde 30 büyüdüyse bile, bandın gerisinde kalmışsındır.",
+   "cap": "Ama vitrindeki rakam yanıltır: hesabın yüzde 30 büyüdüyse bile, bandın gerisinde kalmışsındır."
+  },
+  {
+   "id": "s3",
+   "say": "Çıkarım: getirini yüzde 30,08'den çıkar. Artı kalıyorsa kazandın, eksiyse sadece oyalandın.",
+   "cap": "Çıkarım: getirini yüzde 30,08'den çıkar. Artı kalıyorsa kazandın, eksiyse sadece oyalandın."
+  },
+  {
+   "id": "s4",
+   "say": "Sence 2026'da senin cebinde bandı kim geçti? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Sence 2026'da senin cebinde bandı kim geçti? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

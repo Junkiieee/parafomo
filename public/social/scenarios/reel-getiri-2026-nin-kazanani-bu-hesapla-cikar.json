@@ -1,0 +1,59 @@
+{
+  "slug": "reel-getiri-2026-nin-kazanani-bu-hesapla-cikar",
+  "title": "Reel getiri: 2026'nın kazananı bu hesapla çıkar",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Enflasyondan arındırılmış getiri, koşu bandı metaforuyla anlatılıyor: yıllık TÜFE %30,08 olduğu için kazanmak için bu hızı geçmek gerekiyor.",
+  "tags": [
+    "reel getiri",
+    "enflasyon",
+    "TÜFE",
+    "yüzde 30,08",
+    "birikim",
+    "yatırım",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Yüzde 30 kazanmak, kazanmak değil.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Koşu bandı gibi: fiyatlar yıllık yüzde 30,08 hızla geri kayıyor. Kazanan, bu hızı geçen.",
+      "visual": {
+        "type": "object",
+        "query": "treadmill"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama vitrindeki rakam yanıltır: hesabın yüzde 30 büyüdüyse bile, bandın gerisinde kalmışsındır.",
+      "visual": {
+        "type": "concept",
+        "query": "illusion"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çıkarım: getirini yüzde 30,08'den çıkar. Artı kalıyorsa kazandın, eksiyse sadece oyalandın.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Sence 2026'da senin cebinde bandı kim geçti? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold coins"
+      }
+    }
+  ]
+}
