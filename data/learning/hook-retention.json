@@ -1,48 +1,66 @@
 {
-  "fetched_utc": "2026-12-21T08:46:22Z",
+  "fetched_utc": "2026-12-22T08:46:28Z",
   "hold_sec": 3.0,
-  "n": 4,
-  "median_hold_3s": 1.157,
+  "n": 5,
+  "median_hold_3s": 1.1,
   "avd_gate_pct": 65.0,
-  "median_avg_view_pct": 73.9,
-  "gate_pass_share": 0.5,
-  "gate_pass_n": 2,
+  "median_avg_view_pct": 56.5,
+  "gate_pass_share": 0.2,
+  "gate_pass_n": 1,
   "gate_breakdown_n": 33,
   "gate_by_format": {
+    "single_concept": {
+      "n": 3,
+      "median_avd": 12.5,
+      "gate_pass_n": 0,
+      "gate_pass_share": 0.0
+    },
+    "para_hikayesi": {
+      "n": 20,
+      "median_avd": 59.3,
+      "gate_pass_n": 8,
+      "gate_pass_share": 0.4
+    },
     "shock_number": {
       "n": 4,
       "median_avd": 20.5,
       "gate_pass_n": 0,
       "gate_pass_share": 0.0
     },
-    "para_hikayesi": {
-      "n": 19,
-      "median_avd": 49.6,
-      "gate_pass_n": 8,
-      "gate_pass_share": 0.421
-    },
     "myth": {
       "n": 4,
       "median_avd": 53.1,
       "gate_pass_n": 1,
       "gate_pass_share": 0.25
-    },
-    "single_concept": {
-      "n": 3,
-      "median_avd": 0.0,
-      "gate_pass_n": 0,
-      "gate_pass_share": 0.0
     }
   },
   "videos": [
     {
+      "id": "youtube:LnOp86eL6y4",
+      "video_id": "LnOp86eL6y4",
+      "duration_sec": 47,
+      "hold_3s": 1.043,
+      "rel_perf_3s": 0.172,
+      "avg_view_pct": 22.0,
+      "published_utc": "2026-12-19T16:01:44Z"
+    },
+    {
       "id": "youtube:b5VUwwDMqE8",
       "video_id": "b5VUwwDMqE8",
       "duration_sec": 45,
-      "hold_3s": 1.157,
-      "rel_perf_3s": 0.405,
-      "avg_view_pct": 48.6,
+      "hold_3s": 1.256,
+      "rel_perf_3s": 0.461,
+      "avg_view_pct": 59.3,
       "published_utc": "2026-12-18T16:01:50Z"
+    },
+    {
+      "id": "youtube:FFVt5l0wImU",
+      "video_id": "FFVt5l0wImU",
+      "duration_sec": 43,
+      "hold_3s": 1.1,
+      "rel_perf_3s": 0.292,
+      "avg_view_pct": 49.6,
+      "published_utc": "2026-12-17T16:01:33Z"
     },
     {
       "id": "youtube:OFoR3vftgOc",
@@ -57,19 +75,10 @@
       "id": "youtube:8ZCZuDPtC8A",
       "video_id": "8ZCZuDPtC8A",
       "duration_sec": 43,
-      "hold_3s": 1.133,
-      "rel_perf_3s": 0.38,
-      "avg_view_pct": 49.6,
+      "hold_3s": 1.15,
+      "rel_perf_3s": 0.435,
+      "avg_view_pct": 56.5,
       "published_utc": "2026-12-14T16:02:03Z"
-    },
-    {
-      "id": "youtube:7GQRFHkUcBg",
-      "video_id": "7GQRFHkUcBg",
-      "duration_sec": 44,
-      "hold_3s": 1.157,
-      "rel_perf_3s": 0.665,
-      "avg_view_pct": 82.5,
-      "published_utc": "2026-12-11T16:01:46Z"
     }
   ]
 }
