@@ -40,7 +40,7 @@ faq:
 
 ## Asgari ücrete bağlı ödemeler 2027: 12 kalemlik tablo
 
-Aşağıdaki kalemlerin hepsi kanunla asgari ücrete bağlı. Asgari ücret %30,08 arttığı için bu tutarların hepsi de **aynı oranda** artıyor. Oranlar 2026'daki gibi kalırsa 2027 tutarları şöyle:
+Aşağıdaki kalemlerin hepsi kanun ya da yönetmelikle asgari ücrete bağlı. Asgari ücret %30,08 arttığı için bu tutarların hepsi de **aynı oranda** artıyor. Oranlar 2026'daki gibi kalırsa 2027 tutarları şöyle:
 
 | # | Ödeme | Formül | 2026 | 2027 |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ Yani asgari ücret zammı bu kalemleri dolaylı olarak, enflasyon beklentisi üz
 
 ## Hane bütçesi için ne anlama geliyor?
 
-Asgari ücret %30,08 arttı. Bu oran, TÜİK'in açıkladığı Kasım 2026 yıllık enflasyonuyla (%30,08) birebir aynı. Yani zam, geçen yılın alım gücünü korumaya yetiyor ama reel bir artış getirmiyor. 2027'deki alım gücünü yıl içindeki enflasyon belirleyecek. Pratik açıdan:
+Asgari ücret %30,08 arttı. Bu oran, TÜİK'in açıkladığı Kasım 2026 yıllık enflasyonuyla (%30,08) birebir aynı. Yani zam, son 12 aydaki fiyat artışını karşılıyor ama reel bir artış getirmiyor. 2027'deki alım gücünü yıl içindeki enflasyon belirleyecek. Pratik açıdan:
 
 - **Kendi primini ödüyorsan** (Bağ-Kur, GSS, isteğe bağlı): Ocak bütçene aylık prim artışını ekle.
 - **Borçlanma düşünüyorsan:** 31 Aralık'a kadar başvurmak tutarı 2026 asgari ücretinde sabitler.
