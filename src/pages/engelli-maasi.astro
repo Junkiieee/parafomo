@@ -118,6 +118,10 @@ const SINIR_YIL = au.guncel.yil;
 const yeniAU = au.yeni as AU | null;
 const SINIR_YENI = yeniAU && (yeniAU.net || yeniAU.brut) ? Math.round((auNet(yeniAU) / 3) * 100) : null;
 const IKI_UC = Math.round(((au.guncel.net * 2) / 3) * 100);
+// Aralık'ta yeni asgari ücret açıklanınca 1 Ocak'tan geçerli sınır (1 Ocak'ta yeni → guncel'e taşınınca kendiliğinden kaybolur)
+const SINIR_YENI_TXT = SINIR_YENI && yeniAU
+  ? ` ${yeniAU.yil} asgari ücreti açıklandı (net ${tl2(Math.round(auNet(yeniAU) * 100))} TL); 1 Ocak ${yeniAU.yil} itibarıyla sınır kişi başı ${tl2(SINIR_YENI)} lira olur.`
+  : '';
 if (SINIR_YIL === 2026 && SINIR !== Math.round(R.gelirSiniri * 100)) {
   console.warn(`[engelli-maasi] gelir sınırı ${SINIR} ≠ ASHB ${R.gelirSiniri * 100} kuruş`);
 }
@@ -181,7 +185,7 @@ const faq = [
   },
   {
     q: 'Engelli maaşı almanın şartları nelerdir?',
-    a: `18 yaşını doldurmuş, en az %40 engelli olduğunu sağlık kurulu raporuyla belgeleyen Türk vatandaşları başvurabilir. Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak gerekir. Hanede kişi başına düşen aylık gelir net asgari ücretin üçte birinden (${yilDa(SINIR_YIL)} ${tl2(SINIR)} lira) az olmalıdır. %40–69 engellilerde ayrıca talebine rağmen İŞKUR tarafından işe yerleştirilememiş olmak aranır. Başvuru ikamet edilen yerdeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır.`,
+    a: `18 yaşını doldurmuş, en az %40 engelli olduğunu sağlık kurulu raporuyla belgeleyen Türk vatandaşları başvurabilir. Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak gerekir. Hanede kişi başına düşen aylık gelir net asgari ücretin üçte birinden (${yilDa(SINIR_YIL)} ${tl2(SINIR)} lira) az olmalıdır.${SINIR_YENI_TXT} %40–69 engellilerde ayrıca talebine rağmen İŞKUR tarafından işe yerleştirilememiş olmak aranır. Başvuru ikamet edilen yerdeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır.`,
   },
   {
     q: 'Engelli maaşı ile evde bakım maaşı aynı şey mi?',
@@ -194,7 +198,7 @@ const faq = [
   {
     // 2026-12-04: 65 yaş ayrı sayfa açmıyor (talep engellinin ~15/100'ü); şartlar burada H2 + SSS olarak duruyor.
     q: '65 yaş aylığı almanın şartları nelerdir?',
-    a: `65 yaşını doldurmuş Türk vatandaşı olmak gerekir; 65 yaşın hesabında doğum tarihine yapılan düzeltmeler dikkate alınmaz. Sizin ve eşinizin gelirleri toplamından kişi başına düşen tutar net asgari ücretin üçte birinden (${yilDa(SINIR_YIL)} ${tl2(SINIR)} lira) az olmalıdır. Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak da şarttır. Başvuru ikamet edilen yerdeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır; aylık, başvuruyu izleyen aybaşından itibaren başlar.`,
+    a: `65 yaşını doldurmuş Türk vatandaşı olmak gerekir; 65 yaşın hesabında doğum tarihine yapılan düzeltmeler dikkate alınmaz. Sizin ve eşinizin gelirleri toplamından kişi başına düşen tutar net asgari ücretin üçte birinden (${yilDa(SINIR_YIL)} ${tl2(SINIR)} lira) az olmalıdır.${SINIR_YENI_TXT} Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak da şarttır. Başvuru ikamet edilen yerdeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır; aylık, başvuruyu izleyen aybaşından itibaren başlar.`,
   },
   {
     q: '18 yaş altı engelli yakını aylığı ne kadar?',
@@ -517,7 +521,7 @@ const AYLIK = Object.fromEntries(TURLER.map(({ key }) => [key, { simdi: tahminMo
       <h2>Engelli maaşı şartları ve başvuru</h2>
       <p>
         Her aylığın kendine özgü şartı yukarıda, kendi başlığında. Engelli aylıklarında ayrıca hanede kişi başına düşen
-        gelir net asgari ücretin üçte birinden ({yilDa(SINIR_YIL)} ₺{tl2(SINIR)}) az olmalıdır. Bütün aylık
+        gelir net asgari ücretin üçte birinden ({yilDa(SINIR_YIL)} ₺{tl2(SINIR)}) az olmalıdır.{SINIR_YENI_TXT} Bütün aylık
         türlerinde herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte
         çalışmamak ve nafaka bağlanmamış olmak gerekir. Başvuru, ikamet edilen il veya ilçedeki Sosyal Yardımlaşma ve
         Dayanışma Vakfı’na ya da e-Devlet üzerinden yapılır; aylık, başvuruyu izleyen aybaşından itibaren başlar.
