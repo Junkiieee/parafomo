@@ -138,6 +138,10 @@ def paketler():
         ters = (f"Her zaman böyle olmaz: gümüş 2026 başından bu yana TL bazında %{fmt(abs(gumus_ytd), 1)} "
                 f"{'düştü' if gumus_ytd < 0 else 'yükseldi'} ({tarih}); geçmiş, geleceğin garantisi değildir")
     asg = {g["yil"]: g["net"] for g in j("asgari-ucret.json")["gecmis"]}
+    # Aralık'ta açıklanan gelecek yıl (data/asgari-ucret.json "yeni"; 1 Ocak'ta gecmis'e taşınır) — "henüz açıklanmadı" demesin
+    yeni_asg = j("asgari-ucret.json").get("yeni")
+    if yeni_asg and not (yeni_asg.get("net") and yeni_asg.get("aciklanma")):
+        yeni_asg = None
     # 1) asgari ücretin gram altın karşılığı
     satir = [f"Ocak {y} net asgari ücret {fmt(asg[y])} TL; {y - 1} yıl sonu gram altın {fmt(gram_yil[y - 1])} TL → {fmt(asg[y] / gram_yil[y - 1], 2)} gram"
              for y in sorted(asg) if (y - 1) in gram_yil]
@@ -159,7 +163,9 @@ def paketler():
                         + [f"{son_asg}: dakikada yaklaşık {fmt(saat[son_asg] / 60, 2)} TL; haftalık 45 saatte {fmt(saat[son_asg] * 45)} TL",
                            "225 saat: haftalık 45 saatlik yasal çalışma süresinden aylık hesap (Asgari Ücret Yönetmeliği)",
                            f"ÖRNEK karakter: asgari ücretle çalışan biri kendi saat ücretini ilk kez hesaplıyor",
-                           f"Ocak {son_asg + 1} asgari ücreti henüz açıklanmadı (genelde Aralık sonu); tahmin verme"],
+                           (f"{yeni_asg['yil']} asgari ücreti açıklandı ({yeni_asg['aciklanma']}): net {fmt(yeni_asg['net'], 2)} TL → saatte "
+                            f"{fmt(yeni_asg['net'] / 225, 2)} TL, dakikada {fmt(yeni_asg['net'] / 225 / 60, 2)} TL; 1 Ocak {yeni_asg['yil']}'de yürürlüğe girer"
+                            if yeni_asg else f"Ocak {son_asg + 1} asgari ücreti henüz açıklanmadı (genelde Aralık sonu); tahmin verme")],
                 "kaynak": "Net asgari ücret: Resmî Gazete (sitedeki asgari ücret verisi); saat ücreti = aylık / 225"})
     # 2) yüzlüğün alım gücü (TÜFE)
     for bas in (2021, 2022, 2023):   # 2019 = 1. bölüm (yuzlukten-11-lira-kaldi)
