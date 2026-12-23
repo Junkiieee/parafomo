@@ -1,0 +1,173 @@
+{
+  "title": "Hemşire zammı neden %5 değil? Cevap %9,42 #Shorts",
+  "description": "Toplu sözleşmede %5 yazıyor ama hemşirenin Ocak 2027 zammı tahmini %9,42. Fark, 6 aylık enflasyonun %7'yi aşan kısmından geliyor. Sözleşmeli ve emekli hemşire de aynı oranı alır; kesin oran Aralık enflasyonu Ocak başında açıklanınca belli olur. Tutar aile ve çocuk yardımı dahil, döner sermaye, nöbet ücreti ve bölge ödemesi hariçtir.\nKaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/hemsire-maasi/",
+  "tags": [
+    "hemşire maaşı",
+    "hemşire zammı 2027",
+    "memur zammı",
+    "enflasyon farkı",
+    "Ocak 2027 zam",
+    "sözleşmeli hemşire",
+    "memur maaşı hesaplama"
+  ],
+  "file": "/root/parafomo/public/social/short-hemsire-zammi-neden-yuzde-5-degil.mp4",
+  "slug": "hemsire-zammi-neden-yuzde-5-degil",
+  "format": "para_hikayesi",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.866,
+      "cap": "Zeynep'in Ocak zammı %5 değil, neredeyse iki katı.",
+      "words": [
+        0.05,
+        0.77,
+        1.03,
+        1.51,
+        2.15,
+        2.71,
+        3.21,
+        3.37
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.146,
+      "t1": 7.41,
+      "cap": "Ama sözleşmede yazan oran sadece %5.",
+      "words": [
+        4.146,
+        4.646,
+        5.406,
+        5.746,
+        6.046,
+        6.426
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 7.69,
+      "t1": 10.45,
+      "cap": "Bu yüzden asıl fark, enflasyondan geliyor.",
+      "words": [
+        7.69,
+        8.09,
+        8.33,
+        8.77,
+        9.15,
+        9.91
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 10.73,
+      "t1": 14.546,
+      "cap": "Ocak başında enflasyon açıklanınca, sınırı aşan kısım eklenir.",
+      "words": [
+        10.73,
+        11.21,
+        11.69,
+        12.25,
+        12.87,
+        13.23,
+        13.57,
+        13.89
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 14.826,
+      "t1": 17.778,
+      "cap": "Tahmine göre bu fark %4,21.",
+      "words": [
+        14.826,
+        15.526,
+        15.726,
+        15.946,
+        16.166
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 18.058,
+      "t1": 21.802,
+      "cap": "İkisi birleşince zam yaklaşık %9,42.",
+      "words": [
+        18.058,
+        18.678,
+        19.238,
+        19.518,
+        20.078
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 22.082,
+      "t1": 26.738,
+      "cap": "Asıl şaşırtıcı olan: sözleşmeli ve emekli hemşire de aynı oranı alıyor.",
+      "words": [
+        22.082,
+        22.702,
+        23.262,
+        23.462,
+        24.482,
+        24.622,
+        25.002,
+        25.382,
+        25.542,
+        25.842,
+        26.142
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 27.018,
+      "t1": 30.282,
+      "cap": "Net aylık yaklaşık 92.834 TL.",
+      "words": [
+        27.018,
+        27.398,
+        27.758,
+        28.238,
+        29.778
+      ]
+    },
+    {
+      "id": "s8",
+      "t0": 30.562,
+      "t1": 34.426,
+      "cap": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı?",
+      "words": [
+        30.562,
+        31.002,
+        32.042,
+        32.322,
+        32.762,
+        33.102,
+        33.462,
+        34.062
+      ]
+    },
+    {
+      "id": "s9",
+      "t0": 34.706,
+      "t1": 37.73,
+      "cap": "Maaşını hesaplayıcıya gir, o iki katı kendin gör.",
+      "words": [
+        34.706,
+        35.346,
+        36.046,
+        36.366,
+        36.426,
+        36.626,
+        36.946,
+        37.366
+      ]
+    }
+  ],
+  "link": "/hemsire-maasi/",
+  "comment": "Sen hangisisin: Ocak'ı bekleyen mi, şimdiden hesaplayan mı? Kesin oran Aralık enflasyonu açıklanınca belli olacak. Kaynak: Temmuz 2026 memur maaş tabloları (Ekonomist, Diken 03.07.2026); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5. Kendi hesabını yap: parafomo.com/hemsire-maasi/",
+  "series": "Para Hikâyeleri"
+}

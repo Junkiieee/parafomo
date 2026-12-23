@@ -1,0 +1,59 @@
+{
+  "slug": "borsada-tum-yumurtalar-tek-sepette-olmaz-2026-dersi",
+  "title": "Borsada tüm yumurtalar tek sepette olmaz: 2026 dersi",
+  "category": "KAVRAM",
+  "format": "single_concept",
+  "description": "Endeks ile tek hisse farkını sepet metaforuyla anlatan kısa bir video. Yüzde 30,08 enflasyon çıtasını geçmek için neden dağıtmak gerektiğini gösteriyor.",
+  "tags": [
+    "borsa",
+    "endeks",
+    "tek hisse",
+    "yatırım",
+    "enflasyon",
+    "birikim",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "KAVRAM",
+      "spoken": "Tek hisse almak, piyangoya girmektir.",
+      "visual": {
+        "type": "object",
+        "query": "smartphone stock chart green rising"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Endeks, onlarca şirketi tek sepete koyar. Biri düşse diğerleri taşır; tek hissede düşüşü yalnız yersin.",
+      "visual": {
+        "type": "object",
+        "query": "wicker basket with eggs"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Tek hisse yüzde 30,08 enflasyonu geçebilir, ama hangisinin geçeceğini önceden kimse bilmiyor.",
+      "visual": {
+        "type": "concept",
+        "query": "uncertainty"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çıkarım: tek hisse şans, endeks sepet. Birikimini enflasyondan korumak istiyorsan önce dağıt, sonra bekle.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin sepetinde kaç farklı yumurta var? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "object",
+        "query": "smartphone stock chart green rising"
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+ "slug": "asgari-ucretli-2027de-saatte-ne-kadar-kazanir",
+ "title": "Asgari ücretli 2027'de saatte ne kadar kazanır? Cevap 162,32 TL",
+ "description": "Elif gece yarısı maaşını saatlere böldü ve bir saatinin fiyatını ilk kez gördü. 2027 net asgari ücreti 36.521 TL olarak açıklandı ve 1 Ocak 2027'de yürürlüğe giriyor. Bu yüzden bir saat 124,78 TL'den 162,32 TL'ye, bir dakika yaklaşık 2,71 TL'ye çıkıyor. Hesap: aylık net ücret / 225 saat (haftalık 45 saatlik yasal süre).\nKaynak: Resmî Gazete, Asgari Ücret Yönetmeliği; saat ücreti = aylık / 225\nKendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "tags": [
+  "asgari ücret 2027",
+  "asgari ücret saatlik",
+  "saat ücreti hesaplama",
+  "asgari ücret ne kadar",
+  "2027 asgari ücret net",
+  "dakikada kaç lira",
+  "maaş hesaplama"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Elif bu gece yarısı kendi saatinin fiyatını buldu.",
+   "cap": "Elif bu gece yarısı kendi saatinin fiyatını buldu."
+  },
+  {
+   "id": "s1",
+   "say": "Ama önce maaşını ayda 225 saate böldü.",
+   "cap": "Ama önce maaşını ayda 225 saate böldü."
+  },
+  {
+   "id": "s2",
+   "say": "Bu yüzden şimdilik bir saati 124,78 lira ediyor.",
+   "cap": "Bu yüzden şimdilik bir saati 124,78 TL ediyor."
+  },
+  {
+   "id": "s3",
+   "say": "Ama 1 Ocak'ta yeni asgari ücret yürürlüğe giriyor.",
+   "cap": "Ama 1 Ocak'ta yeni asgari ücret yürürlüğe giriyor."
+  },
+  {
+   "id": "s4",
+   "say": "Net 36.521 lira, bu yüzden saat de değişiyor.",
+   "cap": "Net 36.521 TL, bu yüzden saat de değişiyor."
+  },
+  {
+   "id": "s5",
+   "say": "Bu yüzden Elif'in bir saati 162,32 lira oluyor.",
+   "cap": "Bu yüzden Elif'in bir saati 162,32 TL oluyor."
+  },
+  {
+   "id": "s6",
+   "say": "Aynı gece, aynı iş, daha değerli bir saat.",
+   "cap": "Aynı gece, aynı iş, daha değerli bir saat."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: tek bir dakikası yaklaşık 2,71 lira ediyor.",
+   "cap": "Asıl şaşırtıcı olan: tek bir dakikası yaklaşık 2,71 TL ediyor."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: saatini hesaplayan mı, hiç bakmayan mı?",
+   "cap": "Sen hangisisin: saatini hesaplayan mı, hiç bakmayan mı?"
+  },
+  {
+   "id": "s9",
+   "say": "Kendi saatinin fiyatını bilen, gecesini de kendi yönetir.",
+   "cap": "Kendi saatinin fiyatını bilen, gecesini de kendi yönetir."
+  }
+ ],
+ "data": {
+  "tema": "gece",
+  "kanca": [
+   "BİR SAATİNİN",
+   "FİYATI"
+  ],
+  "vurgu": [
+   "saatinin fiyatını",
+   "Ama",
+   "asgari ücret",
+   "1 Ocak'ta",
+   "değerli",
+   "Asıl şaşırtıcı",
+   "dakikası",
+   "hesaplayan",
+   "yönetir"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "etiket": "Örnek",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "fiyatını",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1080,
+      "olcek": 0.6
+     }
+    ]
+   },
+   {
+    "line": "s1",
+    "etiket": "Örnek",
+    "sayi": {
+     "deger": 225,
+     "bas": 0,
+     "birim": "",
+     "kelime": "saate",
+     "y": 520,
+     "not": "saat / ay (haftada 45 saat)",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Asgari Ücret Yönetmeliği (haftalık 45 saat → aylık 225 saat)"
+   },
+   {
+    "line": "s2",
+    "etiket": "2026",
+    "sayi": {
+     "deger": 124.78,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "saati",
+     "y": 520,
+     "not": "28.075,50 TL / 225 saat",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Resmî Gazete, 2026 net asgari ücret; saat ücreti = aylık / 225"
+   },
+   {
+    "line": "s3",
+    "etiket": "1 Ocak 2027",
+    "baslik": [
+     "YENİ ASGARİ ÜCRET",
+     "YÜRÜRLÜKTE"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "b",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "asgari",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s4",
+    "etiket": "2027",
+    "sayi": {
+     "deger": 36521,
+     "bas": 28075.5,
+     "birim": "₺",
+     "kelime": "Net",
+     "y": 520,
+     "not": "2027 net asgari ücret",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Resmî Gazete, 2027 net asgari ücret"
+   },
+   {
+    "line": "s5",
+    "etiket": "Örnek",
+    "cubuk": {
+     "a": {
+      "etiket": "2026 saat",
+      "deger": 124.78
+     },
+     "b": {
+      "etiket": "2027 saat",
+      "deger": 162.32
+     },
+     "birim": "₺",
+     "not": "aylık net / 225 saat"
+    },
+    "kaynak": "Kaynak: Resmî Gazete; saat ücreti = aylık / 225"
+   },
+   {
+    "line": "s6",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "değerli",
+        "eylem": "zipla",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1080,
+      "olcek": 0.6
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "etiket": "2027",
+    "sayi": {
+     "deger": 2.71,
+     "bas": 0,
+     "birim": "₺",
+     "kelime": "dakikası",
+     "y": 520,
+     "not": "dakika başına, yaklaşık",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1080,
+      "olcek": 0.7,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "şaşırtıcı",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Resmî Gazete; dakika ücreti = saat ücreti / dakika"
+   },
+   {
+    "line": "s8",
+    "soru": true,
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 810,
+      "olcek": 0.8,
+      "giris": "yok"
+     }
+    ]
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "fiyatını",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "x": 300,
+      "y": 1080,
+      "olcek": 0.6
+     }
+    ]
+   }
+  ]
+ },
+ "comment": "Sen hangisisin: saatini hesaplayan mı, hiç bakmayan mı? 2027'de bir saat 162,32 TL, bir dakika yaklaşık 2,71 TL (aylık net 36.521 TL / 225 saat). Kaynak: Resmî Gazete, Asgari Ücret Yönetmeliği. Kendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "link": "/asgari-ucret-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

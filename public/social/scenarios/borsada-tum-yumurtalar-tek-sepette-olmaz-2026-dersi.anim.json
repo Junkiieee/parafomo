@@ -1,0 +1,103 @@
+{
+  "slug": "borsada-tum-yumurtalar-tek-sepette-olmaz-2026-dersi",
+  "title": "Borsada tüm yumurtalar tek sepette olmaz: 2026 dersi",
+  "description": "Endeks ile tek hisse farkını sepet metaforuyla anlatan kısa bir video. Yüzde 30,08 enflasyon çıtasını geçmek için neden dağıtmak gerektiğini gösteriyor.",
+  "tags": [
+    "borsa",
+    "endeks",
+    "tek hisse",
+    "yatırım",
+    "enflasyon",
+    "birikim",
+    "parafomo"
+  ],
+  "format": "single_concept",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "ENDEKS Mİ HİSSE Mİ",
+    "scenes": [
+      {
+        "type": "icon_text",
+        "head": "Riskin adı: tek hisse",
+        "data": {
+          "icon": "coins",
+          "text": "Tek hisse almak, *piyango* bileti"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "steps",
+        "head": "Sepet mantığı",
+        "data": {
+          "items": [
+            "ONLARCA ŞİRKET",
+            "TEK SEPET",
+            "DİĞERLERİ TAŞIR"
+          ]
+        },
+        "line": "s1"
+      },
+      {
+        "type": "big_number",
+        "head": "Kazananı kimse bilemez",
+        "data": {
+          "icon": "percent",
+          "value": 30.08,
+          "unit": "%",
+          "suffix": "",
+          "label": "Enflasyonu hangi hisse geçer?"
+        },
+        "line": "s2"
+      },
+      {
+        "type": "icon_text",
+        "head": "Önce dağıt, sonra bekle",
+        "data": {
+          "icon": "piggy",
+          "text": "Tek hisse *şans*, endeks *sepet*"
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Sıra sende",
+        "data": {
+          "l1": "KAÇ YUMURTA",
+          "l2": "VAR SEPETİNDE?",
+          "sub": "HER GÜN 60 SANİYEDE NET ANALİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Tek hisse almak, piyangoya girmektir.",
+      "cap": "Tek hisse almak, piyangoya girmektir."
+    },
+    {
+      "id": "s1",
+      "say": "Endeks, onlarca şirketi tek sepete koyar. Biri düşse diğerleri taşır; tek hissede düşüşü yalnız yersin.",
+      "cap": "Endeks, onlarca şirketi tek sepete koyar. Biri düşse diğerleri taşır; tek hissede düşüşü yalnız yersin."
+    },
+    {
+      "id": "s2",
+      "say": "Tek hisse yüzde 30,08 enflasyonu geçebilir, ama hangisinin geçeceğini önceden kimse bilmiyor.",
+      "cap": "Tek hisse yüzde 30,08 enflasyonu geçebilir, ama hangisinin geçeceğini önceden kimse bilmiyor."
+    },
+    {
+      "id": "s3",
+      "say": "Çıkarım: tek hisse şans, endeks sepet. Birikimini enflasyondan korumak istiyorsan önce dağıt, sonra bekle.",
+      "cap": "Çıkarım: tek hisse şans, endeks sepet. Birikimini enflasyondan korumak istiyorsan önce dağıt, sonra bekle."
+    },
+    {
+      "id": "s4",
+      "say": "Senin sepetinde kaç farklı yumurta var? Abone ol, her gün 60 saniyede tek net analiz.",
+      "cap": "Senin sepetinde kaç farklı yumurta var? Abone ol, her gün 60 saniyede tek net analiz."
+    }
+  ],
+  "skin": "paper"
+}

@@ -1,0 +1,112 @@
+{
+ "slug": "altin-aldiysan-bunu-hesapla-reel-sonuc-sasirtabilir",
+ "title": "Altın aldıysan bunu hesapla: reel sonuç şaşırtabilir",
+ "description": "Gram altında nominal artış kazanç demek değil. Yıllık %30,08 enflasyonla kıyaslayınca reel getiriyi kendi alış fiyatınla nasıl bulacağını anlatıyor.",
+ "tags": [
+  "gram altın",
+  "reel getiri",
+  "enflasyon",
+  "TÜFE",
+  "birikim",
+  "altın yatırımı",
+  "parafomo"
+ ],
+ "format": "myth",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "data": {
+  "eyebrow": "ALTIN VE ENFLASYON",
+  "scenes": [
+   {
+    "type": "icon_text",
+    "head": "Yükseliş kazanç değil",
+    "data": {
+     "icon": "gold",
+     "text": "Altın yükselse bile *kazanmamış* olabilirsin"
+    },
+    "line": "s0"
+   },
+   {
+    "type": "big_number",
+    "head": "Asıl belirleyici",
+    "data": {
+     "icon": "percent",
+     "value": 30.08,
+     "unit": "%",
+     "suffix": "",
+     "label": "Yıllık enflasyon"
+    },
+    "line": "s1"
+   },
+   {
+    "type": "compare",
+    "head": "Aynı sepet, farklı fiyat",
+    "data": {
+     "a": {
+      "label": "Bir yıl önce",
+      "value": 100000
+     },
+     "b": {
+      "label": "Bugün",
+      "value": 130080
+     },
+     "unit": "₺",
+     "note": "AYNI SEPET"
+    },
+    "line": "s2"
+   },
+   {
+    "type": "steps",
+    "head": "Reel getiri hesabı",
+    "data": {
+     "items": [
+      "Alış fiyatını bul",
+      "Bugünkü fiyatı bul",
+      "%30,08 ile kıyasla"
+     ]
+    },
+    "line": "s3"
+   },
+   {
+    "type": "cta",
+    "head": "Sıra sende",
+    "data": {
+     "l1": "Altını ne zaman aldın?",
+     "l2": "Hiç hesapladın mı?",
+     "sub": "HER GÜN 60 SANİYEDE TEK NET ANALİZ"
+    },
+    "line": "s4"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Altın yükselse bile kazanmış olmayabilirsin.",
+   "cap": "Altın yükselse bile kazanmış olmayabilirsin."
+  },
+  {
+   "id": "s1",
+   "say": "Çünkü fiyat değil, enflasyon belirler: yıllık yüzde 30,08. Cevap tek bir hesapta saklı.",
+   "cap": "Çünkü fiyat değil, enflasyon belirler: yıllık yüzde 30,08. Cevap tek bir hesapta saklı."
+  },
+  {
+   "id": "s2",
+   "say": "Ama tuzak şu: bir yıl önce 100 bin lira eden sepet, bugün 130.080 lira.",
+   "cap": "Ama tuzak şu: bir yıl önce 100 bin lira eden sepet, bugün 130.080 lira."
+  },
+  {
+   "id": "s3",
+   "say": "Kendi alış fiyatınla bugünkü fiyatı kıyasla: yüzde 30,08'in altındaysa reel kaybettin, üstündeyse kazandın.",
+   "cap": "Kendi alış fiyatınla bugünkü fiyatı kıyasla: yüzde 30,08'in altındaysa reel kaybettin, üstündeyse kazandın."
+  },
+  {
+   "id": "s4",
+   "say": "Altınını ne zaman aldın, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+   "cap": "Altınını ne zaman aldın, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz."
+  }
+ ],
+ "skin": "iso",
+ "engine": "news"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "altin-aldiysan-bunu-hesapla-reel-sonuc-sasirtabilir",
+  "title": "Altın aldıysan bunu hesapla: reel sonuç şaşırtabilir",
+  "category": "MİT",
+  "format": "myth",
+  "description": "Gram altında nominal artış kazanç demek değil. Yıllık %30,08 enflasyonla kıyaslayınca reel getiriyi kendi alış fiyatınla nasıl bulacağını anlatıyor.",
+  "tags": [
+    "gram altın",
+    "reel getiri",
+    "enflasyon",
+    "TÜFE",
+    "birikim",
+    "altın yatırımı",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "MİT",
+      "spoken": "Altın yükselse bile kazanmış olmayabilirsin.",
+      "visual": {
+        "type": "gold",
+        "query": "gold bracelet jewelry"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çünkü fiyat değil, enflasyon belirler: yıllık yüzde 30,08. Cevap tek bir hesapta saklı.",
+      "visual": {
+        "type": "concept",
+        "query": "inflation loss"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama tuzak şu: bir yıl önce 100 bin lira eden sepet, bugün 130.080 lira.",
+      "visual": {
+        "type": "object",
+        "query": "grocery basket"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Kendi alış fiyatınla bugünkü fiyatı kıyasla: yüzde 30,08'in altındaysa reel kaybettin, üstündeyse kazandın.",
+      "visual": {
+        "type": "gold",
+        "query": "gold bullion bars"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Altınını ne zaman aldın, hiç hesapladın mı? Abone ol, her gün 60 saniyede tek net analiz.",
+      "visual": {
+        "type": "gold",
+        "query": "gold bracelet jewelry"
+      }
+    }
+  ]
+}
