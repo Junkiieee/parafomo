@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-23
+**Yayınlanan yazı:** [Asgari Ücret 2027 Zammı Neleri Etkiler? 12 Ödeme Tablosu](/blog/2027-asgari-ucret-zammi-neleri-etkiler-bagli-odemeler)
+Seçim kaynağı: fırsat motoru/zam sezonu ("asgari ücret" hacim 1.721; kuyruk+backlog boş, takvimde izinli 🔴 olay yok — PCE dün yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor; 22 Ara net 36.521 TL'den bağlı 12 ödeme hesaplandı)
+
 ## 2026-12-22
 **Yayınlanan yazı:** [ABD PCE Verisi 23 Aralık: Kasım Enflasyonu, Fed Ocak, Altın](/blog/pce-gdp-kasim-2026-fed-ocak-dolar-altin)
 Seçim kaynağı: takvim (23 Aralık 🔴 ABD Core PCE + Final GDP; kuyruk+backlog boş, GSC fırsatları mevcut sayfalarca karşılanıyor, zam sezonu blog adayları mevcut yazılarla çakışıyordu; BEA/Fed resmî rakamları curl ile: Ekim çekirdek PCE %3,3, Q3 GDP %4,3, Fed 9 Ara %4,00-4,25 + 2027 medyanı %4,6)
