@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-22T08:53:17Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-23T08:54:58Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -34,11 +34,11 @@
 - borsa-istanbul-nedir-seans-saatleri-pazarlar-takas — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `dolar mı euro mu daha çok kazandırır` — gös 370, sıra 7.6
-- `2027 noter ücreti` — gös 232, sıra 6.9
-- `euro mu dolar mı daha çok kazandırır` — gös 156, sıra 7.1
+- `dolar mı euro mu daha çok kazandırır` — gös 376, sıra 7.6
+- `2027 noter ücreti` — gös 259, sıra 7.1
+- `euro mu dolar mı daha çok kazandırır` — gös 157, sıra 7.2
 - `ocak 2027 kira artış oranı tahmini` — gös 127, sıra 7.7
 - `2027 kira artış oranı yüzde kaç` — gös 123, sıra 10.0
-- `2027 mesem maaşı ne kadar olacak` — gös 99, sıra 9.9
+- `2027 mesem maaşı ne kadar olacak` — gös 102, sıra 9.9
 - `ocak 2027 kira artış oranı` — gös 84, sıra 8.3
-- `doğum yardımına zam gelecek mi 2027` — gös 71, sıra 9.5
+- `doğum yardımına zam gelecek mi 2027` — gös 72, sıra 9.5
