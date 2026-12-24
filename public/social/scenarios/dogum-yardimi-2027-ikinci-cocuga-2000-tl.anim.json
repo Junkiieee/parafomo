@@ -1,0 +1,224 @@
+{
+ "engine": "hikaye",
+ "short": true,
+ "lead": 0.05,
+ "format": "cevap",
+ "scene": "generic.js",
+ "style": "isometric",
+ "kits": [],
+ "slug": "dogum-yardimi-2027-ikinci-cocuga-2000-tl",
+ "title": "Doğum yardımı 2027: ikinci çocuğa aylık 2.000 TL oldu",
+ "link": "/dogum-yardimi/",
+ "series": "Cevap",
+ "skin": "iso",
+ "description": "Aile ve Sosyal Hizmetler Bakanlığı 24 Aralık 2026'da açıkladı: ikinci çocuğun aylık doğum yardımı 1.500 TL'den 2.000 TL'ye çıkıyor. Yeni tutar Ocak 2027 hak edişinden itibaren geçerli. İlk çocuk tek seferlik 5.000 TL, üçüncü ve sonraki çocuklar aylık 5.000 TL aynı kaldı.\nKaynak: Aile ve Sosyal Hizmetler Bakanlığı duyurusu, 24.12.2026\nKendi tutarını hesapla: parafomo.com/dogum-yardimi/",
+ "tags": [
+  "doğum yardımı 2027",
+  "doğum yardımı ikinci çocuk",
+  "doğum parası 2027",
+  "çocuk yardımı 2000 tl",
+  "doğum yardımı ne zaman yatacak"
+ ],
+ "comment": "İkinci çocuğun yardımı sende hangi ay başladı? Toplam kaç lira alacağını doğum tarihine göre hesapla: parafomo.com/dogum-yardimi/",
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Doğum yardımı ikinci çocuk için iki bin lira oldu.",
+   "cap": "Doğum yardımı ikinci çocuk için 2.000 TL oldu."
+  },
+  {
+   "id": "s1",
+   "say": "Ama yeni tutar hemen değil, Ocak hak edişiyle başlıyor.",
+   "cap": "Ama yeni tutar hemen değil, Ocak hak edişiyle başlıyor."
+  },
+  {
+   "id": "s2",
+   "say": "İlk çocukta değişen yok; üçüncü çocukta da ayda beş bin lira sürüyor.",
+   "cap": "İlk çocukta değişen yok; üçüncü çocukta da ayda 5.000 TL sürüyor."
+  },
+  {
+   "id": "s3",
+   "say": "İkinci çocukta fark, yılda altı bin lira ediyor.",
+   "cap": "İkinci çocukta fark, yılda 6.000 TL ediyor."
+  },
+  {
+   "id": "s4",
+   "say": "Para, çocuk beş yaşını doldurana kadar her ay yatıyor.",
+   "cap": "Para, çocuk 5 yaşını doldurana kadar her ay yatıyor."
+  },
+  {
+   "id": "s5",
+   "say": "Başvurmadıysan bekleme; geçen ayların parası ödenmiyor.",
+   "cap": "Başvurmadıysan bekleme; geçen ayların parası ödenmiyor."
+  },
+  {
+   "id": "s6",
+   "say": "Ocak sonunda hesabına bak: ikinci çocuk için iki bin lira.",
+   "cap": "Ocak sonunda hesabına bak: ikinci çocuk için 2.000 TL."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "hemen",
+   "değil,",
+   "yılda",
+   "bekleme;"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "Doğum yardımı, ikinci çocuk, aylık",
+     "deger": 2000,
+     "birim": "TL",
+     "alt": "bugüne kadar 1.500 TL",
+     "kelime": "2.000",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.58,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı, 24 Aralık 2026"
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "Ocak 2027",
+     "hak edişinden"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.66,
+      "giris": "yok"
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 770,
+      "y": 980,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı, 24 Aralık 2026"
+   },
+   {
+    "line": "s2",
+    "tablo": {
+     "baslik": "Doğum yardımı 2027",
+     "sutunlar": [
+      "Çocuk",
+      "Tutar"
+     ],
+     "satirlar": [
+      [
+       "1. çocuk",
+       "5.000 TL, bir kez"
+      ],
+      [
+       "2. çocuk",
+       "2.000 TL, her ay"
+      ],
+      [
+       "3. ve sonrası",
+       "5.000 TL, her ay"
+      ]
+     ],
+     "vurgu": 1,
+     "kelime": "sürüyor",
+     "not": "2. çocukta önceki tutar 1.500 TL"
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı, 24 Aralık 2026"
+   },
+   {
+    "line": "s3",
+    "cubuk": {
+     "a": {
+      "etiket": "2026",
+      "deger": 18000
+     },
+     "b": {
+      "etiket": "2027",
+      "deger": 24000
+     },
+     "birim": "TL",
+     "not": "İkinci çocuk, 12 aylık toplam"
+    },
+    "kaynak": "Hesap: 12 × 1.500 TL ve 12 × 2.000 TL"
+   },
+   {
+    "line": "s4",
+    "baslik": [
+     "Çocuk 5 yaşına",
+     "gelene kadar"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.8,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Doğum Yardımı Yönetmeliği: en fazla 60 ay"
+   },
+   {
+    "line": "s5",
+    "baslik": [
+     "Geçen ayların",
+     "parası ödenmez"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.66,
+      "giris": "yok"
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "uzgun",
+      "x": 770,
+      "y": 980,
+      "olcek": 0.6,
+      "giris": "sag"
+     }
+    ],
+    "kaynak": "Ödeme, başvurunun yapıldığı aydan başlar"
+   },
+   {
+    "line": "s6",
+    "cevap": {
+     "ust": "Ocak sonunda, ikinci çocuk için",
+     "deger": 2000,
+     "birim": "TL",
+     "alt": "Ödeme her ayın son haftasında",
+     "kelime": "2.000",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı, 24 Aralık 2026"
+   }
+  ]
+ }
+}

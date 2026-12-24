@@ -1,0 +1,138 @@
+{
+  "title": "SSK emekli maaşı hangi gün yatar? Son hanene bak #Shorts",
+  "description": "SSK emekli aylığı ayın 17'si ile 26'sı arasında, tahsis numarasının son hanesine göre yatar: 9→17, 7→18, 5→19, 3→20, 1→21, 8→22, 6→23, 4→24, 2→25, 0→26. Kendi gününü telefon takvimine eklemek için: parafomo.com/odeme-takvimi/\nKaynak: SGK ödeme takvimi",
+  "tags": [
+    "ssk emekli maaşı ne zaman yatar",
+    "emekli maaşı ödeme günleri 2027",
+    "tahsis numarası son hane",
+    "emekli maaşı hangi gün",
+    "sgk ödeme takvimi"
+  ],
+  "file": "/root/parafomo/public/social/short-ssk-emekli-maasi-hangi-gun-yatar-son-hanene-bak.mp4",
+  "slug": "ssk-emekli-maasi-hangi-gun-yatar-son-hanene-bak",
+  "format": "cevap",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.986,
+      "cap": "SSK emekli maaşı ayın 17'sinden itibaren yatar.",
+      "words": [
+        0.05,
+        0.97,
+        1.41,
+        1.95,
+        2.21,
+        2.89,
+        3.37
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.266,
+      "t1": 7.458,
+      "cap": "Ama senin günün, tahsis numaranın son hanesine bağlı.",
+      "words": [
+        4.266,
+        4.706,
+        4.926,
+        5.386,
+        5.746,
+        6.246,
+        6.426,
+        6.966
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 7.738,
+      "t1": 12.034,
+      "cap": "Tek rakamla bitenler önce alır: 9 ayın 17'sinde, 1 ayın 21'inde.",
+      "words": [
+        11.858,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998,
+        11.998
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 12.314,
+      "t1": 16.73,
+      "cap": "Çift rakamla bitenler sonra: 8 ayın 22'sinde, 0 ayın 26'sında.",
+      "words": [
+        12.314,
+        12.794,
+        13.254,
+        13.634,
+        13.894,
+        14.334,
+        14.334,
+        15.494,
+        15.654,
+        15.654
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 17.01,
+      "t1": 20.202,
+      "cap": "Diyelim son hanen 5; günün her ay 19'u.",
+      "words": [
+        17.01,
+        17.63,
+        17.85,
+        18.25,
+        18.71,
+        19.11,
+        19.27,
+        19.43
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 20.482,
+      "t1": 25.09,
+      "cap": "Resmî tatile denk gelirse SGK ödemeyi öne çekip duyurabilir.",
+      "words": [
+        20.482,
+        21.222,
+        21.602,
+        21.802,
+        22.602,
+        23.162,
+        23.802,
+        23.982,
+        24.322
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 25.37,
+      "t1": 29.474,
+      "cap": "Ödemeler ayın 17'sinden başlar; sen kendi gününü işaretle.",
+      "words": [
+        25.37,
+        26.05,
+        26.37,
+        27.03,
+        27.77,
+        27.97,
+        28.33,
+        28.63
+      ]
+    }
+  ],
+  "link": "/odeme-takvimi/",
+  "comment": "Senin tahsis numaran hangi haneyle bitiyor, maaşın ayın kaçında yatıyor? Kaynak: SGK ödeme takvimi. Kendi gününü bul: parafomo.com/odeme-takvimi/",
+  "series": "Cevap"
+}
