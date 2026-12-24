@@ -39,7 +39,7 @@ Aşağıdaki tablo, her aracın 2026 yılı başındaki fiyatı ile 24 Aralık 2
 | 6 | Gram gümüş | 96,85 TL | 68,63 TL | **−%29,1** |
 | 7 | Bitcoin (TL) | 3.758.677 TL | 2.470.463 TL | **−%34,3** |
 
-Her satırın detaylı geçmişine, 1-3-5 yıllık getirilerine ve grafiklerine ilgili veri sayfalarından bakabilirsin: [altın getirisi](/altin-getiri), [dolar getirisi](/dolar-getiri), [BIST getirisi](/bist-getiri). Üç aracı yan yana görmek istersen [altın mı dolar mı borsa mı karşılaştırması](/altin-dolar-borsa) tek ekranda gösterir.
+Her satırın detaylı geçmişine, 1-3-5 yıllık getirilerine ve grafiklerine ilgili veri sayfalarından bakabilirsin: [altın getirisi](/altin-getiri), [dolar getirisi](/dolar-getiri), [BIST getirisi](/bist-getiri), [euro getirisi](/euro-getiri), [gümüş getirisi](/gumus-getiri), [bitcoin getirisi](/bitcoin-getiri). Üç aracı yan yana görmek istersen [altın mı dolar mı borsa mı karşılaştırması](/altin-dolar-borsa) tek ekranda gösterir.
 
 ## Yıl başında 100.000 TL yatırsaydın ne olurdu?
 
@@ -75,13 +75,13 @@ Nominal getiri, cebindeki rakamın büyümesidir; **reel getiri** ise o rakamla 
 | Gram gümüş | −%29,1 | **−%45,0** |
 | Bitcoin | −%34,3 | **−%49,0** |
 
-Kendi birikiminin reel değerini hesaplamak için [enflasyon hesaplama aracını](/enflasyon-hesaplama) kullanabilirsin. Aralık verisi eklendiğinde tablo bir miktar daha aşağı kayacak; çünkü yıllık enflasyon Aralık'ın aylık oranı kadar daha artacak.
+Kendi birikiminin reel değerini hesaplamak için [enflasyon hesaplama aracını](/enflasyon-hesaplama) kullanabilirsin. Aralık verisi eklendiğinde, Aralık aylık enflasyonu pozitif gelirse tablo bir miktar daha aşağı kayacak; çünkü kümülatif enflasyon o oran kadar artacak.
 
 ## Araç araç 2026: ne oldu?
 
 ### Mevduat: yüksek faiz yılı boyunca sürdü
 
-TCMB 2026'da politika faizini iki kez indirse de (22 Ocak'ta %38'den %37'ye, 22 Ekim'de %37'den %36'ya) mevduat faizleri yıl boyunca enflasyonun üzerinde kaldı. TCMB verisine göre 3 aya kadar vadede ağırlıklı ortalama, Ocak'ta yıllık bileşik %45 civarındayken Haziran'da %49,50'ye çıktı, Aralık'ın ikinci haftasında %44,04'e indi.
+TCMB 2026'da politika faizini iki kez indirse de (22 Ocak'ta %38'den %37'ye, 22 Ekim'de %37'den %36'ya; tüm kararlar [TCMB faiz takviminde](/tcmb-faiz-takvimi)) mevduat faizleri yıl boyunca enflasyonun üzerinde kaldı. TCMB verisine göre 3 aya kadar vadede ağırlıklı ortalama, Ocak'ta yıllık bileşik %45 civarındayken Haziran'da %49,50'ye çıktı, Aralık'ın ikinci haftasında %44,04'e indi.
 
 Tahmini hesabımız şöyle: Her çeyrek başında o haftanın ortalama oranıyla 92 günlük mevduat açılıp, %17,5 stopaj kesildikten sonra anapara+faiz yeniden yatırılmış kabul edildi. Sonuç, stopaj sonrası yaklaşık %35–37'lik bir yıllık getiri. Senin bankanın sunduğu oran ortalamadan farklı olabilir; ayrıntılar için [son bir yılın mevduat faiz oranları](/blog/mevduat-faiz-oranlari-2026-son-1-yil) yazımıza ve [mevduat faizi hesaplama](/mevduat-faizi-hesaplama) aracına bakabilirsin.
 
@@ -103,7 +103,7 @@ BIST 100 endeksi yıla 11.261,5 puandan başladı, 24 Aralık'ta 10.949,4 puanda
 
 ## 2026 karnesinden çıkan 4 ders
 
-1. **Geçen yılın kazananı bu yılın kazananı olmayabilir.** 2025'in yıldızları altın ve gümüş, 2026'da listenin alt yarısında kaldı. Sadece son yılın getirisine bakarak karar vermek riskli.
+1. **Geçen yılın kazananı bu yılın kazananı olmayabilir.** 2025'in yıldızları altın ve gümüş, 2026'da dolar ve euronun gerisinde kaldı; gümüş listenin dibine yakın. Sadece son yılın getirisine bakarak karar vermek riskli.
 2. **Nominal kazanç, gerçek kazanç değildir.** Dolar %19,9 yükseldi ama enflasyon %29 civarında olduğu için alım gücü azaldı. Her getiriyi enflasyonla birlikte oku.
 3. **Faiz yüksekken mevduatın "sıkıcı" getirisi güçlü olabilir.** Reel faizin pozitif olduğu yıllarda risksiz araçlar riskli araçları geçebilir; bu, faizler indikçe değişebilir.
 4. **Tek araca bağlı kalmak yılı şansa bırakır.** Farklı yönde hareket eden araçları birlikte tutmak, kötü bir yılda kaybı sınırlar. Bu mantığı [portföy çeşitlendirmesi rehberimizde](/blog/portfoy-cesitlendirmesi-nasil-yapilir) adım adım anlattık.
