@@ -78,11 +78,10 @@ const datasetLd = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(datasetLd)} />
   <section class="container ha-hero">
-    <span class="eyebrow"><span class="pulse"></span> Borsa İstanbul</span>
     <h1>Halka Arz Takvimi</h1>
     <p class="lede soft">{monthLabel} ayının halka arz takvimi. Her gün otomatik güncellenir.</p>
     <p class="ha-upd">Son güncelleme: {updated} · Kaynak: halkarz.com</p>
-    <p class="ha-cta"><a href="/halka-arz-getiri">📈 {ipoReturns.year} halka arzları ne kazandırdı? Güncel getiri tablosunu gör →</a></p>
+    <p class="ha-cta"><a href="/halka-arz-getiri">{ipoReturns.year} halka arzları ne kazandırdı? Güncel getiri tablosunu gör →</a></p>
   </section>
 
   <section class="container ha-section">
@@ -179,85 +178,56 @@ const datasetLd = {
 </BaseLayout>
 
 <style>
-  /* ---------- Hero ---------- */
-  .ha-hero { padding-top: clamp(1.6rem, 4vw, 2.6rem); max-width: 720px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--step--2); font-weight: 600; color: var(--brand); }
-  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 0 rgba(22,160,133,0.5); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22,160,133,0.5); } 70% { box-shadow: 0 0 0 6px rgba(22,160,133,0); } 100% { box-shadow: 0 0 0 0 rgba(22,160,133,0); } }
-  .ha-hero h1 { font-size: var(--step-2); margin: 0.6rem 0 0.4rem; }
-  .ha-hero .lede { font-size: var(--step-0); line-height: 1.5; margin: 0; }
-  .ha-upd { font-size: var(--step--2); color: var(--text-muted); margin: 0.5rem 0 0; }
-  .ha-cta { margin: 0.7rem 0 0; }
-  .ha-cta a { font-size: var(--step--1); font-weight: 600; color: var(--brand-deep); text-decoration: none; }
-  .ha-cta a:hover { text-decoration: underline; }
-
-  .ha-section { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
-  .ha-shead { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
-  .ha-shead h2 { font-size: var(--step-1); margin: 0; }
-  .ha-shead-count { font-size: 0.66rem; font-weight: 700; color: var(--brand-deep); background: var(--brand-tint); border-radius: 999px; padding: 0.1rem 0.55rem; }
-
-  /* ---------- Legend ---------- */
-  .cal-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.9rem; font-size: var(--step--2); color: var(--text-muted); }
+  .ha-hero { padding-top: clamp(1.3rem, 3.5vw, 2.4rem); }
+  .ha-hero > * { max-width: 46rem; }
+  .ha-hero h1 { font-size: var(--step-4); line-height: 1.04; margin: 0.4rem 0 0.6rem; }
+  .ha-upd { font-size: 0.92rem; color: var(--murekkep-3); margin: 0.5rem 0 0; }
+  .ha-cta { margin: 0.9rem 0 0; }
+  .ha-cta a { font-weight: 700; color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .ha-section { margin-top: clamp(1.9rem, 4.5vw, 2.8rem); }
+  .ha-shead { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.8rem; }
+  .ha-shead h2 { font-size: var(--step-2); margin: 0; }
+  .ha-shead-count { font-weight: 600; color: var(--murekkep-3); }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.8rem; font-size: 0.94rem; color: var(--murekkep-2); }
   .cal-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .cal-legend .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
-  .dot.live { background: var(--brand); }
-  .dot.soon { background: #d8982f; }
-  .dot.past { background: var(--danger); }
-
-  /* ---------- Month list (günler satır satır) ---------- */
-  .cal-month { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); box-shadow: var(--shadow-xs); max-width: 640px; }
-  .cal-month-title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: var(--step-0); padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+  .cal-legend .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .dot.live { background: var(--kalem); }
+  .dot.soon { background: var(--not); box-shadow: inset 0 0 0 1.5px var(--murekkep); }
+  .dot.past { background: var(--cizgi-koyu); }
+  .cal-month { max-width: 760px; }
+  .cal-month-title { margin: 0; font-size: 1.15rem; font-family: var(--font-kalin); font-weight: 800; padding: 0 0 0.5rem; border-bottom: 2px solid var(--murekkep); }
   .cal-list { list-style: none; margin: 0; padding: 0; }
-  .cal-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 0.7rem; padding: 0.3rem 0.9rem; border-bottom: 1px solid var(--border-soft); border-left: 3px solid transparent; min-height: 34px; }
-  .cal-row:last-child { border-bottom: none; }
-  .cal-row.empty { color: var(--text-muted); }
-  .cal-row.weekend.empty { background: var(--bg-elev); }
-  .cal-row.today { border-left-color: var(--brand-deep); background: var(--brand-tint); }
-
-  .cal-d { display: flex; align-items: baseline; gap: 0.35rem; }
-  .cal-num { font-size: var(--step--1); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; min-width: 1.1em; text-align: right; }
-  .cal-dow { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-  .cal-bugun { font-size: 0.56rem; font-weight: 700; color: #fff; background: var(--brand-deep); border-radius: 999px; padding: 0.05rem 0.35rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .cal-row.empty .cal-num { color: var(--text-muted); font-weight: 600; }
-
+  .cal-list + p, .cal-month > p { margin: 0.9rem 0 0; }
+  .cal-row { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 0.7rem; padding: 0.45rem 0; border-bottom: 1px solid var(--cizgi); min-height: 44px; }
+  .cal-row.empty { color: var(--murekkep-3); }
+  .cal-row.today { background: var(--not-ince); box-shadow: inset 5px 0 0 var(--not); padding-left: 0.8rem; }
+  .cal-d { display: flex; align-items: baseline; gap: 0.4rem; }
+  .cal-num { font-family: var(--font-kalin); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; min-width: 1.3em; }
+  .cal-dow { font-size: 0.86rem; color: var(--murekkep-3); }
+  .cal-bugun { font-size: 0.86rem; font-weight: 700; }
+  .cal-row.empty .cal-num { color: var(--murekkep-3); font-family: var(--font-sans); font-weight: 400; }
   .cal-ev-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .cal-none { color: var(--text-muted); font-size: var(--step--2); opacity: 0.6; }
-  .cal-ev { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; border-radius: 6px; padding: 0.2rem 0.5rem; font-size: var(--step--2); font-weight: 600; line-height: 1.3; border: 1px solid transparent; }
-  .cal-ev-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14rem; }
-  .cal-ev-code { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.03em; padding: 0.02rem 0.3rem; border-radius: 4px; background: rgba(255,255,255,0.45); }
-  .cal-ev.tone-live { background: var(--brand); color: #fff; }
-  .cal-ev.tone-soon { background: #fbf0d8; color: #8a5a12; border-color: #eccf94; }
-  .cal-ev.tone-soon .cal-ev-code { background: #f0dcb0; }
-  .cal-ev.tone-past { background: #fbe3e6; color: #a32437; border-color: #f1bcc3; }
-  .cal-ev.tone-past .cal-ev-code { background: #f3ccd1; }
-  .cal-ev:hover { filter: brightness(0.97); }
-
-  /* ---------- Pending chips ---------- */
-  .ha-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .ha-chip { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.45rem 0.35rem 0.8rem; font-size: var(--step--2); color: var(--text-soft); text-decoration: none; transition: border-color 0.16s ease, background 0.16s ease; }
-  .ha-chip:hover { border-color: var(--brand-light); background: var(--bg-elev); }
-  .ha-chip-code { font-size: 0.6rem; font-weight: 700; color: var(--brand-deep); background: var(--brand-tint); border-radius: 999px; padding: 0.08rem 0.45rem; }
-
-  /* ---------- Completed list ---------- */
-  .ha-done-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); max-width: 640px; }
-  .ha-done-list li { border-bottom: 1px solid var(--border-soft); }
-  .ha-done-list li:last-child { border-bottom: none; }
-  .ha-done-list a { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 0.7rem; padding: 0.55rem 0.9rem; text-decoration: none; color: var(--text-soft); font-size: var(--step--2); }
-  .ha-done-list a:hover { background: var(--bg-elev); }
-  .dl-name { color: var(--text); font-weight: 600; }
-  .dl-code { font-size: 0.6rem; font-weight: 700; color: var(--brand-deep); background: var(--brand-tint); border-radius: 999px; padding: 0.08rem 0.45rem; }
-  .dl-date { color: var(--text-muted); }
-  .dl-price { font-weight: 700; color: var(--text); }
-
-  /* ---------- Note ---------- */
-  .ha-note { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
-  .ha-note p { font-size: var(--step--2); line-height: 1.6; max-width: 640px; color: var(--text-muted); padding: 0.8rem 1rem; background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: var(--radius); }
-  .ha-note a { color: var(--brand); font-weight: 600; }
-
-  @media (max-width: 560px) {
-    .cal-ev-name { max-width: 9rem; }
-    .ha-done-list a { grid-template-columns: 1fr auto; row-gap: 0.15rem; }
-    .dl-date { grid-column: 1 / -1; }
-  }
+  .cal-none { color: var(--murekkep-3); font-size: 0.9rem; }
+  .cal-ev { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 5px; padding: 0.35rem 0.6rem; font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+  .cal-ev-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16rem; }
+  .cal-ev-code { font-size: 0.86rem; font-weight: 700; }
+  .cal-ev.tone-live { background: var(--kalem); color: #fff; }
+  .cal-ev.tone-soon { background: var(--not); color: var(--murekkep); }
+  .cal-ev.tone-past { background: var(--zemin); color: var(--murekkep-2); }
+  .ha-chips { display: grid; border-top: 2px solid var(--murekkep); }
+  .ha-chip { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--cizgi); color: var(--murekkep); font-weight: 600; line-height: 1.35; }
+  .ha-chip:hover { color: var(--kalem); }
+  .ha-chip-code, .dl-code { font-size: 0.9rem; font-weight: 600; color: var(--murekkep-3); }
+  .ha-done-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--murekkep); max-width: 860px; }
+  .ha-done-list li { border-bottom: 1px solid var(--cizgi); }
+  .ha-done-list a { display: grid; grid-template-columns: 1fr auto auto auto; align-items: baseline; gap: 0.2rem 1rem; padding: 0.65rem 0; color: var(--murekkep-2); font-size: 0.98rem; }
+  .dl-name { color: var(--murekkep); font-weight: 600; }
+  .ha-done-list a:hover .dl-name { color: var(--kalem); }
+  .dl-date { color: var(--murekkep-3); }
+  .dl-price { font-weight: 700; color: var(--murekkep); font-variant-numeric: tabular-nums; }
+  .ha-note { margin-top: 2.2rem; }
+  .ha-note p { font-size: 0.92rem; line-height: 1.6; max-width: 72ch; color: var(--murekkep-3); }
+  .ha-note a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.16em; }
+  @media (min-width: 860px) { .ha-chips { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+  @media (max-width: 560px) { .cal-ev-name { max-width: 11rem; } .ha-done-list a { grid-template-columns: 1fr auto; } .dl-date { grid-column: 1 / -1; } }
 </style>
-

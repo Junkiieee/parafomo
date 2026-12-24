@@ -14,7 +14,7 @@ faq:
   - q: "Halka arzda kişi başı lot nasıl hesaplanır?"
     a: "Eşit dağıtımda bireysel gruba ayrılan lot sayısı, bireysel katılımcı sayısına bölünür. Örneğin Net Global (NETGL) arzında 35.000.000 lot 652.248 kişiye dağıtıldı: 35.000.000 ÷ 652.248 ≈ 53,7, yani kişi başı yaklaşık 54 lot düştü."
   - q: "2026'da halka arzlarda ortalama kaç lot düştü?"
-    a: "ParaFOMO'nun derlediği verilere göre 2026'da talep toplayan 35 arzda bireysel yatırımcıya kişi başı medyan 54 lot düştü; arz fiyatıyla bu medyan yaklaşık 1.705 TL'ye karşılık geliyor. En azı MetropolCard'da (MCARD) 9 lot, en fazlası Bakırcı GYO'da (BKRGY) 221 lot oldu."
+    a: "Parafomo'nun derlediği verilere göre 2026'da talep toplayan 35 arzda bireysel yatırımcıya kişi başı medyan 54 lot düştü; arz fiyatıyla bu medyan yaklaşık 1.705 TL'ye karşılık geliyor. En azı MetropolCard'da (MCARD) 9 lot, en fazlası Bakırcı GYO'da (BKRGY) 221 lot oldu."
   - q: "Halka arzda lot düşmeyen paranın blokesi ne zaman kalkar?"
     a: "Dağıtım kesinleşince hisseye dönüşmeyen tutarın blokesi aracı kurum tarafından kaldırılır; çoğu kurumda bu, sonuçların açıklandığı gün ya da ertesi iş günü olur. Fon veya hisse teminatıyla talep verdiysen teminat da aynı süreçte çözülür."
 ---
@@ -52,7 +52,7 @@ KAP'ta şirketin ya da lider aracı kurumun sayfasında yayımlanan dağıtım b
 
 Merkezi Kayıt Kuruluşu'nun (MKK) e-YATIRIMCI hizmetine e-Devlet bilgilerinle girip hangi aracı kurumda hangi hisseden kaç adet tuttuğunu görebilirsin. Hisseler hesabına kaydedildikten sonra halka arzdan gelen payları buradan da doğrulayabilirsin.
 
-### 4. ParaFOMO halka arz sayfaları (tarihli özet)
+### 4. Parafomo halka arz sayfaları (tarihli özet)
 
 [Halka arz takvimi](/halka-arz/) sayfamızda tamamlanan her arzın şirket sayfasında **talep toplama sonuçları** tablosu, kişi başı yaklaşık lot ve ilk işlem tarihi yer alır. Örneğin [Net Global sonuçları](/halka-arz/net-global-endustriyel-yatirimlar-a-s/) veya [Masfen Enerji sonuçları](/halka-arz/masfen-enerji-a-s/) sayfalarına bakabilirsin. Arz fiyatına göre bugünkü getiriyi ise [halka arz getirileri](/halka-arz-getiri/) sayfası listeler.
 

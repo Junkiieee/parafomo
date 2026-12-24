@@ -1,0 +1,45 @@
+---
+// "Ocak'ta kaç lira olacak?" — tek alanlı hesap (ana sayfa). Oranlar ortak zam modülünden; sonuç sarı notta, kalemle halkalı.
+import { sskProj, memurProj, remaining } from '../data/zam2027';
+import { TAHMIN_VAR } from '../data/tutarlar';
+const kesin = remaining === 0;
+const TUR = [
+  { id: 'ssk', ad: 'SSK ya da Bağ-Kur emeklisi', oran: sskProj },
+  { id: 'memur', ad: 'Memur ya da memur emeklisi', oran: memurProj.zam },
+];
+const ILK = 25000;
+const yz = (n: number) => '%' + (n * 100).toLocaleString('tr-TR', { minimumFractionDigits: kesin ? 2 : 1, maximumFractionDigits: kesin ? 2 : 1 });
+const tl = (n: number) => '₺' + Math.round(n).toLocaleString('tr-TR');
+---
+{TAHMIN_VAR && (
+  <form class="calc-grid hh" data-hh onsubmit="return false">
+    <div class="calc-inputs">
+      <label><span>Bugün eline geçen aylık (₺)</span><input type="number" name="aylik" min="0" step="1" value={ILK} inputmode="numeric" /></label>
+      <label><span>Hangisi?</span>
+        <select name="tur">{TUR.map((t) => <option value={t.oran}>{t.ad}</option>)}</select>
+      </label>
+      <p class="hint">Oran, açıklanan enflasyon ve toplu sözleşmeyle hesaplanır. {kesin ? 'Resmî oran kesinleşti.' : 'Aralık enflasyonu 4 Ocak’ta açıklanınca kesinleşir.'}</p>
+    </div>
+    <div class="calc-results" aria-live="polite">
+      <div class="result-main"><span class="result-label">{kesin ? 'Ocak 2027’de' : 'Ocak 2027’de tahminen'}</span><span class="result-value" data-sonuc>{tl(ILK * (1 + TUR[0].oran))}</span></div>
+      <p class="result-note">Zam {kesin ? '' : 'tahmini '}<b data-oran>{yz(TUR[0].oran)}</b>, ayda <b data-fark>{tl(ILK * TUR[0].oran)}</b> daha fazla.</p>
+      <p class="result-note"><a href="/2027-zam-hesaplama/">Kiranı da ekle, elinde kalanı gör</a></p>
+    </div>
+  </form>
+)}
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-hh]').forEach((f) => {
+    const tl = (n: number) => '₺' + Math.round(n).toLocaleString('tr-TR');
+    const hesap = () => {
+      const a = Number((f.elements.namedItem('aylik') as HTMLInputElement).value) || 0;
+      const o = Number((f.elements.namedItem('tur') as HTMLSelectElement).value);
+      f.querySelector('[data-sonuc]')!.textContent = tl(a * (1 + o));
+      f.querySelector('[data-fark]')!.textContent = tl(a * o);
+      f.querySelector('[data-oran]')!.textContent = '%' + (o * 100).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    };
+    f.addEventListener('input', hesap);
+  });
+</script>
+<style>
+  .hh a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+</style>

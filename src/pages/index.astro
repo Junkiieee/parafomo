@@ -1,583 +1,131 @@
 ---
+// Ana sayfa (Marka 2027). Tek soruya cevap verir: "Param ne zaman yatıyor, ne kadar?"
+// Üç bölüm, markanın üç sözü: gelen para (maaş, zam, yardım) · giden para (kira, vergi, faiz) · eriyen para (enflasyon, altın, döviz).
 import { getCollection } from 'astro:content';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import OdemeTakvimi from '../components/OdemeTakvimi.astro';
+import TutarTablosu from '../components/TutarTablosu.astro';
+import HizliHesap from '../components/HizliHesap.astro';
+import FiyatSeridi from '../components/FiyatSeridi.astro';
+import EriyenPara from '../components/EriyenPara.astro';
 import PostCard from '../components/PostCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
-import { CATEGORIES, SITE } from '../site.config';
-import ipoArchive from '../../data/halka-arz-sirketler.json';
-import ipoReturns from '../../data/halka-arz-getiri.json';
-import yd from '../../data/yeniden-degerleme.json';
-import asgari from '../../data/asgari-ucret.json';
-import kira from '../../data/kira-artis-2026.json';
-import em from '../../data/emekli-memur.json';
-import altinFiyat from '../../data/altin-fiyat.json';
-import dxyData from '../../data/dxy.json';
-import bistGetiri from '../../data/bist-getiri.json';
-import { PERIOD, cumKnown, remaining, sskProj, memurProj } from '../data/zam2027';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-);
-
-const featured = posts.find((p) => p.data.featured) ?? posts[0];
-const rest = posts.filter((p) => p.id !== featured?.id).slice(0, 6);
-const postCount = posts.length;
-
-// Halka arz şirket kutusu: süren/yaklaşan arzlar önce, sonra son tamamlananlar (getirisiyle) ve
-// tarih bekleyenler. Tarih bekleyenler güne göre döner — her şirket sayfası zamanla ana sayfadan link alır.
-type Ipo = { company: string; bist_code: string; slug: string; status: string; start: string | null };
-const ipos = Object.values((ipoArchive as any).items ?? {}) as Ipo[];
-const ipoRet = new Map((((ipoReturns as any).all_items ?? (ipoReturns as any).items) ?? []).map((r: any) => [r.code, r.return_pct as number]));
-const ipoName = (raw: string) => {
-  const p = raw.match(/^\((.+?)\)\s*(.*)$/);
-  if (p && /\s/.test(p[1].trim())) return p[1].trim();
-  const n = p ? p[2] : raw;
-  return n.replace(/\s+A\.?\s?Ş\.?$/i, '').replace(/\s+(San\.?|Sanayi|Sanayii)(\s.*)?$/i, '').trim() || n;
-};
-const byStart = (a: Ipo, b: Ipo) => (b.start ?? '').localeCompare(a.start ?? '');
-const ipoActive = ipos.filter((o) => o.status === 'Devam Ediyor' || o.status === 'Yaklaşan').sort(byStart);
-const ipoDone = ipos.filter((o) => o.status === 'Tamamlandı').sort(byStart).slice(0, 3);
-const ipoWait = ipos.filter((o) => o.status === 'Tarih Bekleniyor').sort((a, b) => a.slug.localeCompare(b.slug));
-const dayIdx = Math.floor(Date.now() / 86400000);
-// Fiyat kutusu: build anındaki değerler HTML'e basılır (Googlebot + canlı kaynak çökerse ziyaretçi '—' görmesin).
-const trNum = (n: number | null | undefined, d = 0) =>
-  n == null || Number.isNaN(n) ? '—' : n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const gramSat = ((altinFiyat as any).kalemler ?? []).find((k: any) => k.key === 'gram-altin')?.satis;
-const tickInit = {
-  bist: trNum((bistGetiri as any).bist_now, 0),
-  gold: gramSat ? '₺' + trNum(gramSat, 0) : '—',
-  usd: (dxyData as any).usdtry ? '₺' + trNum((dxyData as any).usdtry, 2) : '—',
-  stamp: new Date((altinFiyat as any).guncellenme).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }),
-};
-const ipoWaitRot = ipoWait.length ? ipoWait.map((_, i) => ipoWait[(i + dayIdx * 3) % ipoWait.length]) : [];
-const ipoBox = [...ipoActive, ...ipoDone, ...ipoWaitRot].slice(0, 6);
-const pctFmt = (n: number) => (n > 0 ? '+' : '') + n.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + '%';
-
-// 2027 zam sezonu kutusu (Kasım-Ocak en büyük finans arama dönemi): ana sayfanın iç link gücünü zam araçlarına verir.
-// Rakamlar veri dosyalarından; sayfa dosyası olmayan bağlantı gösterilmez (yeni araçlar eklendikçe kendiliğinden çıkar).
-const hasPage = (slug: string) => existsSync(join(process.cwd(), 'src', 'pages', `${slug}.astro`));
-const nf1 = (n: number, d = 1) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const ydOran = (yd.tebligOrani ?? yd.onikiAyOrt) as number;
-const ydKesin = yd.tebligOrani != null || yd.ekimVerisiGeldi;
-const auYeni = (asgari as any).yeni;
-const auNet = (auYeni ?? asgari.guncel).net as number;
-const ZAM: { slug: string; ad: string; deger: string }[] = [
-  { slug: '2027-zam-hesaplama', ad: 'Maaşın + kiran, Ocak 2027', deger: 'tek hesap' },
-  { slug: 'emekli-refah-payi-seyyanen-zam', ad: 'Refah payı / seyyanen zam', deger: 'senaryo' },
-  { slug: 'en-dusuk-emekli-maasi', ad: 'En düşük emekli maaşı', deger: `₺${(em as any).enDusukEmekliAyligi.tutar.toLocaleString('tr-TR')}` },
-  { slug: 'yeniden-degerleme-orani', ad: `Yeniden değerleme ${yd.hedefYil}`, deger: `${ydKesin ? '' : '≈'}%${nf1(ydOran, ydKesin ? 2 : 1)}` },
-  { slug: 'emekli-zammi-hesaplama', ad: 'Emekli zammı (Ocak)', deger: remaining === 0 ? `%${nf1(cumKnown * 100, 2)}` : `≈%${nf1(sskProj * 100)}` },
-  { slug: 'memur-zammi-hesaplama', ad: 'Memur zammı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}%${nf1(memurProj.zam * 100, remaining === 0 ? 2 : 1)}` },
-  // 2026-12-10: "Ocak 2027'de … ne kadar olacak?" kişi sayfaları ana sayfadan link almıyordu (dul-yetim, öğretmen, polis,
-  // işsizlik, tediye) → maaş grubunun hemen altına. Oran memur zammı modülünden (sayfalarla aynı).
-  { slug: 'engelli-maasi', ad: 'Engelli maaşı (Ocak)', deger: `≈+%${nf1(memurProj.zam * 100)}` },
-  { slug: 'dul-ve-yetim-maasi', ad: 'Dul ve yetim maaşı (Ocak)', deger: 'tablo' },
-  { slug: 'ogretmen-maasi', ad: 'Öğretmen maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
-  { slug: 'polis-maasi', ad: 'Polis maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
-  { slug: 'hemsire-maasi', ad: 'Hemşire maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
-  { slug: 'sed-yardimi', ad: 'SED yardımı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}+%${nf1(memurProj.zam * 100)}` },
-  { slug: 'issizlik-maasi-hesaplama', ad: 'İşsizlik maaşı', deger: 'hesapla' },
-  { slug: 'mesem-maasi', ad: 'MESEM maaşı', deger: 'tablo' },
-  // Karar 11363 md.3: kamu işçisi ikinci taksit 18 Aralık 2026 (maden 23 Aralık); geçince genel "tarihler"
-  { slug: 'ilave-tediye', ad: 'İlave tediye', deger: new Date() < new Date('2026-12-19T00:00:00+03:00') ? '18 Aralık' : 'tarihler' },
-  // Açıklandıysa yeni yıl; Ekim–Aralık beklenen yıl "Aralık'ta"; diğer aylar yürürlükteki yılın neti (1 Ocak devrinden
-  // sonra sabit "Asgari ücret 2027 · Aralık'ta" yazıyordu — yıl geçişi denetimi)
-  { slug: 'asgari-ucret-hesaplama', ...(auYeni
-      ? { ad: `Asgari ücret ${auYeni.yil}`, deger: `₺${Math.round(auNet).toLocaleString('tr-TR')}` }
-      : new Date().getMonth() >= 9
-        ? { ad: `Asgari ücret ${asgari.guncel.yil + 1}`, deger: 'Aralık’ta' }
-        : { ad: `Asgari ücret ${asgari.guncel.yil}`, deger: `₺${Math.round(auNet).toLocaleString('tr-TR')}` }) },
-  { slug: 'mtv-hesaplama', ad: `MTV ${yd.hedefYil}`, deger: 'hesapla' },
-  { slug: 'emlak-vergisi-hesaplama', ad: `Emlak vergisi ${yd.hedefYil}`, deger: `${ydKesin ? '' : '≈'}+%${nf1(ydOran)}` },
-  { slug: 'kira-artis-orani-hesaplama', ad: `Kira artışı (${(kira as any).guncelAy})`, deger: `%${nf1((kira as any).guncelOran, 2)}` },
-  { slug: 'pasaport-ehliyet-harci', ad: 'Pasaport ve ehliyet harcı', deger: 'tablo' },
-  { slug: 'trafik-cezalari-hesaplama', ad: 'Trafik cezaları', deger: 'hesapla' },
-  { slug: 'damga-vergisi-hesaplama', ad: 'Damga vergisi', deger: 'hesapla' },
-  { slug: 'tapu-harci-hesaplama', ad: 'Tapu harcı', deger: 'hesapla' },
-  { slug: 'noter-ucretleri', ad: 'Noter ücretleri', deger: 'tablo' },
-  { slug: 'arac-muayene-ucreti', ad: 'Araç muayene ücreti', deger: 'tablo' },
-  { slug: 'veraset-ve-intikal-vergisi-hesaplama', ad: 'Veraset ve intikal vergisi', deger: 'hesapla' },
-  // 2828 s.K. ek md.7: 10.000 gösterge × memur aylık katsayısı → Ocak 2027 = × (1 + memur zammı)
-  // Ocak tahmini yalnız katsayı dönemi zam modülünün başlangıcıyken (evde-bakim-maasi ile aynı kural); Ocak'ta resmî
-  // katsayı girilince katsayı × (1 + zam) çift zam olurdu (yıl geçişi denetimi) → yürürlükteki tutar.
-  ...(PERIOD[0] === em.donem
-    ? [{ slug: 'evde-bakim-maasi', ad: 'Evde bakım maaşı (Ocak)', deger: `${remaining === 0 ? '' : '≈'}₺${Math.round(10000 * em.memurKatsayi.aylikKatsayi * (1 + memurProj.zam)).toLocaleString('tr-TR')}` }]
-    : [{ slug: 'evde-bakim-maasi', ad: 'Evde bakım maaşı', deger: `₺${Math.round(10000 * em.memurKatsayi.aylikKatsayi).toLocaleString('tr-TR')}` }]),
-  { slug: 'gelir-vergisi-hesaplama', ad: 'Gelir vergisi (kira)', deger: 'hesapla' },
-].filter((z) => hasPage(z.slug));
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const yeni = posts.slice(0, 6);
+const GIDEN: [string, string][] = [
+  ['/kira-artis-orani-hesaplama/', 'Kira artışını hesapla'], ['/kredi-karti-faiz-hesaplama/', 'Kart borcum ne zaman biter?'],
+  ['/kredi-hesaplama/', 'Kredi taksiti'], ['/noter-ucretleri/', 'Noter ücretleri'],
+  ['/mtv-hesaplama/', 'MTV 2027'], ['/gelir-vergisi-hesaplama/', 'Kira geliri vergisi'],
+  ['/arac-muayene-ucreti/', 'Araç muayenesi'], ['/pasaport-ehliyet-harci/', 'Pasaport ve ehliyet harcı'],
+];
+const GELEN: [string, string][] = [
+  ['/net-maas-hesaplama/', 'Brütten nete maaş'], ['/kidem-tazminati-hesaplama/', 'Kıdem tazminatı'],
+  ['/emeklilik-hesaplama/', 'Ne zaman emekli olurum?'], ['/issizlik-maasi-hesaplama/', 'İşsizlik maaşı'],
+];
 ---
 
 <BaseLayout
-  title="ParaFOMO — Altın, Dolar, Borsa Verileri ve Hesaplayıcılar"
-  description="Altın, dolar ve BIST getirileri, Fed-TCMB faiz takvimi, halka arzlar ve ücretsiz finans hesaplayıcıları. Her gün güncellenen veriler, sade Türkçe rehberler."
+  title="Maaş, Zam ve Yardımlar: Ne Kadar, Ne Zaman Yatar?"
+  description="Emekli, memur, engelli, evde bakım, SED ve KYK ödemeleri hangi gün yatıyor, Ocak 2027’de ne kadar olacak? Resmî rakamlarla ödeme takvimi ve ücretsiz hesaplayıcılar."
 >
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <span class="eyebrow"><span class="pulse"></span> Bağımsız finans yayını</span>
-        <h1>Parana <span class="accent">akıl</span> kat.</h1>
-        <p class="lede soft">
-          Maaş, zam, emekli aylığı, altın ve dolar… Paranı ilgilendiren rakamları resmî kaynaktan,
-          sade Türkçe ve hesaplayıcılarla veriyoruz. Taraf yok, tavsiye yok — sadece net rakam.
-        </p>
-        <div class="hero-cta">
-          <a href="/blog" class="btn btn-primary">Yazıları Keşfet</a>
-          <a href="/hakkimizda" class="btn btn-ghost">Bizi Tanı</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>{postCount}+</strong><span class="muted">Derinlemesine rehber</span></div>
-          <div><strong>6</strong><span class="muted">Konu başlığı</span></div>
-          <div><strong>Resmî</strong><span class="muted">kaynaklı rakamlar</span></div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="ticker-card" id="ticker">
-          <div class="tc-row" data-row="bist"><span>BIST 100</span><span class="tc-val"><b data-val>{tickInit.bist}</b><i class="chg" data-chg></i></span></div>
-          <div class="tc-row" data-row="btc"><span>Bitcoin</span><span class="tc-val"><b data-val>—</b><i class="chg" data-chg></i></span></div>
-          <div class="tc-row" data-row="gold"><span><a href="/altin-fiyatlari/gram-altin/" style="color:inherit">Gram Altın</a></span><span class="tc-val"><b data-val>{tickInit.gold}</b><i class="chg" data-chg></i></span></div>
-          <div class="tc-row" data-row="usd"><span><a href="/dolar-getiri/" style="color:inherit">Dolar/TL</a></span><span class="tc-val"><b data-val>{tickInit.usd}</b><i class="chg" data-chg></i></span></div>
-          <div class="tc-foot"><span class="muted">Son 24 saat değişimi</span><span data-updated class="muted">{tickInit.stamp} TSİ</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2027 ZAM SEZONU (2026-11-17: en çok aranan konu, hero'nun hemen altında) -->
-  <section class="container section zam-section">
-    <div class="section-head">
-      <h2>2027 Zam Sezonu</h2>
-      <a href="/blog/2027-zamlari-yeniden-degerleme-orani-rehberi/" class="muted-link">2027'de neler zamlanacak? →</a>
-    </div>
-    <div class="zam-grid">
-      {ZAM.map((z) => (
-        <a href={`/${z.slug}/`} class="zam-item card">
-          <span class="zam-ad">{z.ad}</span>
-          <span class="zam-deger">{z.deger}</span>
-        </a>
-      ))}
-    </div>
-    {/* Zam sezonu: anasayfanın tek e-posta sorusu zam alarmı (bülten kutusu sezon bitince geri gelir; src/data/zam-sezonu.ts) */}
-    {ZAM_SEZONU && <ZamAlarmi />}
-  </section>
-
-  <!-- FEATURED -->
-  {featured && (
-    <section class="container section">
-      <div class="section-head">
-        <h2>Öne Çıkan</h2>
-        <a href="/blog" class="muted-link">Tümü →</a>
-      </div>
-      <PostCard post={featured} featured />
-    </section>
-  )}
-
-  <!-- HALKA ARZ ŞİRKETLERİ -->
-  {ipoBox.length > 0 && (
-    <section class="container section">
-      <div class="section-head">
-        <h2>Halka Arz Şirketleri</h2>
-        <a href="/halka-arz" class="muted-link">Takvim →</a>
-      </div>
-      <ul class="ipo-list">
-        {ipoBox.map((o) => {
-          const r = o.bist_code ? ipoRet.get(o.bist_code) : undefined;
-          return (
-            <li>
-              <a href={`/halka-arz/${o.slug}/`} class="ipo-item card">
-                <strong>{ipoName(o.company)}{o.bist_code && <span class="muted"> ({o.bist_code})</span>}</strong>
-                <span class="ipo-meta">
-                  <span class="muted">{typeof r === 'number' ? 'Arz fiyatından bugüne' : o.status}</span>
-                  {typeof r === 'number' && <b class={r >= 0 ? 'up' : 'down'}>{pctFmt(r)}</b>}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  )}
-
-  <!-- CATEGORIES -->
-  <section class="container section">
-    <div class="section-head"><h2>Konular</h2></div>
-    <div class="cat-grid">
-      {CATEGORIES.map((c) => (
-        <a href={`/kategori/${c.slug}`} class="cat-card card">
-          <h3>{c.name}</h3>
-          <p class="soft">{c.desc}</p>
-          <span class="cat-go">Keşfet →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- TOOLS -->
-  <section class="container section">
-    <div class="section-head"><h2>Canlı Araçlar</h2></div>
-    <div class="tools-grid">
-      <a href="/altin-fiyatlari" class="tool-card card">
-        <span class="tool-icon">🥇</span>
-        <div>
-          <h3>Altın Fiyatları Bugün</h3>
-          <p class="soft">Gram, çeyrek, yarım, tam ve ons altının güncel alış-satış fiyatları — her gün güncel.</p>
-        </div>
-        <span class="tool-go">Fiyatları gör →</span>
-      </a>
-      <a href="/altin-hesaplama" class="tool-card card">
-        <span class="tool-icon">🪙</span>
-        <div>
-          <h3>Altın Hesaplama</h3>
-          <p class="soft">Gram, çeyrek, yarım, tam ve ata altın bugün kaç TL eder? Güncel fiyatla anında hesapla.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/altin-getiri" class="tool-card card">
-        <span class="tool-icon">🏆</span>
-        <div>
-          <h3>Altın Ne Kadar Kazandırdı?</h3>
-          <p class="soft">Gram altının 1, 3, 5 ve 10 yıllık getirisi — TL ve dolar bazında, her gün güncel.</p>
-        </div>
-        <span class="tool-go">Getiriyi gör →</span>
-      </a>
-      <a href="/dolar-getiri" class="tool-card card">
-        <span class="tool-icon">💵</span>
-        <div>
-          <h3>Dolar Ne Kadar Kazandırdı?</h3>
-          <p class="soft">Doları 10 yıl önce alsaydınız bugün TL bazında ne olurdu? Altınla karşılaştırmalı, her gün güncel.</p>
-        </div>
-        <span class="tool-go">Getiriyi gör →</span>
-      </a>
-      <a href="/bist-getiri" class="tool-card card">
-        <span class="tool-icon">📊</span>
-        <div>
-          <h3>BIST 100 Ne Kadar Kazandırdı?</h3>
-          <p class="soft">Borsanın 1, 5 ve 10 yıllık getirisi — altın ve dolarla aynı tabloda karşılaştırmalı, her gün güncel.</p>
-        </div>
-        <span class="tool-go">Getiriyi gör →</span>
-      </a>
-      <a href="/altin-dolar-borsa" class="tool-card card">
-        <span class="tool-icon">🏁</span>
-        <div>
-          <h3>Altın mı, Dolar mı, Borsa mı?</h3>
-          <p class="soft">Üçünün 1, 3, 5 ve 10 yıllık TL getirisi tek tabloda, kazananı işaretli — her gün güncel.</p>
-        </div>
-        <span class="tool-go">Kazananı gör →</span>
-      </a>
-      <a href="/dolar-endeksi" class="tool-card card">
-        <span class="tool-icon">🧭</span>
-        <div>
-          <h3>Dolar Endeksi (DXY)</h3>
-          <p class="soft">ABD dolarının küresel gücü şu an kaç? Güncel DXY değeri, bileşenleri ve TL-altın etkisi.</p>
-        </div>
-        <span class="tool-go">Değeri gör →</span>
-      </a>
-      <a href="/abd-tahvil-faizi" class="tool-card card">
-        <span class="tool-icon">📉</span>
-        <div>
-          <h3>ABD Tahvil Faizleri</h3>
-          <p class="soft">10 yıllık ABD tahvil faizi bugün — getiri eğrisi, resesyon sinyali ve dolar-TL-altın etkisi.</p>
-        </div>
-        <span class="tool-go">Faizleri gör →</span>
-      </a>
-      <a href="/halka-arz" class="tool-card card">
-        <span class="tool-icon">📋</span>
-        <div>
-          <h3>Halka Arz Takvimi</h3>
-          <p class="soft">BIST'e yeni çıkan şirketler, talep toplama tarihleri ve detaylar.</p>
-        </div>
-        <span class="tool-go">Takibe al →</span>
-      </a>
-      <a href="/halka-arz-getiri" class="tool-card card">
-        <span class="tool-icon">📈</span>
-        <div>
-          <h3>Halka Arz Getirileri 2026</h3>
-          <p class="soft">Bu yıl BIST'e gelen halka arzlar ne kazandırdı? Güncel getiri tablosu, her gün yenilenir.</p>
-        </div>
-        <span class="tool-go">Getirileri gör →</span>
-      </a>
-      <a href="/ekonomik-takvim" class="tool-card card">
-        <span class="tool-icon">📅</span>
-        <div>
-          <h3>Ekonomik Takvim</h3>
-          <p class="soft">FED, TCMB, TÜİK ve dünya merkez bankası kararlarını kaçırma.</p>
-        </div>
-        <span class="tool-go">Takibe al →</span>
-      </a>
-      <a href="/enflasyon-takvimi" class="tool-card card">
-        <span class="tool-icon">📊</span>
-        <div>
-          <h3>Enflasyon Takvimi 2026</h3>
-          <p class="soft">TÜİK enflasyon (TÜFE) verisi hangi gün, saat kaçta açıklanacak — geri sayımla.</p>
-        </div>
-        <span class="tool-go">Geri sayımı gör →</span>
-      </a>
-      <a href="/emekli-zammi-hesaplama/" class="tool-card card">
-        <span class="tool-icon">👵</span>
-        <div>
-          <h3>Ocak 2027 Emekli Zammı Hesaplama</h3>
-          <p class="soft">SSK, Bağ-Kur ve memur zammı: kesinleşen enflasyon, senaryolar ve yeni aylığın.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/kira-artis-orani-hesaplama" class="tool-card card">
-        <span class="tool-icon">🏠</span>
-        <div>
-          <h3>Kira Artış Oranı Hesaplama</h3>
-          <p class="soft">Güncel yasal zam tavanı (12 aylık TÜFE) ile mevcut kiranın yeni tutarını anında hesapla.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/kredi-hesaplama" class="tool-card card">
-        <span class="tool-icon">💳</span>
-        <div>
-          <h3>Kredi Hesaplama</h3>
-          <p class="soft">Tutar, faiz ve vadeyi gir; aylık taksit, toplam faiz ve ödeme planını anında gör.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/mevduat-faizi-hesaplama" class="tool-card card">
-        <span class="tool-icon">🏦</span>
-        <div>
-          <h3>Mevduat Faizi Hesaplama</h3>
-          <p class="soft">Anapara, yıllık faiz ve vadeyi gir; 2026 stopajı düşülünce eline geçen net faizi ve toplamı gör.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/kidem-tazminati-hesaplama" class="tool-card card">
-        <span class="tool-icon">💼</span>
-        <div>
-          <h3>Kıdem Tazminatı Hesaplama</h3>
-          <p class="soft">Brüt maaş ve kıdemini gir; 2026 güncel tavana göre brüt, damga vergisi ve net tazminatını gör.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/net-maas-hesaplama" class="tool-card card">
-        <span class="tool-icon">🧮</span>
-        <div>
-          <h3>Net Maaş Hesaplama 2026</h3>
-          <p class="soft">Brüt maaşı gir; SGK, gelir vergisi (kümülatif) ve damga kesintileriyle eline geçen net ücreti gör.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/asgari-ucret-hesaplama" class="tool-card card">
-        <span class="tool-icon">💵</span>
-        <div>
-          <h3>Asgari Ücret Hesaplama 2026</h3>
-          <p class="soft">2026 net/brüt asgari ücret, kesinti dökümü, işveren maliyeti ve eksik günlü (kıst) hesap.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/issizlik-maasi-hesaplama" class="tool-card card">
-        <span class="tool-icon">🧷</span>
-        <div>
-          <h3>İşsizlik Maaşı Hesaplama 2026</h3>
-          <p class="soft">Son 4 ayın ortalama brütünü gir; %40 oran, 2026 tavanı ve damgayla aylık net ödeneği ve kaç ay alacağını gör.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/kdv-hesaplama" class="tool-card card">
-        <span class="tool-icon">🧾</span>
-        <div>
-          <h3>KDV Hesaplama 2026</h3>
-          <p class="soft">Tutarı ve oranı (%1/%10/%20) gir; KDV tutarını, matrahı ve KDV dahil toplamı gör — ekle veya ayır.</p>
-        </div>
-        <span class="tool-go">Hesapla →</span>
-      </a>
-      <a href="/tcmb-faiz-takvimi" class="tool-card card">
-        <span class="tool-icon">🇹🇷</span>
-        <div>
-          <h3>TCMB Faiz Takvimi 2026</h3>
-          <p class="soft">Tüm PPK toplantı tarihleri, TSİ saatleri ve sonraki karara kaç gün kaldığı.</p>
-        </div>
-        <span class="tool-go">Geri sayımı gör →</span>
-      </a>
-      <a href="/fed-faiz-takvimi" class="tool-card card">
-        <span class="tool-icon">🇺🇸</span>
-        <div>
-          <h3>Fed Faiz Takvimi 2026</h3>
-          <p class="soft">Tüm FOMC karar tarihleri, TSİ saatleri ve sonraki karara kaç gün kaldığı.</p>
-        </div>
-        <span class="tool-go">Geri sayımı gör →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- LATEST -->
-  {rest.length > 0 && (
-    <section class="container section">
-      <div class="section-head">
-        <h2>Son Yazılar</h2>
-        <a href="/blog" class="muted-link">Tümü →</a>
-      </div>
-      <div class="post-grid">
-        {rest.map((p) => <PostCard post={p} />)}
-      </div>
-    </section>
-  )}
-
-  {!ZAM_SEZONU && (
+  <section class="kapak">
     <div class="container">
-      <Newsletter />
+      <div class="kapak-ust">
+        <h1>Paranı kaçırma.</h1>
+        <div>
+          <p>Ne zaman yatıyor, kaç lira oldu, elinde ne kalıyor? Resmî kaynaktan, her gün güncel.</p>
+          <button type="button" class="kapak-ara" data-ara-ac><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>Ne arıyorsun?</button>
+        </div>
+      </div>
+      <OdemeTakvimi ay={4} />
+      <p class="kapak-alt"><a href="/odeme-takvimi/#takvime-ekle">Ödeme günlerini telefon takvimine ekle</a> <a href="/odeme-takvimi/">2027’nin bütün ayları</a></p>
     </div>
-  )}
-  <Fragment slot="end">
-<script>
-  const fmt = (n: number, d = 0) =>
-    n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  </section>
 
-  // Büyük değerleri (ör. Bitcoin ~2,9 milyon TL) okunur kısalt: "2,92 mn".
-  // Aksi halde "2.916.477" binlik ayracı yüzünden "2916" gibi okunuyor.
-  function fmtPrice(n: number, decimals: number): string {
-    if (n >= 1_000_000) return fmt(n / 1_000_000, 2) + ' mn';
-    return fmt(n, decimals);
-  }
+  <section class="container bolum" id="gelen">
+    <h2>Gelen para</h2>
+    <p class="bolum-not">Maaş, aylık ve yardımlar bugün kaç lira, Ocak’ta kaç lira olacak? <mark>Sarı</mark> olan açıklandı; ≈ olan, açıklanan enflasyon ve toplu sözleşmeyle bizim hesabımız.</p>
+    <div class="ikili"><TutarTablosu gruplar={['destek', 'emekli', 'calisan', 'memur']} enCok={5} /></div>
+    <p class="devam"><a href="/ne-kadar/">Bütün tutarları gör</a></p>
+    <h3 class="ara-bas">Ocak’ta kaç lira olacak?</h3>
+    <HizliHesap />
+    <ul class="hesaplar">{GELEN.map(([h, a]) => <li><a href={h}>{a}</a></li>)}</ul>
+  </section>
 
-  function setRow(key: string, value: number | null | undefined, change: number | null | undefined, prefix = '', decimals = 0) {
-    const row = document.querySelector(`[data-row="${key}"]`);
-    if (!row) return;
-    const v = row.querySelector('[data-val]') as HTMLElement | null;
-    const c = row.querySelector('[data-chg]') as HTMLElement | null;
-    if (v && value != null && !Number.isNaN(value)) v.textContent = prefix + fmtPrice(value, decimals);
-    if (c && change != null && !Number.isNaN(change)) {
-      const up = change >= 0;
-      c.textContent = (up ? '▲ ' : '▼ ') + Math.abs(change).toFixed(2) + '%';
-      c.className = 'chg ' + (up ? 'up' : 'down');
-    }
-  }
+  <section class="container bolum">{ZAM_SEZONU ? <ZamAlarmi /> : <Newsletter />}</section>
 
-  // Truncgil API'si zaman zaman KESİK/bozuk JSON döndürüyor; res.json() patlayınca
-  // tüm TL değerleri güncellenmiyordu. İhtiyacımız olan alanlar (USD/GRA/XU100) hep
-  // yanıtın başında olduğundan metinden regex ile çekiyoruz — kesik yanıtta da çalışır.
-  function pick(text: string, key: string, prop: string): number | null {
-    const m = text.match(new RegExp('"' + key + '"\\s*:\\s*\\{[^}]*?"' + prop + '"\\s*:\\s*(-?[0-9.]+)'));
-    return m ? parseFloat(m[1]) : null;
-  }
+  <section class="container bolum" id="giden">
+    <h2>Giden para</h2>
+    <p class="bolum-not">Kira, vergi, harç ve faiz. Fazlasını ödeme: yasal sınırı ve kendi hesabını gör.</p>
+    <div class="ikili">
+      <div><TutarTablosu gruplar={['ev-arac']} /></div>
+      <ul class="hesaplar iki">{GIDEN.map(([h, a]) => <li><a href={h}>{a}</a></li>)}</ul>
+    </div>
+    <p class="devam"><a href="/hesaplama-araclari/">Bütün hesaplayıcılar</a></p>
+  </section>
 
-  // Truncgil v3: değerler Türkçe biçimli metin ("6.523,07", "%-1,15").
-  const trParse = (v: unknown): number | null => {
-    if (typeof v !== 'string') return null;
-    const n = parseFloat(v.replace('%', '').replace(/\./g, '').replace(',', '.'));
-    return Number.isNaN(n) ? null : n;
-  };
+  <section class="container bolum" id="eriyen">
+    <h2>Eriyen para</h2>
+    <div class="ikili">
+      <div><h3 class="ara-bas ilk">Geçen yılın 100 lirası bugün</h3><EriyenPara /></div>
+      <div><h3 class="ara-bas ilk">Şu an</h3><FiyatSeridi /></div>
+    </div>
+    <p class="devam"><a href="/altin-dolar-borsa/">Altın mı, dolar mı, borsa mı?</a> <a href="/blog/euro-mi-dolar-mi-10-yillik-getiri-karsilastirma/">Dolar mı, euro mu?</a></p>
+  </section>
 
-  async function loadTicker() {
-    let gotTl = false;
-    try {
-      const res = await fetch('https://finans.truncgil.com/v4/today.json');
-      const text = await res.text();
-      const usd = pick(text, 'USD', 'Selling');
-      setRow('bist', pick(text, 'XU100', 'Selling'), pick(text, 'XU100', 'Change'), '', 0);
-      setRow('gold', pick(text, 'GRA', 'Selling'), pick(text, 'GRA', 'Change'), '₺', 0);
-      setRow('usd', usd, pick(text, 'USD', 'Change'), '₺', 2);
-      const upd = document.querySelector('[data-updated]');
-      const dm = text.match(/"Update_Date"\s*:\s*"([^"]+)"/);
-      if (upd && dm && usd != null) upd.textContent = 'Güncel: ' + dm[1].slice(11, 16);
-      gotTl = usd != null;
-    } catch { /* v4 kesik/boş dönebiliyor → v3'e düş */ }
+  <section class="container bolum">
+    <div class="bolum-ust"><h2>Yeni yazılar</h2><a href="/blog/">Bütün yazılar</a></div>
+    <div class="yazilar">{yeni.map((p) => <PostCard post={p} />)}</div>
+  </section>
 
-    if (!gotTl) {
-      try {
-        const res = await fetch('https://finans.truncgil.com/v3/today.json');
-        const d = await res.json();
-        setRow('gold', trParse(d['gram-altin']?.Selling), trParse(d['gram-altin']?.Change), '₺', 0);
-        setRow('usd', trParse(d.USD?.Selling), trParse(d.USD?.Change), '₺', 2);
-        const upd = document.querySelector('[data-updated]');
-        if (upd && typeof d.Update_Date === 'string') upd.textContent = 'Güncel: ' + d.Update_Date.slice(11, 16);
-      } catch { /* build anındaki değerler kalır */ }
-    }
-
-    try {
-      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
-      const d = await res.json();
-      setRow('btc', d.bitcoin?.usd, d.bitcoin?.usd_24h_change, '$', 0);
-    } catch { /* yoksay */ }
-  }
-
-  // Üçüncü taraf fiyat istekleri ilk çizimle yarışmasın: sayfa yüklendikten sonra başlar.
-  if (document.readyState === 'complete') loadTicker();
-  else window.addEventListener('load', () => loadTicker(), { once: true });
-  // Fiyatları her 60 saniyede bir otomatik tazele (sekme görünürken).
-  setInterval(() => {
-    if (document.visibilityState === 'visible') loadTicker();
-  }, 60000);
-</script>
-  </Fragment>
+  <section class="container bolum guven">
+    <h2>Rakamlar nereden geliyor?</h2>
+    <p>
+      Resmî Gazete, TÜİK, Merkez Bankası, SGK ve bakanlık duyurularından. Her sayfada kaynağı ve son güncelleme tarihini
+      görürsün; tahmin olan her rakamın yanında “≈” ve nasıl hesaplandığı yazar. Yatırım tavsiyesi vermeyiz.
+    </p>
+    <p><a href="/metodoloji/">Nasıl hesaplıyoruz?</a> <a href="/hakkimizda/#kim-yonetiyor">Kim yönetiyor?</a> <a href="/iletisim/">Hata bildir</a></p>
+  </section>
 </BaseLayout>
 
 <style>
-  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 2rem; position: relative; }
-  .hero-inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 0 var(--brand); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(43,177,148,0.5); } 70% { box-shadow: 0 0 0 8px rgba(43,177,148,0); } 100% { box-shadow: 0 0 0 0 rgba(43,177,148,0); } }
-  .hero-text h1 { font-size: var(--step-4); margin: 1rem 0 1rem; }
-  .accent { color: var(--brand); }
-  .hero-text .lede { font-size: var(--step-1); max-width: 52ch; line-height: 1.55; }
-  .hero-cta { display: flex; gap: 0.8rem; margin: 1.8rem 0 2rem; flex-wrap: wrap; }
-  .hero-stats { display: flex; gap: 2.2rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--border-soft); }
-  .hero-stats strong { display: block; font-family: var(--font-serif); font-size: var(--step-2); color: var(--text); }
-  .hero-stats span { font-size: var(--step--1); }
+  .kapak { background: var(--not); padding: clamp(1.4rem, 4vw, 2.6rem) 0 1.6rem; }
+  .kapak-ust { display: grid; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .kapak h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.6rem); line-height: 0.95; letter-spacing: -0.035em; margin: 0; }
+  .kapak-ust p { margin: 0 0 0.9rem; font-size: var(--step-1); line-height: 1.4; max-width: 44ch; }
+  .kapak-ara { display: flex; align-items: center; gap: 0.6rem; width: 100%; max-width: 460px; height: 52px; padding: 0 1rem; border: 1.5px solid var(--murekkep); border-radius: 8px; background: var(--kagit); color: var(--murekkep-3); font: 500 1.05rem/1 var(--font-sans); cursor: text; text-align: left; }
+  .kapak-ara:hover { border-color: var(--kalem); }
+  .kapak-ara svg { width: 21px; height: 21px; fill: none; stroke: var(--murekkep); stroke-width: 2.4; stroke-linecap: round; }
+  .kapak-alt { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 1.1rem 0 0; }
+  .kapak-alt a, .bolum-ust a, .guven a, .devam a { color: var(--murekkep); font-weight: 700; text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .kapak-alt a:hover, .bolum-ust a:hover, .guven a:hover, .devam a:hover { color: var(--kalem); }
 
-  .hero-visual { display: flex; justify-content: center; }
-  .ticker-card {
-    width: 100%; max-width: 360px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.4rem;
-    box-shadow: var(--shadow-soft);
-  }
-  .tc-row { display: flex; justify-content: space-between; padding: 0.65rem 0; border-bottom: 1px solid var(--border-soft); font-size: var(--step--1); }
-  .tc-row span:first-child { color: var(--text-soft); }
-  .tc-val { display: flex; align-items: baseline; gap: 0.5rem; }
-  .tc-val b { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
-  .chg { font-size: var(--step--2); font-weight: 600; font-style: normal; }
-  .chg:empty::before { content: ''; }
-  .up { color: var(--brand); font-weight: 600; }
-  .down { color: var(--danger); font-weight: 600; }
-  .tc-row:last-of-type { border-bottom: none; }
-  .tc-foot { display: flex; justify-content: space-between; font-size: var(--step--2); color: var(--text-muted); margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--border-soft); }
-
-  .section { margin-top: clamp(3rem, 7vw, 5rem); }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 1rem; margin-bottom: 1.5rem; }
-  .section-head h2 { font-size: var(--step-2); margin: 0; }
-  .muted-link { color: var(--text-muted); font-size: var(--step--1); font-weight: 600; }
-  .muted-link:hover { color: var(--brand); }
-
-  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
-  .cat-card { padding: 1.4rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  .cat-card h3 { font-size: var(--step-1); margin: 0; color: var(--text); }
-  .cat-card p { font-size: var(--step--1); margin: 0; flex: 1; }
-  .cat-go { font-size: var(--step--1); font-weight: 600; color: var(--brand); margin-top: 0.6rem; }
-
-  .ipo-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.8rem; }
-  .ipo-item { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1.1rem; color: var(--text); text-decoration: none; }
-  .ipo-item strong { font-size: var(--step--1); line-height: 1.35; }
-  .ipo-meta { display: flex; justify-content: space-between; font-size: var(--step--2); }
-  .ipo-meta .up { color: #16a34a; }
-  .ipo-meta .down { color: #dc2626; }
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; }
-  .zam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem; }
-  .zam-item { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem 0.95rem; text-decoration: none; }
-  .zam-ad { font-size: var(--step--1); color: var(--text-soft); font-weight: 600; line-height: 1.3; }
-  .zam-deger { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--brand-ink); }
-  .tool-card { padding: 1.2rem 1.4rem 1.4rem; display: flex; align-items: flex-start; gap: 0.9rem; }
-  .tool-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
-  .tool-card h3 { font-size: var(--step-0); margin: 0 0 0.25rem; color: var(--text); }
-  .tool-card p { font-size: var(--step--2); margin: 0; flex: 1; line-height: 1.5; }
-  .tool-go { font-size: var(--step--1); font-weight: 600; color: var(--brand); margin-top: 0.6rem; display: block; }
-  .tool-card > div { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; }
-
-  .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.4rem; }
-
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; }
-    .hero-visual { order: -1; }
-    .ticker-card { max-width: 100%; }
+  .bolum { margin-top: clamp(2.6rem, 6vw, 4.2rem); }
+  .bolum > h2, .bolum-ust h2 { font-size: var(--step-3); margin: 0 0 0.9rem; }
+  .bolum-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.4rem; margin-bottom: 0.9rem; }
+  .bolum-ust h2 { margin: 0; }
+  .bolum > h2 { margin-bottom: 0.35rem; }
+  .ara-bas { font-family: var(--font-kalin); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.015em; margin: 2.4rem 0 0.8rem; }
+  .ara-bas.ilk { margin-top: 0.8rem; }
+  .devam { margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; }
+  .bolum-not { margin: 0 0 1.4rem; color: var(--murekkep-2); max-width: 64ch; }
+  .bolum-not mark { background: var(--not); color: inherit; padding: 0 0.25em; border-radius: 3px; font-weight: 700; }
+  .ikili { display: grid; gap: 2.2rem 3rem; }
+  .hesaplar { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4rem; }
+  .hesaplar a { display: block; padding: 0.72rem 0; border-bottom: 1px solid var(--cizgi); color: var(--murekkep); font-weight: 600; line-height: 1.3; }
+  .hesaplar a:hover { color: var(--kalem); }
+  .bolum :global(.zam-alarmi), .bolum :global(.newsletter) { margin: 0; }
+  .yazilar { display: grid; gap: 0 3rem; border-top: 2px solid var(--murekkep); }
+  .guven p { max-width: 68ch; }
+  .guven a { margin-right: 1.4rem; display: inline-block; }
+  @media (min-width: 860px) {
+    .kapak-ust { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 3rem; margin-bottom: 1.7rem; }
+    .ikili { grid-template-columns: 1fr 1fr; }
+    .hesaplar { grid-template-columns: repeat(4, 1fr); }
+    .hesaplar.iki { grid-template-columns: 1fr 1fr; align-content: start; margin-top: 0; }
+    .yazilar { grid-template-columns: 1fr 1fr; }
   }
 </style>
-

@@ -1,35 +1,30 @@
 ---
 // Zam alarmı kaydı (2026-11-17, Kaan: "sitemde asıl istediğim olay kaydolmaları").
-// Genel bülten yerine zam sezonunda net bir vaat: resmî rakam açıklandığı gün tek e-posta.
-// Aynı API (api.parafomo.com/newsletter, çift onay); kaynak "zam-alarmi:<sayfa>" → onay e-postası ve
-// onay sayfası zam alarmına göre, haftalık bülten bu kayıtlara gitmez (backend/app/newsletter_send.py).
-// 2026-12-04: `konu` verilirse başlık o sayfanın konusunu vaat eder ("Ocak 2027 evde bakım maaşı kesinleşince…");
-// e-postada da kaydolunan sayfaya dönüş bağlantısı var (backend/app/zam_alarm_send.py SAYFALAR). id="zam-alarmi":
-// sayfa başındaki kısa çağrı (ZamAlarmiKisa) buraya iner.
+// Net bir vaat: resmî rakam açıklandığı gün tek e-posta. Aynı API (api.parafomo.com/newsletter, çift onay); kaynak
+// "zam-alarmi:<sayfa>" → onay e-postası ve onay sayfası zam alarmına göre, haftalık bülten bu kayıtlara gitmez.
+// `konu` verilirse başlık o sayfanın konusunu vaat eder; e-postada kaydolunan sayfaya dönüş bağlantısı var
+// (backend/app/zam_alarm_send.py SAYFALAR). id="zam-alarmi": sayfa başındaki kısa çağrı (ZamAlarmiKisa) buraya iner.
 const { konu = '', bilgi = true } = Astro.props;   // bilgi: açılış sayfasında kendine link verme
 const baslik = Astro.props.baslik
-  ?? (konu ? `Ocak 2027 ${konu} kesinleşince e-postana gelsin` : 'Ocak 2027 zamları açıklandığı gün e-postana gelsin');
+  ?? (konu ? `Ocak 2027 ${konu} kesinleşince haber verelim` : 'Zam açıklandığı gün haber verelim');
 const metin = Astro.props.metin
-  ?? `Asgari ücret (Aralık sonu), emekli ve memur zammı (Ocak başı) açıklandığı gün tek e-posta: kesin oran${konu ? ` ve bu sayfanın güncel hesabına bağlantı` : ' ve kendi maaşınla hesaplama bağlantısı'}. Bülten ya da reklam yok.`;
+  ?? `Emekli ve memur zammı Ocak başında kesinleşince tek e-posta göndeririz: kesin oran${konu ? ' ve bu sayfanın güncel hesabı' : ' ve kendi maaşınla hesaplama bağlantısı'}. Bülten ya da reklam yok.`;
 ---
-<section class="zam-alarmi" id="zam-alarmi" aria-label="Zam alarmı kaydı">
-  <div class="za-ust">
-    <span class="za-rozet" aria-hidden="true">🔔</span>
-    <div>
-      <p class="za-eyebrow">Zam alarmı · ücretsiz</p>
-      <h2>{baslik}</h2>
-    </div>
+<section class="za" id="zam-alarmi" aria-label="Zam alarmı kaydı">
+  <div>
+    <h2>{baslik}</h2>
+    <p class="za-metin">{metin}</p>
   </div>
-  <p class="za-metin">{metin}</p>
-  <form class="za-form" data-za-form method="post" novalidate>
+  <form data-za-form method="post" novalidate>
+    <label class="za-et" for={`za-e-${konu.length}`}>E-posta adresin</label>
     <div class="za-satir">
-      <input type="email" name="email" required autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" />
-      <button type="submit" class="btn btn-primary">Alarmı kur</button>
+      <input id={`za-e-${konu.length}`} type="email" name="email" required autocomplete="email" placeholder="ornek@eposta.com" />
+      <button type="submit" class="btn btn-primary">Haber ver</button>
     </div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" class="za-hp" aria-hidden="true" />
     <label class="za-onay">
       <input type="checkbox" name="consent" required />
-      <span>Zam alarmı e-postaları için e-postamın işlenmesine onay veriyorum (<a href="/gizlilik/">Gizlilik</a>). İstediğin an tek tıkla çıkabilirsin.</span>
+      <span>E-postamın zam alarmı için işlenmesine onay veriyorum (<a href="/gizlilik/">Gizlilik</a>). İstediğim an tek dokunuşla çıkarım.</span>
     </label>
     <p class="za-msg" role="status" aria-live="polite"></p>
     {bilgi && <a class="za-bilgi" href="/zam-alarmi/">Zam alarmı nasıl çalışır?</a>}
@@ -41,40 +36,35 @@ const metin = Astro.props.metin
     const msg = form.querySelector<HTMLElement>('.za-msg')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const API = 'https://api.parafomo.com/newsletter/subscribe';
-    const show = (text: string, ok: boolean) => {
-      msg.textContent = text;
-      msg.dataset.state = ok ? 'ok' : 'err';
-    };
+    // KVKK (2026-12-24): engelli, bakım, SED, dul-yetim sayfasından kaydolanın e-postası o sayfanın adıyla saklanmaz (sağlık ve
+    // aile durumu bilgisi sayılabilir). Kaynak genel tutar tablosu olur; e-postadaki dönüş bağlantısı da oraya gider.
+    const yol = /^\/(engelli-maasi|evde-bakim-maasi|sed-yardimi|dul-ve-yetim-maasi)\//.test(location.pathname) ? '/ne-kadar/' : location.pathname;
+    const show = (text: string, ok: boolean) => { msg.textContent = text; msg.dataset.state = ok ? 'ok' : 'err'; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const email = String(fd.get('email') || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show('Geçerli bir e-posta adresi yaz.', false);
-      if (!fd.get('consent')) return show('Devam etmek için onay kutusunu işaretle.', false);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show('E-posta adresini kontrol et: ornek@eposta.com gibi olmalı.', false);
+      if (!fd.get('consent')) return show('Göndermeden önce onay kutusunu işaretle.', false);
       btn.disabled = true;
       show('Gönderiliyor…', true);
       try {
         const res = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email,
-            consent: true,
-            source: 'zam-alarmi:' + location.pathname,
-            website: String(fd.get('website') || '') || null,
-          }),
+          body: JSON.stringify({ email, consent: true, source: 'zam-alarmi:' + yol, website: String(fd.get('website') || '') || null }),
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          show(data.message || 'Onay e-postası gönderildi.', true);
+          show(data.message || 'Son bir adım: e-postana gelen onay bağlantısına dokun. Gelmediyse spam klasörüne bak.', true);
           form.reset();
           (window as any).gtag?.('event', 'generate_lead', { method: 'zam_alarmi', page_path: location.pathname });
         } else {
           const d = data.detail;
-          show(typeof d === 'string' ? d : 'Geçerli bir e-posta adresi yaz.', false);
+          show(typeof d === 'string' ? d : 'E-posta adresini kontrol et.', false);
         }
       } catch {
-        show('Bağlantı kurulamadı. Lütfen biraz sonra tekrar dene.', false);
+        show('Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.', false);
       } finally {
         btn.disabled = false;
       }
@@ -83,38 +73,25 @@ const metin = Astro.props.metin
 </script>
 
 <style>
-  .zam-alarmi {
-    margin: 2rem 0;
-    scroll-margin-top: 5rem;   /* sayfa başındaki kısa çağrıdan inince başlık üst çubuğun altında kalmasın */
-    border: 1px solid var(--brand-2);
-    border-radius: var(--radius-lg);
-    background: radial-gradient(120% 140% at 100% 0%, rgba(43, 177, 148, 0.16), transparent 60%), var(--bg-card);
-    padding: 1.4rem 1.4rem 1.1rem;
-    box-shadow: var(--shadow-soft);
-  }
-  .za-ust { display: flex; gap: 0.8rem; align-items: center; }
-  .za-rozet { font-size: 1.9rem; line-height: 1; }
-  .za-eyebrow { margin: 0; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 700; color: var(--brand-deep); }
-  .zam-alarmi h2 { margin: 0.15rem 0 0; font-size: var(--step-1); line-height: 1.25; }
-  .za-metin { margin: 0.7rem 0 0.9rem; color: var(--text-soft); font-size: var(--step--1); line-height: 1.55; }
-  .za-form { display: flex; flex-direction: column; gap: 0.55rem; }
+  .za { margin: 2.4rem 0; scroll-margin-top: 5rem; padding: 1.4rem 1.25rem 1.3rem; background: var(--murekkep); color: #fff; border-radius: 10px; display: grid; gap: 1.1rem; }
+  .za h2 { color: #fff; font-size: var(--step-2); margin: 0 0 0.5rem; }
+  .za-metin { margin: 0; color: #d6d8e4; font-size: 1rem; line-height: 1.5; max-width: 52ch; }
+  .za form { display: flex; flex-direction: column; gap: 0.6rem; }
+  .za-et { font-weight: 600; font-size: 0.98rem; }
   .za-satir { display: flex; gap: 0.6rem; }
-  .za-satir input {
-    flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--input-border); border-radius: 999px;
-    /* 16px altı alan iPhone Safari'de odakta sayfayı yakınlaştırıyordu (denetim 2026-11-19). */
-    padding: 0.75rem 1.1rem; color: var(--text); font-size: max(16px, var(--step--1)); font-family: inherit;
-  }
-  .za-satir input:focus { border-color: var(--brand); }
-  .za-satir input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .za-satir input { flex: 1; min-width: 0; min-height: 50px; background: #fff; border: 0; border-radius: 8px; padding: 0 0.9rem; color: var(--murekkep); font: 500 1.05rem/1 var(--font-sans); }
+  .za-satir input:focus-visible { outline-color: var(--not) !important; }
+  .za .btn-primary { background: var(--not); color: var(--murekkep); }
+  .za .btn-primary:hover { background: #fff; }
   .za-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .za-onay { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.78rem; color: var(--text-soft); line-height: 1.4; cursor: pointer; }
-  .za-onay input { margin-top: 0.2rem; accent-color: var(--brand); }
-  .za-msg { margin: 0; min-height: 1.2em; font-size: var(--step--1); }
-  .za-msg[data-state='ok'] { color: var(--brand); }
-  .za-msg[data-state='err'] { color: var(--danger); }
-  .za-bilgi { font-size: 0.8rem; color: var(--brand-deep); width: fit-content; }
-  @media (max-width: 560px) {
-    .za-satir { flex-direction: column; }
-    .za-satir button { width: 100%; justify-content: center; }
-  }
+  .za-onay { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: #d6d8e4; line-height: 1.45; cursor: pointer; }
+  .za-onay input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.08rem 0 0; accent-color: var(--not); }
+  .za a { color: #fff; text-decoration: underline; text-underline-offset: 0.18em; }
+  .za-msg { margin: 0; font-weight: 600; font-size: 0.98rem; }
+  .za-msg:empty { display: none; }
+  .za-msg[data-state='ok'] { color: var(--not); }
+  .za-msg[data-state='err'] { color: #ff9aa6; }
+  .za-bilgi { font-size: 0.92rem; width: fit-content; }
+  @media (max-width: 520px) { .za-satir { flex-direction: column; } }
+  @media (min-width: 860px) { .container > .za { grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2rem 2.2rem; } }
 </style>

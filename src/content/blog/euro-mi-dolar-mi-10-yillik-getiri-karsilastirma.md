@@ -34,7 +34,7 @@ shorts_visuals:
   - "object|us dollar bills"
   - "place|European Central Bank"
   - "place|Federal Reserve"
-  - "logo|ParaFOMO logo"
+  - "logo|Parafomo logo"
 ---
 
 > **Kısa cevap (27 Kasım 2026 verisi):** 2026'da **dolar** daha çok kazandırdı. Yıl başından beri dolar TL karşısında **%18,0**, euro **%10,2** yükseldi. 10 yıllık resimde ise euro az farkla önde (%1.436'ya %1.386). İkisi arasındaki farkı EUR/USD paritesi belirliyor. Her gün güncel rakamlar: [dolar getirisi](/dolar-getiri/) · [euro getirisi](/euro-getiri/).

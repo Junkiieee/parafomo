@@ -22,7 +22,7 @@ shorts:
   - "Önemli olan açığın büyüklüğü değil, kim ve nasıl finanse edildiği."
   - "Turizm geliri ve doğrudan yabancı yatırım açığı TL'ye baskı yapmadan kapatır."
   - "Kısa vadeli sıcak para ve dış borçla finanse edilirse kur çöker."
-  - "Peki hangi finansman kalemini nasıl takip edersin? ParaFOMO'ya abone ol, her hafta kritik ekonomi analizini kaçırma — parafomo.com'da daha fazlası var."
+  - "Peki hangi finansman kalemini nasıl takip edersin? Parafomo'ya abone ol, her hafta kritik ekonomi analizini kaçırma — parafomo.com'da daha fazlası var."
 shorts_broll:
   - "current account deficit chart"
   - "turkish lira exchange rate news"

@@ -3,94 +3,71 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../site.config';
 
-const products = [
-  { t: 'Getiri sayfaları', d: 'Altın, dolar ve BIST 100 son 1-10 yılda TL bazında ne kazandırdı? Tek tabloda, kaynağıyla.', href: '/altin-dolar-borsa/' },
-  { t: 'Halka arz merkezi', d: 'Takvim, şirket künyeleri ve 2026 halka arzlarının güncel getiri karnesi.', href: '/halka-arz/' },
-  { t: 'Ekonomik takvim', d: 'TCMB, Fed ve TÜİK açıklamaları; olaydan önce "bu senin cebine ne yapar" açıklayıcıları.', href: '/ekonomik-takvim/' },
-  { t: 'Hesaplayıcılar', d: 'Mevduat, kredi, net maaş, kıdem, kira artışı… Güncel oran ve vergilerle.', href: '/bilesik-faiz-hesaplama/' },
-  { t: 'Portföy takip', d: 'Altın, gümüş ve BIST varlıklarını ücretsiz takip et; birikimin enflasyona karşı ne durumda gör.', href: 'https://app.parafomo.com/portfoy/' },
+// Markanın üç sözü (agent/plan/brand.md) — ana sayfanın üç bölümüyle aynı.
+const SOZ = [
+  { t: 'Gelen para', d: 'Maaş, emekli aylığı, zam ve yardımlar: ne kadar, hangi gün, kimlere?', l: [['/odeme-takvimi/', 'Ödeme takvimi'], ['/ne-kadar/', '2027 tutarları']] },
+  { t: 'Giden para', d: 'Kira, vergi, harç, kredi ve kart faizi: yasal sınır ne, senin hesabın kaç lira?', l: [['/hesaplama-araclari/', 'Hesaplama araçları'], ['/kira-artis-orani-hesaplama/', 'Kira artışı']] },
+  { t: 'Eriyen para', d: 'Enflasyon karşısında altın, dolar, euro, borsa ve mevduat gerçekte ne kazandırdı?', l: [['/altin-dolar-borsa/', 'Getiri karşılaştırması'], ['/enflasyon-hesaplama/', 'Enflasyon hesabı']] },
 ];
 ---
 
 <BaseLayout
   title="Hakkımızda"
-  description="ParaFOMO nedir, kim yönetiyor, içerikleri nasıl hazırlar? Türk tasarruf sahibine veriyle, sade ve dürüst finans."
+  description="Parafomo nedir, kim yönetiyor, rakamlar nereden geliyor? Maaş, zam, yardım, kira ve birikim için resmî kaynaklı, sade hesap."
   breadcrumbs={[{ name: 'Ana sayfa', url: '/' }, { name: 'Hakkımızda', url: '/hakkimizda/' }]}
 >
-  <article class="container about prose">
-    <span class="eyebrow">Hakkımızda</span>
-    <h1>ParaFOMO hakkında: parana akıl kat.</h1>
-    <p class="lede soft">
-      ParaFOMO, Türk tasarruf sahibinin enflasyon karşısında birikimini <strong>veriyle</strong> korumasına
-      yardım eden bağımsız bir finans yayınıdır. Tahmin değil geçmiş veri; korku değil hesap.
+  <article class="container doc">
+    <h1>Paranı kaçırma diye buradayız.</h1>
+    <p class="lede">
+      Parafomo, resmî duyurularda ve tablolarda duran rakamları senin cebine çeviren bağımsız bir site.
+      Kaç lira oldu, hangi gün yatıyor, elinde ne kalıyor: cevabı en üstte, kaynağı yanında.
     </p>
 
-    <p>
-      Haber siteleri "ne oldu"yu anlatır. Biz şunu soruyoruz: <em>bu karar, bu veri, bu faiz senin cebine ne yapar?</em>
-      Altın mı dolar mı mevduat mı, halka arza girmeli miyim, kiram ne kadar artar — bu soruların cevabını
-      gerçek veriye dayanan, tek bakışta anlaşılır tablolar, hesaplayıcılar ve kısa açıklayıcılarla veriyoruz.
-    </p>
-
-    <h2>Ne sunuyoruz?</h2>
-    <div class="values">
-      {products.map((p) => (
-        <a class="value card" href={p.href}>
-          <h3>{p.t}</h3>
-          <p class="soft">{p.d}</p>
-        </a>
+    <h2>Üç işimiz var</h2>
+    <dl class="soz">
+      {SOZ.map((s) => (
+        <div><dt>{s.t}</dt><dd>{s.d}<span>{s.l.map(([h, a]) => <a href={h}>{a}</a>)}</span></dd></div>
       ))}
-    </div>
+    </dl>
 
-    <h2>İçerikler nasıl hazırlanıyor?</h2>
-    <p>Bunu açıkça yazmayı okura borçluyuz:</p>
-    <ul>
-      <li>
-        <strong>Veriler kaynağından otomatik çekilir.</strong> Fiyat, getiri ve takvimler Yahoo Finance, TCMB, TÜİK,
-        Federal Reserve ve halkarz.com gibi kaynaklardan betiklerle düzenli olarak alınır; her sayfada kaynak ve
-        son güncelleme tarihi yazar. Ayrıntılar: <a href="/metodoloji/">Veri ve metodoloji</a>.
-      </li>
-      <li>
-        <strong>Metinler yapay zekâ desteğiyle hazırlanır.</strong> Yazılar ve video senaryoları, bu verilere ve
-        resmi açıklamalara dayanarak yapay zekâ araçlarıyla üretilir ve otomatik kontrollerden (kaynak, tarih,
-        sayı tutarlılığı) geçer. Her yazıyı bir lisanslı uzman tek tek denetlemez — bu yüzden rakamları
-        kaynağıyla birlikte veriyor, emin olmadığımız yerde "yaklaşık" diyoruz.
-      </li>
-      <li>
-        <strong>Hata görürsen düzeltiriz.</strong> Bildirilen hatalar düzeltilir ve gerekiyorsa yazıya not düşülür.
-        Kurallarımız: <a href="/editoryal-politika/">Editoryal politika</a>.
-      </li>
-    </ul>
+    <h2>Rakamlar nereden geliyor?</h2>
+    <p>
+      Resmî Gazete, TÜİK, Merkez Bankası, SGK ve bakanlık duyurularından; piyasa fiyatları Yahoo Finance, Truncgil ve
+      halkarz.com’dan. Her sayfada kaynak ve son güncelleme tarihi yazar. Açıklanmamış rakamı “≈” ile gösterir, nasıl
+      hesapladığımızı yanına yazarız. Ayrıntı: <a href="/metodoloji/">nasıl hesaplıyoruz?</a>
+    </p>
+
+    <h2>Yapay zekâ kullanıyoruz, saklamıyoruz</h2>
+    <p>
+      Veriler kaynağından otomatik çekilir. Yazılar ve video senaryoları bu verilere dayanarak yapay zekâ araçlarıyla
+      hazırlanır, kaynak, tarih ve sayı tutarlılığı kontrolünden geçer. Her yazıyı lisanslı bir uzman tek tek denetlemez;
+      bu yüzden rakamı hep kaynağıyla veririz. Hata görürsen <a href="/iletisim/">bize yaz</a>, düzeltir ve gerekiyorsa
+      not düşeriz. Kurallarımız: <a href="/editoryal-politika/">yayın ilkeleri</a>.
+    </p>
 
     <h2 id="kim-yonetiyor">Kim yönetiyor?</h2>
     <p>
-      ParaFOMO'yu <strong>{SITE.owner}</strong> kurdu ve yönetiyor. Finans profesyoneli değilim; amacım resmî
-      kaynaklardaki verileri herkesin anlayacağı şekilde, tarafsız sunmak. İçerikler yapay zekâ destekli bir sistemle
-      TCMB, TÜİK gibi kaynakların verileriyle hazırlanır. Sitenin işleyişinden ve hataların düzeltilmesinden ben
-      sorumluyum.
+      Parafomo’yu <strong>{SITE.owner}</strong> kurdu ve yönetiyor. Finans profesyoneli değilim; amacım resmî
+      kaynaklardaki verileri herkesin anlayacağı şekilde, tarafsız sunmak. Sitenin işleyişinden ve hataların
+      düzeltilmesinden ben sorumluyum.
     </p>
 
-    <h2>Bağımsızlık</h2>
+    <h2>Kimseye bağlı değiliz</h2>
     <p>
-      ParaFOMO hiçbir banka, aracı kurum, fon ya da kripto projesine bağlı değildir ve şu anda reklam ya da
-      ortaklık (affiliate) geliri almaz. İleride reklam veya ortaklık olursa açıkça işaretlenir ve yalnızca
-      lisanslı (SPK/BDDK) kurumlarla çalışılır; forex, lisanssız kripto ve bahis tanıtımı yapılmaz.
+      Parafomo resmî kurum sitesi değildir; hiçbir banka, aracı kurum, fon ya da kripto projesine bağlı değildir ve şu anda
+      reklam ya da ortaklık (affiliate) geliri almaz. İleride olursa açıkça işaretlenir ve yalnız lisanslı (SPK/BDDK)
+      kurumlarla çalışılır; forex, lisanssız kripto ve bahis tanıtımı yapılmaz.
     </p>
 
-    <h2>Bizi takip et</h2>
+    <h2>Bize ulaş</h2>
     <p>
-      Kısa veri videoları ve Para hikâyeleri <a href={SITE.social.youtube} rel="me noopener" target="_blank">YouTube</a> ve
-      <a href={SITE.social.instagram} rel="me noopener" target="_blank">Instagram</a>'da.
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Kısa videolar <a href={SITE.social.youtube} rel="me noopener" target="_blank">YouTube</a> ve
+      <a href={SITE.social.instagram} rel="me noopener" target="_blank">Instagram</a>’da.
     </p>
 
-    <div class="cta-box card">
-      <h3>Sorun, düzeltme ya da fikir?</h3>
-      <p class="soft"><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href="/iletisim/">İletişim sayfası</a></p>
-    </div>
-
-    <p class="disclaimer muted">
-      <strong>Yasal uyarı:</strong> ParaFOMO'daki tüm içerikler yalnızca bilgilendirme amaçlıdır ve
-      yatırım tavsiyesi niteliği taşımaz. ParaFOMO bir yatırım danışmanı değildir; yatırım kararlarından doğan
-      sorumluluk tamamen size aittir.
+    <p class="upd">
+      <strong>Yasal uyarı:</strong> Parafomo’daki tüm içerikler yalnızca bilgilendirme amaçlıdır ve yatırım tavsiyesi niteliği
+      taşımaz. Parafomo bir yatırım danışmanı değildir; yatırım kararlarından doğan sorumluluk tamamen size aittir.
     </p>
   </article>
 
@@ -98,17 +75,10 @@ const products = [
 </BaseLayout>
 
 <style>
-  .about { padding-top: 3rem; max-width: var(--maxw-prose); }
-  .about h1 { font-size: var(--step-3); margin: 0.6rem 0 0.8rem; }
-  .about .lede { font-size: var(--step-1); line-height: 1.5; }
-  .about h2 { font-size: var(--step-2); margin-top: 2.5rem; }
-  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
-  .value { padding: 1.3rem; text-decoration: none; color: inherit; }
-  .value h3 { font-size: var(--step-1); margin: 0 0 0.4rem; color: var(--brand); }
-  .value p { margin: 0; font-size: var(--step--1); }
-  .cta-box { padding: 1.6rem; margin: 2.5rem 0; text-align: center; }
-  .cta-box h3 { margin: 0 0 0.4rem; }
-  .cta-box p { margin: 0; }
-  .disclaimer { font-size: var(--step--1); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-soft); }
-  @media (max-width: 600px) { .values { grid-template-columns: 1fr; } }
+  .soz { margin: 0; border-top: 2px solid var(--murekkep); }
+  .soz div { display: grid; gap: 0.2rem 1.6rem; padding: 1rem 0; border-bottom: 1px solid var(--cizgi); }
+  .soz dt { font-family: var(--font-kalin); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .soz dd { margin: 0; line-height: 1.5; }
+  .soz dd span { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin-top: 0.4rem; font-weight: 700; }
+  @media (min-width: 620px) { .soz div { grid-template-columns: 11rem 1fr; align-items: baseline; } }
 </style>

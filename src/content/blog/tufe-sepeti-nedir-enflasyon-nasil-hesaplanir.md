@@ -13,7 +13,7 @@ faq:
   - q: "Resmi enflasyon ile hissettiğim enflasyon neden farklı?"
     a: "TÜİK, geniş bir nüfusun ortalama harcamasını temsil eden sabit bir sepet kullanır. Eğer siz ortalamadan fazla kira, gıda veya yakıt harcıyorsanız kişisel enflasyonunuz resmi TÜFE'den yüksek çıkabilir. Bu matematiksel bir yanılsama değil, demografik farklılığın sonucudur."
   - q: "TÜFE verisi ne zaman açıklanır?"
-    a: "TÜİK, bir önceki aya ait TÜFE verisini her ayın genellikle ilk üç iş günü içinde saat 10:00'da açıklar. Sıradaki açıklama tarihlerini ParaFOMO'nun enflasyon takvimi sayfasından takip edebilirsiniz."
+    a: "TÜİK, bir önceki aya ait TÜFE verisini her ayın genellikle ilk üç iş günü içinde saat 10:00'da açıklar. Sıradaki açıklama tarihlerini Parafomo'nun enflasyon takvimi sayfasından takip edebilirsiniz."
   - q: "Aylık ve yıllık enflasyon arasındaki fark nedir?"
     a: "Aylık enflasyon bir önceki aya göre fiyat artışını gösterir ve kısa vadeli trendi okumak için kullanılır. Yıllık enflasyon ise bir yıl öncesinin aynı ayına göre toplam artışı gösterir; alım gücüne toplam etkiyi anlamak için esas alınan rakam budur."
   - q: "Yüksek TÜFE maaşıma nasıl yansır?"

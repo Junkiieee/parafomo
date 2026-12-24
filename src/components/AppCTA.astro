@@ -18,7 +18,7 @@ const COPY = {
 }[app];
 const href = `${COPY.url}?utm_source=parafomo&utm_medium=cta&utm_campaign=${campaign}`;
 ---
-<aside class="app-cta" aria-label="ParaFOMO uygulaması">
+<aside class="app-cta" aria-label="Parafomo uygulaması">
   <div>
     <p class="ac-title">{COPY.title}</p>
     <p class="ac-desc">{COPY.desc}</p>
@@ -26,19 +26,9 @@ const href = `${COPY.url}?utm_source=parafomo&utm_medium=cta&utm_campaign=${camp
   <a class="ac-btn" href={href} rel="noopener">{COPY.btn}</a>
 </aside>
 <style>
-  .app-cta {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 16px 24px; flex-wrap: wrap;
-    border: 1.5px solid var(--brand-2);
-    border-radius: 14px; padding: 18px 20px;
-    background: var(--bg-elev);
-    margin: clamp(1.6rem, 4vw, 2.4rem) 0;
-  }
-  .ac-title { margin: 0 0 4px; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
-  .ac-desc { margin: 0; color: var(--text-soft); font-size: .92rem; max-width: 52ch; }
-  .ac-btn {
-    flex-shrink: 0; background: var(--brand); color: #fff; text-decoration: none;
-    font-weight: 600; font-size: .95rem; padding: 11px 18px; border-radius: 10px;
-  }
-  .ac-btn:hover { filter: brightness(1.06); text-decoration: none; }
+  .app-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; flex-wrap: wrap; margin: 2.2rem 0; padding: 1.1rem 1.2rem; background: var(--zemin); border-radius: 10px; }
+  .ac-title { margin: 0 0 0.2rem; font-weight: 700; font-size: 1.08rem; }
+  .ac-desc { margin: 0; color: var(--murekkep-2); font-size: 0.98rem; max-width: 52ch; }
+  .ac-btn { flex-shrink: 0; background: var(--kalem); color: #fff; font-weight: 700; padding: 0.8rem 1.1rem; border-radius: 8px; }
+  .ac-btn:hover { background: var(--kalem-koyu); color: #fff; }
 </style>

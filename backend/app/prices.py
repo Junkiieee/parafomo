@@ -19,7 +19,7 @@ from .models import AssetType
 
 _TRUNCGIL_URL = "https://finans.truncgil.com/v3/today.json"
 _YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}.IS"
-_UA = "Mozilla/5.0 (ParaFOMO Portfolio)"
+_UA = "Mozilla/5.0 (Parafomo Portfolio)"
 # Kaynak asılırsa istek de asılmasın (özet her pozisyon için sırayla fiyat çeker)
 _TIMEOUT = httpx.Timeout(10.0, connect=5.0)
 

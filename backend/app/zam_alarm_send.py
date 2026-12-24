@@ -47,6 +47,7 @@ from sqlalchemy import select
 from .config import get_settings
 from .db import SessionLocal, init_db
 from .models import NewsletterSubscriber
+from . import eposta
 from .newsletter_send import _message, _tr_num
 
 REPO = Path(__file__).resolve().parents[2]
@@ -80,6 +81,8 @@ def _utm(path: str, olay: str) -> str:
 # Kaydolunan sayfa → e-postada o sayfaya dönüş bağlantısı (form başlığı o sayfanın konusunu vaat ediyor, 2026-12-04).
 # Yeni zam sayfası açılınca buraya eklenir; listede olmayan kaynak (test, ana sayfa) için satır eklenmez.
 SAYFALAR = {
+    "/ne-kadar/": "2027 maaş, yardım ve harç tutarları",   # hassas sayfalardan (engelli, bakım, SED, dul-yetim) gelen kayıtlar da burada
+    "/odeme-takvimi/": "Ödeme takvimi: ne zaman yatar?",
     "/evde-bakim-maasi/": "Evde bakım maaşı",
     "/engelli-maasi/": "Engelli maaşı ve 65 yaş aylığı",
     "/en-dusuk-emekli-maasi/": "En düşük emekli maaşı",
@@ -111,8 +114,8 @@ def _sayfa_ekle(olay: str, html_body: str, text_body: str, kaynak: str = "") -> 
     tur = (_OLAY_RE.fullmatch(olay or "") or [None, ""])[1]
     if yol in SAYFALAR and yol != ana.get(tur) and not (tur == "memur-emekli" and yol == "/memur-zammi-hesaplama/"):
         link, ad = _utm(yol, olay), SAYFALAR[yol]
-        h = (f"<p style='margin:0 0 8px'>Kaydolduğun sayfa: <a style='color:#0f7a4d' href='{html.escape(link)}'>"
-             f"{html.escape(ad)} →</a></p>")
+        h = (f"<p style='margin:0 0 8px'>Kaydolduğun sayfa: <a style='{eposta.BAGLANTI}' href='{html.escape(link)}'>"
+             f"{html.escape(ad)}</a></p>")
         t = f"Kaydolduğun sayfa ({ad}): {link}"
     else:
         h = t = ""
@@ -193,12 +196,6 @@ def olay_verisi(olay: str) -> dict:
 
 
 # ---------------------------------------------------------------- e-posta
-_WRAP = ("<div style='font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;"
-         "padding:20px;color:#14201a;line-height:1.55'>")
-_BTN = ("style='display:inline-block;background:#0f7a4d;color:#fff;text-decoration:none;padding:11px 18px;"
-        "border-radius:8px;font-weight:600'")
-
-
 def _tl(x: float) -> str:
     """TL tutarı: kuruş yoksa ",00" yazma (28.000 TL; 22.104,67 TL)."""
     return _tr_num(x, 0 if round(float(x), 2).is_integer() else 2)
@@ -232,20 +229,30 @@ def build(olay: str, v: dict) -> tuple[str, str, str]:
     alt = ("Zam alarmına kaydolduğun için bu tek e-postayı aldın; haftalık bülten ya da reklam göndermiyoruz. "
            "Bilgi amaçlıdır, yatırım tavsiyesi değildir.")
 
-    parts = [_WRAP, f"<h1 style='font-size:20px;margin:0 0 14px'>{e(subject)}</h1>"]
-    parts += [f"<p style='margin:0 0 8px'>{e(s)}</p>" for s in satirlar]
-    parts.append(f"<p style='margin:20px 0'><a {_BTN} href='{e(link)}'>{e(link_ad)} →</a></p>")
-    if v["tur"] == "memur-emekli":
-        parts.append(f"<p style='margin:0 0 8px'><a style='color:#0f7a4d' href='{e(_utm('/memur-zammi-hesaplama/', olay))}'>"
-                     "Memur maaşını hesapla →</a></p>")
+    # Sarı not: açıklanan kesin rakamlar (e-postanın tek vurgusu)
+    if v["tur"] == "asgari":
+        kutu = eposta.satir(f"Net asgari ücret, {v['yil']}", f"{_tl(v['net'])} TL", f"brüt {_tl(v['brut'])} TL{artis}")
     else:
-        parts.append(f"<p style='margin:0 0 8px;color:#4a564f'>{e(ek)}</p>")
+        kutu = (eposta.satir("SSK ve Bağ-Kur emeklisi", _pct(v["ssk"]), f"Temmuz–Aralık {v['yil'] - 1} birikimli enflasyon")
+                + eposta.satir("Memur ve memur emeklisi", _pct(v["memur"]),
+                               f"%{_tr_num(v['ts'], 0)} toplu sözleşme + {_pct(v['fark'])} enflasyon farkı"))
+        if v.get("kira") is not None:
+            kutu += eposta.satir(f"Ocak {v['yil']} kira artış tavanı", _pct(v["kira"]), "12 aylık TÜFE ortalaması")
+    parts = [f"<h1 style='font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0 0 16px'>{e(subject)}</h1>", eposta.not_kutusu(kutu),
+             eposta.dugme(link, link_ad)]
+    if v["tur"] == "memur-emekli":
+        parts.append(f"<p style='margin:0 0 8px'><a style='{eposta.BAGLANTI}' href='{e(_utm('/memur-zammi-hesaplama/', olay))}'>"
+                     "Memur maaşını hesapla</a></p>")
+        if v.get("kira") is not None:
+            parts.append(f"<p style='margin:0 0 8px'><a style='{eposta.BAGLANTI}' href='{e(_utm('/kira-artis-orani-hesaplama/', olay))}'>"
+                         "Kiranı hesapla</a></p>")
+    else:
+        parts.append(f"<p style='margin:0 0 8px'>{e(ek)}</p>")
     parts.append(_SAYFA_HTML)   # kişiye özel: kaydolduğu sayfa (_sayfa_ekle)
-    parts.append(
-        "<p style='margin:28px 0 0;padding-top:12px;border-top:1px solid #e6ebe8;font-size:12px;color:#7a847d'>"
-        f"{e(alt)}<br><a style='color:#7a847d' href='{{UNSUB}}'>Zam alarmı kaydımı sil</a> · Parafomo · parafomo.com</p></div>")
+    html_body = eposta.kalip("".join(parts), f"{e(alt)}<br><a style='color:{eposta.UCUNCU}' href='{{UNSUB}}'>Zam alarmı kaydımı sil</a>. "
+                             "Parafomo, parafomo.com", satirlar[0])
     text = [subject, "", *satirlar, "", f"{link_ad}: {link}", ek, _SAYFA_TXT, "", alt, "Kaydını silmek için: {UNSUB}"]
-    return subject, "".join(parts), "\n".join(text)
+    return subject, html_body, "\n".join(text)
 
 
 # ---------------------------------------------------------------- durum, kapı

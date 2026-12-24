@@ -1,4 +1,4 @@
-/* ParaFOMO Birikim Simülatörü — gerçek aylık serilerle DCA (düzenli alım) hesabı.
+/* Parafomo Birikim Simülatörü — gerçek aylık serilerle DCA (düzenli alım) hesabı.
    Veri: /benchmarks.json (gram altın, gümüş, USD, XU100) + /tufe-aylik.json (TÜFE).
    Üyelik gerektirmez; her şey tarayıcıda hesaplanır. */
 
@@ -164,48 +164,51 @@ function render() {
 
 /* Paylaşım kartı: soru + ilk 4 satır + marka. */
 async function shareCard(sim) {
-  try { await document.fonts.load('700 100px "IBM Plex Sans"'); await document.fonts.load('500 44px "IBM Plex Sans"'); } catch {}
+  try { await document.fonts.load('700 100px "Archivo"'); await document.fonts.load('500 44px "Archivo"'); } catch {}
   const W = 1080, H = 1350;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   if (!c.roundRect) c.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); return this; };
-  const F = w => `${w} "IBM Plex Sans", sans-serif`;
-  const COLORS = { gold: '#BA851F', xu100: '#0891B2', silver: '#7488D8', usd: '#2BB194', tufe: '#8DA29D', cash: '#556763' };
-  c.fillStyle = '#0C1514'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#E9F0EE'; c.font = F('700 56px'); c.fillText('parafomo', 80, 126);
+  const F = w => `${w} "Archivo", sans-serif`;
+  const COLORS = { gold: '#8A5A06', xu100: '#076A83', silver: '#475FA3', usd: '#177245', tufe: '#43475A', cash: '#747A90' };
+  c.fillStyle = '#FFE45E'; c.fillRect(0, 0, W, H);
+  // sağ alt köşe kıvrık (sarı not)
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(W, H - 120); c.lineTo(W, H); c.lineTo(W - 120, H); c.fill();
+  c.fillStyle = '#E2C437'; c.beginPath(); c.moveTo(W, H - 120); c.lineTo(W - 120, H); c.lineTo(W - 120, H - 120); c.fill();
+  c.fillStyle = '#15161C'; c.font = F('700 56px'); c.fillText('parafomo', 80, 126);
   const wmW = c.measureText('parafomo').width;
-  c.font = F('600 34px'); c.fillStyle = '#4FD8BE'; c.fillText('birikim', 80 + wmW + 26, 122);
-  c.fillStyle = '#E9F0EE'; c.font = F('700 64px');
+  c.font = F('600 34px'); c.fillStyle = '#2B3BFF'; c.fillText('birikim', 80 + wmW + 26, 122);
+  c.fillStyle = '#15161C'; c.font = F('700 64px');
   c.fillText(`Ayda ${nf0.format(amount)} ₺, ${years} yıl.`, 80, 260);
-  c.fillStyle = '#8DA29D'; c.font = F('500 42px');
+  c.fillStyle = '#43475A'; c.font = F('500 42px');
   c.fillText(`${trAy(sim.start)}${abl(sim.start)} beri düzenli alsaydın bugün:`, 80, 322);
   let ly = 430;
   const top = sim.rows.slice(0, 5);
   const maxV = top[0].value;
   for (const r of top) {
-    c.fillStyle = COLORS[r.key] || '#8DA29D';
+    c.fillStyle = COLORS[r.key] || '#43475A';
     c.beginPath(); c.roundRect(80, ly - 34, 26, 26, 7); c.fill();
-    c.fillStyle = r.dim ? '#8DA29D' : '#E9F0EE'; c.font = F('600 40px');
+    c.fillStyle = r.dim ? '#43475A' : '#15161C'; c.font = F('600 40px');
     c.fillText(r.label, 126, ly - 8);
-    c.fillStyle = r.dim ? '#556763' : (COLORS[r.key] || '#4FD8BE');
+    c.fillStyle = r.dim ? '#747A90' : (COLORS[r.key] || '#2B3BFF');
     c.beginPath(); c.roundRect(80, ly + 8, (W - 160) * (r.value / maxV), 22, 7); c.fill();
-    c.fillStyle = '#E9F0EE'; c.font = F('700 44px');
+    c.fillStyle = '#15161C'; c.font = F('700 44px');
     c.fillText(nf0.format(r.value) + ' ₺', 80, ly + 88);
-    c.fillStyle = r.dim ? '#8DA29D' : (r.pct >= 0 ? '#46C879' : '#F0776A'); c.font = F('600 36px');
+    c.fillStyle = r.dim ? '#43475A' : (r.pct >= 0 ? '#0B7A4B' : '#C2182B'); c.font = F('600 36px');
     c.fillText(sp(r.pct), 110 + c.measureText(nf0.format(r.value) + ' ₺').width + 180, ly + 86);
     ly += 160;
   }
-  c.strokeStyle = '#233431'; c.lineWidth = 2;
+  c.strokeStyle = '#15161C'; c.lineWidth = 2;
   c.beginPath(); c.moveTo(80, H - 150); c.lineTo(W - 80, H - 150); c.stroke();
-  c.fillStyle = '#E9F0EE'; c.font = F('600 40px');
+  c.fillStyle = '#15161C'; c.font = F('600 40px');
   c.fillText('app.parafomo.com/birikim', 80, H - 84);
-  c.fillStyle = '#8DA29D'; c.font = F('500 32px');
+  c.fillStyle = '#43475A'; c.font = F('500 32px');
   c.fillText('Gerçek verilerle dene — ücretsiz, üyeliksiz', 80, H - 36);
   cv.toBlob(async blob => {
     if (!blob) return;
     const file = new File([blob], 'parafomo-birikim.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Birikim Simülatörü — ParaFOMO' }); return; } catch {}
+      try { await navigator.share({ files: [file], title: 'Birikim Simülatörü — Parafomo' }); return; } catch {}
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

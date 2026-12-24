@@ -1,0 +1,71 @@
+---
+// Site içi arama penceresi. Başlıktaki büyüteç ve [data-ara-ac] taşıyan her düğme/alan açar.
+// Liste /ara.json ilk açılışta iner; eşleşme tarayıcıda (Türkçe harf duyarsız), hiçbir sorgu sunucuya gitmez.
+---
+<dialog class="ara" id="ara" aria-label="Sitede ara">
+  <form method="dialog" class="ara-ust">
+    <label class="sr-only" for="ara-q">Ne arıyorsun?</label>
+    <input id="ara-q" type="search" placeholder="Ne arıyorsun? Örnek: evde bakım" autocomplete="off" enterkeyhint="search" />
+    <button type="submit" class="ara-kapat">Kapat</button>
+  </form>
+  <ul class="ara-sonuc" id="ara-sonuc"></ul>
+  <p class="ara-bos" id="ara-bos" hidden>Bununla ilgili sayfa yok. Daha kısa yazmayı dene ya da <a href="/hesaplama-araclari/">tüm sayfalara bak</a>.</p>
+</dialog>
+
+<script>
+  const d = document.getElementById('ara') as HTMLDialogElement;
+  const q = document.getElementById('ara-q') as HTMLInputElement;
+  const ul = document.getElementById('ara-sonuc')!;
+  const bos = document.getElementById('ara-bos')!;
+  type S = [string, string, string, string, string];
+  let liste: (S & { n?: string })[] | null = null;
+  const sade = (s: string) => s.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase()
+    .replace(/[şçğüöıâîû]/g, (c) => ({ ş: 's', ç: 'c', ğ: 'g', ü: 'u', ö: 'o', ı: 'i', â: 'a', î: 'i', û: 'u' }[c] as string));
+  const ONERI = ['/odeme-takvimi/', '/2027-zam-hesaplama/', '/emekli-zammi-hesaplama/', '/engelli-maasi/', '/evde-bakim-maasi/', '/asgari-ucret-hesaplama/', '/kira-artis-orani-hesaplama/', '/altin-fiyatlari/'];
+  const yaz = (r: S[]) => {
+    ul.replaceChildren(...r.map(([h, ad, acik]) => {
+      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b');
+      a.href = h; b.textContent = ad; a.append(b);
+      if (acik) { const s = document.createElement('span'); s.textContent = acik; a.append(s); }
+      li.append(a); return li;
+    }));
+  };
+  const ara = () => {
+    if (!liste) return;
+    const t = sade(q.value).split(/[^a-z0-9]+/).filter((x) => x.length > 1);
+    if (!t.length) { yaz(ONERI.map((h) => liste!.find((x) => x[0] === h)).filter(Boolean) as S[]); bos.hidden = true; return; }
+    const r = liste.map((x) => {
+      const ad = sade(x[1]), hepsi = ad + ' ' + sade(x[2] + ' ' + x[3]);
+      let p = 0;
+      for (const w of t) { if (new RegExp('(^|[^a-z0-9])' + w).test(ad)) p += 5; else if (hepsi.includes(w)) p += 2; else return [0, x] as const; }
+      return [p + (x[4] === 's' ? 3 : 0), x] as const;
+    }).filter(([p]) => p > 0).sort((a, b) => b[0] - a[0]).slice(0, 9).map(([, x]) => x);
+    yaz(r); bos.hidden = r.length > 0;
+  };
+  const ac = async (ilk = '') => {
+    d.showModal(); q.value = ilk; q.focus();
+    if (!liste) { try { liste = await (await fetch('/ara.json')).json(); } catch { location.href = '/hesaplama-araclari/'; return; } }
+    ara();
+  };
+  q.addEventListener('input', ara);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); (ul.querySelector('a') as HTMLAnchorElement | null)?.click(); } });
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest?.('[data-ara-ac]');
+    if (b) { e.preventDefault(); ac((b as HTMLElement).dataset.araAc || ''); }
+  });
+</script>
+
+<style is:global>
+  .ara { width: min(640px, calc(100vw - 1.5rem)); max-height: min(80vh, 640px); margin: 8vh auto auto; padding: 0; border: 0; border-radius: 12px; background: var(--kagit); color: var(--murekkep); overflow: auto; }
+  .ara::backdrop { background: rgba(21, 22, 28, 0.55); }
+  .ara-ust { position: sticky; top: 0; display: flex; gap: 0.6rem; padding: 0.9rem; background: var(--not); }
+  .ara-ust input { flex: 1; min-width: 0; height: 50px; padding: 0 0.9rem; border: 1.5px solid var(--murekkep); border-radius: 8px; background: var(--kagit); font: 600 1.05rem/1 var(--font-sans); color: var(--murekkep); }
+  .ara-kapat { border: 0; background: none; font: 700 1rem/1 var(--font-sans); color: var(--murekkep); cursor: pointer; padding: 0 0.4rem; text-decoration: underline; text-underline-offset: 0.2em; }
+  .ara-sonuc { list-style: none; margin: 0; padding: 0.3rem 0.9rem 0.9rem; }
+  .ara-sonuc a { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--cizgi); color: var(--murekkep); }
+  .ara-sonuc a:hover b, .ara-sonuc a:focus-visible b { color: var(--kalem); }
+  .ara-sonuc b { display: block; font-weight: 700; line-height: 1.3; }
+  .ara-sonuc span { display: block; font-size: 0.92rem; color: var(--murekkep-3); line-height: 1.35; }
+  .ara-bos { margin: 0; padding: 1rem 0.9rem 1.3rem; color: var(--murekkep-2); }
+</style>

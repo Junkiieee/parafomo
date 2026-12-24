@@ -27,7 +27,7 @@ shorts:
   - "Fed faiz artırınca küresel para ABD'ye kaçar, Türkiye'den sermaye çıkışı yaşanır ve TL değer kaybeder."
   - "Yabancı yatırımcılar Türk hisselerini satışa çıkarır; TL zayıflarsa döviz borcu olan şirketler de ekstra zarar yazar."
   - "TCMB bağımsız görünse de kur baskısı altında Fed'in yüksek faiz ortamı Türkiye'yi de faizi yüksek tutmaya zorlar."
-  - "Peki Fed bir sonraki adımda ne yapacak ve senin yatırımın nasıl etkilenecek? Güncel analizler için ParaFOMO'ya abone ol ve parafomo.com'u takipte tut."
+  - "Peki Fed bir sonraki adımda ne yapacak ve senin yatırımın nasıl etkilenecek? Güncel analizler için Parafomo'ya abone ol ve parafomo.com'u takipte tut."
 shorts_broll:
   - "federal reserve building washington dc"
   - "turkish lira currency exchange rate"

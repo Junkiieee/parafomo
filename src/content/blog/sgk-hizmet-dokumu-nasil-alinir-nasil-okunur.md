@@ -33,7 +33,7 @@ shorts_visuals:
   - "object|smartphone banking app"
   - "object|barcode document"
   - "object|calculator"
-  - "logo|ParaFOMO logo"
+  - "logo|Parafomo logo"
 ---
 
 **SGK hizmet dökümü**, sigortalı olduğun ilk günden bugüne hangi işyerinde, hangi ay, kaç gün ve hangi kazanç üzerinden prim ödendiğini gösteren resmi kayıttır. Emekliliğe ne kadar kaldığını hesaplamak, işverenin primini eksiksiz yatırıp yatırmadığını kontrol etmek ya da bir başvuruda çalışma geçmişini belgelemek için ilk bakacağın belge budur. Bu rehberde hizmet dökümünü e-Devlet'ten nasıl alacağını ve en önemlisi **nasıl okuyacağını** adım adım anlatıyoruz.

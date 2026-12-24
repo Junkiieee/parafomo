@@ -11,7 +11,7 @@ const tools = relatedTools(Astro.props);
     <div class="rt-grid">
       {tools.map((t) => (
         <a class="rt-item" href={t.href}>
-          <span class="rt-ad">{t.ad} →</span>
+          <span class="rt-ad">{t.ad}</span>
           <span class="rt-desc">{t.aciklama}</span>
         </a>
       ))}
@@ -19,11 +19,10 @@ const tools = relatedTools(Astro.props);
   </aside>
 )}
 <style>
-  .rt { margin: 2rem 0 1.5rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
-  .rt-title { margin: 0 0 0.65rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-deep); }
-  .rt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
-  .rt-item { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border-soft); text-decoration: none; }
-  .rt-item:hover { border-color: var(--brand-2); }
-  .rt-ad { font-weight: 600; color: var(--brand-ink); font-size: 0.95rem; }
-  .rt-desc { font-size: 0.82rem; color: var(--text-soft); line-height: 1.4; }
+  .rt { margin: 2rem 0 1.6rem; padding: 1rem 1.15rem 0.5rem; border-radius: 4px; background: var(--not); }
+  .rt-title { margin: 0 0 0.3rem; font-weight: 700; font-size: 1.05rem; }
+  .rt-item { display: flex; flex-direction: column; padding: 0.7rem 0; border-top: 1px solid rgba(21, 22, 28, 0.2); }
+  .rt-ad { font-weight: 700; color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .rt-item:hover .rt-ad { color: var(--kalem); }
+  .rt-desc { font-size: 0.94rem; color: var(--murekkep-2); line-height: 1.4; }
 </style>

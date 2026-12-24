@@ -1,0 +1,78 @@
+---
+// Altın, dolar, borsa şeridi. Build anındaki değer HTML'de durur (JS'siz ve kaynak çökerse de görünür); sayfa yüklendikten
+// sonra tarayıcı Truncgil'den günceller (v4 → v3 yedeği), 60 sn'de bir tazeler.
+import altinFiyat from '../../data/altin-fiyat.json';
+import dxy from '../../data/dxy.json';
+import bist from '../../data/bist-getiri.json';
+const n = (x: number | null | undefined, d = 0) => (x == null || Number.isNaN(x) ? '—' : x.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }));
+const kalem = (k: string) => ((altinFiyat as any).kalemler ?? []).find((x: any) => x.key === k)?.satis as number | undefined;
+const saat = new Date((altinFiyat as any).guncellenme).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+const S = [
+  { k: 'gold', ad: 'Gram altın', v: kalem('gram-altin') ? `₺${n(kalem('gram-altin'))}` : '—', h: '/altin-fiyatlari/gram-altin/' },
+  { k: 'ceyrek', ad: 'Çeyrek altın', v: kalem('ceyrek-altin') ? `₺${n(kalem('ceyrek-altin'))}` : '—', h: '/altin-fiyatlari/ceyrek-altin/' },
+  { k: 'usd', ad: 'Dolar', v: (dxy as any).usdtry ? `₺${n((dxy as any).usdtry, 2)}` : '—', h: '/dolar-getiri/' },
+  { k: 'bist', ad: 'BIST 100', v: n((bist as any).bist_now), h: '/bist-getiri/' },
+];
+---
+<div class="fs-kutu"><ul class="fs">
+  {S.map((x) => <li data-row={x.k}><a href={x.h}><span>{x.ad}</span><b data-val>{x.v}</b><i data-chg></i></a></li>)}
+</ul>
+<p class="fs-not">Satış fiyatları, <span data-updated>saat {saat}</span>. Yüzde son 24 saatin değişimi.</p></div>
+
+<script>
+  const fmt = (n: number, d = 0) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function satir(k: string, v: number | null | undefined, c: number | null | undefined, on = '', d = 0) {
+    const r = document.querySelector(`.fs [data-row="${k}"]`);
+    if (!r) return;
+    const b = r.querySelector('[data-val]')!, i = r.querySelector('[data-chg]') as HTMLElement;
+    if (v != null && !Number.isNaN(v)) b.textContent = on + fmt(v, d);
+    if (c != null && !Number.isNaN(c)) { i.textContent = (c >= 0 ? '+%' : '−%') + fmt(Math.abs(c), 2); i.className = c >= 0 ? 'arti' : 'eksi'; }
+  }
+  // Truncgil zaman zaman kesik JSON döndürüyor; alanlar yanıtın başında olduğundan metinden çekilir.
+  const al = (t: string, k: string, p: string) => { const m = t.match(new RegExp('"' + k + '"\\s*:\\s*\\{[^}]*?"' + p + '"\\s*:\\s*(-?[0-9.]+)')); return m ? parseFloat(m[1]) : null; };
+  const tr = (v: unknown) => { if (typeof v !== 'string') return null; const n = parseFloat(v.replace('%', '').replace(/\./g, '').replace(',', '.')); return Number.isNaN(n) ? null : n; };
+  const saat = (s: string) => { const u = document.querySelector('.fs-not [data-updated]'); if (u) u.textContent = 'saat ' + s; };
+  async function yukle() {
+    let tamam = false;
+    try {
+      const t = await (await fetch('https://finans.truncgil.com/v4/today.json')).text();
+      const usd = al(t, 'USD', 'Selling');
+      satir('bist', al(t, 'XU100', 'Selling'), al(t, 'XU100', 'Change'));
+      satir('gold', al(t, 'GRA', 'Selling'), al(t, 'GRA', 'Change'), '₺');
+      satir('ceyrek', al(t, 'CEYREKALTIN', 'Selling'), al(t, 'CEYREKALTIN', 'Change'), '₺');
+      satir('usd', usd, al(t, 'USD', 'Change'), '₺', 2);
+      const dm = t.match(/"Update_Date"\s*:\s*"([^"]+)"/);
+      if (dm && usd != null) saat(dm[1].slice(11, 16));
+      tamam = usd != null;
+    } catch { /* v3'e düş */ }
+    if (tamam) return;
+    try {
+      const d = await (await fetch('https://finans.truncgil.com/v3/today.json')).json();
+      satir('gold', tr(d['gram-altin']?.Selling), tr(d['gram-altin']?.Change), '₺');
+      satir('ceyrek', tr(d['ceyrek-altin']?.Selling), tr(d['ceyrek-altin']?.Change), '₺');
+      satir('usd', tr(d.USD?.Selling), tr(d.USD?.Change), '₺', 2);
+      if (typeof d.Update_Date === 'string') saat(d.Update_Date.slice(11, 16));
+    } catch { /* build değerleri kalır */ }
+  }
+  if (document.readyState === 'complete') yukle(); else addEventListener('load', () => yukle(), { once: true });
+  setInterval(() => { if (document.visibilityState === 'visible') yukle(); }, 60000);
+</script>
+
+<style>
+  .fs-kutu { container-type: inline-size; }
+  .fs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--murekkep); }
+  .fs a { display: grid; grid-template-columns: 1fr auto; gap: 0 0.6rem; padding: 0.7rem 0.9rem 0.75rem 0; color: var(--murekkep); border-bottom: 1px solid var(--cizgi); height: 100%; }
+  .fs li:nth-child(even) a { padding-left: 0.9rem; padding-right: 0; border-left: 1px solid var(--cizgi); }
+  .fs span { grid-column: 1 / -1; font-size: 0.95rem; font-weight: 600; color: var(--murekkep-2); }
+  .fs b { font-family: var(--font-kalin); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .fs i { font-style: normal; font-weight: 600; font-size: 0.92rem; align-self: end; font-variant-numeric: tabular-nums; }
+  .fs :global(.arti) { color: var(--artis); }
+  .fs :global(.eksi) { color: var(--dusus); }
+  .fs a:hover span { color: var(--kalem); }
+  .fs-not { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--murekkep-3); }
+  @container (min-width: 720px) {
+    .fs { grid-template-columns: repeat(4, 1fr); }
+    .fs li + li a { padding-left: 1rem; border-left: 1px solid var(--cizgi); }
+    .fs a { padding-right: 1rem; }
+  }
+</style>

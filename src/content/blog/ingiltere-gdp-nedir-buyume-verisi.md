@@ -22,7 +22,7 @@ shorts:
   - "GDP, İngiltere ekonomisinin sağlığını ölçen ve küresel piyasalara yansıyan anlık nabız veridedir."
   - "Bank of England bu veriyi faiz kararlarında en temel girdi olarak doğrudan kullanır."
   - "Faiz değişimi sterlini etkiler ve bu dalga Türk yatırımcısının portföyüne kadar ulaşır."
-  - "Sıradaki GDP verisi piyasaları nasıl sallayacak? Kaçırmamak için ParaFOMO'ya abone ol — tüm analizler parafomo.com'da."
+  - "Sıradaki GDP verisi piyasaları nasıl sallayacak? Kaçırmamak için Parafomo'ya abone ol — tüm analizler parafomo.com'da."
 shorts_broll:
   - "british pound sterling banknotes"
   - "stock market economic growth chart"

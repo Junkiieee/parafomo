@@ -1,0 +1,169 @@
+---
+// Ödeme takvimi (Marka 2027'nin imza sayfası): hangi ödeme hangi gün yatar + yattı mı + telefon takvimine ekle.
+// Veri: src/data/odeme-takvimi.ts (kurallar) + data/odeme-durum.json (Bakanlığın "hesaplara yatırıldı" duyuruları, otomatik).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OdemeTakvimi from '../components/OdemeTakvimi.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import { ODEMELER, hatirlatmaGunu, YATIS_GECMISI, AYLAR, GUNLER, haftaGunu, gunAy, duzen, odeme, DURUM_GUNCEL } from '../data/odeme-takvimi';
+
+const D = YATIS_GECMISI;
+const SUTUN = [['engelli', 'Engelli ve 65 yaş'], ['evde-bakim', 'Evde bakım'], ['sed', 'SED'], ['dogum', 'Doğum yardımı']] as const;
+const aylar = [...new Set(SUTUN.flatMap(([k]) => Object.keys(D[k] ?? {})))].sort().reverse().slice(0, 13);
+const haftaSonu = (k: string) => Object.values(D[k]).filter((x) => haftaGunu(x.tarih) % 6 === 0).length;
+const e = duzen('engelli'), b = duzen('evde-bakim'), s = duzen('sed'), dg = duzen('dogum');
+const sonPazar = Object.values(D['evde-bakim']).find((x) => haftaGunu(x.tarih) === 0);
+const HANELI = ODEMELER.filter((o) => o.hane);
+const guncel = new Date(DURUM_GUNCEL ?? Date.now()).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' });
+const ek = (g: number) => ({ 5: '’i', 15: '’i', 16: '’sı', 21: '’i' }[g] ?? '’i');
+
+const title = 'Ödeme Takvimi 2027: Maaş ve Yardımlar Ne Zaman Yatar?';
+const description = `Emekli, memur, engelli, evde bakım, SED, doğum yardımı, KYK ve işsizlik maaşı 2027’de hangi gün yatar? Ay ay takvim, son haneye göre günün ve “yattı mı” bilgisi.`;
+const faq = [
+  { q: 'Engelli maaşı ve 65 yaş aylığı ayın kaçında yatar?', a: `Yasada sabit bir gün yok. Bakanlık son ${e.toplam} ayın ${e.kez} tanesinde ödemeyi ayın ${e.gun}${ek(e.gun)}nde hesaplara yatırdı. Kesin gün her ay Bakanlık duyurusuyla belli olur; bu sayfada duyurunun bağlantısını görürsün.` },
+  { q: 'Evde bakım maaşı ayın kaçında yatar?', a: `Ayın ${b.gun}${ek(b.gun)}nde. Son ${b.toplam} ayın ${b.kez} tanesinde ödeme tam bu günde yapıldı. Ocak ve Temmuz zammı bir ay sonraki ödemeye yansır.` },
+  { q: 'Ödeme günü hafta sonuna gelirse para yatar mı?', a: `Bakanlık ödemelerinde evet: evde bakım maaşı son iki yılda ${haftaSonu('evde-bakim')} kez hafta sonuna denk geldi ve yine o gün yatırıldı${sonPazar ? ` (son örnek ${gunAy(sonPazar.tarih, true)}, Pazar)` : ''}. Memur maaşında hafta sonuna gelen aylarda ödeme günü bankaya ve kuruma göre öne alınabilir.` },
+  { q: 'Memur maaşı ne zaman yatar?', a: 'Memur maaşı her ayın 15’inde peşin ödenir (3472 sayılı Kanun). Ocak zammı 15 Ocak maaşıyla başlar; 1–14 Ocak’ın farkı sonradan ayrıca yatar.' },
+  { q: 'SSK ve Bağ-Kur emeklisi maaşını hangi gün alır?', a: 'SSK emeklileri ayın 17’si ile 26’sı, Bağ-Kur emeklileri 25’i ile 28’i arasında, tahsis numarasının son hanesine göre alır. Kendi gününü yukarıdaki tablodan bulabilirsin.' },
+  { q: 'Takvime ekleyince ne olur?', a: 'iPhone’da ödeme günleri takvim aboneliği olarak eklenir ve biz güncelledikçe değişir. Android’de Google Takvim’e her ay tekrarlayan bir hatırlatma eklenir. Üyelik ve e-posta istemez; istediğin an silebilirsin.' },
+];
+const breadcrumbs = [{ name: 'Ana Sayfa', url: '/' }, { name: 'Ödeme takvimi', url: '/odeme-takvimi/' }];
+---
+<BaseLayout title={title} description={description} faq={faq} breadcrumbs={breadcrumbs} image="/og/odeme-takvimi.png" share="Ödeme takvimini paylaş">
+  <section class="kapak">
+    <div class="container">
+      <h1>Ne zaman yatar?</h1>
+      <p class="kapak-p">2027’de maaş, aylık ve yardımların ödeme günleri. Kim için baktığını seç; günün kalemle işaretlensin.</p>
+      <OdemeTakvimi ay={13} />
+    </div>
+  </section>
+
+  <div class="calc-wrap ot-alt">
+    <section class="table-block" id="son-hane">
+      <h2>Son hanene göre günün</h2>
+      <p class="table-intro">Emekli aylığında tahsis numarasının, KYK’da T.C. kimlik numarasının son hanesi günü belirler. Gününü telefon takvimine tek dokunuşla ekleyebilirsin.</p>
+      <div class="hn" data-hn>
+        <label><span>Ödeme</span><select data-hn-tur>{HANELI.map((o) => <option value={o.id}>{o.ad}</option>)}</select></label>
+        <label><span>Son hane</span><select data-hn-hane>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <option value={n}>{n}</option>)}</select></label>
+        <div class="hn-sonuc" aria-live="polite"><span>Senin günün</span><b class="halka" data-hn-gun>26</b><span data-hn-not>her ayın 26’sı</span></div>
+        <a class="btn btn-primary" data-hn-ekle href="webcal://parafomo.com/takvim/ssk-0.ics">Takvimime ekle</a>
+      </div>
+      <div class="hn-tablolar">
+        {HANELI.map((o) => (
+          <div>
+            <h3>{o.ad}</h3>
+            <table class="rate-table"><thead><tr><th>{o.haneAd}</th><th>Ayın</th></tr></thead>
+              <tbody>{o.hane!.map(([h, g]) => <tr><td>{h.join(', ')}</td><td>{g}</td></tr>)}</tbody></table>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="table-block" id="yatti-mi">
+      <h2>Yattı mı? Son bir yılda gerçekten hangi gün yattı</h2>
+      <p class="table-intro">Aile ve Sosyal Hizmetler Bakanlığı’nın “hesaplara yatırıldı” duyurularının tarihleri. Güne dokununca duyurunun kendisi açılır.</p>
+      <div class="table-scroll">
+        <table class="rate-table yt">
+          <thead><tr><th>Ay</th>{SUTUN.map(([, ad]) => <th>{ad}</th>)}</tr></thead>
+          <tbody>
+            {aylar.map((a, i) => (
+              <tr class={i === 0 ? 'current' : ''}>
+                <td>{AYLAR[+a.slice(5) - 1]} {a.slice(0, 4)}</td>
+                {SUTUN.map(([k]) => { const x = D[k]?.[a]; return <td>{x ? <a href={x.url} target="_blank" rel="noopener">{+x.tarih.slice(8)} {GUNLER[haftaGunu(x.tarih)].slice(0, 3)}</a> : <span class="muted">henüz yok</span>}</td>; })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Son kontrol {guncel}. Duyuru çıkınca bu tablo kendiliğinden güncellenir. Kaynak: <a href="https://aile.gov.tr/haberler/" target="_blank" rel="noopener">aile.gov.tr haberleri</a>.</p>
+    </section>
+
+    <section class="prose-block" id="takvime-ekle">
+      <h2>Telefon takvimine ekle</h2>
+      <p>Bir kez ekle, her ay hatırlasın. Üyelik yok, e-posta yok.</p>
+      <ul class="te">
+        {ODEMELER.map((o) => (
+          <li><span><b>{o.ad}</b><small>{o.kural}</small></span>{o.hane
+            ? <a href="#son-hane">Gününü seç</a>
+            : <a data-takvim={o.id} data-ad={o.ad} data-gun={hatirlatmaGunu(o)} data-not={o.kural} href={`webcal://parafomo.com/takvim/${o.id}.ics`}>Takvimime ekle</a>}</li>
+        ))}
+      </ul>
+      <p class="table-note">iPhone’da takvim aboneliği olarak eklenir ve biz güncelledikçe değişir. Android’de Google Takvim’e her ay tekrarlayan bir hatırlatma eklenir; gün değişirse güncellenmez, o yüzden ayın başında buraya bir bak.</p>
+    </section>
+
+    {ZAM_SEZONU ? <ZamAlarmi /> : <Newsletter compact />}
+
+    <section class="faq-block"><h2>Sık sorulanlar</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+
+    <section class="sources">
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li>Engelli, evde bakım, SED, doğum, koruyucu aile: Aile ve Sosyal Hizmetler Bakanlığı duyuruları (son 24 ay).</li>
+        <li>Memur maaşı: 3472 sayılı Kanun md. 1. İşsizlik ödeneği: 4447 sayılı Kanun md. 50.</li>
+        <li>SSK ve Bağ-Kur: SGK ödeme takvimi. KYK: Gençlik ve Spor Bakanlığı duyurusu ({odeme('kyk').gun[0]}–{odeme('kyk').gun[1]} arası).</li>
+        <li>Enflasyon günleri TÜİK, faiz kararları Merkez Bankası, bayramlar Diyanet takvimi.</li>
+      </ul>
+    </section>
+  </div>
+
+  <Fragment slot="end">
+    <script type="application/json" id="hn-veri" set:html={JSON.stringify(Object.fromEntries(HANELI.map((o) => [o.id, { ad: o.ad, h: Object.fromEntries(o.hane!.flatMap(([hs, g]) => hs.map((h) => [h, g]))) }])))} />
+    <script>
+      import { googleBagi, iosMu } from '../data/takvim-bagi';
+      const ios = iosMu();
+      const bagla = (a: HTMLAnchorElement, besleme: string, ad: string, gun: number, not: string) => {
+        a.href = ios ? `webcal://parafomo.com/takvim/${besleme}.ics` : googleBagi(ad, gun, not);
+        if (!ios) { a.target = '_blank'; a.rel = 'noopener'; }
+      };
+      document.querySelectorAll<HTMLAnchorElement>('[data-takvim]').forEach((a) => bagla(a, a.dataset.takvim!, a.dataset.ad!, Number(a.dataset.gun), a.dataset.not!));
+      const k = document.querySelector<HTMLElement>('[data-hn]')!;
+      const H = JSON.parse(document.getElementById('hn-veri')!.textContent!) as Record<string, { ad: string; h: Record<string, number> }>;
+      const $ = <T extends Element>(s: string) => k.querySelector<T>(s)!;
+      const tur = $<HTMLSelectElement>('[data-hn-tur]'), hane = $<HTMLSelectElement>('[data-hn-hane]'), gun = $<HTMLElement>('[data-hn-gun]'), not = $<HTMLElement>('[data-hn-not]'), ekle = $<HTMLAnchorElement>('[data-hn-ekle]');
+      const EK: Record<number, string> = { 6: '’sı', 7: '’si', 8: '’i', 9: '’u', 10: '’u', 17: '’si', 18: '’i', 19: '’u', 20: '’si', 21: '’i', 22: '’si', 23: '’ü', 24: '’ü', 25: '’i', 26: '’sı', 27: '’si', 28: '’i' };
+      try { const s = JSON.parse(localStorage.getItem('pf-hane') || 'null'); if (s && H[s[0]]) { tur.value = s[0]; hane.value = s[1]; } } catch { /* depolama kapalı */ }
+      const yaz = (kaydet: boolean) => {
+        const x = H[tur.value];
+        [...hane.options].forEach((o) => { o.hidden = o.disabled = x.h[o.value] == null; });
+        if (x.h[hane.value] == null) hane.value = Object.keys(x.h)[0];
+        const g = x.h[hane.value];
+        gun.textContent = String(g); not.textContent = `her ayın ${g}${EK[g] ?? ''}`;
+        bagla(ekle, `${tur.value}-${hane.value}`, x.ad, g, `Son hanesi ${hane.value} olanların günü`);
+        gun.classList.remove('halka-ciz'); void gun.offsetWidth; gun.classList.add('halka-ciz');
+        if (kaydet) try { localStorage.setItem('pf-hane', JSON.stringify([tur.value, hane.value])); } catch { /* depolama kapalı */ }
+      };
+      k.addEventListener('change', () => yaz(true)); yaz(false);
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLElement>('[data-takvim], [data-hn-ekle]');
+        if (a) try { (window as any).gtag('event', 'takvime_ekle', { takvim: a.dataset.takvim ?? `${tur.value}-${hane.value}` }); } catch { /* onay yok */ }
+      });
+    </script>
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .kapak { background: var(--not); padding: clamp(1.3rem, 3.5vw, 2.4rem) 0 2rem; }
+  .kapak h1 { font-size: clamp(2.3rem, 1.5rem + 4vw, 4rem); line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+  .kapak-p { font-size: var(--step-1); line-height: 1.4; max-width: 56ch; margin: 0 0 1.2rem; }
+  .ot-alt { max-width: var(--maxw); padding-inline: clamp(1.1rem, 4vw, 2rem); }
+  .ot-alt > :global(*) > :global(p), .ot-alt > :global(.faq-block), .ot-alt .te { max-width: 46rem; }
+  .hn { display: grid; gap: 1rem; padding: 1.25rem; background: var(--not); border-radius: 4px; margin-bottom: 1.8rem; }
+  .hn label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
+  .hn select { min-height: 50px; padding: 0 0.8rem; border: 1.5px solid var(--murekkep); border-radius: 8px; background: var(--kagit); font: 600 1.1rem/1 var(--font-sans); color: var(--murekkep); }
+  .hn-sonuc { display: flex; align-items: center; gap: 1.6rem; font-weight: 600; }
+  .hn-sonuc b { font-family: var(--font-kalin); font-weight: 800; font-size: 2.5rem; line-height: 1; letter-spacing: -0.03em; }
+  .hn-tablolar { display: grid; gap: 1.6rem 2.2rem; }
+  .hn-tablolar h3 { margin: 0 0 0.3rem; }
+  .yt td, .yt th { white-space: nowrap; }
+  .te { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 2px solid var(--murekkep); }
+  .te li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.8rem 0; border-bottom: 1px solid var(--cizgi); }
+  .te small { display: block; font-size: 0.93rem; color: var(--murekkep-3); line-height: 1.35; }
+  .te b { line-height: 1.3; }
+  .te a { flex: none; font-weight: 700; }
+  @media (min-width: 720px) {
+    .hn { grid-template-columns: minmax(0, 1fr) 7.5rem auto auto; align-items: end; gap: 1.2rem 1.6rem; }
+    .hn-sonuc { padding-bottom: 0.35rem; white-space: nowrap; }
+    .hn-tablolar { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

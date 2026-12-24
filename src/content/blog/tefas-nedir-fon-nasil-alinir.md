@@ -33,7 +33,7 @@ shorts_visuals:
   - "object|smartphone banking app"
   - "building|Borsa İstanbul"
   - "object|wall clock"
-  - "logo|ParaFOMO logo"
+  - "logo|Parafomo logo"
 ---
 
 Bir arkadaşın "TEFAS'tan fon aldım" dediğinde neyin kastedildiğini merak ettiysen doğru yerdesin. **TEFAS nedir** sorusunun kısa cevabı: Türkiye'deki yatırım fonlarını tek bir pazar yerinde toplayan, bankan hangisi olursa olsun neredeyse her fonu almanı sağlayan elektronik platform. Bu rehberde TEFAS'ın nasıl çalıştığını, **TEFAS'tan fon nasıl alınır** adım adım, 13:30 kuralını, valör sürelerini, fon türlerini ve vergiyi tek yerde topladık.

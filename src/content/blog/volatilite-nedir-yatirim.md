@@ -22,7 +22,7 @@ shorts:
   - "İki portföy aynı getiriyi sunarsa kazanan, daha az riskle bunu başarandır."
   - "Sharpe oranı tam bunu ölçer: risksiz faizi aşan getirinin dalgalanmaya bölümü."
   - "Sharpe oranın 1'in altındaysa aynı riski taşıyarak daha iyi alternatifler vardı."
-  - "Peki senin portföyünün Sharpe oranı kaç? ParaFOMO'ya abone ol, ücretsiz portföy takibini parafomo.com'da hemen dene."
+  - "Peki senin portföyünün Sharpe oranı kaç? Parafomo'ya abone ol, ücretsiz portföy takibini parafomo.com'da hemen dene."
 shorts_broll:
   - "stock market volatility chart"
   - "investment portfolio risk comparison"

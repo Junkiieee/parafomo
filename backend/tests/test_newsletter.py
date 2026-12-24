@@ -100,7 +100,8 @@ def _age_confirm_sent(email, minutes=11):
 
 def test_pending_zam_alarm_keeps_tag_after_bulletin_form(client, outbox):
     _sub_src(client, "z@example.com", "zam-alarmi:/asgari-ucret-hesaplama/", "10.6.0.1")
-    assert outbox[-1]["subject"].startswith("Parafomo zam alarmı")
+    assert "zam alarmını onayla" in outbox[-1]["subject"]
+    assert "Kaydımı onayla" in outbox[-1]["html"] and "/newsletter/confirm?token=" in outbox[-1]["html"]
     _age_confirm_sent("z@example.com")  # 10 dk sonra: yeniden gönderim yolu
     _sub_src(client, "z@example.com", "bulten:/emekli-zammi/", "10.6.0.2")
     src = _source("z@example.com")

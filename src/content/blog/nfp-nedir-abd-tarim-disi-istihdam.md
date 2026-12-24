@@ -108,7 +108,7 @@ Altın ve döviz arasındaki bu ilişkiyi daha ayrıntılı anlamak isteyenler i
 - **Yayın sıklığı:** Aylık (genellikle her ayın ilk Cuması)
 - **Yayın saati:** ABD saatiyle 08:30 = **15:30 Türkiye saati** (ABD kış saati döneminde 16:30)
 - **Resmi kaynak:** BLS.gov (U.S. Bureau of Labor Statistics)
-- **Pratik takip:** [ParaFOMO Ekonomik Takvim](/ekonomik-takvim/) sayfasında NFP dahil tüm kritik veri günlerini önceden görebilirsiniz.
+- **Pratik takip:** [Parafomo Ekonomik Takvim](/ekonomik-takvim/) sayfasında NFP dahil tüm kritik veri günlerini önceden görebilirsiniz.
 
 Aynı raporda ayrıca şunlar da açıklanır:
 - **[İşsizlik oranı (Unemployment Rate)](/blog/abd-issizlik-orani-nedir-nfp-etkisi)** — iş arayan ama bulamayanların işgücüne oranı; NFP ile birlikte Fed'in yön tayininde belirleyici.

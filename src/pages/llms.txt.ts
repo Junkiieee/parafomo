@@ -56,9 +56,9 @@ export const GET: APIRoute = async () => {
     .slice(0, 40);
 
   const lines: string[] = [
-    '# ParaFOMO',
+    '# Parafomo',
     '',
-    '> ParaFOMO (parafomo.com), Türk tasarruf sahiplerinin enflasyon karşısında birikimini veriyle korumasına yardım eden Türkçe kişisel finans sitesidir. Maaş, emekli ve memur zammı, sosyal yardımlar, vergi-harç zamları, kredi ve mevduat için güncel resmî oranlarla hesaplayıcılar; altın, gümüş, dolar, euro, BIST 100 ve bitcoin için TL bazında tarihsel getiri tabloları; TCMB, TÜİK ve Fed takvimleri; halka arz takvimi sunar. Yatırım tavsiyesi vermez; rakamı kaynağı ve tarihiyle gösterir.',
+    '> Parafomo (parafomo.com), Türk tasarruf sahiplerinin enflasyon karşısında birikimini veriyle korumasına yardım eden Türkçe kişisel finans sitesidir. Maaş, emekli ve memur zammı, sosyal yardımlar, vergi-harç zamları, kredi ve mevduat için güncel resmî oranlarla hesaplayıcılar; altın, gümüş, dolar, euro, BIST 100 ve bitcoin için TL bazında tarihsel getiri tabloları; TCMB, TÜİK ve Fed takvimleri; halka arz takvimi sunar. Yatırım tavsiyesi vermez; rakamı kaynağı ve tarihiyle gösterir.',
     '',
     `Veri sayfaları otomatik güncellenir (kaynaklar: TÜİK, TCMB/EVDS, Resmî Gazete, Gelir İdaresi, SGK, Yahoo Finance, halkarz.com). Her sayfada "son güncelleme" tarihi ve yöntem notu vardır: ${U}/metodoloji/`,
     '',

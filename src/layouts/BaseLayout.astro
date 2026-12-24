@@ -9,6 +9,7 @@ import RelatedGuides from '../components/RelatedGuides.astro';
 import ShareBar from '../components/ShareBar.astro';
 import { TOOLS } from '../data/tools';
 import '../styles/global.css';
+import '../styles/kit.css';
 
 interface Props {
   title?: string;
@@ -211,15 +212,17 @@ const shareLabel = typeof share === 'string' ? share : calcLd ? 'Bu hesaplayıc�
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#ffe45e" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Gövde fontu ve Türkçe harf alt kümesi önceden yüklenir (inter-tr 3,6 KB: ğ ş İ ₺). inter-tr yüklenmezse
-         font-display: optional ile ilk ziyarette Türkçe harfler kelime içinde sistem fontuyla karışık görünür. -->
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-tr.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Archivo: metin + başlık ve Türkçe harf alt kümeleri (toplam 44 KB) önceden yüklenir. "tr" dosyaları (ğ ş İ ₺)
+         yüklenmezse font-display: optional ile ilk ziyarette Türkçe harfler sistem fontuyla karışık görünür. -->
+    <link rel="preload" href="/fonts/archivo-metin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-baslik.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-metin-tr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-baslik-tr.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -299,6 +302,20 @@ const shareLabel = typeof share === 'string' ? share : calcLd ? 'Bu hesaplayıc�
         }
         if (document.readyState === 'complete') run(); else addEventListener('load', run);
         addEventListener('resize', function () { requestAnimationFrame(run); }, { passive: true });
+      })();
+    </script>
+    <script is:inline>
+      // Kalem halkası: çizim bitince animasyon sınıfını kaldır; hesap sonucu değişince (yazma durunca) yeniden çiz.
+      (function () {
+        document.addEventListener('animationend', function (e) { if (e.animationName === 'halka-ciz') e.target.classList.remove('halka-ciz', 'ciz', 'ot-ciz'); });
+        if (!window.MutationObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.result-value').forEach(function (el) {
+          var t, son = el.textContent;
+          new MutationObserver(function () {
+            clearTimeout(t);
+            t = setTimeout(function () { if (el.textContent === son) return; son = el.textContent; el.classList.add('ciz'); }, 450);
+          }).observe(el, { childList: true, characterData: true, subtree: true });
+        });
       })();
     </script>
     {/* Sayfa script'leri (slot="end"): body içinde ve sayı normalleştiriciden sonra çalışır. Önceden BaseLayout

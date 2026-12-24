@@ -1,0 +1,43 @@
+---
+// "Ne kadar?" — 2027 tutarlarının tek sayfası (Marka 2027). Rakamlar src/data/tutarlar.ts'ten; sayfada elle rakam yok.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import TutarTablosu from '../components/TutarTablosu.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import { TUTARLAR, tutar, ZAM_KESIN, TAHMIN_VAR } from '../data/tutarlar';
+const t = (id: string) => tutar(id)!;
+const y = (id: string) => (t(id).yeni ? `${t(id).durum === 'tahmin' ? 'yaklaşık ' : ''}${t(id).yeni}` : t(id).bugun);
+const title = '2027 Maaş, Yardım ve Harç Tutarları: Hepsi Tek Tabloda';
+const description = `2027’de ne kadar? Asgari ücret ${y('asgari')}, evde bakım ${y('evde-bakim')}, engelli aylığı ${y('engelli-40')}, SED, emekli ve memur zammı, kira. Hepsi tek tabloda.`;
+const faq = [
+  { q: '2027 asgari ücret ne kadar?', a: `Net asgari ücret 2027’de ${t('asgari').yeni ?? t('asgari').bugun}${t('asgari').yeni ? ` oldu; 2026’da ${t('asgari').bugun} idi. Yeni tutar 1 Ocak 2027’den geçerli.` : '.'}` },
+  { q: 'Ocak 2027’de emekli ve memur zammı ne kadar?', a: `SSK ve Bağ-Kur emeklisi için ${y('emekli-zammi')}, memur ve memur emeklisi için ${y('memur-zammi')}. ${ZAM_KESIN ? 'Oranlar Aralık enflasyonuyla kesinleşti.' : 'Kesin oran Aralık enflasyonuyla birlikte 4 Ocak 2027’de belli olur; buradaki rakam açıklanan ayların enflasyonuyla yapılan tahmindir.'}` },
+  { q: 'Evde bakım ve engelli maaşı 2027’de ne kadar olacak?', a: `Evde bakım maaşı ${y('evde-bakim')}, engelli aylığı %40–69 için ${y('engelli-40')}, %70 ve üzeri için ${y('engelli-70')}, 65 yaş aylığı ${y('yas-65')}. Zam memur katsayısıyla gelir ve 2026’daki uygulamaya göre Şubat ödemesine yansır.` },
+  { q: 'Bu tablodaki ≈ işareti ne demek?', a: 'O rakam henüz resmî olarak açıklanmadı; açıklanan enflasyon ve toplu sözleşme oranlarıyla bizim hesabımız. Resmî rakam çıkınca tablo aynı gün güncellenir ve işaret kalkar.' },
+];
+const breadcrumbs = [{ name: 'Ana Sayfa', url: '/' }, { name: 'Ne kadar?', url: '/ne-kadar/' }];
+---
+<BaseLayout title={title} description={description} faq={faq} breadcrumbs={breadcrumbs} image="/og/ne-kadar.png" share="Bu tabloyu paylaş">
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <h1>2027’de ne kadar?</h1>
+      <GuncellemeSatiri kaynak="Resmî Gazete, TÜİK, SGK ve bakanlık duyuruları" />
+      <p class="lede">Maaş, aylık, yardım, burs, kira ve harç tutarları: bugün kaç lira, Ocak’ta kaç lira olacak. <mark class="nk-m">Sarı</mark> olan açıklandı; ≈ olan, açıklanan enflasyon ve toplu sözleşmeyle yaptığımız hesap.</p>
+    </header>
+    <nav class="nk-nav" aria-label="Gruplar">{TUTARLAR.map((g) => <a href={`#grup-${g.id}`}>{g.ad}</a>)}</nav>
+    <div class="nk"><TutarTablosu baslikDuzeyi="h2" /></div>
+    <p class="table-note">Satırın adına dokununca o ödemenin şartlarını, hesabını ve kaynağını görürsün. Tutarların hangi gün yattığı: <a href="/odeme-takvimi/">ödeme takvimi</a>.</p>
+    {ZAM_SEZONU ? <ZamAlarmi konu="zammı" baslik="Ocak 2027 rakamları kesinleştiği gün e-postana gelsin" /> : <Newsletter compact />}
+    <section class="faq-block"><h2>Sık sorulanlar</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+  </div>
+</BaseLayout>
+<style>
+  .nk-m { background: var(--not); padding: 0 0.25em; border-radius: 3px; font-weight: 700; color: inherit; }
+  .nk-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 1.8rem; }
+  .nk-nav a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; padding: 0.2rem 0; }
+  .nk { display: grid; gap: 2.6rem; }
+  .nk :global(.tt) { scroll-margin-top: 84px; }
+  .nk :global(.tt h2) { font-size: var(--step-2); }
+</style>

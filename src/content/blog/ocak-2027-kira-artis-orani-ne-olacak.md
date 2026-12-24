@@ -72,7 +72,7 @@ Ocak 2027 tavanını belirleyecek tek eksik veri **Aralık 2026 aylık enflasyon
 | %1,5 | %31,12 | %30,85 |
 | %2,0 | %31,18 | %31,50 |
 
-*Hesap: ParaFOMO, TÜİK TÜFE aylık değişimleri (Kasım 2026'ya kadar). Senaryolar tahmin değil, olası aralıktır.*
+*Hesap: Parafomo, TÜİK TÜFE aylık değişimleri (Kasım 2026'ya kadar). Senaryolar tahmin değil, olası aralıktır.*
 
 Yani Aralık'ta aylık enflasyon %0,6 da gelse %2 de gelse, **Ocak 2027 kira artış oranı %31 civarında** kalıyor. Fark en fazla 0,17 puan; 20.000 TL'lik bir kirada ayda yaklaşık 34 TL demek.
 
@@ -129,4 +129,4 @@ Ocak'ta değişen diğer kalemler (MTV, harçlar, cezalar) için [2027 zam liste
 - Kesin oran **TÜİK'in Aralık bülteniyle (4 Ocak 2027 bekleniyor)** netleşir; 20.000 TL'lik kira azami yaklaşık **26.200 TL** olur.
 - Sözleşmede yazan daha yüksek oranlar geçersizdir; 5 yılı dolan kiralarda tespit davası ayrı bir yoldur.
 
-*Yasal not: Bu içerik yalnızca genel bilgilendirme amaçlıdır; hukuki danışmanlık veya yatırım tavsiyesi değildir. Senaryo tablosu ParaFOMO'nun TÜİK verisiyle yaptığı hesaptır, resmî oran değildir. Sözleşmeye özgü durumlar için bir avukata veya arabulucuya danışın.*
+*Yasal not: Bu içerik yalnızca genel bilgilendirme amaçlıdır; hukuki danışmanlık veya yatırım tavsiyesi değildir. Senaryo tablosu Parafomo'nun TÜİK verisiyle yaptığı hesaptır, resmî oran değildir. Sözleşmeye özgü durumlar için bir avukata veya arabulucuya danışın.*

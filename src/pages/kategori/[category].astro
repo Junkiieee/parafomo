@@ -45,58 +45,39 @@ const catTools = (CAT_TOOLS[cat.slug] ?? [])
 
 <BaseLayout
   title={`${cat.name} Yazıları`}
-  description={`${cat.name} kategorisindeki tüm ParaFOMO rehberleri: ${cat.desc}`}
+  description={`${cat.name} kategorisindeki tüm Parafomo rehberleri: ${cat.desc}`}
 >
-  <div class="container page-head">
-    <span class="eyebrow">Kategori</span>
+  <div class="container yl">
     <h1>{cat.name}</h1>
-    <p class="soft lede">{cat.desc}</p>
-    <div class="filter-bar">
-      <a href="/blog" class="filter">Tümü</a>
-      {CATEGORIES.map((c) => (
-        <a href={`/kategori/${c.slug}`} class:list={['filter', { active: c.slug === cat.slug }]}>{c.name}</a>
-      ))}
-    </div>
-  </div>
+    <p class="lede">{cat.desc}</p>
+    <nav class="yl-kat" aria-label="Konular"><a href="/blog/">Bütün yazılar</a>{CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => <a href={`/kategori/${c.slug}/`}>{c.name}</a>)}</nav>
 
-  {catTools.length > 0 && (
-    <div class="container cat-tools">
-      <h2>{cat.name} araçları ve verileri</h2>
-      <div class="cat-tools-grid">
-        {catTools.map((t) => (
-          <a class="cat-tool" href={t.href}><strong>{t.ad} →</strong><span>{t.aciklama}</span></a>
-        ))}
-      </div>
-    </div>
-  )}
+    {catTools.length > 0 && (
+      <section class="yl-arac"><h2>Bu konuda hesapla</h2><ul>{catTools.map((t) => <li><a href={t.href}><b>{t.ad}</b><span>{t.aciklama}</span></a></li>)}</ul></section>
+    )}
 
-  <div class="container">
     {catPosts.length > 0 ? (
-      <h2 class="sr-only">Yazılar</h2>
-      <div class="post-grid">
-        {catPosts.map((p, i) => <PostCard post={p} eager={i === 0} />)}
-      </div>
+      <><h2 class="yl-b">Yazılar</h2><div class="yl-liste">{catPosts.map((p, i) => <PostCard post={p} eager={i === 0} />)}</div></>
     ) : (
-      <p class="empty soft">Bu kategoride henüz yazı yok. Çok yakında!</p>
+      <p>Bu konuda henüz yazı yok. <a href="/blog/">Bütün yazılara bak</a>.</p>
     )}
   </div>
 </BaseLayout>
 
 <style>
-  .cat-tools { margin: 0 auto 2rem; }
-  .cat-tools h2 { font-size: var(--step-1); margin: 0 0 .8rem; }
-  .cat-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
-  .cat-tool { display: flex; flex-direction: column; gap: .2rem; padding: .75rem .9rem; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); background: var(--bg-card); text-decoration: none; }
-  .cat-tool:hover { border-color: var(--brand-2); }
-  .cat-tool strong { color: var(--brand-ink); font-size: .95rem; }
-  .cat-tool span { color: var(--text-soft); font-size: .82rem; }
-  .page-head { padding-top: 3rem; text-align: center; }
-  .page-head h1 { font-size: var(--step-3); margin: 0.6rem 0; }
-  .page-head .lede { font-size: var(--step-1); max-width: 52ch; margin: 0 auto 1.6rem; }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2.5rem; }
-  .filter { font-size: var(--step--1); font-weight: 500; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-soft); }
-  .filter:hover { border-color: var(--brand); color: var(--brand); }
-  .filter.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
-  .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.4rem; }
-  .empty { text-align: center; padding: 3rem 0; }
+  .yl { padding-top: clamp(1.3rem, 3.5vw, 2.4rem); }
+  .yl h1 { font-size: var(--step-4); line-height: 1.02; margin: 0 0 0.6rem; }
+  .yl-kat { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin: 1.1rem 0 1.7rem; }
+  .yl-kat a { padding: 0.25rem 0; font-weight: 700; color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .yl-kat a:hover { color: var(--kalem); }
+  .yl-arac { padding: 1.1rem 1.25rem 0.4rem; background: var(--not); border-radius: 4px; }
+  .yl-arac h2, .yl-b { font-size: var(--step-2); margin: 0 0 0.6rem; }
+  .yl-b { margin-top: 2.4rem; }
+  .yl-arac ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2rem; }
+  .yl-arac a { display: block; padding: 0.65rem 0; border-top: 1px solid rgba(21, 22, 28, 0.2); color: var(--murekkep); }
+  .yl-arac b { display: block; line-height: 1.3; }
+  .yl-arac a:hover b { color: var(--kalem); }
+  .yl-arac span { display: block; font-size: 0.93rem; line-height: 1.35; color: var(--murekkep-2); }
+  .yl-liste { display: grid; gap: 0 3rem; border-top: 2px solid var(--murekkep); }
+  @media (min-width: 860px) { .yl-liste { grid-template-columns: 1fr 1fr; } .yl-arac ul { grid-template-columns: 1fr 1fr; } }
 </style>

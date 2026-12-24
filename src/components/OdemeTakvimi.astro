@@ -1,0 +1,267 @@
+---
+// Markanın imza parçası: ödeme günleri takvimi. Gün sayıları takvim yaprağında durur, seçilen grubun ödeme günleri
+// tükenmez kalemle daire içine alınır; yanında o ayın listesi. Ana sayfa (4 ay) ve /odeme-takvimi/ (13 ay) kullanır.
+// İçerik build'de basılır (JS'siz de okunur); betik yalnız ay/grup değiştirir, bugünü işaretler ve seçimi hatırlar
+// (localStorage 'pf-kim' — cihazda kalır, sunucuya gitmez).
+import { AYLIK, AYLAR, GUNLER, haftaGunu, gunAy, TUM_OLAYLAR, type Olay } from '../data/odeme-takvimi';
+import { TUTARLAR } from '../data/tutarlar';
+interface Props { ay?: number; baslikEtiketi?: string }
+const { ay: ayAdet = 4 } = Astro.props;
+const simdi = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);          // TSİ
+const ilk = Math.max(0, AYLIK.findIndex((a) => a.ay === simdi.slice(0, 7)));
+const AY = AYLIK.slice(ayAdet >= 13 ? 0 : ilk, ayAdet >= 13 ? 13 : ilk + ayAdet);
+const acik = Math.max(0, AY.findIndex((a) => a.ay === simdi.slice(0, 7)));
+const GRUPLAR = [{ id: 'hepsi', kim: 'Hepsi' }, ...TUTARLAR.map((g) => ({ id: g.id, kim: g.kim }))];
+const KISA = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
+const bosluk = (y: number, m: number) => (haftaGunu(`${y}-${String(m).padStart(2, '0')}-01`) + 6) % 7;
+const gunSayisi = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const icerir = (o: Olay, t: string) => o.bas <= t && t <= o.bit;
+const aralik = (o: Olay) => (o.bas === o.bit ? '' : `${+o.bas.slice(8)}–${+o.bit.slice(8)}`);
+// Sıradaki ödeme yaprağı: bugünden sonraki (ya da bugün başlayan) ilk ödeme; grup seçilince betik değiştirir.
+const odemeler = TUM_OLAYLAR.filter((o) => o.tur === 'odeme' && !o.yatti && o.bit >= simdi)
+  .sort((a, b) => a.bas.localeCompare(b.bas)).slice(0, 40);
+const siradaki = odemeler.find((o) => o.bas >= simdi) ?? odemeler[0];
+const siraPaket = odemeler.map((o) => [o.bas, o.bit, o.grup, o.ad, o.tutar ?? '', o.href, o.id.replace(/-\d{4}-\d{2}$/, ''), o.not ?? '']);
+const paket = AY.map((a) => ({ ay: a.ay, ad: a.ad, o: a.olaylar.map((o) => [o.bas, o.bit, o.grup, o.tur]) }));
+---
+<div class="ot" data-ot>
+  <div class="ot-kim" role="group" aria-label="Kimin ödemelerini görmek istiyorsun?">
+    {GRUPLAR.map((g, i) => <button type="button" data-kim={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.kim}</button>)}
+  </div>
+
+  <div class="ot-iki">
+    <div class="ot-sol">
+    <div class="ot-sira" data-sira>
+      <div class="ot-yp"><i data-s="ay">{AYLAR[+siradaki.bas.slice(5, 7) - 1]}</i><b class:list={['halka halka-ciz', { uzun: siradaki.bas !== siradaki.bit }]} data-s="gun">{siradaki.bas === siradaki.bit ? +siradaki.bas.slice(8) : `${+siradaki.bas.slice(8)}–${+siradaki.bit.slice(8)}`}</b><i data-s="hafta">{siradaki.bas === siradaki.bit ? GUNLER[haftaGunu(siradaki.bas)] : ''}</i></div>
+      <div class="ot-sm">
+        <p data-s="ne">Sıradaki ödeme</p>
+        <h2><a href={siradaki.href} data-s="ad">{siradaki.ad}</a></h2>
+        <p class="ot-stutar" data-s="tutar">{siradaki.tutar}</p>
+      </div>
+      <div class="ot-sb"><a class="btn btn-primary" href="/odeme-takvimi/#takvime-ekle" data-s="ekle">Takvimime ekle</a><a class="btn btn-ghost" href="https://wa.me/" target="_blank" rel="nofollow noopener" data-s="wa">WhatsApp’ta gönder</a></div>
+    </div>
+    <div class="ot-yaprak">
+      <div class="ot-ust">
+        <button type="button" data-yon="-1" aria-label="Önceki ay" disabled={acik === 0}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+        <p class="ot-ay" aria-live="polite">{AY[acik].ad}</p>
+        <button type="button" data-yon="1" aria-label="Sonraki ay" disabled={acik === AY.length - 1}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+      </div>
+      <div class="ot-hafta" aria-hidden="true">{KISA.map((k) => <span>{k}</span>)}</div>
+      {AY.map((a, i) => (
+        <ol class="ot-gunler" data-ay={a.ay} hidden={i !== acik} style={`--bos:${bosluk(a.y, a.m)}`}>
+          {Array.from({ length: gunSayisi(a.y, a.m) }, (_, g) => {
+            const t = `${a.ay}-${String(g + 1).padStart(2, '0')}`;
+            const var_ = a.olaylar.filter((o) => icerir(o, t));
+            return <li data-t={t} class:list={[{ 'ot-var': var_.length > 0, 'ot-pz': haftaGunu(t) === 0 }]}><span>{g + 1}</span></li>;
+          })}
+        </ol>
+      ))}
+    </div>
+    </div>
+
+    <div class="ot-sag">
+      {AY.map((a, i) => (
+        <ol class="ot-liste" data-ay={a.ay} hidden={i !== acik}>
+          {a.olaylar.map((o) => (
+            <li class:list={['ot-o', `ot-${o.tur}`, { gecti: (o.yatti?.tarih ?? o.bit) < simdi, yatti: !!o.yatti }]} data-grup={o.grup} data-bas={o.bas} data-bit={o.bit}>
+              <span class="ot-tarih"><b class:list={[{ uzun: !!aralik(o) }]}>{aralik(o) || +o.bas.slice(8)}</b><i>{o.bas === o.bit ? GUNLER[haftaGunu(o.bas)].slice(0, 3) : AYLAR[a.m - 1].slice(0, 3)}</i></span>
+              <span class="ot-ne">
+                <a href={o.href}>{o.ad}</a>
+                <small>
+                  {o.yatti
+                    ? <>Yattı, <a href={o.yatti.url} target="_blank" rel="noopener">Bakanlık duyurusu, {gunAy(o.yatti.tarih)}</a></>
+                    : <>{o.not}{o.tahmini ? ' (bekleniyor)' : ''}</>}
+                </small>
+              </span>
+              {o.yatti ? <span class="ot-yatti">Yattı</span> : o.tutar && <span class="ot-tutar">{o.tutar}</span>}
+            </li>
+          ))}
+        </ol>
+      ))}
+      <details class="ot-gecen" hidden><summary>Bu ay yatanlar</summary><ol class="ot-liste"></ol></details>
+      <p class="ot-bos" hidden>Bu ay bu grup için düzenli bir ödeme günü yok.</p>
+    </div>
+  </div>
+  <script type="application/json" data-ot-veri set:html={JSON.stringify(paket)} />
+  <script type="application/json" data-ot-sira set:html={JSON.stringify(siraPaket)} />
+</div>
+
+<script>
+  import { googleBagi, iosMu } from '../data/takvim-bagi';
+  document.querySelectorAll<HTMLElement>('[data-ot]').forEach((kok) => {
+    type P = { ay: string; ad: string; o: [string, string, string, string][] };
+    const V = JSON.parse(kok.querySelector('[data-ot-veri]')!.textContent || '[]') as P[];
+    const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+    const oku = () => { try { return localStorage.getItem('pf-kim'); } catch { return null; } };
+    const yaz = (v: string) => { try { localStorage.setItem('pf-kim', v); } catch { /* depolama kapalı */ } };
+    const d = <T extends Element>(s: string) => [...kok.querySelectorAll<T>(s)];
+    let kim = oku() || 'hepsi';
+    if (!kok.querySelector(`[data-kim="${kim}"]`)) kim = 'hepsi';
+    let i = Math.max(0, V.findIndex((x) => x.ay === bugun.slice(0, 7)));
+    const uyar = (g: string) => kim === 'hepsi' || g === kim || g === 'herkes';
+    // Sıradaki ödeme yaprağı
+    const S = JSON.parse(kok.querySelector('[data-ot-sira]')!.textContent || '[]') as string[][];
+    const AYL = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const HG = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    const e = (k: string) => kok.querySelector<HTMLElement>(`[data-s="${k}"]`)!;
+    const sirala = () => {
+      const l = S.filter((o) => o[1] >= bugun && (kim === 'hepsi' || o[2] === kim));
+      const o = l.find((x) => x[0] >= bugun) ?? l[0];
+      const kutu = kok.querySelector<HTMLElement>('[data-sira]')!;
+      kutu.hidden = !o;
+      if (!o) return;
+      const [bas, bit, , ad, tutar, href, id, not] = o, tek = bas === bit, g = +bas.slice(8);
+      const fark = Math.round((Date.parse(bas) - Date.parse(bugun)) / 864e5);
+      e('ay').textContent = AYL[+bas.slice(5, 7) - 1];
+      e('gun').textContent = tek ? String(g) : `${g}–${+bit.slice(8)}`;
+      e('gun').classList.toggle('uzun', !tek);
+      e('gun').classList.remove('halka-ciz'); void e('gun').offsetWidth; e('gun').classList.add('halka-ciz');
+      e('hafta').textContent = tek ? HG[new Date(bas + 'T12:00:00Z').getUTCDay()] : '';
+      e('ne').textContent = fark <= 0 ? (tek ? 'Bugün' : 'Bugün başladı') : fark === 1 ? 'Yarın' : `${fark} gün sonra`;
+      const a = e('ad') as HTMLAnchorElement; a.textContent = ad; a.href = href;
+      e('tutar').textContent = tutar || not;
+      const ekle = e('ekle') as HTMLAnchorElement, haneli = /^(ssk|bagkur|kyk)$/.test(id);
+      ekle.href = haneli ? '/odeme-takvimi/#son-hane' : iosMu() ? `webcal://parafomo.com/takvim/${id}.ics` : googleBagi(ad, id === 'dogum' ? 25 : g, not);
+      ekle.textContent = haneli ? 'Gününü bul' : 'Takvimime ekle';
+      if (!haneli && !iosMu()) { ekle.target = '_blank'; ekle.rel = 'noopener'; } else ekle.removeAttribute('target');
+      (e('wa') as HTMLAnchorElement).href = 'https://wa.me/?text=' + encodeURIComponent(`${ad}: ${tek ? g : `${g}–${+bit.slice(8)}`} ${AYL[+bas.slice(5, 7) - 1]}${tutar ? ', ' + tutar : ''}\nBütün ödeme günleri: https://parafomo.com/odeme-takvimi/?utm_source=whatsapp&utm_medium=social&utm_campaign=sirada`);
+    };
+    const ciz = (animasyon: boolean) => {
+      const a = V[i];
+      kok.querySelector('.ot-ay')!.textContent = a.ad;
+      (kok.querySelector('[data-yon="-1"]') as HTMLButtonElement).disabled = i === 0;
+      (kok.querySelector('[data-yon="1"]') as HTMLButtonElement).disabled = i === V.length - 1;
+      d<HTMLElement>('.ot-gunler, .ot-liste').forEach((x) => (x.hidden = x.dataset.ay !== a.ay));
+      d<HTMLButtonElement>('[data-kim]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kim === kim)));
+      // Halka: grup seçiliyse o grubun bütün günleri; "Hepsi"nde yalnız sıradaki ödeme günü (her şey işaretliyse hiçbiri değildir)
+      const uygun = a.o.filter((o) => (kim === 'hepsi' ? o[3] === 'odeme' : o[2] === kim));
+      const sirada = uygun.filter((o) => o[1] >= bugun).map((o) => (o[0] < bugun ? bugun : o[0])).sort()[0];
+      let n = 0;
+      kok.querySelectorAll<HTMLElement>(`.ot-gunler[data-ay="${a.ay}"] li`).forEach((li) => {
+        const t = li.dataset.t!;
+        const isaretli = kim === 'hepsi' ? t === sirada : uygun.some((o) => o[0] <= t && t <= o[1]);
+        li.classList.toggle('ot-halka', isaretli);
+        li.classList.toggle('ot-ciz', isaretli && animasyon);
+        if (isaretli) li.style.setProperty('--sira', String(Math.min(n++, 9)));
+        li.classList.toggle('ot-bugun', t === bugun);
+      });
+      let gorunen = 0, gecen = 0;
+      const buAy = a.ay === bugun.slice(0, 7);
+      kok.querySelectorAll<HTMLElement>(`.ot-liste[data-ay="${a.ay}"] > li, .ot-gecen li`).forEach((li) => {
+        const g = uyar(li.dataset.grup!);
+        li.hidden = !g;
+        if (g) { if (li.closest('.ot-gecen')) gecen++; else gorunen++; }
+      });
+      (kok.querySelector('.ot-gecen') as HTMLElement).hidden = !buAy || gecen === 0;
+      (kok.querySelector('.ot-bos') as HTMLElement).hidden = gorunen > 0 || (buAy && gecen > 0);
+    };
+    kok.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button');
+      const bag = (e.target as Element).closest<HTMLElement>('[data-s="ekle"], [data-s="wa"]');
+      if (bag) try { (window as any).gtag('event', bag.dataset.s === 'wa' ? 'share' : 'takvime_ekle', { method: bag.dataset.s, content_type: 'siradaki' }); } catch { /* onay yok */ }
+      if (!b) return;
+      if (b.dataset.kim) {
+        kim = b.dataset.kim; yaz(kim); sirala(); ciz(true);
+        try { (window as any).gtag('event', 'takvim_grup', { grup: kim }); } catch { /* onay yok */ }
+      } else if (b.dataset.yon) { i = Math.min(V.length - 1, Math.max(0, i + Number(b.dataset.yon))); ciz(true); }
+    });
+    // İçinde bulunulan ay: önce sıradakiler (ay bitiyorsa gelecek ayın ilk ödemeleri de), geçenler kapalı bölümde.
+    const simdiki = kok.querySelector<HTMLElement>(`.ot-liste[data-ay="${V[i].ay}"]`);
+    if (simdiki && V[i].ay === bugun.slice(0, 7)) {
+      const gecenler = kok.querySelector('.ot-gecen .ot-liste')!;
+      [...simdiki.children].forEach((li) => { if ((li as HTMLElement).dataset.bit! < bugun) gecenler.append(li); });
+      const sonraki = V[i + 1] && kok.querySelector(`.ot-liste[data-ay="${V[i + 1].ay}"]`);
+      if (sonraki) [...sonraki.children].slice(0, Math.max(0, 9 - simdiki.children.length)).forEach((li, k) => {
+        const c = li.cloneNode(true) as HTMLElement;
+        if (k === 0) { c.classList.add('ot-yeniay'); c.dataset.ayadi = V[i + 1].ad; }
+        simdiki.append(c);
+      });
+    }
+    sirala();
+    ciz(true);
+  });
+</script>
+
+<style>
+  .ot-kim { display: flex; gap: 0.45rem; margin: 0 calc(-1 * clamp(1.1rem, 4vw, 2rem)) 1rem; padding: 0.15rem clamp(1.1rem, 4vw, 2rem); overflow-x: auto; scrollbar-width: none; }
+  .ot-kim::-webkit-scrollbar { display: none; }
+  .ot-kim button { flex: none; min-height: 44px; padding: 0 0.95rem; border: 1.5px solid var(--murekkep); border-radius: 8px; background: transparent; color: var(--murekkep); font: 600 1rem/1.1 var(--font-sans); cursor: pointer; }
+  .ot-kim button:hover { background: rgba(255, 255, 255, 0.55); }
+  .ot-kim button[aria-pressed='true'] { background: var(--murekkep); color: #fff; }
+
+  .ot-iki { display: grid; gap: 0.9rem; }
+  .ot-sol { display: grid; gap: 0.9rem; align-content: start; }
+  .ot-sira { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9rem 1.2rem; background: var(--kagit); border-radius: 4px; padding: 1rem 1rem 1.05rem; }
+  .ot-yp { display: grid; justify-items: center; min-width: 5.6rem; padding: 0.1rem 0.5rem; line-height: 1.1; }
+  .ot-yp i { font-style: normal; font-weight: 600; font-size: 0.98rem; min-height: 1.1em; }
+  .ot-yp b { font-family: var(--font-kalin); font-weight: 800; font-size: 3.3rem; line-height: 1; letter-spacing: -0.04em; margin: 0.42rem 0 0.4rem; font-variant-numeric: tabular-nums; }
+  .ot-yp b.uzun { font-size: 1.9rem; margin: 0.75rem 0; }
+  .ot-yp b::before { inset: -0.16em -0.32em -0.12em -0.34em; -webkit-mask-image: url('/marka/halka-tek.svg'); mask-image: url('/marka/halka-tek.svg'); }
+  .ot-yp b.uzun::before { inset: -0.42em -0.5em -0.36em -0.52em; -webkit-mask-image: url('/marka/halka.svg'); mask-image: url('/marka/halka.svg'); }
+  .ot-sm p { margin: 0; line-height: 1.35; }
+  .ot-sm > p:first-child { font-weight: 600; color: var(--murekkep-2); }
+  .ot-sm h2 { font-size: 1.4rem; line-height: 1.12; margin: 0.1rem 0 0.25rem; }
+  .ot-sm h2 a { color: var(--murekkep); }
+  .ot-sm h2 a:hover { color: var(--kalem); }
+  .ot-stutar { font-weight: 600; }
+  .ot-sb { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .ot-sb .btn { padding-inline: 0.6rem; font-size: 0.98rem; }
+  .ot-yaprak { background: var(--kagit); border-radius: 4px; padding: 0.7rem 0.9rem 1.1rem; align-self: start; }
+  .ot-ust { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.3rem; }
+  .ot-ay { margin: 0; font-family: var(--font-kalin); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .ot-ust button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; cursor: pointer; color: var(--murekkep); }
+  .ot-ust button:hover:not(:disabled) { background: var(--zemin); }
+  .ot-ust button:disabled { opacity: 0.22; cursor: default; }
+  .ot-ust svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .ot-hafta { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.86rem; font-weight: 600; color: var(--murekkep-3); padding-bottom: 0.35rem; border-bottom: 2px solid var(--murekkep); }
+  .ot-gunler { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 0.15rem; }
+  .ot-gunler li { position: relative; height: clamp(42px, 11.5vw, 52px); display: grid; place-items: center; font-family: var(--font-kalin); font-weight: 800; font-size: clamp(1.1rem, 4.6vw, 1.32rem); letter-spacing: -0.02em; color: var(--murekkep); font-variant-numeric: tabular-nums; }
+  .ot-gunler li:first-child { grid-column-start: calc(var(--bos) + 1); }
+  .ot-gunler li.ot-pz { color: var(--dusus); }
+  .ot-gunler li:not(.ot-var) { font-weight: 400; font-family: var(--font-sans); font-size: 1.05rem; color: var(--murekkep-3); }
+  .ot-gunler li.ot-pz:not(.ot-var) { color: #b3485a; }
+  .ot-gunler li.ot-bugun span { background: var(--not); padding: 0.12em 0.34em; border-radius: 3px; }
+  .ot-gunler li.ot-halka::before {
+    content: ''; position: absolute; z-index: 2; inset: 0 -4px -1px -4px; background: var(--kalem); pointer-events: none;
+    -webkit-mask: url('/marka/halka-tek.svg') center / contain no-repeat; mask: url('/marka/halka-tek.svg') center / contain no-repeat;
+  }
+  .ot-gunler li.ot-ciz::before {
+    -webkit-mask: url('/marka/halka-tek.svg') center / contain no-repeat, conic-gradient(from 30deg, #000 var(--aci), transparent 0); -webkit-mask-composite: source-in;
+    mask: url('/marka/halka-tek.svg') center / contain no-repeat, conic-gradient(from 30deg, #000 var(--aci), transparent 0); mask-composite: intersect;
+    animation: halka-ciz 0.5s cubic-bezier(0.55, 0.1, 0.3, 1) calc(var(--sira, 0) * 55ms) backwards;
+  }
+
+  .ot-liste { list-style: none; margin: 0; padding: 0; background: var(--kagit); border-radius: 4px; }
+  .ot-o { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr) auto; align-items: center; gap: 0.2rem 0.7rem; padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--cizgi); }
+  .ot-o:last-child { border-bottom: 0; }
+  .ot-tarih { display: flex; flex-direction: column; line-height: 1.05; }
+  .ot-tarih b { font-family: var(--font-kalin); font-weight: 800; font-size: 1.32rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ot-tarih b.uzun { font-size: 1.12rem; }
+  .ot-tarih i { font-style: normal; font-size: 0.86rem; color: var(--murekkep-3); }
+  .ot-ne { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .ot-ne > a { font-weight: 700; color: var(--murekkep); }
+  .ot-ne > a:hover { color: var(--kalem); }
+  .ot-ne small { font-size: 0.9rem; color: var(--murekkep-3); line-height: 1.35; }
+  .ot-ne small a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  .ot-tutar { text-align: right; font-weight: 700; font-size: 0.98rem; font-variant-numeric: tabular-nums; max-width: 8.6rem; line-height: 1.25; }
+  .ot-yatti { background: var(--not); font-weight: 700; font-size: 0.95rem; padding: 0.2rem 0.5rem; border-radius: 3px; }
+  .ot-o.gecti:not(.yatti) .ot-tarih b, .ot-o.gecti:not(.yatti) .ot-ne > a, .ot-o.gecti:not(.yatti) .ot-tutar { color: var(--murekkep-3); font-weight: 600; }
+  .ot-songun .ot-tarih b, .ot-bayram .ot-tarih b { color: var(--dusus); }
+  .ot-liste :global(.ot-yeniay) { position: relative; padding-top: 3.1rem; }
+  .ot-liste :global(.ot-yeniay)::before { content: attr(data-ayadi); position: absolute; left: 0.9rem; top: 1.1rem; font-family: var(--font-kalin); font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
+  .ot-gecen { margin-top: 0.6rem; background: var(--kagit); border-radius: 4px; }
+  .ot-gecen summary { padding: 0.8rem 0.9rem; font-weight: 700; cursor: pointer; }
+  .ot-gecen[open] summary { border-bottom: 1px solid var(--cizgi); }
+  .ot-bos { background: var(--kagit); padding: 1rem; margin: 0; border-radius: 4px; }
+  @media (max-width: 480px) {
+    .ot-o { grid-template-columns: 3.7rem minmax(0, 1fr) auto; padding: 0.7rem 0.75rem; gap: 0.2rem 0.55rem; }
+    .ot-tutar { max-width: 6.6rem; font-size: 0.93rem; }
+  }
+  @media (min-width: 860px) {
+    .ot-kim { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .ot-iki { grid-template-columns: minmax(340px, 5fr) 7fr; gap: 1.4rem; }
+    .ot-yaprak { padding: 1rem 1.2rem 1.4rem; }
+    .ot-iki { gap: 1.2rem; }
+    .ot-liste { max-height: 640px; overflow-y: auto; scrollbar-width: thin; }
+  }
+</style>

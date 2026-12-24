@@ -9,7 +9,7 @@ readingTime: 7
 featured: false
 faq:
   - q: "TCMB faiz kararı ne zaman açıklanıyor?"
-    a: "TCMB Para Politikası Kurulu (PPK) yılda 8 kez toplanır; tarihler yılbaşında ilan edilir. Faiz kararı toplantı günü TSİ 14:00'te açıklanır, toplantı özeti ise ~5 iş günü sonra yayımlanır. Yılın tüm tarihleri ve sonraki karara geri sayım için ParaFOMO TCMB faiz takvimi sayfasına bakabilirsin."
+    a: "TCMB Para Politikası Kurulu (PPK) yılda 8 kez toplanır; tarihler yılbaşında ilan edilir. Faiz kararı toplantı günü TSİ 14:00'te açıklanır, toplantı özeti ise ~5 iş günü sonra yayımlanır. Yılın tüm tarihleri ve sonraki karara geri sayım için Parafomo TCMB faiz takvimi sayfasına bakabilirsin."
   - q: "Faiz artınca mevduatım ne olur?"
     a: "Faiz artışı sonrası bankalar mevduat faizini yükseltir; ancak mevcut vadeli hesabınız vadeye kadar aynı oranla çalışmaya devam eder. Vade yenileme yapacaksanız karar sonrasını beklemek avantajlı olabilir."
   - q: "Faiz kararı dolar kurunu nasıl etkiler?"

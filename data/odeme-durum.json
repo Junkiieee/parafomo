@@ -1,0 +1,426 @@
+{
+ "_aciklama": "Ödemelerin gerçekten hesaba yattığı günler. Kaynak: Aile ve Sosyal Hizmetler Bakanlığı haberleri (aile.gov.tr/haberler). Yazan: scripts/watch/odeme_durum.py. Elle düzeltme serbest; betik var olan ayı ezmez.",
+ "odemeler": {
+  "dogum": {
+   "2026-12": {
+    "tarih": "2026-12-24",
+    "url": "https://aile.gov.tr/haberler/aralik-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-27",
+    "url": "https://aile.gov.tr/haberler/kasim-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-10": {
+    "tarih": "2026-10-28",
+    "url": "https://aile.gov.tr/haberler/ekim-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-09": {
+    "tarih": "2026-09-30",
+    "url": "https://aile.gov.tr/haberler/eylul-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-08": {
+    "tarih": "2026-08-28",
+    "url": "https://aile.gov.tr/haberler/agustos-ayina-iliskin-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-07": {
+    "tarih": "2026-07-29",
+    "url": "https://aile.gov.tr/haberler/temmuz-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-06": {
+    "tarih": "2026-06-26",
+    "url": "https://aile.gov.tr/haberler/haziran-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-05": {
+    "tarih": "2026-05-22",
+    "url": "https://aile.gov.tr/haberler/mayis-ayi-dogum-yardimi-odemeleri-kurban-bayrami-oncesi-hesaplara-yatirildi/"
+   },
+   "2026-04": {
+    "tarih": "2026-04-29",
+    "url": "https://aile.gov.tr/haberler/nisan-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-03": {
+    "tarih": "2026-03-30",
+    "url": "https://aile.gov.tr/haberler/mart-ayi-dogum-yardimi-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-02": {
+    "tarih": "2026-02-26",
+    "url": "https://aile.gov.tr/haberler/subat-ayi-dogum-yardimi-odemeleri-annelerin-hesaplarina-yatirildi/"
+   },
+   "2026-01": {
+    "tarih": "2026-01-28",
+    "url": "https://aile.gov.tr/haberler/ocak-ayi-dogum-yardimi-odemeleri-annelerin-hesaplarina-yatirildi/"
+   },
+   "2025-12": {
+    "tarih": "2025-12-26",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-aralik-ayi-dogum-yardimi-odemelerini-bugun-itibariyla-annelerin-hesaplarina-yatirdik/"
+   },
+   "2025-11": {
+    "tarih": "2025-11-28",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-kasim-ayi-dogum-yardimi-odemelerini-bugun-itibariyla-annelerin-hesaplarina-yatirdik/"
+   },
+   "2025-10": {
+    "tarih": "2025-10-30",
+    "url": "https://aile.gov.tr/haberler/ekim-ayi-dogum-yardimi-odemeleri-annelerin-hesaplarina-yatirildi/"
+   },
+   "2025-09": {
+    "tarih": "2025-09-26",
+    "url": "https://aile.gov.tr/haberler/eylul-ayi-dogum-yardimi-odemeleri-annelerin-hesaplarina-yatirildi/"
+   },
+   "2025-07": {
+    "tarih": "2025-07-31",
+    "url": "https://aile.gov.tr/haberler/temmuz-ayi-dogum-yardimi-odemeleri-bugun-itibariyla-annelerin-hesaplarina-yatiriliyor/"
+   },
+   "2025-06": {
+    "tarih": "2025-06-27",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-bugun-220-bin-268-annemizin-hesabina-haziran-ayi-dogum-yardimi-odemelerini-yatiriyoruz/"
+   },
+   "2025-05": {
+    "tarih": "2025-05-28",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-bugun-itibariyla-163-bin-295-haneye-dogum-yardimi-odemeleri-toplu-olarak-aktariliyor/"
+   }
+  },
+  "genclik-fonu": {
+   "2026-12": {
+    "tarih": "2026-12-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-yeni-yuva-kuran-9-bin-138-genc-icin-aralik-ayinda-1-milyar-42-milyon-lira-odeme-yapildi/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-yeni-yuva-kuran-11-bin-224-genc-icin-kasim-ayinda-1-milyar-277-milyon-lira-odeme-yapildi/"
+   },
+   "2026-10": {
+    "tarih": "2026-10-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-yeni-yuva-kuran-15-bin-468-genc-icin-ekim-ayinda-1-milyar-756-milyon-600-bin-lira-odeme-yapildi/"
+   },
+   "2026-09": {
+    "tarih": "2026-09-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-yeni-yuva-kuran-18-bin-334-genc-icin-eylul-ayinda-2-milyar-76-milyon-lira-odeme-yapildi/"
+   },
+   "2026-08": {
+    "tarih": "2026-08-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-agustos-ayinda-2-milyar-180-milyon-lira-odeme-yapildi/"
+   },
+   "2026-06": {
+    "tarih": "2026-06-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-bu-ay-9-bin-200-genc-icin-1-milyar-52-milyon-liralik-odeme-yapildi/"
+   },
+   "2026-05": {
+    "tarih": "2026-05-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-mayis-ayinda-1-milyar-228-milyon-lira-odeme-yapildi/"
+   },
+   "2026-04": {
+    "tarih": "2026-04-21",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-nisan-ayinda-935-4-milyon-lira-odeme-yapildi/"
+   },
+   "2026-03": {
+    "tarih": "2026-03-25",
+    "url": "https://aile.gov.tr/haberler/aile-ve-genclik-fonu-kapsaminda-bu-ay-660-9-milyon-lira-odeme-yapildi/"
+   }
+  },
+  "koruyucu-aile": {
+   "2026-12": {
+    "tarih": "2026-12-16",
+    "url": "https://aile.gov.tr/haberler/koruyucu-ailelere-yonelik-odemeler-hesaplara-yatirildi-1/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-16",
+    "url": "https://aile.gov.tr/haberler/koruyucu-ailelere-yonelik-odemeler-hesaplara-yatirildi/"
+   }
+  },
+  "sed": {
+   "2026-12": {
+    "tarih": "2026-12-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-aralik-ayina-yonelik-toplam-2-milyar-318-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-15",
+    "url": "https://aile.gov.tr/haberler/kasim-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-10": {
+    "tarih": "2026-10-15",
+    "url": "https://aile.gov.tr/haberler/ekim-ayina-iliskin-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-09": {
+    "tarih": "2026-09-15",
+    "url": "https://aile.gov.tr/haberler/eylul-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-08": {
+    "tarih": "2026-08-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-agustos-ayina-yonelik-toplam-2-milyar-129-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2026-07": {
+    "tarih": "2026-07-16",
+    "url": "https://aile.gov.tr/haberler/temmuz-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-06": {
+    "tarih": "2026-06-15",
+    "url": "https://aile.gov.tr/haberler/haziran-ayi-sed-odemeleri-hesaplara-yatirildi-1/"
+   },
+   "2026-05": {
+    "tarih": "2026-05-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-mayis-ayina-yonelik-toplam-1-milyar-844-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2026-04": {
+    "tarih": "2026-04-15",
+    "url": "https://aile.gov.tr/haberler/nisan-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-03": {
+    "tarih": "2026-03-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-mart-ayina-yonelik-toplam-1-milyar-816-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2026-02": {
+    "tarih": "2026-02-15",
+    "url": "https://aile.gov.tr/haberler/subat-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2026-01": {
+    "tarih": "2026-01-15",
+    "url": "https://aile.gov.tr/haberler/ocak-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2025-12": {
+    "tarih": "2025-12-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-aralik-ayina-yonelik-toplam-1-milyar-473-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-11": {
+    "tarih": "2025-11-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-kasim-ayina-yonelik-toplam-1-milyar-469-milyon-lira-tutarindaki-sosyal-ve-ekonomik-destek-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-10": {
+    "tarih": "2025-10-15",
+    "url": "https://aile.gov.tr/haberler/ekim-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2025-09": {
+    "tarih": "2025-09-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-eylul-ayina-yonelik-toplam-1-milyar-433-milyon-lira-tutarindaki-sosyal-ve-ekonomik-destek-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-08": {
+    "tarih": "2025-08-15",
+    "url": "https://aile.gov.tr/haberler/agustos-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2025-07": {
+    "tarih": "2025-07-16",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-temmuz-ayina-yonelik-toplam-1-milyar-401-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-06": {
+    "tarih": "2025-06-16",
+    "url": "https://aile.gov.tr/haberler/haziran-ayi-sed-odemeleri-hesaplara-yatirildi/"
+   },
+   "2025-05": {
+    "tarih": "2025-05-20",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-mayis-ayina-yonelik-toplam-1-milyar-227-milyon-lira-tutarindaki-sosyal-ekonomik-destek-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-04": {
+    "tarih": "2025-04-16",
+    "url": "https://aile.gov.tr/haberler/nisan-ayina-yonelik-1-milyar-231-milyon-lira-sed-odemesi-hesaplara-yatirildi/"
+   },
+   "2025-03": {
+    "tarih": "2025-03-18",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-mart-ayina-iliskin-1-milyar-224-milyon-lira-tutarindaki-sosyal-ve-ekonomik-destek-sed-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-02": {
+    "tarih": "2025-02-17",
+    "url": "https://aile.gov.tr/haberler/subat-ayina-yonelik-toplam-1-milyar-208-milyon-lira-sed-odemesi-hesaplara-yatirildi/"
+   },
+   "2025-01": {
+    "tarih": "2025-01-20",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktasocak-ayina-yonelik-toplam-1-milyar-189-milyon-lira-tutarindaki-sed-odemesini-hesaplara-yatirdik/"
+   }
+  },
+  "evde-bakim": {
+   "2026-12": {
+    "tarih": "2026-12-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-yatirilmaya-baslandi-1/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-15",
+    "url": "https://aile.gov.tr/haberler/aile-ve-sosyal-hizmetler-bakanimiz-goktas-evde-bakim-yardimi-odemesini-hesaplara-yatirmaya-basladik/"
+   },
+   "2026-10": {
+    "tarih": "2026-10-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-09": {
+    "tarih": "2026-09-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-yatirilmaya-baslandi/"
+   },
+   "2026-08": {
+    "tarih": "2026-08-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi-2/"
+   },
+   "2026-07": {
+    "tarih": "2026-07-16",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirildi/"
+   },
+   "2026-06": {
+    "tarih": "2026-06-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktasevde-bakim-yardimi-odemesini-hesaplara-yatirmaya-basladik/"
+   },
+   "2026-05": {
+    "tarih": "2026-05-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi-5/"
+   },
+   "2026-04": {
+    "tarih": "2026-04-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-evde-bakim-yardimi-odemesini-hesaplara-yatirmaya-basladik-1/"
+   },
+   "2026-03": {
+    "tarih": "2026-03-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi-4/"
+   },
+   "2026-02": {
+    "tarih": "2026-02-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi-1/"
+   },
+   "2026-01": {
+    "tarih": "2026-01-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-evde-bakim-yardimi-odemesini-hesaplara-yatirmaya-basladik/"
+   },
+   "2025-12": {
+    "tarih": "2025-12-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi-3/"
+   },
+   "2025-11": {
+    "tarih": "2025-11-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-toplam-6-milyar-lira-evde-bakim-yardimi-odemesini-hesaplara-yatirmaya-basladik/"
+   },
+   "2025-10": {
+    "tarih": "2025-10-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi-2/"
+   },
+   "2025-09": {
+    "tarih": "2025-09-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-toplam-6-milyar-lira-tutarindaki-evde-bakim-yardimi-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-08": {
+    "tarih": "2025-08-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi/"
+   },
+   "2025-07": {
+    "tarih": "2025-07-16",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-toplam-5-3-milyar-lira-evde-bakim-yardimini-hesaplara-yatirdik/"
+   },
+   "2025-06": {
+    "tarih": "2025-06-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi-1/"
+   },
+   "2025-05": {
+    "tarih": "2025-05-15",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-toplam-5-4-milyar-lira-evde-bakim-yardimini-hesaplara-yatirmaya-basladik/"
+   },
+   "2025-04": {
+    "tarih": "2025-04-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-03": {
+    "tarih": "2025-03-16",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-toplam-5-4-milyar-lira-evde-bakim-yardimi-odemesini-hesaplara-yatirdik/"
+   },
+   "2025-02": {
+    "tarih": "2025-02-15",
+    "url": "https://aile.gov.tr/haberler/evde-bakim-yardimi-odemeleri-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirildi/"
+   },
+   "2025-01": {
+    "tarih": "2025-01-16",
+    "url": "https://aile.gov.tr/haberler/aile-ve-sosyal-hizmetler-bakanimiz-goktas-toplam-4-8-milyar-lira-evde-bakim-yardimini-hesaplara-yatirdik/"
+   }
+  },
+  "engelli": {
+   "2026-12": {
+    "tarih": "2026-12-05",
+    "url": "https://aile.gov.tr/haberler/aralik-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-11": {
+    "tarih": "2026-11-05",
+    "url": "https://aile.gov.tr/haberler/kasim-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-10": {
+    "tarih": "2026-10-05",
+    "url": "https://aile.gov.tr/haberler/ekim-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-09": {
+    "tarih": "2026-09-05",
+    "url": "https://aile.gov.tr/haberler/eylul-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-08": {
+    "tarih": "2026-08-05",
+    "url": "https://aile.gov.tr/haberler/agustos-ayi-yasli-ve-engelli-ayliklari-artisli-sekilde-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-07": {
+    "tarih": "2026-07-05",
+    "url": "https://aile.gov.tr/haberler/temmuz-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-06": {
+    "tarih": "2026-06-05",
+    "url": "https://aile.gov.tr/haberler/haziran-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-05": {
+    "tarih": "2026-05-05",
+    "url": "https://aile.gov.tr/haberler/mayis-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-04": {
+    "tarih": "2026-04-06",
+    "url": "https://aile.gov.tr/haberler/nisan-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-03": {
+    "tarih": "2026-03-05",
+    "url": "https://aile.gov.tr/haberler/mart-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-02": {
+    "tarih": "2026-02-05",
+    "url": "https://aile.gov.tr/haberler/yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2026-01": {
+    "tarih": "2026-01-05",
+    "url": "https://aile.gov.tr/haberler/ocak-ayina-iliskin-yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-12": {
+    "tarih": "2025-12-05",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-aralik-ayina-iliskin-7-1-milyar-lira-tutarindaki-yasli-ayligi-ve-engelli-ayliklarini-hesaplara-yatirmaya-basladik/"
+   },
+   "2025-11": {
+    "tarih": "2025-11-05",
+    "url": "https://aile.gov.tr/haberler/kasim-ayina-iliskin-yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-10": {
+    "tarih": "2025-10-08",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-ekim-ayina-iliskin-yasli-ve-engelli-ayliklarini-hesaplara-yatirmaya-basladik/"
+   },
+   "2025-09": {
+    "tarih": "2025-09-05",
+    "url": "https://aile.gov.tr/haberler/eylul-ayina-iliskin-yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-08": {
+    "tarih": "2025-08-05",
+    "url": "https://aile.gov.tr/haberler/yasli-ve-engelli-ayliklari-hak-sahiplerinin-hesaplarina-artisli-sekilde-yatirilmaya-baslandi/"
+   },
+   "2025-07": {
+    "tarih": "2025-07-05",
+    "url": "https://aile.gov.tr/haberler/temmuz-ayina-iliskin-yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-06": {
+    "tarih": "2025-06-03",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-haziran-ayina-iliskin-yasli-ayligi-ve-engelli-ayliklarini-hesaplara-yatirdik/"
+   },
+   "2025-05": {
+    "tarih": "2025-05-07",
+    "url": "https://aile.gov.tr/haberler/yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/"
+   },
+   "2025-04": {
+    "tarih": "2025-04-09",
+    "url": "https://aile.gov.tr/haberler/nisan-ayina-iliskin-6-3-milyar-lira-tutarindaki-yasli-ayligi-ve-engelli-ayliklari-hesaplara-yatirildi/"
+   },
+   "2025-03": {
+    "tarih": "2025-03-10",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-mart-ayina-iliskin-6-2-milyar-lira-tutarindaki-yasli-ayligi-ve-engelli-ayliklarini-hesaplara-yatirdik/"
+   },
+   "2025-02": {
+    "tarih": "2025-02-05",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-subat-ayina-iliskin-6-8-milyar-lira-tutarindaki-yasli-ayligi-ve-engelli-ayliklarini-hesaplara-yatiriyoruz/"
+   },
+   "2025-01": {
+    "tarih": "2025-01-10",
+    "url": "https://aile.gov.tr/haberler/bakanimiz-goktas-ocak-ayina-iliskin-5-6-milyar-tl-tutarindaki-yasli-ayligi-ve-engelli-ayliklarini-hesaplara-yatirdik/"
+   }
+  }
+ },
+ "guncellenme": "2026-12-25T00:38:47+03:00"
+}

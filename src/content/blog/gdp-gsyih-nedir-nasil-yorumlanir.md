@@ -17,7 +17,7 @@ faq:
   - q: "QoQ ve YoY büyüme arasındaki fark nedir?"
     a: "QoQ (Quarter over Quarter), büyümeyi önceki çeyrekle kıyaslar; kısa vadeli ivmeyi gösterir. YoY (Year over Year) ise aynı çeyreği bir önceki yılın aynı çeyreğiyle karşılaştırır; mevsimsel etkilerden arındırılmış daha sağlıklı bir resim sunar."
   - q: "GDP verisi ne zaman ve nasıl açıklanır?"
-    a: "ABD'de GDP her çeyrek için üç kez açıklanır: öncü (advance), ikinci tahmin (second estimate) ve nihai (final). Veriler ABD saatiyle 08:30'da yayınlanır; bu Türkiye saatiyle ABD yaz saati döneminde 15:30'a, kış döneminde 16:30'a denk gelir. Yaklaşan tarihler ParaFOMO ekonomik takviminde yer alır."
+    a: "ABD'de GDP her çeyrek için üç kez açıklanır: öncü (advance), ikinci tahmin (second estimate) ve nihai (final). Veriler ABD saatiyle 08:30'da yayınlanır; bu Türkiye saatiyle ABD yaz saati döneminde 15:30'a, kış döneminde 16:30'a denk gelir. Yaklaşan tarihler Parafomo ekonomik takviminde yer alır."
 shorts:
   - "ABD'nin büyüme verisi dolar kurunu nasıl uçurur?"
   - "GDP, bir ülkedeki fabrikalardan harcamalara, yatırımlara kadar tüm ekonomik aktiviteyi tek rakamda özetler."

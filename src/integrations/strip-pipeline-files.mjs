@@ -1,4 +1,4 @@
-// ParaFOMO — video/sosyal hattının iç dosyalarını yayından çıkarır.
+// Parafomo — video/sosyal hattının iç dosyalarını yayından çıkarır.
 //
 // public/social/ hem sitede kullanılan görselleri (og kartları .png, Instagram'ın URL'den çektiği
 // -ig.jpg ve Reel .mp4) hem de hattın kendi kayıtlarını tutuyor: short-*.json (sunucu yolları,

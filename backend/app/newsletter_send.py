@@ -24,6 +24,7 @@ from pathlib import Path
 
 from sqlalchemy import or_, select
 
+from . import eposta
 from .config import get_settings
 from .db import SessionLocal, init_db
 from .models import NewsletterSubscriber
@@ -180,25 +181,22 @@ def build(today: date, campaign: str, prev: dict) -> tuple[str, str, str, dict]:
     if gold and gold["week"]:
         subject = f"Gram altın {gold['week']} · paran bu hafta ne yaptı?"
 
-    td = 'style="padding:8px 6px;border-bottom:1px solid #e6ebe8;text-align:right;white-space:nowrap"'
-    th = 'style="padding:6px;text-align:right;font-size:12px;color:#5c665f;font-weight:600"'
-    h2 = 'style="font-size:17px;margin:28px 0 10px;color:#13221b"'
-    a = 'style="color:#1e6b7f"'
+    td = 'style="padding:8px 6px;border-bottom:1px solid #dfe2ec;text-align:right;white-space:nowrap"'
+    th = 'style="padding:6px;text-align:right;font-size:12px;color:#5d6275;font-weight:600"'
+    h2 = 'style="font-size:17px;margin:28px 0 10px;color:#15161c"'
+    a = f'style="{eposta.BAGLANTI}"'
 
     parts = [
-        '<div style="max-width:600px;margin:0 auto;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;'
-        'color:#24302a;font-size:15px;line-height:1.55">',
-        f'<p style="margin:0 0 4px;font-size:13px;color:#2bb194;font-weight:700;letter-spacing:.04em">PARAFOMO BÜLTEN</p>',
-        f'<h1 style="font-size:22px;margin:0 0 6px;color:#13221b">Paran bu hafta ne yaptı?</h1>',
-        f'<p style="margin:0 0 18px;color:#5c665f;font-size:13px">Veriler {e(_tr_date(updated)) if updated else ""} itibarıyla · TL bazında</p>',
+        '<h1 style="font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;color:#15161c">Paran bu hafta ne yaptı?</h1>',
+        f'<p style="margin:0 0 18px;color:#5d6275;font-size:13px">Veriler {e(_tr_date(updated)) if updated else ""} itibarıyla, TL bazında</p>',
         '<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px">',
-        f'<tr><th style="padding:6px;text-align:left;font-size:12px;color:#5c665f">Varlık</th><th {th}>Şimdi</th>'
+        f'<tr><th style="padding:6px;text-align:left;font-size:12px;color:#5d6275">Varlık</th><th {th}>Şimdi</th>'
         + (f'<th {th}>Geçen bültenden</th>' if has_week else "")
         + f'<th {th}>Yılbaşından</th><th {th}>1 yıl</th></tr>',
     ]
     for r in rows:
         parts.append(
-            f'<tr><td style="padding:8px 6px;border-bottom:1px solid #e6ebe8">'
+            f'<tr><td style="padding:8px 6px;border-bottom:1px solid #dfe2ec">'
             f'<a {a} href="{_utm(r["page"], campaign)}">{e(r["label"])}</a></td>'
             f'<td {td}>{e(r["now"])}</td>'
             + (f'<td {td}>{e(r["week"] or "—")}</td>' if has_week else "")
@@ -207,7 +205,7 @@ def build(today: date, campaign: str, prev: dict) -> tuple[str, str, str, dict]:
     parts.append("</table>")
     parts.append(
         f'<p style="font-size:13px;margin:8px 0 0"><a {a} href="{_utm("/altin-dolar-borsa/", campaign)}">'
-        "Altın mı dolar mı borsa mı? 10 yıllık karşılaştırma →</a></p>"
+        "Altın mı dolar mı borsa mı? 10 yıllık karşılaştırma</a></p>"
     )
 
     text = [f"PARAFOMO BÜLTEN — Paran bu hafta ne yaptı? (veriler {updated})", ""]
@@ -225,7 +223,7 @@ def build(today: date, campaign: str, prev: dict) -> tuple[str, str, str, dict]:
                 title = f"<a {a} href='{_utm(ev['page'], campaign)}'>{title}</a>"
             parts.append(f"<li style='margin:0 0 6px'>{flag} <strong>{e(_tr_date(ev['date']))}</strong> — {title}</li>")
             text.append(f"- {ev['date']} {ev['region']}: {ev['title']}")
-        parts.append(f"</ul><p style='font-size:13px;margin:8px 0 0'><a {a} href='{_utm('/ekonomik-takvim/', campaign)}'>Tüm ekonomik takvim →</a></p>")
+        parts.append(f"</ul><p style='font-size:13px;margin:8px 0 0'><a {a} href='{_utm('/ekonomik-takvim/', campaign)}'>Tüm ekonomik takvim</a></p>")
 
     if ipos:
         parts.append(f"<h2 {h2}>Yaklaşan halka arzlar</h2><ul style='padding-left:18px;margin:0'>")
@@ -241,7 +239,7 @@ def build(today: date, campaign: str, prev: dict) -> tuple[str, str, str, dict]:
         parts.append("</ul>")
     parts.append(
         f"<p style='font-size:13px;margin:8px 0 0'><a {a} href='{_utm('/halka-arz-getiri/', campaign)}'>"
-        "2026 halka arzları ne kazandırdı? Getiri karnesi →</a></p>"
+        "2026 halka arzları ne kazandırdı? Getiri karnesi</a></p>"
     )
 
     if posts:
@@ -252,14 +250,12 @@ def build(today: date, campaign: str, prev: dict) -> tuple[str, str, str, dict]:
             text.append(f"- {p['title']}: {SITE}{p['path']}")
         parts.append("</ul>")
 
-    parts.append(
-        "<p style='margin:30px 0 0;padding-top:14px;border-top:1px solid #e6ebe8;font-size:12px;color:#7a847d'>"
+    html_body = eposta.kalip(
+        "".join(parts),
         "Bu e-posta bilgi amaçlıdır, yatırım tavsiyesi değildir. Geçmiş getiri gelecek getirinin göstergesi değildir.<br>"
-        f"ParaFOMO bültenine onaylı abone olduğun için aldın. <a style='color:#7a847d' href='{{UNSUB}}'>Abonelikten çık</a>"
-        "</p></div>"
-    )
+        f"Parafomo bültenine onaylı abone olduğun için aldın. <a style='color:{eposta.UCUNCU}' href='{{UNSUB}}'>Abonelikten çık</a>")
     text += ["", "Bilgi amaçlıdır, yatırım tavsiyesi değildir.", "Abonelikten çık: {UNSUB}"]
-    return subject, "".join(parts), "\n".join(text), snap
+    return subject, html_body, "\n".join(text), snap
 
 
 def _message(to: str, token: str, subject: str, html_body: str, text_body: str) -> EmailMessage:

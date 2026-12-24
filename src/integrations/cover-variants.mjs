@@ -1,4 +1,4 @@
-// ParaFOMO — kapak görseli WebP (+ AVIF) varyantları.
+// Parafomo — kapak görseli WebP (+ AVIF) varyantları.
 //
 // public/covers/<slug>.jpg 1600x900 JPG'dir (~200 KB); kartlarda 640px, yazı
 // hero'sunda en fazla ~760px gösterilir. Mobil LCP'yi 5-6 sn'ye çıkarıyordu

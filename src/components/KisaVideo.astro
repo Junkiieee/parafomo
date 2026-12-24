@@ -31,10 +31,10 @@ const schema = {
   <div class="kv-row">
     <button class="kv-play" type="button" data-yt={id} aria-label={`Videoyu oynat: ${baslik}`}>
       <img src={poster} alt={baslik} width="360" height="640" loading="lazy" decoding="async" />
-      <span class="kv-ico" aria-hidden="true">▶</span>
+      <span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
     </button>
     <div class="kv-txt">
-      <p class="kv-eyebrow">60 saniyede · video</p>
+      
       <h2 class="kv-h">{baslik}</h2>
       {not && <p class="kv-not">{not}</p>}
       <a class="kv-yt" href={`https://www.youtube.com/shorts/${id}`} rel="noopener" target="_blank">YouTube'da izle</a>
@@ -55,14 +55,14 @@ const schema = {
   });
 </script>
 <style>
-  .kv { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
-  .kv-row { display: flex; gap: 1rem; align-items: center; }
-  .kv-play, :global(.kv-frame) { position: relative; flex: 0 0 auto; width: 160px; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #111; }
+  .kv { margin: 1.8rem 0; padding: 1rem; background: var(--zemin); border-radius: 10px; }
+  .kv-row { display: flex; gap: 1.1rem; align-items: center; }
+  .kv-play, :global(.kv-frame) { position: relative; flex: 0 0 auto; width: 150px; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--murekkep); }
   .kv-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .kv-ico { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
-  .kv-eyebrow { margin: 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
-  .kv-h { margin: .25rem 0 .5rem; font-size: 1.05rem; line-height: 1.3; }
-  .kv-not { margin: 0 0 .5rem; font-size: .85rem; opacity: .8; }
-  .kv-yt { font-size: .9rem; }
-  @media (max-width: 480px) { .kv-play, :global(.kv-frame) { width: 128px; } .kv-h { font-size: .95rem; } }
+  .kv-ico { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; background: var(--not); display: grid; place-items: center; }
+  .kv-ico svg { width: 26px; height: 26px; fill: var(--murekkep); }
+  .kv-h { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.5rem; font-size: 1.12rem; line-height: 1.3; }
+  .kv-not { margin: 0 0 0.6rem; font-size: 0.94rem; color: var(--murekkep-2); line-height: 1.45; }
+  .kv-yt { font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  @media (max-width: 480px) { .kv-play, :global(.kv-frame) { width: 124px; } .kv-h { font-size: 1.02rem; } }
 </style>

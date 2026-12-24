@@ -1,13 +1,13 @@
 {
-  "name": "ParaFOMO Portföy",
+  "name": "Parafomo Portföy",
   "short_name": "Portföy",
   "description": "Altın, hisse ve gümüş portföyünü canlı fiyatla takip et.",
   "lang": "tr",
   "start_url": "/portfoy/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F7F9F8",
-  "theme_color": "#0F766E",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFE45E",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },

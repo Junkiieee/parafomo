@@ -1,0 +1,40 @@
+---
+// "Ne kadar?" tablosu: grup grup bugünkü ve Ocak 2027 tutarı (src/data/tutarlar.ts). Ana sayfada kısa, /ne-kadar/ sayfasında tam.
+// Açıklanmış (kesin) yeni tutar fosforlu; tahmin "≈" ile ve düz yazılır — okur ikisini bir bakışta ayırsın.
+import { TUTARLAR, TAHMIN_VAR, YENI_AD, type GrupId } from '../data/tutarlar';
+interface Props { gruplar?: GrupId[]; enCok?: number; baslikDuzeyi?: 'h2' | 'h3' }
+const { gruplar, enCok = 99, baslikDuzeyi: H = 'h3' } = Astro.props;
+const liste = (gruplar ? gruplar.map((id) => TUTARLAR.find((g) => g.id === id)!) : TUTARLAR).filter(Boolean);
+---
+{liste.map((g) => (
+  <section class="tt" id={`grup-${g.id}`}>
+    <H>{g.ad}</H>
+    <table>
+      <thead><tr><th scope="col"><span class="sr-only">Ödeme</span></th><th scope="col">Bugün</th><th scope="col">{YENI_AD}</th></tr></thead>
+      <tbody>
+        {g.satirlar.slice(0, enCok).map((s) => (
+          <tr>
+            <th scope="row"><a href={s.href}>{s.ad}</a>{s.not && <small>{s.not}</small>}</th>
+            <td>{s.bugun}</td>
+            <td>{s.yeni ? (s.durum === 'kesin' ? <mark>{s.yeni}</mark> : <>≈ {s.yeni}</>) : <span class="tt-yok">{s.yeniYok ?? '—'}</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+))}
+
+<style>
+  .tt { min-width: 0; }
+  .tt h2, .tt h3 { font-family: var(--font-kalin); font-weight: 800; font-size: 1.22rem; letter-spacing: -0.015em; margin: 0 0 0.35rem; }
+  .tt table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tt thead th { font-size: 0.9rem; font-weight: 600; color: var(--murekkep-3); text-align: right; padding: 0 0 0.35rem 0.8rem; border-bottom: 2px solid var(--murekkep); white-space: nowrap; }
+  .tt tbody th { text-align: left; font-weight: 600; line-height: 1.3; padding: 0.68rem 0; border-bottom: 1px solid var(--cizgi); }
+  .tt tbody th a { color: var(--murekkep); }
+  .tt tbody th a:hover { color: var(--kalem); text-decoration: underline; text-underline-offset: 0.18em; }
+  .tt tbody th small { display: block; font-weight: 400; font-size: 0.88rem; color: var(--murekkep-3); line-height: 1.35; }
+  .tt td { text-align: right; white-space: nowrap; padding: 0.68rem 0 0.68rem 0.8rem; border-bottom: 1px solid var(--cizgi); vertical-align: top; line-height: 1.35; }
+  .tt td:last-child { font-weight: 700; }
+  .tt mark { background: var(--not); color: inherit; padding: 0.1em 0.28em; margin-right: -0.28em; border-radius: 3px; }
+  .tt-yok { font-weight: 400; color: var(--murekkep-3); }
+</style>

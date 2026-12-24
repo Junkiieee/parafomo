@@ -17,7 +17,7 @@ faq:
   - q: "Hangi veriler Fed kararını en çok etkiler?"
     a: "NFP (tarım dışı istihdam), işsizlik oranı, CPI ve PCE (çekirdek enflasyon) Fed'in en çok baktığı dört veri noktasıdır."
   - q: "Fed kararı ne zaman açıklanır?"
-    a: "Fed, yılda 8 kez FOMC toplantısı yapar. Kararlar toplantının ikinci günü ABD saatiyle 14:00'te açıklanır; bu Türkiye saatiyle ABD yaz saati döneminde 21:00'e, kış döneminde 22:00'ye denk gelir. Yarım saat sonra Fed Başkanı basın toplantısı düzenler. Yaklaşan tarihler ParaFOMO Fed faiz takvimi sayfasında yer alır."
+    a: "Fed, yılda 8 kez FOMC toplantısı yapar. Kararlar toplantının ikinci günü ABD saatiyle 14:00'te açıklanır; bu Türkiye saatiyle ABD yaz saati döneminde 21:00'e, kış döneminde 22:00'ye denk gelir. Yarım saat sonra Fed Başkanı basın toplantısı düzenler. Yaklaşan tarihler Parafomo Fed faiz takvimi sayfasında yer alır."
 shorts:
   - "Fed kararını %70 olasılık belirliyor, peki nasıl?"
   - "CME FedWatch aracı, Fed faiz vadeli sözleşmelerinden hesaplanan olasılıkları göstererek piyasanın kolektif beklentisini tek ekranda özetliyor."

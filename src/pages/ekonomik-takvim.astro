@@ -61,10 +61,7 @@ const REGION_LABEL: Record<string, string> = {
   TR: 'TÜRKİYE', USD: 'ABD', EUR: 'EURO', GBP: 'İNGİLTERE', JPY: 'JAPONYA',
   CNY: 'ÇİN', CAD: 'KANADA', AUD: 'AVUSTRALYA', CHF: 'İSVİÇRE',
 };
-const REGION_FLAG: Record<string, string> = {
-  TR: '🇹🇷', USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵',
-  CNY: '🇨🇳', CAD: '🇨🇦', AUD: '🇦🇺', CHF: '🇨🇭',
-};
+const REGION_FLAG: Record<string, string> = { TR: 'Türkiye', USD: 'ABD', EUR: 'Avrupa', GBP: 'İngiltere', JPY: 'Japonya', CNY: 'Çin', CAD: 'Kanada', AUD: 'Avustralya', CHF: 'İsviçre' };
 
 // Group events by date, sorted
 type DayGroup = { key: string; dateLabel: string; dow: string; isToday: boolean; isPast: boolean; isWeekend: boolean; events: CalEvent[] };
@@ -111,44 +108,16 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
   description="FED, TCMB, TÜİK ve dünya merkez bankası kararları. Türkiye ekonomik takvimi: faiz kararları, enflasyon verileri, NFP ve PMI duyuruları. Her gün güncellenir."
 >
   <section class="container ec-hero">
-    <span class="eyebrow"><span class="pulse"></span> Canlı Takvim</span>
     <h1>Ekonomik Takvim</h1>
     <p class="lede soft">FED faiz kararları, TCMB toplantıları, TÜİK enflasyon verileri ve dünya merkez bankalarının duyuruları — tek sayfada.</p>
     {nextTREvent && (
       <div class="next-event-banner">
-        <span class="neb-label">Sıradaki TR etkinliği</span>
-        <span class="neb-title">{REGION_FLAG['TR']} {nextTREvent.title}</span>
+        <span class="neb-label">Türkiye’de sıradaki</span>
+        <span class="neb-title">{nextTREvent.title}</span>
         <span class="neb-date">{nextTR!.dateLabel}</span>
       </div>
     )}
-    <p class="ha-upd">Son güncelleme: {updated} · Kaynak: ForexFactory + TCMB + TÜİK</p>
-  </section>
-
-  {/* Açıklama: Neden önemli */}
-  <section class="container ec-explainer">
-    <div class="ec-exp-grid">
-      <div class="ec-exp-item">
-        <span class="ec-exp-icon">📊</span>
-        <div>
-          <strong>Faiz kararları neden önemli?</strong>
-          <p>FED ve TCMB faiz kararları, dolar/TL kuru, borsalar ve mevduat faizlerini doğrudan etkiler.</p>
-        </div>
-      </div>
-      <div class="ec-exp-item">
-        <span class="ec-exp-icon">📈</span>
-        <div>
-          <strong>NFP verisi nedir?</strong>
-          <p>ABD'nin aylık istihdam raporu (Non-Farm Payrolls) — küresel piyasalar bu veriyi bekler.</p>
-        </div>
-      </div>
-      <div class="ec-exp-item">
-        <span class="ec-exp-icon">🇹🇷</span>
-        <div>
-          <strong>TÜİK enflasyon tarihleri</strong>
-          <p>Her ayın ~3'ünde açıklanan TÜFE verisi: sepet kompozisyonu ve yıllık değişim.</p>
-        </div>
-      </div>
-    </div>
+    <p class="ha-upd">Güncellendi: {updated}. Kaynak: ForexFactory, TCMB, TÜİK</p>
   </section>
 
   {/* Yaklaşan etkinlikler */}
@@ -161,17 +130,13 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
     <div class="cal-legend">
       <span><i class="impact-dot high"></i> Yüksek Etki</span>
       <span><i class="impact-dot medium"></i> Orta Etki</span>
-      <span class="legend-sep">|</span>
-      <span><i class="flag-dot">🇹🇷</i> Türkiye</span>
-      <span><i class="flag-dot">🇺🇸</i> ABD (FED/NFP)</span>
     </div>
 
     <div class="cal-table">
       {upcoming.map((day) => (
         <div class:list={['cal-day', { today: day.isToday, weekend: day.isWeekend }]}>
           <div class="cal-day-header">
-            <span class="cal-day-num">{day.dow} {day.events[0] ? new Date(day.key + 'T00:00:00').getDate() : ''}</span>
-            <span class="cal-day-label">{day.dateLabel}</span>
+            <span class="cal-day-num">{day.dateLabel}</span><span class="cal-day-label">{day.dow}</span>
             {day.isToday && <span class="cal-today-badge">bugün</span>}
           </div>
           <ul class="cal-ev-list">
@@ -180,7 +145,7 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
                 <span class:list={['impact-pill', ev.impact === 'High' ? 'high' : 'medium']}>
                   <span aria-hidden="true">{ev.impact === 'High' ? '▲' : '●'}</span><span class="sr-only">{ev.impact === 'High' ? 'Yüksek etki' : 'Orta etki'}</span>
                 </span>
-                <span class="ev-flag">{REGION_FLAG[ev.region] ?? '🌍'}</span>
+                <span class="ev-flag">{REGION_FLAG[ev.region] ?? 'Dünya'}</span>
                 <div class="ev-body">
                   <span class="ev-title">{ev.title}</span>
                   {ev.hook && (ev.source === 'forexfactory' || ev.source === 'fed') && <span class="ev-hook">{ev.hook}</span>}
@@ -233,8 +198,7 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
           {past.reverse().map((day) => (
             <div class="cal-day is-past">
               <div class="cal-day-header">
-                <span class="cal-day-num">{day.dow}</span>
-                <span class="cal-day-label">{day.dateLabel}</span>
+                <span class="cal-day-num">{day.dateLabel}</span><span class="cal-day-label">{day.dow}</span>
               </div>
               <ul class="cal-ev-list">
                 {day.events.map((ev) => (
@@ -242,7 +206,7 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
                     <span class:list={['impact-pill', ev.impact === 'High' ? 'high' : 'medium', 'muted']}>
                       <span aria-hidden="true">{ev.impact === 'High' ? '▲' : '●'}</span><span class="sr-only">{ev.impact === 'High' ? 'Yüksek etki' : 'Orta etki'}</span>
                     </span>
-                    <span class="ev-flag">{REGION_FLAG[ev.region] ?? '🌍'}</span>
+                    <span class="ev-flag">{REGION_FLAG[ev.region] ?? 'Dünya'}</span>
                     <div class="ev-body">
                       <span class="ev-title">{ev.title}</span>
                     </div>
@@ -269,129 +233,42 @@ const nextTREvent = nextTR?.events.find(e => e.region === 'TR');
 </BaseLayout>
 
 <style>
-  /* ---------- Hero ---------- */
-  .ec-hero { padding-top: clamp(1.6rem, 4vw, 2.6rem); max-width: 720px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--step--2); font-weight: 600; color: var(--brand); }
-  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 0 rgba(22,160,133,0.5); animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22,160,133,0.5); } 70% { box-shadow: 0 0 0 6px rgba(22,160,133,0); } 100% { box-shadow: 0 0 0 0 rgba(22,160,133,0); } }
-  .ec-hero h1 { font-size: var(--step-2); margin: 0.6rem 0 0.4rem; }
-  .ec-hero .lede { font-size: var(--step-0); line-height: 1.5; margin: 0 0 0.8rem; }
-  .ha-upd { font-size: var(--step--2); color: var(--text-muted); margin: 0.5rem 0 0; }
-
-  /* ---------- Next event banner ---------- */
-  .next-event-banner {
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem;
-    background: var(--brand-tint); border: 1px solid var(--brand-light); border-radius: var(--radius);
-    padding: 0.55rem 0.9rem; margin-bottom: 0.7rem;
-  }
-  .neb-label { font-size: var(--step--2); font-weight: 700; color: var(--brand-deep); text-transform: uppercase; letter-spacing: 0.05em; }
-  .neb-title { font-size: var(--step--1); font-weight: 600; color: var(--text); }
-  .neb-date { font-size: var(--step--2); color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.55rem; }
-
-  /* ---------- Explainer grid ---------- */
-  .ec-explainer { margin-top: clamp(1.2rem, 3vw, 2rem); }
-  .ec-exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
-  .ec-exp-item {
-    display: flex; gap: 0.7rem; align-items: flex-start;
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 0.8rem 1rem;
-  }
-  .ec-exp-icon { font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
-  .ec-exp-item strong { font-size: var(--step--1); display: block; margin-bottom: 0.25rem; }
-  .ec-exp-item p { font-size: var(--step--2); color: var(--text-muted); margin: 0; line-height: 1.5; }
-
-  /* ---------- Section ---------- */
-  .ec-section { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
-  .ha-shead { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
-  .ha-shead h2 { font-size: var(--step-1); margin: 0; }
-  .ha-shead-count { font-size: 0.66rem; font-weight: 700; color: var(--brand-deep); background: var(--brand-tint); border-radius: 999px; padding: 0.1rem 0.55rem; }
-
-  /* ---------- Legend ---------- */
-  .cal-legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin-bottom: 0.9rem; font-size: var(--step--2); color: var(--text-muted); align-items: center; }
+  .ec-hero { padding-top: clamp(1.3rem, 3.5vw, 2.4rem); }
+  .ec-hero > * { max-width: 46rem; }
+  .ec-hero, .ec-section, .ec-info-box, .ec-note { max-width: 832px; }
+  .ec-hero h1 { font-size: var(--step-4); line-height: 1.04; margin: 0 0 0.6rem; }
+  .ha-upd { font-size: 0.92rem; color: var(--murekkep-3); margin: 0.8rem 0 0; }
+  .next-event-banner { display: grid; gap: 0.2rem; margin-top: 1.2rem; padding: 1.1rem 1.25rem; background: var(--not); border-radius: 4px; }
+  .neb-label { font-weight: 600; }
+  .neb-title { font-family: var(--font-kalin); font-weight: 800; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .neb-date { font-weight: 600; }
+  .ec-section, .ec-info-box { margin-top: clamp(2rem, 4.5vw, 3rem); }
+  .ha-shead { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.7rem; }
+  .ha-shead h2, .ec-info-box h2 { font-size: var(--step-2); margin: 0 0 0.6rem; }
+  .ha-shead-count { font-weight: 600; color: var(--murekkep-3); }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-bottom: 0.9rem; font-size: 0.94rem; color: var(--murekkep-2); }
   .cal-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .impact-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
-  .impact-dot.high { background: #e74c3c; }
-  .impact-dot.medium { background: #c58925; }
-  .flag-dot { font-size: 0.85rem; line-height: 1; }
-  .legend-sep { color: var(--border); }
-
-  /* ---------- Cal table ---------- */
-  .cal-table { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-card); box-shadow: var(--shadow-xs); max-width: 700px; }
-
-  .cal-day { border-bottom: 1px solid var(--border-soft); }
-  .cal-day:last-child { border-bottom: none; }
-  .cal-day.today { background: var(--brand-tint); border-left: 3px solid var(--brand-deep); }
-  .cal-day.weekend { background: var(--bg-elev); }
-  /* .is-past opacity 0,7 geçmiş günlerin metnini 2,7:1'e düşürüyordu; satırlar zaten --text-muted. */
-
-  .cal-day-header {
-    display: flex; align-items: center; gap: 0.5rem;
-    padding: 0.5rem 0.9rem 0.3rem;
-    border-bottom: 1px solid var(--border-soft);
-    background: rgba(0,0,0,0.02);
-  }
-  .cal-day-num { font-size: var(--step--2); font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .cal-day.today .cal-day-num { color: var(--text-soft); }
-  .cal-day-label { font-size: var(--step--1); font-weight: 600; color: var(--text); }
-  .cal-today-badge { font-size: 0.56rem; font-weight: 700; color: #fff; background: var(--brand-deep); border-radius: 999px; padding: 0.05rem 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
-
-  /* ---------- Event rows ---------- */
+  .impact-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; background: var(--cizgi-koyu); }
+  .impact-dot.high { background: var(--kalem); }
+  .cal-table { border-top: 2px solid var(--murekkep); }
+  .cal-day { padding: 0.8rem 0 0.4rem; border-bottom: 1px solid var(--cizgi); }
+  .cal-day.today { background: var(--not-ince); box-shadow: inset 5px 0 0 var(--not); padding-left: 0.9rem; }
+  .cal-day-header { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.2rem; }
+  .cal-day-num { font-family: var(--font-kalin); font-weight: 800; font-size: 1.1rem; }
+  .cal-day-label { color: var(--murekkep-3); }
+  .cal-today-badge { font-weight: 700; }
   .cal-ev-list { list-style: none; margin: 0; padding: 0; }
-  .cal-ev-row {
-    display: grid;
-    grid-template-columns: 20px 22px 1fr auto;
-    align-items: start;
-    gap: 0.4rem 0.5rem;
-    padding: 0.45rem 0.9rem;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .cal-ev-row:last-child { border-bottom: none; }
-  .cal-ev-row.is-tr { background: rgba(22,160,133,0.04); }
-
-  .impact-pill { font-size: 0.65rem; font-weight: 800; line-height: 1; padding-top: 0.25rem; }
-  .impact-pill.high { color: #e74c3c; }
-  .impact-pill.medium { color: #c58925; }
-  .impact-pill.muted { opacity: 0.5; }
-
-  .ev-flag { font-size: 1rem; line-height: 1.4; }
-  .ev-body { display: flex; flex-direction: column; gap: 0.1rem; }
-  .ev-title { font-size: var(--step--1); font-weight: 600; color: var(--text); line-height: 1.3; }
-  .ev-hook { font-size: var(--step--2); color: var(--text-muted); line-height: 1.4; font-style: italic; }
-  .ev-time { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: 4px; padding: 0.1rem 0.35rem; white-space: nowrap; align-self: start; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
-
-  .past-ev .ev-title { color: var(--text-muted); }
-
-  /* ---------- Info box ---------- */
-  .ec-info-box {
-    margin-top: clamp(1.6rem, 4vw, 2.6rem);
-    max-width: 700px;
-    padding: 1.2rem 1.4rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-xs);
-  }
-  .ec-info-box h2 { font-size: var(--step-1); margin: 0 0 0.7rem; }
-  .ec-info-box p { font-size: var(--step--1); color: var(--text-soft); line-height: 1.65; margin: 0 0 0.7rem; }
-  .ec-info-box p:last-child { margin-bottom: 0; }
-  .ec-info-box strong { color: var(--text); }
-
-  /* ---------- Past details ---------- */
-  .past-details { max-width: 700px; }
-  .past-details summary {
-    cursor: pointer; font-size: var(--step--1); color: var(--text-muted); font-weight: 600;
-    padding: 0.5rem 0; user-select: none;
-  }
-  .past-details summary:hover { color: var(--text); }
-  .past-table { margin-top: 0.8rem; }
-
-  /* ---------- Note ---------- */
-  .ec-note { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
-  .ec-note p { font-size: var(--step--2); line-height: 1.6; max-width: 640px; color: var(--text-muted); padding: 0.8rem 1rem; background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: var(--radius); }
-
-  @media (max-width: 560px) {
-    .cal-ev-row { grid-template-columns: 20px 20px 1fr; }
-    .ev-time { grid-column: 3; justify-self: end; }
-    .ec-exp-grid { grid-template-columns: 1fr; }
-  }
+  .cal-ev-row { display: grid; grid-template-columns: 14px 5rem minmax(0, 1fr) auto; align-items: baseline; gap: 0.6rem; padding: 0.42rem 0; }
+  .impact-pill { width: 12px; height: 12px; border-radius: 3px; background: var(--cizgi-koyu); overflow: hidden; color: transparent; align-self: center; font-size: 0; }
+  .impact-pill.high { background: var(--kalem); }
+  .ev-flag { font-size: 0.94rem; color: var(--murekkep-2); }
+  .is-tr .ev-flag, .is-tr .ev-title { font-weight: 700; color: var(--murekkep); }
+  .ev-title { font-weight: 600; line-height: 1.35; }
+  .ev-hook { display: block; font-size: 0.92rem; color: var(--murekkep-3); line-height: 1.4; }
+  .ev-time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .past-details summary { padding: 0.8rem 0; font-weight: 700; cursor: pointer; }
+  .past-ev .ev-title { font-weight: 400; color: var(--murekkep-2); }
+  .ec-info-box a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.16em; }
+  .ec-note p { font-size: 0.92rem; color: var(--murekkep-3); margin-top: 2rem; }
+  @media (max-width: 480px) { .cal-ev-row { grid-template-columns: 14px minmax(0, 1fr) auto; } .ev-flag { display: none; } }
 </style>

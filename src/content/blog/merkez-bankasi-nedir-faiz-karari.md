@@ -129,7 +129,7 @@ Kararların aynı yöne işaret etmesi küresel faiz ortamı hakkında net bir s
 
 ## Merkez Bankası Kararlarını Nasıl Takip Edersin?
 
-1. **Ekonomik takvim:** ParaFOMO [ekonomik takvim](/ekonomik-takvim/) sayfası ve Investing.com gibi platformlar merkez bankası kararlarını tarih ve saat olarak listeler.
+1. **Ekonomik takvim:** Parafomo [ekonomik takvim](/ekonomik-takvim/) sayfası ve Investing.com gibi platformlar merkez bankası kararlarını tarih ve saat olarak listeler.
 2. **Resmi siteler:** tcmb.gov.tr, federalreserve.gov, ecb.europa.eu, bankofengland.co.uk
 3. **Beklenti takibi:** "FedWatch Tool" (CME Group) piyasanın Fed kararına ne ihtimal verdiğini gerçek zamanlı gösterir.
 4. **Açıklama metnini oku:** Sadece kararı değil, beraberindeki açıklamayı oku — asıl piyasa hareketi çoğunlukla detaylardaki nüanslarda saklıdır.

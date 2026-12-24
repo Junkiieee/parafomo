@@ -1,4 +1,4 @@
-/* ParaFOMO Birikim Simülatörü (jetonlar + taban: /theme.css). */
+/* Parafomo Birikim Simülatörü (jetonlar + taban: /theme.css). */
 
 #app { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
@@ -8,7 +8,7 @@ main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px 4
   font-size: clamp(1.7rem, 4.8vw, 2.5rem); line-height: 1.14;
   letter-spacing: -.025em; font-weight: 700; margin: 0 0 12px; max-width: 22ch;
 }
-.sim-hero h1 em { font-style: normal; color: var(--brand-deep); }
+.sim-hero h1 em { font-style: normal; }
 .sim-hero p { color: var(--ink-2); max-width: 54ch; margin: 0; }
 
 .sim-form {
@@ -19,7 +19,7 @@ main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px 4
 .sim-form .field { margin: 0; }
 .amount-wrap { display: flex; align-items: center; gap: 10px; }
 .amount-wrap input {
-  width: 150px; font: 600 1.25rem/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  width: 150px; font: 600 1.25rem/1.2 "Archivo", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   color: var(--ink); background: var(--bg);
   border: 1.5px solid var(--line); border-radius: var(--r-control); padding: 9px 12px;
@@ -31,7 +31,7 @@ main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px 4
 .chips { display: inline-flex; gap: 2px; border: 1.5px solid var(--line); border-radius: 9px; padding: 3px; flex-wrap: wrap; }
 .chips button {
   border: 0; background: none; color: var(--muted); cursor: pointer;
-  font: 600 .85rem "IBM Plex Sans", system-ui, sans-serif; padding: 7px 13px; border-radius: 7px;
+  font: 600 .85rem "Archivo", system-ui, sans-serif; padding: 7px 13px; border-radius: 7px;
 }
 .chips button[aria-selected="true"] { background: var(--brand-deep); color: var(--brand-deep-ink); }
 
@@ -68,7 +68,7 @@ main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px 4
 .c-paid { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .c-cross { stroke: var(--line); stroke-width: 1; }
 .c-dot { fill: var(--brand-deep); stroke: var(--bg); stroke-width: 2; }
-.chart-box svg text.yv { fill: var(--muted); font: 500 11px "IBM Plex Sans", sans-serif; }
+.chart-box svg text.yv { fill: var(--muted); font: 500 11px "Archivo", sans-serif; }
 .c-tip {
   position: absolute; top: 2px; pointer-events: none;
   background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px;

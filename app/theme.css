@@ -1,50 +1,62 @@
-/* ParaFOMO Uygulamalar — ortak tema (tüm app.parafomo.com uygulamaları bunu yükler).
-   Jetonlar + taban öğeler burada; uygulamaya özel stiller kendi css'inde.
-   Varlık renkleri anlamsal ve dataviz validator'dan geçti
-   (açık #F7F9F8 / koyu #101B1A yüzeyler). */
+/* Parafomo Uygulamalar — ortak tema (tüm app.parafomo.com uygulamaları bunu yükler). Marka 2027: beyaz kâğıt, kalem mavisi,
+   sarı not (agent/plan/brand.md). Jetonlar + taban öğeler burada; uygulamaya özel stiller kendi css'inde.
+   Varlık renkleri anlamsal; açık #F4F5F9 / koyu #101116 yüzeylerde kontrast denetlendi. */
+
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-metin.woff2") format("woff2"); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2248, U+2260, U+2264-2265; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-metin-tr.woff2") format("woff2"); font-weight: 400 700; font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA, U+20BF; }
+@font-face { font-family: "Archivo Kalin"; src: url("/fonts/archivo-baslik.woff2") format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2248, U+2260, U+2264-2265; }
+@font-face { font-family: "Archivo Kalin"; src: url("/fonts/archivo-baslik-tr.woff2") format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA, U+20BF; }
 
 :root {
-  --bg: #F7F9F8;
+  --bg: #F4F5F9;
   --surface: #FFFFFF;
-  --ink: #10201E;
-  --ink-2: #3E4F4C;
-  --muted: #5A716C; /* #68807B zeminde 4,0:1 idi → 4,95:1 (WCAG AA metin 4,5:1) */
-  --line: #DDE6E3;
-  --line-soft: #EAF0EE;
-  --brand: #2BB194;
-  --brand-deep: #0F766E;
+  --ink: #15161C;
+  --ink-2: #43475A;
+  --muted: #5D6275;
+  --line: #DFE2EC;
+  --line-soft: #EAECF3;
+  --brand: #2B3BFF;        /* kalem mavisi: işaret, seçili durum */
+  --brand-deep: #1C28C4;   /* bağlantı, odak */
   --brand-deep-ink: #FFFFFF;
-  --gain: #15803D;
-  --loss: #BE3B33;
+  --not: #FFE45E;          /* sarı not: ana düğme, tek vurgu */
+  --not-ink: #15161C;
+  --gain: #0B7A4B;
+  --loss: #C2182B;
   --a-bist: #0891B2;
   --a-gold: #9C6A10;
   --a-silver: #5570B8;
   --a-fx: #177245;
   --a-crypto: #A23B8F;
-  --a-cash: #7A8C88;
+  --a-cash: #7A8096;
   --chip-fx: #E1F1E8;
   --chip-crypto: #F7E7F2;
-  --chip-cash: #E8EEEC;
+  --chip-cash: #E9EBF3;
   --chip-bist: #E3F3F8;
-  --chip-gold: #F6EDDA;
+  --chip-gold: #FFF6CC;
   --chip-silver: #E7ECF8;
-  --focus: #0F766E;
-  --shadow: 0 10px 30px rgba(16, 32, 30, .12);
-  --r-control: 10px;
-  --r-sheet: 16px;
+  --focus: #1C28C4;
+  --shadow: 0 8px 24px rgba(21, 22, 28, .12);
+  --r-control: 8px;
+  --r-sheet: 8px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0C1514;
-    --surface: #101B1A;
-    --ink: #E9F0EE;
-    --ink-2: #BCCBC7;
-    --muted: #8DA29D;
-    --line: #233431;
-    --line-soft: #1A2927;
-    --brand: #2BB194;
-    --brand-deep: #19A38D;
-    --brand-deep-ink: #06201C;
+    --bg: #101116;
+    --surface: #1A1B22;
+    --ink: #F2F3F8;
+    --ink-2: #C6C9D6;
+    --muted: #9EA3B6;
+    --line: #30333F;
+    --line-soft: #24262F;
+    --brand: #8E98FF;
+    --brand-deep: #A9B1FF;
+    --brand-deep-ink: #15161C;
+    --not: #FFE45E;
+    --not-ink: #15161C;
     --gain: #46C879;
     --loss: #F0776A;
     --a-bist: #0891B2;
@@ -52,29 +64,30 @@
     --a-silver: #7488D8;
     --a-fx: #2F9E6A;
     --a-crypto: #C95CB0;
-    --a-cash: #6E807C;
-    --chip-fx: #11302330;
+    --a-cash: #747A90;
     --chip-fx: #15362A;
     --chip-crypto: #3A2033;
-    --chip-cash: #1D2B28;
+    --chip-cash: #24262F;
     --chip-bist: #0D2A33;
-    --chip-gold: #2E2410;
+    --chip-gold: #33290D;
     --chip-silver: #1C2340;
-    --focus: #4FD8BE;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --focus: #FFE45E;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .5);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0C1514;
-  --surface: #101B1A;
-  --ink: #E9F0EE;
-  --ink-2: #BCCBC7;
-  --muted: #8DA29D;
-  --line: #233431;
-  --line-soft: #1A2927;
-  --brand: #2BB194;
-  --brand-deep: #19A38D;
-  --brand-deep-ink: #06201C;
+  --bg: #101116;
+  --surface: #1A1B22;
+  --ink: #F2F3F8;
+  --ink-2: #C6C9D6;
+  --muted: #9EA3B6;
+  --line: #30333F;
+  --line-soft: #24262F;
+  --brand: #8E98FF;
+  --brand-deep: #A9B1FF;
+  --brand-deep-ink: #15161C;
+  --not: #FFE45E;
+  --not-ink: #15161C;
   --gain: #46C879;
   --loss: #F0776A;
   --a-bist: #0891B2;
@@ -82,15 +95,15 @@
   --a-silver: #7488D8;
   --a-fx: #2F9E6A;
   --a-crypto: #C95CB0;
-  --a-cash: #6E807C;
+  --a-cash: #747A90;
   --chip-fx: #15362A;
   --chip-crypto: #3A2033;
-  --chip-cash: #1D2B28;
+  --chip-cash: #24262F;
   --chip-bist: #0D2A33;
-  --chip-gold: #2E2410;
+  --chip-gold: #33290D;
   --chip-silver: #1C2340;
-  --focus: #4FD8BE;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --focus: #FFE45E;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 
 * { box-sizing: border-box; }
@@ -99,9 +112,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 15.5px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+  font: 400 16px/1.55 "Archivo", system-ui, sans-serif;
+  word-spacing: .06em;   /* Archivo boşluğu dar; site ile aynı */
 }
 .num { font-variant-numeric: tabular-nums; }
+
+h1, h2 { font-family: "Archivo Kalin", "Archivo", system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; }
 
 a { color: var(--brand-deep); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -121,10 +137,12 @@ a:hover { text-decoration: underline; }
 }
 .wordmark { display: inline-flex; align-items: baseline; gap: 7px; text-decoration: none; }
 .wordmark:hover { text-decoration: none; }
-.wm-name { font-weight: 700; font-size: 1.18rem; letter-spacing: -.02em; color: var(--ink); }
+/* Kelime işareti: "parafom" + kalem halkası (SVG); metin ekran okuyucuda kalır */
+.wm-name { display: inline-block; width: 118px; height: 26px; font-size: 0; background: url("/marka/parafomo-yazi.svg") left center / contain no-repeat; align-self: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wm-name { background-image: url("/marka/parafomo-yazi-acik.svg"); } }
+:root[data-theme="dark"] .wm-name { background-image: url("/marka/parafomo-yazi-acik.svg"); }
 .wm-app {
-  font-weight: 600; font-size: .82rem; color: var(--brand-deep);
-  border: 1.5px solid var(--brand); border-radius: 999px; padding: 1px 9px 2px;
+  font-weight: 600; font-size: .95rem; color: var(--ink-2); align-self: center;
 }
 .bar-right { display: flex; align-items: center; gap: 8px; }
 
@@ -139,15 +157,15 @@ a:hover { text-decoration: underline; }
 
 /* ---- düğmeler, girişler ---- */
 .btn {
-  font: 600 .95rem/1 "IBM Plex Sans", system-ui, sans-serif;
+  font: 600 .95rem/1 "Archivo", system-ui, sans-serif;
   border: 1.5px solid transparent; border-radius: var(--r-control);
   padding: 11px 18px; cursor: pointer; color: var(--ink);
-  background: transparent; display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   text-decoration: none;
 }
 .btn:hover { text-decoration: none; }
-.btn-primary { background: var(--brand-deep); color: var(--brand-deep-ink); }
-.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary { background: var(--not); color: var(--not-ink); font-weight: 700; }
+.btn-primary:hover { filter: brightness(.95); }
 .btn-quiet { border-color: var(--line); }
 .btn-quiet:hover { border-color: var(--muted); }
 .btn-danger { color: var(--loss); border-color: transparent; }
@@ -160,7 +178,7 @@ a:hover { text-decoration: underline; }
 .field { display: block; margin: 0 0 14px; }
 .field > span { display: block; font-size: .88rem; font-weight: 500; color: var(--ink-2); margin-bottom: 5px; }
 .field input, .field textarea {
-  width: 100%; font: 400 1rem/1.4 "IBM Plex Sans", system-ui, sans-serif;
+  width: 100%; font: 400 1rem/1.4 "Archivo", system-ui, sans-serif;
   color: var(--ink); background: var(--surface);
   border: 1.5px solid var(--line); border-radius: var(--r-control); padding: 10px 12px;
 }

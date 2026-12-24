@@ -123,8 +123,8 @@ def outbox(monkeypatch):
     """Gönderilen e-postaları yakala (SMTP'ye gitmez)."""
     sent: list[dict] = []
 
-    def fake_send(to, subject, body):
-        sent.append({"to": to, "subject": subject, "body": body})
+    def fake_send(to, subject, body, html_body=None):
+        sent.append({"to": to, "subject": subject, "body": body, "html": html_body})
         return True
 
     monkeypatch.setattr(mailer, "send_email", fake_send)

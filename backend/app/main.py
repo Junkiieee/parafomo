@@ -1,4 +1,4 @@
-"""ParaFOMO Portföy Takip API — FastAPI uygulaması."""
+"""Parafomo Portföy Takip API — FastAPI uygulaması."""
 from __future__ import annotations
 
 import math
@@ -83,7 +83,7 @@ async def lifespan(app: FastAPI):
 
 _docs = _settings.docs_enabled  # canlıda kapalı: /docs, /redoc, /openapi.json → 404
 app = FastAPI(
-    title="ParaFOMO Portföy API",
+    title="Parafomo Portföy API",
     version="0.1.0",
     description="Ücretsiz portföy takip sistemi — BIST hisse + altın + gümüş.",
     lifespan=lifespan,

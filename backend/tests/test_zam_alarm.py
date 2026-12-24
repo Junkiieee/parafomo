@@ -232,7 +232,7 @@ def test_each_subscriber_gets_link_back_to_signup_page(env):
     evde_txt = by["evde@example.com"].get_body(("plain",)).get_content()
     evde_html = by["evde@example.com"].get_body(("html",)).get_content()
     assert "Kaydolduğun sayfa (Evde bakım maaşı): https://parafomo.com/evde-bakim-maasi/?utm_source=zam-alarmi" in evde_txt
-    assert "Evde bakım maaşı →" in evde_html
+    assert ">Evde bakım maaşı</a>" in evde_html
     for to in ("asgari@example.com", "test@example.com"):
         txt = by[to].get_body(("plain",)).get_content()
         html_ = by[to].get_body(("html",)).get_content()

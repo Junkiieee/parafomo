@@ -1,0 +1,42 @@
+---
+// Zam ve yardım sayfalarının ilk ekranı: aranan rakam (kalem halkalı) + bugünkü tutar + yatış günü + takvime ekle.
+// Rakam src/data/tutarlar.ts, gün src/data/odeme-takvimi.ts — sayfanın kendi hesabıyla aynı modüller.
+import { tutar, YENI_AD } from '../data/tutarlar';
+import { odeme, YATIS_GECMISI, gunAy } from '../data/odeme-takvimi';
+interface Props { tutarId: string; odemeId?: string; ad?: string; ek?: string[]; gunAd?: string; gunMetni?: string }
+const { tutarId, odemeId, ad, ek = [], gunAd = 'Yatış günü', gunMetni } = Astro.props;
+const t = tutar(tutarId)!;
+const o = odemeId ? odeme(odemeId) : null;
+const son = odemeId && YATIS_GECMISI[odemeId] ? Object.values(YATIS_GECMISI[odemeId]).sort((a, b) => b.tarih.localeCompare(a.tarih))[0] : null;
+const tahmin = t.durum === 'tahmin';
+const ekler = ek.map((id) => tutar(id)).filter(Boolean) as NonNullable<ReturnType<typeof tutar>>[];
+// "5 Ekim’de", "15 Aralık’ta" — bulunma eki ay adına göre
+const EK = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’ta', '’de', '’de', '’da', '’ta'];
+---
+<div class="ck">
+  <p class="ck-ad">{ad ?? t.ad}{t.yeni ? `, ${YENI_AD}` : ''}{tahmin ? ' (tahmin)' : ''}</p>
+  <p class="ck-rakam"><span class="halka halka-ciz">{tahmin ? '≈ ' : ''}{t.yeni ?? t.bugun}</span></p>
+  {ekler.length > 0 && <ul class="ck-ek">{ekler.map((x) => <li><span>{x.ad}</span><b>{x.durum === 'tahmin' ? '≈ ' : ''}{x.yeni ?? x.bugun}</b></li>)}</ul>}
+  <dl>
+    {t.yeni && <div><dt>Bugün</dt><dd>{t.bugun}</dd></div>}
+    {(o || gunMetni) && <div><dt>{gunAd}</dt><dd>{gunMetni ?? o!.kural}</dd></div>}
+    {son && <div><dt>Son ödeme</dt><dd><a href={son.url} target="_blank" rel="noopener">{gunAy(son.tarih)}{EK[+son.tarih.slice(5, 7) - 1]} yattı</a></dd></div>}
+  </dl>
+  {o && <a class="ck-ekle" href="/odeme-takvimi/#takvime-ekle">Ödeme gününü takvimime ekle</a>}
+</div>
+
+<style>
+  .ck { position: relative; margin: 0.4rem 0 1.4rem; padding: 1.15rem 1.25rem 1.2rem; background: var(--not); border-radius: 4px 4px 0 4px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+  .ck::after { content: ''; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: var(--not-golge); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .ck-ad { margin: 0; font-weight: 600; line-height: 1.35; }
+  .ck-rakam { margin: 0.7rem 0 1rem 0.95rem; font-family: var(--font-kalin); font-weight: 800; font-size: clamp(2.35rem, 1.7rem + 3vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .ck-ek { list-style: none; margin: 0 0 0.9rem; padding: 0; }
+  .ck-ek li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: 0.5rem 0; margin: 0; border-top: 1px solid rgba(21, 22, 28, 0.2); }
+  .ck-ek b { font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ck dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.8rem; }
+  .ck dl div { display: flex; gap: 0.45rem; align-items: baseline; }
+  .ck dt { font-size: 0.98rem; }
+  .ck dd { margin: 0; font-weight: 700; }
+  .ck a { color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .ck-ekle { display: inline-block; margin-top: 0.7rem; font-weight: 700; }
+</style>

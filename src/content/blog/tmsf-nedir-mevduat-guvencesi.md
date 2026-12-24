@@ -25,7 +25,7 @@ shorts:
   - "TMSF her bankada kişi başı 1,2 milyon TL'yi güvence altına alır, fazlası riske girer."
   - "Yatırım fonu, repo ve kripto bankadan alsan bile TMSF kapsamı dışında kalır."
   - "Büyük birikimini farklı bankalara dağıtırsan her banka için limit ayrı ayrı işler."
-  - "Peki birikimin gerçekten güvende mi, nasıl anlarsın? ParaFOMO'ya abone ol — her gün bir finans gerçeği; detaylar parafomo.com'da."
+  - "Peki birikimin gerçekten güvende mi, nasıl anlarsın? Parafomo'ya abone ol — her gün bir finans gerçeği; detaylar parafomo.com'da."
 shorts_broll:
   - "bank deposit insurance fund"
   - "turkish lira savings bank"

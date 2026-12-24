@@ -9,7 +9,7 @@ readingTime: 8
 featured: false
 faq:
   - q: "BOE faiz kararı ne zaman açıklanır?"
-    a: "BOE Para Politikası Komitesi (MPC) yılda 8 kez toplanır; kararlar genellikle Perşembe günü Birleşik Krallık saatiyle 12:00'de açıklanır (Türkiye saatiyle yaz aylarında 14:00, kış aylarında 15:00). Para Politikası Raporu'nun yayımlandığı toplantılarda kararın ardından basın toplantısı düzenlenir. Yaklaşan tarihler ParaFOMO ekonomik takviminde yer alır."
+    a: "BOE Para Politikası Komitesi (MPC) yılda 8 kez toplanır; kararlar genellikle Perşembe günü Birleşik Krallık saatiyle 12:00'de açıklanır (Türkiye saatiyle yaz aylarında 14:00, kış aylarında 15:00). Para Politikası Raporu'nun yayımlandığı toplantılarda kararın ardından basın toplantısı düzenlenir. Yaklaşan tarihler Parafomo ekonomik takviminde yer alır."
   - q: "BOE faiz kararı TL'yi nasıl etkiler?"
     a: "BOE faiz artırırsa sterlin güçlenir, dolar görece zayıflar; bu gelişmekte olan piyasalara sermaye akışını artırabilir ve TL üzerindeki baskıyı hafifletebilir. Faiz düşürürse sterlin değer kaybeder, dolar güçlenir ve TL üzerinde satış baskısı oluşabilir."
   - q: "BOE ile Fed arasındaki faiz farkı ne anlama gelir?"

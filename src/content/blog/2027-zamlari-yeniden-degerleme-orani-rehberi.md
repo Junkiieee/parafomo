@@ -28,7 +28,7 @@ shorts:
   - "Sabit TL tutarlar enflasyonda buz gibi erir; bu oran onları her yıl yeniden büyütür."
   - "MTV'den pasaport harcına kadar onlarca kalem, 1 Ocak'ta bu oran kadar otomatik olarak artıyor."
   - "Eylül verisine göre 2027 oranı yaklaşık yüzde 27,8; kesin rakam Kasım başında netleşecek."
-  - "Peki senin cebinden ne kadar çıkacak? ParaFOMO'ya abone ol, güncel oranı parafomo.com'da kaçırma."
+  - "Peki senin cebinden ne kadar çıkacak? Parafomo'ya abone ol, güncel oranı parafomo.com'da kaçırma."
 shorts_broll:
   - "calculator money"
   - "turkish lira money"

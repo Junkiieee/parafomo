@@ -28,7 +28,16 @@ else python3 "$REPO/scripts/altin-gecmis.py" 2>&1 | sed 's/^/  [altin-gecmis] /'
 python3 "$REPO/scripts/dxy.py" 2>&1 | sed 's/^/  [dxy] /'
 python3 "$REPO/scripts/us-tahvil.py" 2>&1 | sed 's/^/  [tahvil] /'
 
-FILES=(data/altin-fiyat.json data/altin-fiyat-gecmis.json data/dxy.json data/us-tahvil.json)
+# "Yattı mı?" gözcüsü (2026-12-24): Aile Bakanlığı ödeme duyurusu gelince data/odeme-durum.json'a yazar → /odeme-takvimi/,
+# ana sayfa ve tutar sayfaları aynı deploy'da "Yattı" der. 10 = yeni ödeme, 1 = kaynak okunamadı (eski veri kalır).
+ODEME=0
+if [ $DRY -eq 1 ]; then python3 "$REPO/scripts/watch/odeme_durum.py" --kuru 2>&1 | sed 's/^/  [ödeme] /'
+else
+  timeout 180 python3 "$REPO/scripts/watch/odeme_durum.py" > /tmp/parafomo-odeme.log 2>&1; [ $? -eq 10 ] && ODEME=1
+  sed 's/^/  [ödeme] /' /tmp/parafomo-odeme.log
+fi
+
+FILES=(data/altin-fiyat.json data/altin-fiyat-gecmis.json data/dxy.json data/us-tahvil.json data/odeme-durum.json)
 if git diff --quiet -- "${FILES[@]}"; then
   echo "  değişiklik yok"
   exit 0
@@ -58,3 +67,5 @@ if [ $DRY -eq 1 ]; then
 fi
 git_add_commit "fiyat: gün içi tazeleme ($(date -u '+%F %H:%M') UTC)" "${REAL[@]}" || { echo "HATA: commit"; exit 1; }
 git_push_retry main && echo "  push tamam (deploy tetiklendi)"
+# Yeni ödeme duyurusu: arama motorlarına (Bing/Yandex) haber ver; Google sitemap lastmod'dan görür
+[ $ODEME -eq 1 ] && { sleep 150; python3 "$REPO/scripts/indexnow.py" https://parafomo.com/ https://parafomo.com/odeme-takvimi/ https://parafomo.com/ne-kadar/ 2>&1 | sed 's/^/  [indexnow] /'; } || true

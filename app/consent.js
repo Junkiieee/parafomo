@@ -1,4 +1,4 @@
-/* ParaFOMO Uygulamalar — çerez onayı + GA4 (Consent Mode v2). Sitedeki CerezOnay/Analytics ile aynı kural
+/* Parafomo Uygulamalar — çerez onayı + GA4 (Consent Mode v2). Sitedeki CerezOnay/Analytics ile aynı kural
    (KVKK çerez rehberi 2025): onay gelene kadar analiz/reklam çerezi YAZILMAZ; "Reddet" en az "Kabul et" kadar
    görünür; ön işaret yok, duvar yok.
    Seçim: 'pf-cerez' = 'kabul' | 'red'. Sitede (parafomo.com) verilen seçim .parafomo.com çerezinden okunur
@@ -48,17 +48,17 @@
     el.setAttribute('aria-live', 'polite');
     el.setAttribute('aria-label', 'Çerez tercihi');
     el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:640px;margin:0 auto;' +
-      'background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#dde5e1);border-radius:14px;' +
+      'background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#dfe2ec);border-radius:8px;' +
       'padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.86rem;line-height:1.45';
     el.innerHTML = '<p style="margin:0">Uygulamayı geliştirmek için <strong>analiz</strong> çerezleri kullanmak ' +
       'istiyoruz. Reddedersen yalnız zorunlu çerezler kullanılır. <a href="https://parafomo.com/cerez-politikasi/" ' +
-      'style="color:var(--brand-deep,#1e6b7f)">Ayrıntılar</a></p>' +
+      'style="color:var(--brand-deep,#1c28c4)">Ayrıntılar</a></p>' +
       '<div style="display:flex;gap:8px;margin-top:10px">' +
       '<button type="button" data-cerez="red">Reddet</button><button type="button" data-cerez="kabul">Kabul et</button></div>';
     var bs = el.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) {
-      bs[i].style.cssText = 'flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line,#cfd8d4);cursor:pointer;' +
-        'background:var(--bg,#f6faf8);color:var(--ink,#111);font:inherit;font-weight:700';
+      bs[i].style.cssText = 'flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line,#dfe2ec);cursor:pointer;' +
+        'background:var(--bg,#f4f5f9);color:var(--ink,#111);font:inherit;font-weight:700';
     }
     el.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-cerez]');

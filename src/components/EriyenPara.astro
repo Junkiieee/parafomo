@@ -1,0 +1,43 @@
+---
+// "Geçen yılın 100 lirası bugün": altın, dolar, euro, borsa… enflasyonla aynı tabloda (data/*-getiri.json son 1 yıl, TÜFE yıllık).
+import altin from '../../data/altin-getiri.json';
+import dolar from '../../data/dolar-getiri.json';
+import euro from '../../data/euro-getiri.json';
+import bist from '../../data/bist-getiri.json';
+import gumus from '../../data/gumus-getiri.json';
+import btc from '../../data/bitcoin-getiri.json';
+import tufe from '../../data/tufe-aylik.json';
+import { AYLAR } from '../data/odeme-takvimi';
+const yil1 = (d: any) => (d.periods as any[]).find((p) => p.years === 1)?.return_tl_pct as number | undefined;
+const S = [
+  { ad: 'Dolar', h: '/dolar-getiri/', r: yil1(dolar) }, { ad: 'Euro', h: '/euro-getiri/', r: yil1(euro) },
+  { ad: 'Gram altın', h: '/altin-getiri/', r: yil1(altin) }, { ad: 'BIST 100', h: '/bist-getiri/', r: yil1(bist) },
+  { ad: 'Gümüş', h: '/gumus-getiri/', r: yil1(gumus) }, { ad: 'Bitcoin', h: '/bitcoin-getiri/', r: yil1(btc) },
+].filter((x): x is { ad: string; h: string; r: number } => typeof x.r === 'number').sort((a, b) => b.r - a.r);
+const T = (tufe.months as { ay: string; yillik: number }[])[0];
+const enf = T.yillik;
+const yenen = S.filter((x) => x.r > enf).length;
+const cok = Math.max(100 + enf, ...S.map((x) => 100 + x.r));
+const tl = (n: number) => '₺' + n.toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const satirlar = [...S.map((x) => ({ ...x, enf: false })), { ad: 'Enflasyona yetişmek için', h: '/enflasyon-hesaplama/', r: enf, enf: true }].sort((a, b) => b.r - a.r);
+---
+<p class="ep-ozet">{yenen === 0 ? 'Son bir yılda hiçbiri enflasyona yetişemedi.' : `Son bir yılda ${S.length} seçenekten ${yenen} tanesi enflasyonu geçti.`} {AYLAR[+T.ay.slice(5) - 1]} enflasyonu yıllık %{enf.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}.</p>
+<ul class="ep">
+  {satirlar.map((x) => (
+    <li class:list={[{ enf: x.enf }]}>
+      <a href={x.h}><span>{x.ad}</span><i style={`--g:${((100 + x.r) / cok * 100).toFixed(1)}%`} aria-hidden="true"></i><b>{tl(100 + x.r)}</b></a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .ep-ozet { margin: 0 0 1rem; color: var(--murekkep-2); max-width: 62ch; }
+  .ep { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--murekkep); }
+  .ep a { display: grid; grid-template-columns: minmax(7.4rem, 11rem) 1fr 3.6rem; align-items: center; gap: 0.8rem; padding: 0.62rem 0; border-bottom: 1px solid var(--cizgi); color: var(--murekkep); }
+  .ep span { font-weight: 600; line-height: 1.25; }
+  .ep i { height: 16px; border-radius: 2px; background: linear-gradient(var(--cizgi-koyu), var(--cizgi-koyu)) left / var(--g) 100% no-repeat; }
+  .ep b { text-align: right; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+  .ep .enf a { background: var(--not); padding-inline: 0.7rem; margin-inline: -0.7rem; border-bottom-color: var(--not); }
+  .ep .enf i { background-image: linear-gradient(var(--kalem), var(--kalem)); }
+  .ep a:hover span { color: var(--kalem); }
+</style>

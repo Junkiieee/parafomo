@@ -12,7 +12,7 @@ const items = [
 
 <BaseLayout
   title="Ücretsiz Haftalık Finans Bülteni"
-  description="ParaFOMO bülteni: haftada bir e-postayla altın, dolar, borsa getirileri, yaklaşan halka arzlar ve TCMB/enflasyon takvimi. Ücretsiz, spam yok, tek tıkla çık."
+  description="Parafomo bülteni: haftada bir e-postayla altın, dolar, borsa getirileri, yaklaşan halka arzlar ve TCMB/enflasyon takvimi. Ücretsiz, spam yok, tek tıkla çık."
 >
   <section class="container bulten">
     <p class="nl-status" id="nl-status" hidden></p>
@@ -44,7 +44,7 @@ const items = [
   <Fragment slot="end">
 <script>
   const MSG: Record<string, [string, string]> = {
-    onaylandi: ['ok', '✅ Aboneliğin onaylandı! İlk bülten pazartesi sabahı gelen kutunda.'],
+    onaylandi: ['ok', 'Aboneliğin onaylandı. İlk bülten pazartesi sabahı gelen kutunda.'],
     ayrildi: ['info', 'Bülten aboneliğinden çıktın. Fikrini değiştirirsen aşağıdan tekrar abone olabilirsin.'],
     gecersiz: ['err', 'Bu bağlantı geçersiz ya da süresi dolmuş. Aşağıdan yeniden abone olabilirsin.'],
   };
@@ -60,19 +60,13 @@ const items = [
 </BaseLayout>
 
 <style>
-  .bulten { max-width: 760px; padding-top: 2.5rem; padding-bottom: 1rem; }
-  .bulten h1 { margin: 0.6rem 0 0.8rem; }
-  .lead { font-size: var(--step-1); margin: 0 0 1.8rem; }
-  .nl-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
-  .nl-items li { display: grid; gap: 0.2rem; padding-left: 1rem; border-left: 3px solid var(--brand); }
-  .small { font-size: var(--step--1); }
-  .nl-status {
-    margin: 0 0 1.5rem;
-    padding: 0.9rem 1.1rem;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-  }
-  .nl-status[data-state='ok'] { border-color: var(--brand); }
-  .nl-status[data-state='err'] { border-color: var(--danger); }
+  .bulten { max-width: 832px; padding-top: clamp(1.3rem, 3.5vw, 2.4rem); }
+  .bulten h1 { font-size: var(--step-4); line-height: 1.04; margin: 0 0 0.7rem; }
+  .bulten > .eyebrow { display: none; }
+  .lead { font-size: var(--step-1); margin: 0 0 1.4rem; color: var(--murekkep-2); }
+  .nl-items { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--murekkep); }
+  .nl-items li { display: grid; gap: 0.1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--cizgi); }
+  .small { font-size: 0.94rem; }
+  .nl-status { margin: 0 0 1.4rem; padding: 0.9rem 1.1rem; border-radius: 4px; background: var(--not); font-weight: 600; }
+  .nl-status[data-state='err'] { background: var(--dusus); color: #fff; }
 </style>

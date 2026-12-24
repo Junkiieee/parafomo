@@ -1,90 +1,113 @@
 /* ===========================================================
-   ParaFOMO — Global Styles
-   Aydınlık, editöryel, profesyonel finans estetiği.
-   Marka: teal→yeşil gradyan · zemin beyaz · kompakt tipografi.
+   Parafomo — Marka 2027 ("İşaret")
+   Fikir: herkes ödeme gününü takvimde kalemle daire içine alır. Marka da bunu yapar:
+   sayfadaki TEK önemli rakam tükenmez kalem halkasıyla işaretlenir, sonuç sarı nota yazılır.
+   Kural kitabı: agent/plan/brand.md. Ortak bileşenler: src/styles/kit.css.
    =========================================================== */
 
-/* ---------- Fontlar: kendi sunucumuzdan (Google Fonts render'ı ~2,5 sn blokluyordu).
-   Değişken fontlar. ı latin'de; Türkçe ğ Ğ ş Ş İ ile ₺ ve ₿ inter-tr.woff2'de: latin-ext'in yalnız bu 7 karakteri
-   içeren alt kümesi (85 KB → 3,6 KB; pyftsubset). Her sayfada bu harfler geçtiği için 85 KB'lık latin-ext her
-   ilk ziyarette iniyordu (Lighthouse 2026-11-18: ana sayfa baytlarının yarısı). Tam latin-ext artık yalnız
-   başka nadir bir karakter (ę, ő…) sayfada geçerse iner. Preload: BaseLayout (latin + tr).
-   optional: font ~100 ms'de gelmezse o sayfa sistem fontuyla kalır, sonraki sayfa önbellekten alır.
-   swap'ta font değişimi LCP'yi 2,3-4,4 sn'ye itiyordu; fontsuz 0,9 sn (canlı A/B, 2026-10-13).
-   inter-latin-ext.woff2 silinmesin: video script'leri (scripts/anim) de kullanıyor. ---------- */
+/* ---------- Yazı tipi: Archivo (OFL), kendi sunucumuzdan. Metin 400–700 değişken; başlık ve büyük rakamlar ayrı
+   dosya (800, %112 genişlik). ğ Ğ ş Ş İ ₺ küçük "tr" dosyalarında (ı latin'de). Dört dosya toplam 44 KB; eski Inter
+   gövdesi tek başına 48 KB'dı. swap + ölçüsü eşitlenmiş yedek ("Yedek" aileleri: Roboto/Arial, genişlik ve satır
+   yüksekliği Archivo'ya ayarlı) → font geç gelse de yazı kaymaz. Önceki "optional" kuralında ilk kez gelen ziyaretçi
+   (trafiğin neredeyse tamamı) markanın yazı tipini hiç görmüyordu.
+   inter-*.woff2 silinmesin: video betikleri (scripts/anim) kullanıyor. ---------- */
 @font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: optional;
-  src: url('/fonts/inter-tr.woff2') format('woff2');
+  font-family: 'Archivo Yedek'; font-weight: 400 600; src: local('Roboto'), local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 102%; ascent-override: 86.1%; descent-override: 20.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Yedek'; font-weight: 700; src: local('Roboto Bold'), local('Roboto-Bold'), local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
+  size-adjust: 103%; ascent-override: 85.3%; descent-override: 20.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Kalin Yedek'; font-weight: 700 900; src: local('Roboto Bold'), local('Roboto-Bold'), local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold');
+  size-adjust: 120%; ascent-override: 73.2%; descent-override: 17.5%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/archivo-metin-tr.woff2') format('woff2');
   unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA, U+20BF;
 }
 @font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: optional;
-  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-011D, U+0120-012F, U+0132-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20B9, U+20BB-20BE, U+20C0-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/archivo-metin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2248, U+2260, U+2264-2265;
 }
 @font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: optional;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: 'Archivo Kalin'; font-style: normal; font-weight: 700 900; font-display: swap;
+  src: url('/fonts/archivo-baslik-tr.woff2') format('woff2');
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA, U+20BF;
 }
+@font-face {
+  font-family: 'Archivo Kalin'; font-style: normal; font-weight: 700 900; font-display: swap;
+  src: url('/fonts/archivo-baslik.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2248, U+2260, U+2264-2265;
+}
+
 :root {
-  /* ---------- Renk paleti (light) ---------- */
-  --bg: #ffffff;
-  --bg-elev: #f6faf8;        /* footer / yükseltilmiş yüzey */
-  --bg-card: #ffffff;
-  --surface: #eef4f1;        /* hafif teal-gri yüzey */
-  --border: #e0e8e4;
-  --border-soft: #eef2f0;
-  --input-border: #739586;   /* form alanı sınırı: beyazla 3,3:1 (WCAG 1.4.11; --border 1,25:1 ile alan zor seçiliyordu) */
+  /* ---------- Marka renkleri ---------- */
+  --kagit: #ffffff;
+  --zemin: #f4f5f9;          /* sakin yüzey */
+  --cizgi: #dfe2ec;
+  --cizgi-koyu: #858ba1;     /* form alanı sınırı: beyazla 3,4:1 (WCAG 1.4.11) */
+  --murekkep: #15161c;       /* metin ve rakam */
+  --murekkep-2: #43475a;     /* beyazla 9,2:1 */
+  --murekkep-3: #5d6275;     /* beyazla 6,0 · zemin 5,5 · sarı not 4,8 */
+  --kalem: #2b3bff;          /* tükenmez kalem mavisi: halka, bağlantı, düğme — beyazla 6,6:1 */
+  --kalem-koyu: #1c28c4;
+  --kalem-ince: #eceeff;
+  --not: #ffe45e;            /* yapışkan not sarısı: sonuç, işaretli satır */
+  --not-ince: #fff6cc;
+  --not-golge: #e2c437;
+  --artis: #0b7a4b;          /* yalnız veri: artış */
+  --dusus: #c2182b;          /* yalnız veri: düşüş ve son gün */
 
-  --text: #121417;           /* Neutral — ana metin */
-  --text-soft: #485049;
-  --text-muted: #616b65;     /* beyaz 5,5 · tint/surface ≥4,9 kontrast (WCAG AA; #66706a tint üstünde 4,4'e düşüyordu, 2026-11-03) */
+  /* ---------- Eski değişken adları (sayfa içi stiller kullanıyor) → yeni palet ---------- */
+  --bg: var(--kagit);
+  --bg-elev: var(--zemin);
+  --bg-card: var(--kagit);
+  --surface: var(--zemin);
+  --border: var(--cizgi);
+  --border-soft: #eaecf3;
+  --input-border: var(--cizgi-koyu);
+  --text: var(--murekkep);
+  --text-soft: var(--murekkep-2);
+  --text-muted: var(--murekkep-3);
+  --brand: var(--kalem);
+  --brand-2: var(--kalem);
+  --brand-light: var(--not);
+  --brand-deep: var(--kalem-koyu);
+  --brand-ink: var(--murekkep);
+  --brand-soft: rgba(43, 59, 255, 0.12);
+  --brand-tint: var(--not-ince);
+  --grad: var(--kalem);
+  --grad-btn: var(--kalem);
+  --danger: var(--dusus);
+  --line: var(--cizgi);
+  --muted: var(--murekkep-3);
 
-  /* Marka — logodan: teal-yeşil gradyan */
-  --brand: #0d7863;          /* erişilebilir teal (buton zemini, vurgu) — beyazla 5,4, tint/surface üstünde ≥4,6 kontrast */
-  --brand-2: #2bb194;        /* Primary */
-  --brand-light: #63d491;    /* Secondary */
-  --brand-deep: #1e6b7f;     /* Tertiary — link metni, başlık aksanı */
-  --brand-ink: #0f5a4a;      /* beyaz üstünde koyu teal metin */
-  --brand-soft: rgba(43, 177, 148, 0.1);
-  --brand-tint: #e7f5f0;     /* çok açık teal dolgu */
-  --grad: linear-gradient(115deg, #1e6b7f 0%, #2bb194 55%, #63d491 100%);
-  /* Beyaz yazılı düğmeler: aynı ton, koyulaştırılmış duraklar (açık uçta 1,85:1 → her noktada ≥4,6:1). --grad süs içindir. */
-  --grad-btn: linear-gradient(115deg, #1e6b7f 0%, #20836e 55%, #25854c 100%);
-  --danger: #c92a3e;         /* beyazla 5,4, açık yüzeylerde ≥4,6 kontrast */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-lg: 12px;
+  --maxw: 1120px;
+  --maxw-prose: 720px;
 
-  --radius: 14px;
-  --radius-sm: 9px;
-  --radius-lg: 20px;
-  --maxw: 1140px;
-  --maxw-prose: 700px;
+  --shadow-xs: none;
+  --shadow: none;
+  --shadow-soft: none;
 
-  --shadow-xs: 0 1px 2px rgba(18, 20, 23, 0.05);
-  --shadow: 0 1px 2px rgba(18, 20, 23, 0.04), 0 6px 20px rgba(18, 20, 23, 0.06);
-  --shadow-soft: 0 2px 8px rgba(18, 20, 23, 0.05), 0 18px 44px rgba(20, 60, 50, 0.08);
+  --font-sans: 'Archivo', 'Archivo Yedek', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-kalin: 'Archivo Kalin', 'Kalin Yedek', 'Archivo', 'Arial Black', system-ui, sans-serif;
+  --font-serif: var(--font-kalin);   /* eski ad: başlık ve büyük rakam yazı tipi */
 
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  /* 2026-11-17: başlıklar da Inter. Fraunces önceden yüklenmiyordu (font-display: optional) → ilk kez gelenlerin çoğu
-     başlıkları Georgia/Times yedeğiyle görüyordu. Ad geriye uyumluluk için duruyor (60 dosya kullanıyor). */
-  --font-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-
-  /* ---------- Kompakt tip ölçeği (küçük puntolar) ---------- */
-  --step--1: clamp(0.78rem, 0.75rem + 0.12vw, 0.82rem);
-  --step-0: clamp(0.92rem, 0.89rem + 0.14vw, 0.97rem);
-  --step-1: clamp(1.04rem, 0.99rem + 0.24vw, 1.18rem);
-  --step-2: clamp(1.3rem, 1.16rem + 0.6vw, 1.6rem);
-  --step-3: clamp(1.6rem, 1.36rem + 1vw, 2.1rem);
-  --step-4: clamp(1.95rem, 1.55rem + 1.85vw, 2.85rem);
+  /* ---------- Yazı ölçeği: okurun çoğu 35 yaş üstü ve telefonda → gövde 17 px'ten başlar ---------- */
+  --step--2: 0.86rem;
+  --step--1: 0.94rem;
+  --step-0: clamp(1.04rem, 1.02rem + 0.1vw, 1.09rem);
+  --step-1: clamp(1.14rem, 1.1rem + 0.2vw, 1.25rem);
+  --step-2: clamp(1.4rem, 1.28rem + 0.6vw, 1.75rem);
+  --step-3: clamp(1.7rem, 1.45rem + 1.1vw, 2.3rem);
+  --step-4: clamp(2rem, 1.55rem + 2vw, 3.05rem);
 }
 
 *,
@@ -93,7 +116,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* yapışkan başlık (68px) odaklanan/atlanan öğenin üstünü örtmesin */
+  scroll-padding-top: 80px; /* yapışkan başlık odaklanan/atlanan öğenin üstünü örtmesin */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -103,161 +126,155 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.65;
+  line-height: 1.6;
+  word-spacing: 0.06em;       /* Archivo'nun boşluğu dar (0,2em); uzun metinde kelimeler ayrılsın */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-image:
-    radial-gradient(48rem 32rem at 100% -8%, rgba(43, 177, 148, 0.08), transparent 60%),
-    radial-gradient(40rem 30rem at -8% 4%, rgba(99, 212, 145, 0.06), transparent 55%);
-  background-attachment: fixed;
   min-height: 100vh;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.022em;
+  font-family: var(--font-kalin);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--text);
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
+h3, h4 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
 
 p { margin: 0 0 1em; }
 
-a {
-  color: var(--brand-deep);
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-a:hover { color: var(--brand); } /* --brand-2 üzerine gelince 2,69:1'e düşüyordu */
+a { color: var(--kalem-koyu); text-decoration: none; }
+a:hover { color: var(--kalem); }
 
 img { max-width: 100%; height: auto; display: block; }
 
 ul, ol { padding-left: 1.25em; }
 
-hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 2.2rem 0;
-}
+hr { border: none; border-top: 1px solid var(--cizgi); margin: 2.2rem 0; }
 
 code {
-  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  background: var(--surface);
-  padding: 0.14em 0.4em;
-  border-radius: 5px;
-  border: 1px solid var(--border-soft);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--zemin);
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
 }
-
-pre {
-  border-radius: var(--radius);
-  padding: 1.05rem 1.15rem;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-}
-pre code { background: none; border: none; padding: 0; }
+pre { border-radius: var(--radius); padding: 1rem 1.1rem; overflow-x: auto; background: var(--zemin); }
+pre code { background: none; padding: 0; }
 
 blockquote {
-  margin: 1.5rem 0;
-  padding: 0.3rem 0 0.3rem 1.2rem;
-  border-left: 3px solid var(--brand-2);
-  color: var(--text-soft);
-  font-style: italic;
+  margin: 1.6rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--not-ince);
+  border-radius: var(--radius-sm);
 }
+blockquote p:last-child { margin-bottom: 0; }
 
-::selection {
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-}
+::selection { background: var(--not); color: var(--murekkep); }
 
-/* ---------- Layout helpers ---------- */
+/* ---------- Yerleşim ---------- */
 .container {
   width: 100%;
   max-width: var(--maxw);
   margin-inline: auto;
   padding-inline: clamp(1.1rem, 4vw, 2rem);
 }
-
 .prose { max-width: var(--maxw-prose); }
-
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: block;
   font-family: var(--font-sans);
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--brand-deep);
+  color: var(--murekkep-3);
 }
-
 .muted { color: var(--text-muted); }
 .soft { color: var(--text-soft); }
 
-/* ---------- Buttons ---------- */
+/* ---------- Düğmeler ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  font-weight: 600;
-  font-size: var(--step--1);
-  padding: 0.68rem 1.2rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.15;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  line-height: 1;
+  text-decoration: none;
 }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary {
-  background: var(--grad-btn);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(30, 107, 127, 0.25);
-}
-.btn-primary:hover { color: #ffffff; box-shadow: 0 6px 20px rgba(30, 107, 127, 0.32); }
-.btn-ghost {
-  background: #ffffff;
-  color: var(--text);
-  border-color: var(--border);
-}
-.btn-ghost:hover { border-color: var(--brand-2); color: var(--brand-ink); }
+.btn-primary { background: var(--kalem); color: #fff; }
+.btn-primary:hover { background: var(--kalem-koyu); color: #fff; }
+.btn-ghost { background: transparent; color: var(--murekkep); border-color: var(--murekkep); }
+.btn-ghost:hover { background: var(--murekkep); color: #fff; }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
 
-/* ---------- Tag / chip ---------- */
+/* ---------- Etiket ---------- */
 .chip {
   display: inline-flex;
   align-items: center;
-  font-size: var(--step--1);
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.26rem 0.66rem;
-  border-radius: 999px;
-  background: var(--brand-tint);
-  color: var(--brand-ink);
-  border: 1px solid rgba(43, 177, 148, 0.2);
+  line-height: 1.2;
+  padding: 0.28rem 0.55rem;
+  border-radius: 5px;
+  background: var(--not-ince);
+  color: var(--murekkep);
 }
-.chip-gold {
-  background: var(--surface);
-  color: var(--text-soft);
-  border-color: var(--border);
-}
+a.chip:hover { background: var(--not); color: var(--murekkep); }
+.chip-gold { background: var(--zemin); color: var(--murekkep-2); }
 
-/* ---------- Cards ---------- */
+/* ---------- Kutu ---------- */
 .card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: var(--kagit);
+  border: 1px solid var(--cizgi);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.card:hover {
-  border-color: rgba(43, 177, 148, 0.45);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-soft);
+a.card:hover, .card:has(a:hover) { border-color: var(--murekkep); }
+
+/* ---------- İmza 1: kalem halkası ----------
+   Sayfada yalnız BİR rakam halkalanır: ziyaretçinin aradığı cevap. SVG maske olarak gerilir, çizgi rengi --kalem.
+   .halka-ciz: halka bir kez çizilir (sayfa açılışı ya da kullanıcı hesabı değiştirdiğinde). */
+@property --aci { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+.halka { position: relative; display: inline-block; isolation: isolate; }
+.halka::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.32em -0.68em -0.28em -0.7em;
+  background: var(--halka-renk, var(--kalem));
+  -webkit-mask: url('/marka/halka.svg') center / 100% 100% no-repeat;
+  mask: url('/marka/halka.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* Çizim maskesi yalnız animasyon sürerken (BaseLayout betiği bitince sınıfı kaldırır): durağan halde kutunun kenarında
+   ince bir çizgi kalıyordu. */
+.halka-ciz::before {
+  -webkit-mask: url('/marka/halka.svg') center / 100% 100% no-repeat, conic-gradient(from 38deg, #000 var(--aci), transparent 0);
+  -webkit-mask-composite: source-in;
+  mask: url('/marka/halka.svg') center / 100% 100% no-repeat, conic-gradient(from 38deg, #000 var(--aci), transparent 0);
+  mask-composite: intersect;
+  animation: halka-ciz 0.75s cubic-bezier(0.55, 0.1, 0.3, 1) 0.15s backwards;
+}
+@keyframes halka-ciz { from { --aci: 0deg; } to { --aci: 360deg; } }
+
+/* ---------- İmza 2: fosforlu kalem ---------- */
+.fosfor {
+  background: linear-gradient(transparent 58%, var(--not) 58%, var(--not) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.08em;
+  color: inherit;
 }
 
-/* ---------- Visually hidden ---------- */
+/* ---------- Görsel olarak gizli ---------- */
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
@@ -265,36 +282,26 @@ blockquote {
   overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap; border: 0;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-
-/* ---------- Denetim 2026-10-22: erişilebilirlik / mobil düzeltmeleri ---------- */
-/* [hidden] alanlar `display:flex` kurallarıyla görünür kalıyordu (KDV "özel oran", bono "alış fiyatı"). */
-[hidden] { display: none !important; }
-/* Atlama linki klavye odağında görünür olsun. */
 .sr-only:focus, .sr-only:focus-visible {
   position: fixed; top: .5rem; left: .5rem; z-index: 1000;
-  width: auto; height: auto; margin: 0; padding: .5rem .8rem;
+  width: auto; height: auto; margin: 0; padding: .7rem 1rem;
   clip: auto; overflow: visible; white-space: normal;
-  background: var(--bg-card, #fff); color: var(--brand-deep); border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0,0,0,.2);
+  background: var(--murekkep); color: #fff; border-radius: 7px;
 }
-/* Metin içi linkler yalnız renkle ayrılıyordu (kontrast 1,37:1). */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* [hidden] alanlar `display:flex` kurallarıyla görünür kalıyordu. */
+[hidden] { display: none !important; }
+
+/* Metin içi bağlantılar yalnız renkle ayrılmasın. */
 .prose-block a, .table-note a, .sources a, .calc-wrap p a, .calc-wrap li a, .post-content p a, .post-content li a,
 .nl-consent a, .gr-note a, .upd a, .stat .s a, .cd-text a, .updated-strip a, .soft.small a, .rate-table td a {
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
+  text-decoration: underline; text-underline-offset: 0.16em; text-decoration-thickness: 1px;
 }
-/* Aktif seçim butonları: beyaz yazı + --brand-2 = 2,69:1 → --brand (4,9:1). */
-.preset.active, .mode.active, .preset[aria-pressed="true"], .mode[aria-pressed="true"] {
-  background: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important;
-}
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-/* Hesaplayıcı alanları: sayfa içi `input:focus { outline: none }` kuralları (yüksek özgüllük) odak halkasını siliyordu;
-   klavyeyle gelen kullanıcı hangi alanda olduğunu göremiyordu (denetim 2026-11-03, 58 sayfa; sayfalara dokunmadan burada). */
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--brand) !important; outline-offset: 1px; }
-/* SSS +/− işareti --brand-2 ile 2,69:1 idi (sayfa içi kurallar ~40 dosyada). */
-.faq-block summary::after { color: var(--brand) !important; }
-/* Getiri tabloları mobilde son sütunu kesiyordu: yatay kaydırma. */
-.gr-tablewrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+
+:focus-visible { outline: 3px solid var(--kalem); outline-offset: 2px; border-radius: 3px; }
+/* Sayfa içi `input:focus { outline: none }` kuralları odak halkasını siliyordu (denetim 2026-11-03). */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--kalem) !important; outline-offset: 1px; }

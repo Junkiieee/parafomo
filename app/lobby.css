@@ -1,4 +1,4 @@
-/* ParaFOMO Uygulamalar — lobi (jetonlar + taban: /theme.css). */
+/* Parafomo Uygulamalar — lobi (jetonlar + taban: /theme.css). */
 
 #app { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px 56px; }
@@ -6,9 +6,8 @@ main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px 5
 .lob-hero { padding: 44px 0 10px; }
 .lob-hero h1 {
   font-size: clamp(1.9rem, 5.2vw, 2.9rem); line-height: 1.12;
-  letter-spacing: -.028em; font-weight: 700; margin: 0 0 14px; max-width: 16ch;
+  letter-spacing: -.03em; font-weight: 800; margin: 0 0 14px; max-width: 16ch;
 }
-.lob-hero h1 em { font-style: normal; color: var(--brand-deep); }
 .lob-hero p { color: var(--ink-2); max-width: 52ch; margin: 0; }
 
 .apps { display: grid; gap: 28px; margin-top: 36px; }
@@ -17,7 +16,7 @@ main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px 5
 .app-card {
   display: block; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--r-sheet); padding: 26px; color: var(--ink);
-  text-decoration: none; box-shadow: var(--shadow);
+  text-decoration: none;
 }
 .app-card:hover { text-decoration: none; border-color: var(--brand-deep); }
 .app-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }

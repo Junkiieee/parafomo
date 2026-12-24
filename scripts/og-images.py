@@ -13,32 +13,19 @@ Kullanım: python3 scripts/og-images.py [--only slug1,slug2] [--force]
 """
 import json
 import os
+import re
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts", "marka"))
+import kimlik  # noqa: E402  (marka takımı: renk, yazı tipi, halka)
 OUT_DIR = os.path.join(REPO, "public", "og")
-FONT_DIR = os.path.join(REPO, "assets", "fonts")
-DEJAVU = "/usr/share/fonts/truetype/dejavu"
 
 W, H = 1200, 630
-BG = (10, 56, 47)        # koyu marka teali (brand-ink ailesi)
-BG2 = (7, 44, 37)        # alt bant
-ACCENT = (43, 177, 148)  # --brand-2
-LIGHT = (207, 237, 229)  # açık teal metin
-WHITE = (255, 255, 255)
-MUTED = (140, 190, 176)
-
 MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
           "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-
-
-def F(name, size):
-    try:
-        return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
-    except Exception:
-        return ImageFont.truetype(os.path.join(DEJAVU, "DejaVuSans-Bold.ttf"), size)
 
 
 def tr_pct(x, dec=1):
@@ -67,7 +54,7 @@ def returns_card(fname, varlik):
         sign = "+" if pct >= 0 else "−"
         return {
             "kicker": f"{varlik} · 1 YILLIK GETİRİ (TL)",
-            "stat": f"{sign}%{abs(round(pct))}",
+            "stat": f"{sign}%{abs(round(pct))}" if abs(pct) >= 1 else f"{sign}%{tr_pct(abs(pct), 1)}",
             "sub": "10 yıllık seri · her gün otomatik güncellenir",
         }
     return fn
@@ -413,6 +400,8 @@ def araclar_card():
 
 
 CARDS = {
+    "odeme-takvimi": {"kicker": "Ödeme takvimi 2027", "stat": "Ne zaman yatar?", "sub": "Maaş, emekli aylığı ve yardımların ödeme günleri"},
+    "ne-kadar": {"kicker": "Maaş, yardım, ücret ve harç", "stat": "Ne kadar?", "sub": "2027 tutarlarının hepsi tek tabloda"},
     "kredi-karti-faiz-hesaplama": kk_faiz_card,
     "emeklilik-hesaplama": lambda: {
         # 5510 md.28 / geçici 9 / geçici 95 (EYT); kanun değişirse güncelle
@@ -580,39 +569,42 @@ CARDS = {
 }
 
 
+def _baslik(s):
+    """Kart etiketleri büyük harfle yazılmış ("EVDE BAKIM MAAŞI"); marka 2027'de cümle düzeni kullanılıyor."""
+    if s.upper() != s and tr_upper(s) != s:
+        return s
+    KISA = {"SSK", "SGK", "GSS", "KDV", "ÖTV", "MTV", "KYK", "SED", "BIST", "DXY", "ABD", "TL", "TCMB", "TÜİK", "MESEM", "PCE", "TÜFE", "USD"}
+    out = []
+    for w in s.replace("I", "ı").replace("İ", "i").lower().split():
+        ham = re.sub(r"[^0-9A-ZÇĞİÖŞÜ]", "", tr_upper(w))
+        out.append(tr_upper(w) if ham in KISA else w)
+    t = " ".join(out).replace("bağ-kur", "Bağ-Kur").replace("borsa istanbul", "Borsa İstanbul").replace("halka arz", "halka arz")
+    for ay in MONTHS:
+        t = re.sub(rf"\b{ay.replace('I', 'ı').replace('İ', 'i').lower()}\b", ay, t)
+    return (("İ" if t[0] == "i" else t[0].upper()) + t[1:]).replace(" · ", ", ")
+
+
 def render(card):
-    img = Image.new("RGB", (W, H), BG)
+    """Marka 2027: sarı not, büyük rakam kalemle halkalı, sağ alt köşe kıvrık. Tek vurgu = rakam."""
+    img = Image.new("RGB", (W, H), kimlik.SARI)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, H - 92, W, H], fill=BG2)
-    d.rectangle([64, 74, 72, 118], fill=ACCENT)  # aksan çubuğu
-
-    f_brand = F("Anton-Regular.ttf", 44)
-    f_kicker = F("Oswald.ttf", 44)
-    f_stat = F("Anton-Regular.ttf", 230)
-    f_sub = F("Oswald.ttf", 38)
-    f_foot = F("Oswald.ttf", 30)
-
-    d.text((88, 66), "PARAFOMO", font=f_brand, fill=WHITE)
-    kicker = card["kicker"]
-    if d.textlength(kicker, font=f_kicker) > W - 128:
-        f_kicker = F("Oswald.ttf", 36)
-    d.text((66, 178), kicker, font=f_kicker, fill=LIGHT)
-
-    # Büyük rakam: bbox ile ölç — genişliğe VE alt çizgiye (sub satırına) sığana kadar küçült
-    stat, top, sub_y_max = card["stat"], 252, 492
-    size = 210
-    while size > 100:
-        fs = F("Anton-Regular.ttf", size)
-        box = d.textbbox((58, top), stat, font=fs)
-        if box[2] <= W - 64 and box[3] <= sub_y_max - 16:
-            break
-        size -= 15
-    d.text((58, top - (box[1] - top)), stat, font=fs, fill=WHITE)  # görsel üst = top
-
-    d.text((66, sub_y_max), card["sub"], font=f_sub, fill=MUTED)
-    d.text((66, H - 64), "parafomo.com", font=f_foot, fill=ACCENT)
-    tw = d.textlength("Güncel veri · yatırım tavsiyesi değildir", font=f_foot)
-    d.text((W - 66 - tw, H - 64), "Güncel veri · yatırım tavsiyesi değildir", font=f_foot, fill=MUTED)
+    f, L = kimlik.sigdir(d, _baslik(card["kicker"]), "koyu", W - 150, (54, 50, 46, 42, 38, 34), 1)
+    d.text((72, 92), L[0], font=f, fill=kimlik.MUREKKEP, anchor="ls")
+    stat = re.sub(r"(\d),00\b", r"\1", card["stat"].replace("≈", "≈ ").replace("  ", " "))
+    rakam = any(c.isdigit() for c in stat)
+    f, L = kimlik.sigdir(d, stat, "kalin", W - (330 if rakam else 160), range(176, 84, -4), 1)
+    x = 134 if rakam else 72
+    k = d.textbbox((0, 0), L[0], font=f)
+    y = 268 - (k[1] + k[3]) / 2 + 12
+    d.text((x, y), L[0], font=f, fill=kimlik.MUREKKEP)
+    if rakam:
+        kimlik.halka_ciz(img, d.textbbox((x, y), L[0], font=f), kalinlik=15, pay=(0.13, 0.30))
+    sub = card["sub"].replace(" · ", ", ")
+    f, L = kimlik.sigdir(d, sub[0].upper() + sub[1:] if not sub.startswith("i") else "İ" + sub[1:], "yari", W - 150, (38, 36, 34, 32, 30, 28, 26), 1)
+    d.text((72, 466), L[0], font=f, fill=kimlik.MUREKKEP, anchor="ls")
+    yz = kimlik.kelime_isareti(74)
+    img.paste(yz, (70, H - 116), yz)
+    kimlik.kivrim(img, 86)
     return img
 
 

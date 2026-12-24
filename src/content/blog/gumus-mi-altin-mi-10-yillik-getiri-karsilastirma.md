@@ -34,7 +34,7 @@ shorts_visuals:
   - "object|calculator"
   - "gold|gold bullion bars"
   - "place|Central Bank of the Republic of Turkey"
-  - "logo|ParaFOMO logo"
+  - "logo|Parafomo logo"
 ---
 
 "Gümüş mü altın mı?" sorusu son bir yılda iyice popülerleşti: gümüş birkaç kez manşetlere çıktı, "fakirin altını" lakabı yeniden konuşuldu. Bu yazıda gümüş mü altın mı sorusunu tahminle değil, **gerçek veriyle** cevaplıyoruz: gram gümüş ve gram altının son 1, 3, 5 ve 10 yıldaki TL getirisini, aynı dönemdeki düşüşlerini ve iki metali birbirinden ayıran riskleri yan yana koyuyoruz.

@@ -20,18 +20,18 @@ const LINK = 'https://parafomo.com/altin-fiyatlari/?utm_source=embed&utm_medium=
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://parafomo.com/altin-fiyatlari/" />
-  <title>Altın Fiyatları | ParaFOMO</title>
+  <title>Altın Fiyatları | Parafomo</title>
   <script is:inline>
     try { if (new URLSearchParams(location.search).get('tema') === 'koyu') document.documentElement.dataset.tema = 'koyu'; } catch (e) {}
   </script>
   <style is:global>
-    :root { --bg:#fff; --text:#121417; --muted:#66706a; --line:#e0e8e4; --brand:#0e7f69; --head:#f6faf8; }
-    :root[data-tema='koyu'] { --bg:#14181b; --text:#eef2f0; --muted:#9aa6a0; --line:#2a3236; --brand:#63d491; --head:#1b2125; }
+    :root { --bg:#fff; --text:#15161c; --muted:#5d6275; --line:#dfe2ec; --brand:#1c28c4; --head:#ffe45e; --head-t:#15161c; --tint:#fff6cc; }
+    :root[data-tema='koyu'] { --bg:#15161c; --text:#f2f3f8; --muted:#a7abbd; --line:#33353f; --brand:#ffe45e; --head:#ffe45e; --head-t:#15161c; --tint:#24262f; }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--text);
       font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    .w { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    h1 { margin: 0; padding: 10px 14px; font-size: 15px; background: var(--head); border-bottom: 1px solid var(--line); }
+    .w { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    h1 { margin: 0; padding: 10px 14px; font-size: 16px; background: var(--head); color: var(--head-t); }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td { padding: 7px 14px; text-align: right; border-bottom: 1px solid var(--line); }
     th { font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -53,7 +53,7 @@ const LINK = 'https://parafomo.com/altin-fiyatlari/?utm_source=embed&utm_medium=
     </table>
     <div class="f">
       <span>{upd} · gösterge fiyat</span>
-      <a href={LINK} target="_blank" rel="noopener">ParaFOMO ↗</a>
+      <a href={LINK} target="_blank" rel="noopener">parafomo.com</a>
     </div>
   </div>
 </body>

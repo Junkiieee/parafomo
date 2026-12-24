@@ -1,50 +1,45 @@
 ---
+// Yazı arşivi: son 20 yazı açık, eskiler ay ay kapalı bölümlerde (bağlantılar HTML'de durur). 155 kartlık ızgara telefonda 74.000 px'ti.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES } from '../../site.config';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-);
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const YENI = 20;
+const ayAdi = (d: Date) => d.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
+const aylar = new Map<string, typeof posts>();
+posts.slice(YENI).forEach((p) => { const k = ayAdi(p.data.pubDate); aylar.set(k, [...(aylar.get(k) ?? []), p]); });
 ---
 
-<BaseLayout
-  title="Tüm Yazılar"
-  description="ParaFOMO'nun yatırım, borsa, kripto ve kişisel finans üzerine tüm rehber ve analizleri."
->
-  <div class="container page-head">
-    <span class="eyebrow">Blog</span>
-    <h1>Tüm Yazılar</h1>
-    <p class="soft lede">Paranı yönetmen için ihtiyacın olan her şey — tek bir arşivde.</p>
-
-    <div class="filter-bar">
-      <a href="/blog" class="filter active">Tümü</a>
-      {CATEGORIES.map((c) => (
-        <a href={`/kategori/${c.slug}`} class="filter">{c.name}</a>
-      ))}
-    </div>
-  </div>
-
-  <div class="container">
-    <h2 class="sr-only">Yazılar</h2>
-      <div class="post-grid">
-      {posts.map((p, i) => <PostCard post={p} eager={i === 0} />)}
-    </div>
+<BaseLayout title="Yazılar" description="Maaş, zam, emeklilik, kira, altın, faiz ve borsa üzerine sade Türkçe açıklamalar. Rakamların kaynağı her yazıda.">
+  <div class="container yl">
+    <h1>Yazılar</h1>
+    <p class="lede">Rakamın arkasındaki sebep, sade dille. Her yazıda kaynak ve tarih var.</p>
+    <nav class="yl-kat" aria-label="Konular">{CATEGORIES.map((c) => <a href={`/kategori/${c.slug}/`}>{c.name}</a>)}</nav>
+    <h2 class="sr-only">Son yazılar</h2>
+    <div class="yl-liste">{posts.slice(0, YENI).map((p, i) => <PostCard post={p} eager={i === 0} />)}</div>
+    <h2 class="yl-eski">Daha eski yazılar</h2>
+    {[...aylar].map(([ay, liste]) => (
+      <details><summary>{ay}<span>{liste.length} yazı</span></summary><ul>{liste.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul></details>
+    ))}
   </div>
 </BaseLayout>
 
 <style>
-  .page-head { padding-top: 3rem; text-align: center; }
-  .page-head h1 { font-size: var(--step-3); margin: 0.6rem 0; }
-  .page-head .lede { font-size: var(--step-1); max-width: 50ch; margin: 0 auto 1.6rem; }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2.5rem; }
-  .filter {
-    font-size: var(--step--1); font-weight: 500;
-    padding: 0.45rem 0.95rem; border-radius: 999px;
-    border: 1px solid var(--border); color: var(--text-soft);
-  }
-  .filter:hover { border-color: var(--brand); color: var(--brand); }
-  .filter.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
-  .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.4rem; }
+  .yl { padding-top: clamp(1.3rem, 3.5vw, 2.4rem); }
+  .yl h1 { font-size: var(--step-4); line-height: 1.02; margin: 0 0 0.6rem; }
+  .yl-kat { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin: 1.1rem 0 1.5rem; }
+  .yl-kat a { padding: 0.25rem 0; font-weight: 700; color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .yl-kat a:hover { color: var(--kalem); }
+  .yl-liste { display: grid; gap: 0 3rem; border-top: 2px solid var(--murekkep); }
+  .yl-eski { font-size: var(--step-2); margin: 2.6rem 0 0.7rem; }
+  .yl details { border-bottom: 1px solid var(--cizgi); }
+  .yl details:first-of-type { border-top: 2px solid var(--murekkep); }
+  .yl summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; font-weight: 700; cursor: pointer; list-style: none; }
+  .yl summary::-webkit-details-marker { display: none; }
+  .yl summary span { font-weight: 400; color: var(--murekkep-3); }
+  .yl details ul { list-style: none; margin: 0; padding: 0 0 1rem; }
+  .yl details li a { display: block; padding: 0.45rem 0; font-weight: 600; line-height: 1.35; }
+  @media (min-width: 860px) { .yl-liste { grid-template-columns: 1fr 1fr; } }
 </style>

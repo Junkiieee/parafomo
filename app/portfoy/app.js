@@ -1,4 +1,4 @@
-/* ParaFOMO Portföy — app.parafomo.com/portfoy/ SPA.
+/* Parafomo Portföy — app.parafomo.com/portfoy/ SPA.
    Veri + üyelik: api.parafomo.com (JWT, localStorage). Build adımı yok.
    Örnek mod (demo): API'ye dokunmadan tüm arayüzü temsilî veriyle gezdirir. */
 
@@ -410,7 +410,7 @@ function demoNudge() {
 /* ---------- giriş ekranı ---------- */
 function renderAuth(mode = 'signin', msg = '') {
   const fk = focusKey();
-  document.title = 'ParaFOMO Portföy';
+  document.title = 'Parafomo Portföy';
   document.getElementById('bar-right').innerHTML = themeBtnHtml();
   bindThemeBtn();
   const main = document.getElementById('main');
@@ -605,7 +605,7 @@ async function refreshData(silent) {
 /* Bağlantı yok / sunucu yanıt vermiyor: oturumu koru, tekrar dene (çevrimiçi olunca kendiliğinden) */
 function renderOffline(msg) {
   const fk = focusKey();
-  document.title = 'ParaFOMO Portföy';
+  document.title = 'Parafomo Portföy';
   document.getElementById('bar-right').innerHTML = themeBtnHtml();
   bindThemeBtn();
   const main = document.getElementById('main');
@@ -674,7 +674,7 @@ function renderApp() {
   const s = state.summary, u = state.user;
   const fk = focusKey();
   document.title = !state.demo && s.total_value != null && s.holdings.length && pricedTotals(s).any
-    ? nf0.format(s.total_value) + ' ₺ — ParaFOMO Portföy' : 'ParaFOMO Portföy';
+    ? nf0.format(s.total_value) + ' ₺ — Parafomo Portföy' : 'Parafomo Portföy';
 
   document.getElementById('bar-right').innerHTML = `
     ${themeBtnHtml()}
@@ -889,7 +889,7 @@ function relatedHtml(s) {
   if (!cards.length) return '';
   return `<section class="related" aria-label="İlgili veri">
     <div class="holdings-head"><h2>İlgili veri</h2></div>
-    <p class="bench-sub">Portföyündeki varlıklar için ParaFOMO'daki güncel tablolar ve hesaplayıcılar.</p>
+    <p class="bench-sub">Portföyündeki varlıklar için Parafomo'daki güncel tablolar ve hesaplayıcılar.</p>
     <div class="rel-grid">${cards.map(([t, path, title, sub]) => `
       <a class="rel-card" href="${relUrl(path)}" target="_blank" rel="noopener">
         <span class="tick tick-${TYPE[t].cls}">${esc(TYPE[t].label)}</span>
@@ -1266,7 +1266,7 @@ function openDetailDialog(h) {
     <div class="dnews" id="dnews" hidden></div>
     ${(() => {
       const links = [...(RELATED[h.asset_type] || []).slice(0, 1), ...(isBist && ipoLink(h.symbol) ? [ipoLink(h.symbol)] : [])];
-      return links.length ? `<p class="drel">ParaFOMO'da: ${links.map(([p, t]) =>
+      return links.length ? `<p class="drel">Parafomo'da: ${links.map(([p, t]) =>
         `<a href="${relUrl(p, 'detay')}" target="_blank" rel="noopener">${esc(t)} →</a>`).join(' · ')}</p>` : '';
     })()}
     <div class="dlg-actions">
@@ -1832,26 +1832,29 @@ async function shareCard() {
   const s = state.summary;
   if (!s || !s.holdings.length) return;
   if (pricedTotals(s).missing) return toast('Bazı fiyatlar şu an alınamadı — kart için fiyatların gelmesini bekle.', true);
-  try { await document.fonts.load('700 120px "IBM Plex Sans"'); await document.fonts.load('500 44px "IBM Plex Sans"'); } catch {}
+  try { await document.fonts.load('700 120px "Archivo"'); await document.fonts.load('500 44px "Archivo"'); } catch {}
   const W = 1080, H = 1350;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   if (!c.roundRect) c.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); return this; };
-  const F = w => `${w} "IBM Plex Sans", sans-serif`;
-  c.fillStyle = '#0C1514'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#E9F0EE'; c.font = F('700 56px'); c.fillText('parafomo', 80, 130);
+  const F = w => `${w} "Archivo", sans-serif`;
+  c.fillStyle = '#FFE45E'; c.fillRect(0, 0, W, H);
+  // sağ alt köşe kıvrık (sarı not)
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(W, H - 120); c.lineTo(W, H); c.lineTo(W - 120, H); c.fill();
+  c.fillStyle = '#E2C437'; c.beginPath(); c.moveTo(W, H - 120); c.lineTo(W - 120, H); c.lineTo(W - 120, H - 120); c.fill();
+  c.fillStyle = '#15161C'; c.font = F('700 56px'); c.fillText('parafomo', 80, 130);
   const wmW = c.measureText('parafomo').width;
-  c.font = F('600 34px'); c.fillStyle = '#4FD8BE';
+  c.font = F('600 34px'); c.fillStyle = '#2B3BFF';
   c.fillText('portföy', 80 + wmW + 26, 126);
-  c.font = F('500 36px'); c.fillStyle = '#8DA29D';
+  c.font = F('500 36px'); c.fillStyle = '#43475A';
   c.fillText(new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), 80, 196);
   const pct = s.total_profit_loss_pct, up = pct >= 0;
-  c.fillStyle = '#8DA29D'; c.font = F('500 44px');
+  c.fillStyle = '#43475A'; c.font = F('500 44px');
   c.fillText('Portföyüm, alıştan bu yana', 80, 380);
-  c.fillStyle = up ? '#46C879' : '#F0776A'; c.font = F('700 170px');
+  c.fillStyle = up ? '#0B7A4B' : '#C2182B'; c.font = F('700 170px');
   c.fillText((up ? '+' : '−') + '%' + nf1.format(Math.abs(pct)), 72, 560);
   const rr = realReturn(s);
-  c.font = F('500 44px'); c.fillStyle = '#8DA29D';
+  c.font = F('500 44px'); c.fillStyle = '#43475A';
   if (rr && rr.dated) {
     c.fillText('Enflasyon sonrası (reel): ' + (rr.pct >= 0 ? '+' : '−') + '%' + nf1.format(Math.abs(rr.pct)), 80, 650);
   } else if (s.total_day_change_pct != null) {
@@ -1864,7 +1867,7 @@ async function shareCard() {
     sums[k] = (sums[k] || 0) + (h.current_value ?? h.cost_value ?? 0);
   }
   const tot = Object.values(sums).reduce((a, b) => a + b, 0) || 1;
-  const COLORS = { bist: '#0891B2', gold: '#BA851F', silver: '#7488D8', fx: '#2F9E6A', crypto: '#C95CB0', cash: '#556763' };
+  const COLORS = { bist: '#076A83', gold: '#8A5A06', silver: '#475FA3', fx: '#177245', crypto: '#A23B8F', cash: '#747A90' };
   const order = ALLOC_META.filter(([k]) => sums[k] > 0);
   let bx = 80; const bw = W - 160, by = 760, bh = 34;
   for (const [k] of order) {
@@ -1877,24 +1880,24 @@ async function shareCard() {
   for (const [k, label] of order) {
     c.fillStyle = COLORS[k];
     c.beginPath(); c.roundRect(80, ly - 30, 26, 26, 7); c.fill();
-    c.fillStyle = '#E9F0EE'; c.font = F('600 40px');
+    c.fillStyle = '#15161C'; c.font = F('600 40px');
     c.fillText(label, 126, ly - 6);
-    c.fillStyle = '#8DA29D'; c.font = F('500 40px');
+    c.fillStyle = '#43475A'; c.font = F('500 40px');
     c.fillText('%' + nf0.format(sums[k] / tot * 100), 126 + c.measureText(label).width + 60, ly - 6);
     ly += 70;
   }
-  c.strokeStyle = '#233431'; c.lineWidth = 2;
+  c.strokeStyle = '#15161C'; c.lineWidth = 2;
   c.beginPath(); c.moveTo(80, H - 170); c.lineTo(W - 80, H - 170); c.stroke();
-  c.fillStyle = '#E9F0EE'; c.font = F('600 40px');
+  c.fillStyle = '#15161C'; c.font = F('600 40px');
   c.fillText('app.parafomo.com', 80, H - 96);
-  c.fillStyle = '#8DA29D'; c.font = F('500 34px');
+  c.fillStyle = '#43475A'; c.font = F('500 34px');
   c.fillText('Ücretsiz portföy takibi — altın, hisse, gümüş', 80, H - 44);
 
   cv.toBlob(async blob => {
     if (!blob) return;
     const file = new File([blob], 'parafomo-portfoy-karti.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Portföyüm — ParaFOMO' }); return; } catch {}
+      try { await navigator.share({ files: [file], title: 'Portföyüm — Parafomo' }); return; } catch {}
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

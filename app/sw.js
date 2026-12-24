@@ -1,15 +1,17 @@
-/* ParaFOMO Uygulamalar — service worker.
+/* Parafomo Uygulamalar — service worker.
    Strateji: ağ-öncelikli (içerik hep taze), ağ yoksa önbellekten; API asla önbelleklenmez
    (zaten farklı origin). Sürümü artırmak eski önbelleği temizler.
    Ağ isteği tarayıcının HTTP önbelleğini olduğu gibi kullanmaz, sunucuya doğrulatır
    (cache:'no-cache' → değişmediyse 304): Caddy Cache-Control göndermediğinden tarayıcı
    dosyaları sezgisel olarak "taze" sayıyor, yayından sonra eski HTML/JS saatlerce kalıyordu. */
-const VERSION = 'pf-v4';
+const VERSION = 'pf-v5';
 const SHELL = [
   '/', '/lobby.css', '/theme.css', '/consent.js',
   '/portfoy/', '/portfoy/app.css', '/portfoy/app.js',
   '/birikim/', '/birikim/app.css', '/birikim/app.js',
   '/bist-symbols.json', '/tufe-aylik.json', '/benchmarks.json', '/favicon.svg', '/kvkk/',
+  '/fonts/archivo-metin.woff2', '/fonts/archivo-metin-tr.woff2', '/fonts/archivo-baslik.woff2', '/fonts/archivo-baslik-tr.woff2',
+  '/marka/parafomo-yazi.svg', '/marka/parafomo-yazi-acik.svg',
 ];
 // çevrimdışı gezinme: yolun ait olduğu uygulamanın kabuğu (utm vb. sorgu dizesinden bağımsız)
 const shellFor = p => p.startsWith('/portfoy') ? '/portfoy/' : p.startsWith('/birikim') ? '/birikim/'

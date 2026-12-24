@@ -2,21 +2,20 @@
 // Newsletter kayıt bloğu — kendi API'miz (api.parafomo.com/newsletter, çift onay).
 const {
   compact = false,
-  title = 'Haftada bir, paranı büyütecek tek e-posta.',
-  text = 'Piyasa özeti, yeni rehberler ve uygulanabilir finans taktikleri. Spam yok, istediğin an çık.',
+  title = 'Haftanın para takvimi, Pazartesi sabahı',
+  text = 'O hafta hangi ödeme yatıyor, hangi rakam açıklanıyor, ne değişti: iki dakikalık tek e-posta. İstediğin an çıkarsın.',
 } = Astro.props;
 ---
 <section class:list={['newsletter', { compact }]}>
   <div class="nl-inner">
     <div class="nl-text">
-      <span class="eyebrow">Ücretsiz Bülten</span>
       <h2>{title}</h2>
       <p class="soft">{text}</p>
     </div>
     <form class="nl-form" data-nl-form method="post" aria-label="Bülten kayıt formu" novalidate>
       <div class="nl-row">
-        <input type="email" name="email" required autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" />
-        <button type="submit" class="btn btn-primary">Abone Ol</button>
+        <input type="email" name="email" required autocomplete="email" placeholder="ornek@eposta.com" aria-label="E-posta adresi" />
+        <button type="submit" class="btn btn-primary">Kaydol</button>
       </div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="nl-hp" aria-hidden="true" />
       <label class="nl-consent">
@@ -75,50 +74,25 @@ const {
 </script>
 
 <style>
-  .newsletter {
-    margin: 4rem 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(90% 150% at 100% 0%, rgba(43, 177, 148, 0.14), transparent 60%),
-      radial-gradient(70% 130% at 0% 100%, rgba(30, 107, 127, 0.08), transparent 60%),
-      var(--bg-card);
-    padding: 2.5rem;
-  }
-  .nl-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .nl-text { max-width: 46ch; }
-  .nl-text h2 { font-size: var(--step-2); margin: 0.6rem 0 0.4rem; }
-  .nl-text p { margin: 0; }
-  .nl-form { display: flex; flex-direction: column; gap: 0.55rem; flex: 1; min-width: 280px; }
+  .newsletter { margin: 3.2rem 0; padding: 1.5rem 1.25rem 1.4rem; background: var(--murekkep); color: #fff; border-radius: 10px; }
+  .nl-inner { display: grid; gap: 1.2rem; }
+  .nl-text h2 { color: #fff; font-size: var(--step-2); margin: 0 0 0.5rem; }
+  .nl-text p { margin: 0; color: #d6d8e4; max-width: 52ch; line-height: 1.5; }
+  .nl-form { display: flex; flex-direction: column; gap: 0.6rem; }
   .nl-row { display: flex; gap: 0.6rem; }
-  .nl-row input {
-    flex: 1;
-    background: var(--bg);
-    border: 1px solid var(--input-border);
-    border-radius: 999px;
-    padding: 0.75rem 1.1rem;
-    color: var(--text);
-    /* 16px altı alan iPhone Safari'de odakta sayfayı yakınlaştırıyordu (denetim 2026-11-19). */
-    font-size: max(16px, var(--step--1));
-    font-family: inherit;
-  }
-  .nl-row input:focus { border-color: var(--brand); }
-  .nl-row input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .nl-row input { flex: 1; min-width: 0; min-height: 50px; background: #fff; border: 0; border-radius: 8px; padding: 0 0.9rem; color: var(--murekkep); font: 500 1.05rem/1 var(--font-sans); }
+  .nl-row input:focus-visible { outline-color: var(--not) !important; }
+  .newsletter .btn-primary { background: var(--not); color: var(--murekkep); }
+  .newsletter .btn-primary:hover { background: #fff; }
   .nl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .nl-consent { display: flex; gap: 0.5rem; align-items: flex-start; font-size: var(--step--2, 0.8rem); color: var(--text-soft); line-height: 1.4; cursor: pointer; }
-  .nl-consent input { margin-top: 0.2rem; accent-color: var(--brand); }
-  .nl-msg { margin: 0; min-height: 1.2em; font-size: var(--step--1); }
-  .nl-msg[data-state='ok'] { color: var(--brand); }
-  .nl-msg[data-state='err'] { color: var(--danger); }
-  .compact { margin: 2.5rem 0; padding: 1.8rem; }
-  @media (max-width: 620px) {
-    .nl-row { flex-direction: column; }
-    .nl-row button { width: 100%; justify-content: center; }
-  }
+  .nl-consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: #d6d8e4; line-height: 1.45; cursor: pointer; }
+  .nl-consent input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.08rem 0 0; accent-color: var(--not); }
+  .newsletter a { color: #fff; }
+  .nl-msg { margin: 0; font-weight: 600; font-size: 0.98rem; }
+  .nl-msg:empty { display: none; }
+  .nl-msg[data-state='ok'] { color: var(--not); }
+  .nl-msg[data-state='err'] { color: #ff9aa6; }
+  .compact { margin: 2.4rem 0; }
+  @media (max-width: 520px) { .nl-row { flex-direction: column; } }
+  @media (min-width: 860px) { .newsletter:not(.compact) { padding: 2rem 2.2rem; } .newsletter:not(.compact) .nl-inner { grid-template-columns: 1fr 1fr; gap: 3rem; } }
 </style>

@@ -1,0 +1,7 @@
+---
+// Kelime işareti: "parafom" + kalemle çizilmiş halka (son o). Dosya: public/marka/parafomo-yazi.svg (yol, yazı tipi istemez).
+// Üretici: scripts/marka/uret_logo.py. Renk değiştirme, gölge/gradyan ekleme (agent/plan/brand.md).
+const { yukseklik = 30, acik = false, yukleme = 'eager' } = Astro.props;
+const ORAN = 537 / 102;
+---
+<img src={acik ? '/marka/parafomo-yazi-acik.svg' : '/marka/parafomo-yazi.svg'} alt="Parafomo" width={Math.round(yukseklik * ORAN)} height={yukseklik} loading={yukleme} decoding="async" class="logo" />

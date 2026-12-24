@@ -83,6 +83,9 @@ export const DATA_PAGES = {
   'sed-yardimi': ['tufe-aylik.json', 'emekli-memur.json'],
   'bedelli-askerlik-ucreti': ['tufe-aylik.json', 'emekli-memur.json'],
   'zam-alarmi': TUFE,
+  // Marka 2027 sayfaları: tutar tablosu (src/data/tutarlar.ts) ve ödeme takvimi (src/data/odeme-takvimi.ts) beslendikleri dosyalar
+  'ne-kadar': ['tufe-aylik.json', 'asgari-ucret.json', 'emekli-memur.json', 'kira-artis-2026.json', 'yeniden-degerleme.json', 'kyk-burs.json'],
+  'odeme-takvimi': ['odeme-durum.json', 'emekli-memur.json', 'tufe-aylik.json'],
   'bayram-ikramiyesi': ['emekli-memur.json'],
   'emekli-promosyonu': ['emekli-promosyon.json', 'emekli-memur.json'],
   'bagkur-primi-hesaplama': ['bagkur-prim-2026.json', 'asgari-ucret.json'],

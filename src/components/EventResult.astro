@@ -23,46 +23,14 @@ const { ev } = Astro.props;
 </aside>
 
 <style>
-  .ev {
-    margin: 1.25rem 0 1.5rem;
-    padding: 1rem 1.15rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-  }
-  .ev-done {
-    border-color: color-mix(in srgb, var(--brand-2) 45%, var(--border));
-    background: var(--brand-tint);
-  }
-  .ev-kicker {
-    margin: 0 0 0.35rem;
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .ev-done .ev-kicker { color: var(--brand-ink); }
-  .ev-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--text-muted);
-    flex: none;
-  }
-  .ev-done .ev-dot { background: var(--brand); }
-  .ev-head {
-    margin: 0;
-    font-size: 1.08rem;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--text);
-  }
-  .ev-wait .ev-head { font-weight: 500; color: var(--text-soft); font-size: 1rem; }
-  .ev-detail { margin: 0.35rem 0 0; color: var(--text-soft); }
-  .ev-links { margin: 0.6rem 0 0; font-size: 0.92rem; }
-  .ev-note { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--text-muted); }
+  .ev { margin: 1.4rem 0 1.6rem; padding: 1.1rem 1.2rem; border-radius: 4px; background: var(--zemin); }
+  .ev-done { background: var(--not); }
+  .ev-kicker { margin: 0 0 0.3rem; font-size: 0.96rem; font-weight: 600; color: var(--murekkep-2); }
+  .ev-dot { display: none; }
+  .ev-head { margin: 0; font-size: 1.22rem; font-weight: 700; line-height: 1.35; }
+  .ev-wait .ev-head { font-weight: 600; font-size: 1.08rem; }
+  .ev-detail { margin: 0.4rem 0 0; }
+  .ev-links { margin: 0.7rem 0 0; }
+  .ev-links a { color: var(--murekkep); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  .ev-note { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--murekkep-2); }
 </style>

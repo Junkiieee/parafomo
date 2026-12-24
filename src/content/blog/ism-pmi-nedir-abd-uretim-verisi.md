@@ -17,7 +17,7 @@ faq:
   - q: "ISM Manufacturing PMI Türkiye'yi nasıl etkiler?"
     a: "ABD üretimi güçlenirse küresel talep artar, risk iştahı yükselir; bu gelişmekte olan piyasalara sermaye çeker, TL ve BIST olumlu etkilenebilir. Zayıf PMI ise küresel riskten kaçışa neden olur, dolar güçlenir, TL baskı altına girebilir."
   - q: "ISM PMI ne zaman açıklanır?"
-    a: "ISM Manufacturing PMI, bir önceki aya ait olarak her ayın ilk iş gününde ABD saatiyle 10:00'da yayınlanır. Bu Türkiye saatiyle ABD yaz saati döneminde 17:00'ye, kış döneminde 18:00'e denk gelir. Yaklaşan tarihler ParaFOMO ekonomik takviminde yer alır."
+    a: "ISM Manufacturing PMI, bir önceki aya ait olarak her ayın ilk iş gününde ABD saatiyle 10:00'da yayınlanır. Bu Türkiye saatiyle ABD yaz saati döneminde 17:00'ye, kış döneminde 18:00'e denk gelir. Yaklaşan tarihler Parafomo ekonomik takviminde yer alır."
 shorts:
   - "Bu tek sayı tüm piyasaları nasıl sallar?"
   - "ISM PMI, ABD'deki yüzlerce fabrika yöneticisine sorulan anketin birleştirilmesiyle elde edilen, ekonomiyi özetleyen kritik bir göstergedir."

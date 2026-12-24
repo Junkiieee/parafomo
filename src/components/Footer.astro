@@ -1,102 +1,39 @@
 ---
+// Alt bölüm: bütün araç ve veri sayfalarına site geneli iç bağlantı (src/data/tools.ts'ten kendiliğinden; 2026-10-10'da çoğu
+// sayfa yalnız 3-4 sayfadan bağlantı alıyordu). Telefonda gruplar kapalı gelir: sayfa sonu 3.000 px uzuyordu.
 import { SITE, CATEGORIES } from '../site.config';
+import { GRUPLAR } from '../data/tools';
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
-// Site geneli iç link: veri sayfaları ve araçlar her sayfadan link alsın (2026-10-10: çoğu yalnız
-// 3-4 sayfadan link alıyordu, bir kısmı Google'a hiç bilinmiyordu).
-const DATA_LINKS = [
-  // Altın kümesi footer'da yoktu; gram altın sayfası Google'a hiç bilinmiyordu (denetim 2026-10-22).
-  ['/altin-fiyatlari/', 'Altın fiyatları'], ['/altin-fiyatlari/gram-altin/', 'Gram altın fiyatı'],
-  ['/altin-fiyatlari/ceyrek-altin/', 'Çeyrek altın fiyatı'], ['/altin-fiyatlari/22-ayar-bilezik/', '22 ayar bilezik fiyatı'],
-  ['/altin-fiyatlari/cumhuriyet-altini/', 'Cumhuriyet altını fiyatı'], ['/altin-hesaplama/', 'Altın hesaplama'],
-  ['/dolar-endeksi/', 'Dolar endeksi (DXY)'], ['/abd-tahvil-faizi/', 'ABD tahvil faizi'], ['/altin-dolar-borsa/', 'Altın mı dolar mı borsa mı'],
-  ['/altin-getiri/', 'Altın getirisi'], ['/dolar-getiri/', 'Dolar getirisi'], ['/gumus-getiri/', 'Gümüş getirisi'],
-  ['/euro-getiri/', 'Euro getirisi'], ['/bitcoin-getiri/', 'Bitcoin getirisi'], ['/bist-getiri/', 'BIST 100 getirisi'],
-  ['/halka-arz/', 'Halka arz takvimi'], ['/halka-arz-getiri/', 'Halka arz getirileri'],
-  ['/enflasyon-takvimi/', 'Enflasyon takvimi'], ['/tcmb-faiz-takvimi/', 'TCMB faiz kararı'],
-  ['/fed-faiz-takvimi/', 'Fed faiz kararı'], ['/ekonomik-takvim/', 'Ekonomik takvim'],
-];
-const TOOL_LINKS = [
-  ['/hesaplama-araclari/', 'Tüm hesaplama araçları'], ['/faiz-hesaplama/', 'Faiz hesaplama'], ['/yuzde-hesaplama/', 'Yüzde hesaplama'],
-  ['/altin-kac-gram/', 'Altın kaç gram?'],
-  ['/2027-zam-hesaplama/', '2027 zam hesaplama'],
-  ['/emekli-zammi-hesaplama/', 'Emekli zammı hesaplama'], ['/emekli-refah-payi-seyyanen-zam/', 'Refah payı / seyyanen zam'],
-  ['/kira-artis-orani-hesaplama/', 'Kira artış oranı'],
-  ['/enflasyon-hesaplama/', 'Enflasyon hesaplama'],
-  ['/memur-zammi-hesaplama/', 'Memur zammı 2027'], ['/enflasyon-farki-hesaplama/', 'Enflasyon farkı 2027'], ['/zam-alarmi/', 'Zam alarmı'], ['/en-dusuk-emekli-maasi/', 'En düşük emekli maaşı'], ['/evde-bakim-maasi/', 'Evde bakım maaşı 2027'], ['/engelli-maasi/', 'Engelli maaşı 2027'], ['/bedelli-askerlik-ucreti/', 'Bedelli askerlik ücreti'], ['/kyk-burs-miktari/', 'KYK burs miktarı'],
-  ['/emeklilik-hesaplama/', 'Emeklilik hesaplama'], ['/emekli-promosyonu/', 'Emekli promosyonu'], ['/bayram-ikramiyesi/', 'Bayram ikramiyesi'], ['/dogum-yardimi/', 'Doğum yardımı 2026'],
-  ['/yeniden-degerleme-orani/', 'Yeniden değerleme 2027'], ['/mtv-hesaplama/', 'MTV 2027 hesaplama'], ['/otv-hesaplama/', 'Araç ÖTV hesaplama'], ['/arac-muayene-ucreti/', 'Araç muayene ücreti'],
-  ['/emlak-vergisi-hesaplama/', 'Emlak vergisi 2027'], ['/tapu-harci-hesaplama/', 'Tapu harcı hesaplama'], ['/veraset-ve-intikal-vergisi-hesaplama/', 'Veraset vergisi 2027'],
-  ['/trafik-cezalari-hesaplama/', 'Trafik cezaları 2026'], ['/pasaport-ehliyet-harci/', 'Pasaport ve ehliyet harcı'],
-  ['/net-maas-hesaplama/', 'Net maaş hesaplama'], ['/vergi-dilimi-hesaplama/', 'Vergi dilimi hesaplama'],
-  ['/gelir-vergisi-hesaplama/', 'Gelir vergisi hesaplama'], ['/damga-vergisi-hesaplama/', 'Damga vergisi hesapla'], ['/kurumlar-vergisi-hesaplama/', 'Kurumlar vergisi hesaplama'], ['/deger-artis-kazanci-hesaplama/', 'Değer artış kazancı hesaplama'], ['/noter-ucretleri/', 'Noter ücretleri 2026'], ['/vergi-borcu-sorgulama/', 'Vergi borcu sorgulama'],
-  ['/asgari-ucret-hesaplama/', 'Asgari ücret'],
-  ['/kidem-tazminati-hesaplama/', 'Kıdem tazminatı'], ['/ihbar-tazminati-hesaplama/', 'İhbar tazminatı'], ['/yillik-izin-hesaplama/', 'Yıllık izin'],['/issizlik-maasi-hesaplama/', 'İşsizlik maaşı'], ['/bagkur-primi-hesaplama/', 'Bağ-Kur primi 2026'], ['/gss-primi-hesaplama/', 'GSS primi 2026'],
-  ['/kredi-hesaplama/', 'Kredi hesaplama'], ['/kredi-karti-faiz-hesaplama/', 'Kredi kartı faizi'],['/konut-kredisi-hesaplama/', 'Konut kredisi hesaplama'],
-  ['/ihtiyac-kredisi-hesaplama/', 'İhtiyaç kredisi hesaplama'], ['/tasit-kredisi-hesaplama/', 'Taşıt kredisi hesapla'],
-  ['/mevduat-faizi-hesaplama/', 'Mevduat faizi'],
-  ['/bono-hesaplama/', 'Bono hesaplama'], ['/bilesik-faiz-hesaplama/', 'Bileşik faiz'],
-  ['/kdv-hesaplama/', 'KDV hesaplama'], ['https://app.parafomo.com/portfoy/?utm_source=parafomo&utm_medium=footer', 'Portföy takip'],
+const ALTIN = [['/altin-fiyatlari/gram-altin/', 'Gram altın fiyatı'], ['/altin-fiyatlari/ceyrek-altin/', 'Çeyrek altın fiyatı'], ['/altin-fiyatlari/22-ayar-bilezik/', '22 ayar bilezik fiyatı'], ['/altin-fiyatlari/cumhuriyet-altini/', 'Cumhuriyet altını fiyatı']];
+const KOLON = [
+  { ad: 'Ödemeler ve tutarlar', l: [['/odeme-takvimi/', 'Ödeme takvimi: ne zaman yatar?'], ['/ne-kadar/', 'Ne kadar? 2027 tutarları'], ['/zam-alarmi/', 'Zam alarmı'], ['/bulten/', 'Haftalık bülten'], ['https://app.parafomo.com/portfoy/?utm_source=parafomo&utm_medium=footer', 'Altınlarım ve birikimim (uygulama)']] },
+  ...GRUPLAR.map((g) => ({ ad: g.baslik, l: [...g.araclar.map((t) => [t.href, t.ad]), ...(g.baslik === 'Altın' ? ALTIN : []), ...(g.baslik === 'Getiri ve piyasa verisi' ? [['/dolar-endeksi/', 'Dolar endeksi'], ['/abd-tahvil-faizi/', 'ABD tahvil faizi']] : [])] })),
+  { ad: 'Yazılar', l: [['/blog/', 'Bütün yazılar'], ...CATEGORIES.map((c) => [`/kategori/${c.slug}/`, c.name])] },
 ];
 ---
-
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="brand" aria-label={`${SITE.name} anasayfa`}>
-        <picture>
-          <source srcset="/parafomo-wordmark-60.webp" type="image/webp" />
-          <img src="/parafomo-wordmark.png" alt={SITE.name} class="brand-logo" width="737" height="120" loading="lazy" />
-        </picture>
-      </a>
-      <p class="soft">{SITE.tagline} Yatırım, borsa ve kişisel finansta sade ve güvenilir Türkçe rehber.</p>
-      <div class="socials">
-        {SITE.social.x && <a href={SITE.social.x} aria-label="X (Twitter)" rel="me noopener" target="_blank">X</a>}
-        {SITE.social.instagram && <a href={SITE.social.instagram} aria-label="Instagram" rel="me noopener" target="_blank">Instagram</a>}
-        {SITE.social.youtube && <a href={SITE.social.youtube} aria-label="YouTube" rel="me noopener" target="_blank">YouTube</a>}
-        {SITE.social.telegram && <a href={SITE.social.telegram} aria-label="Telegram" rel="me noopener" target="_blank">Telegram</a>}
-        <a href="/rss.xml" aria-label="RSS akışı">RSS</a>
-      </div>
+<footer class="alt">
+  <div class="container">
+    <div class="alt-ust">
+      <a href="/" aria-label={`${SITE.name} ana sayfa`}><Logo yukseklik={34} yukleme="lazy" /></a>
+      <p>Maaş, zam ve yardımlar: ne kadar, ne zaman, kimlere? Resmî kaynaktan, sade dille.</p>
+      <p class="alt-sosyal">
+        {SITE.social.youtube && <a href={SITE.social.youtube} rel="me noopener" target="_blank">YouTube</a>}
+        {SITE.social.instagram && <a href={SITE.social.instagram} rel="me noopener" target="_blank">Instagram</a>}
+        <a href="https://www.google.com/preferences/source?q=parafomo.com" rel="nofollow noopener" target="_blank">Google’da favori kaynağın yap</a>
+      </p>
     </div>
-
-    <nav class="footer-col" aria-label="Kategoriler">
-      <h2>Kategoriler</h2>
-      {CATEGORIES.map((c) => (
-        <a href={`/kategori/${c.slug}`}>{c.name}</a>
+    <div class="alt-kolon">
+      {KOLON.map((k) => (
+        <details open class="alt-grup"><summary><h2>{k.ad}</h2></summary><ul>{k.l.map(([h, a]) => <li><a href={h}>{a}</a></li>)}</ul></details>
       ))}
+    </div>
+    <nav class="alt-site" aria-label="Site">
+      <a href="/hakkimizda/">Hakkımızda</a><a href="/metodoloji/">Nasıl hesaplıyoruz?</a><a href="/editoryal-politika/">Yayın ilkeleri</a>
+      <a href="/iletisim/">İletişim ve hata bildirimi</a><a href="/sitene-ekle/">Araçları sitene ekle</a><a href="/gizlilik/">Gizlilik</a>
+      <a href="/cerez-politikasi/">Çerez politikası</a><a href="#" data-cerez-ac>Çerez tercihleri</a><a href="/rss.xml">RSS</a>
     </nav>
-
-    <nav class="footer-col footer-col--wide" aria-label="Güncel veri">
-      <h2>Güncel Veri</h2>
-      {DATA_LINKS.map(([href, label]) => <a href={href}>{label}</a>)}
-    </nav>
-
-    <nav class="footer-col footer-col--wide footer-col--tools" aria-label="Hesaplayıcılar">
-      <h2>Hesaplayıcılar</h2>
-      {TOOL_LINKS.map(([href, label]) => <a href={href}>{label}</a>)}
-    </nav>
-
-    <nav class="footer-col footer-col--site" aria-label="Site">
-      <h2>Site</h2>
-      <a href="/blog">Tüm Yazılar</a>
-      <a href="/hakkimizda/">Hakkımızda</a>
-      <a href="/editoryal-politika/">Editoryal Politika</a>
-      <a href="/metodoloji/">Veri ve Metodoloji</a>
-      <a href="/iletisim/">İletişim</a>
-      <a href="/bulten/">Haftalık bülten</a>
-      <a href="/sitene-ekle/">Araçları sitene ekle</a>
-      <a href="/gizlilik/">Gizlilik</a>
-      <a href="/cerez-politikasi/">Çerez politikası</a>
-      <a href="#" data-cerez-ac>Çerez tercihleri</a>
-      <a href="/rss.xml">RSS</a>
-    </nav>
-  </div>
-
-  <div class="container footer-bottom">
-    <p class="muted">© {year} {SITE.name}. Tüm hakları saklıdır.</p>
-    <p class="muted disclaimer">
-      Bu sitedeki içerikler yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.
-    </p>
-    <p class="muted legal-note">
+    <p class="alt-yasal">
       <strong>Yasal uyarı:</strong> Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında
       değildir. Yatırım danışmanlığı hizmeti; aracı kurumlar, portföy yönetim şirketleri, mevduat kabul etmeyen bankalar
       ile müşteri arasında imzalanacak yatırım danışmanlığı sözleşmesi çerçevesinde sunulmaktadır. Burada yer alan yorum
@@ -104,80 +41,40 @@ const TOOL_LINKS = [
       ve getiri tercihlerinize uygun olmayabilir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı
       verilmesi beklentilerinize uygun sonuçlar doğurmayabilir.
     </p>
+    <p class="alt-yasal">© {year} {SITE.name}. Resmî kurum sitesi değildir.</p>
   </div>
 </footer>
 
+<script is:inline>
+  // Telefonda gruplar kapalı başlar (bağlantılar HTML'de durur, arama motoru görür); masaüstünde sütun olarak açık.
+  if (matchMedia('(max-width: 859px)').matches) document.querySelectorAll('.alt-grup').forEach(function (d) { d.open = false; });
+  else document.querySelectorAll('.alt-grup summary').forEach(function (s) { s.addEventListener('click', function (e) { e.preventDefault(); }); s.tabIndex = -1; });
+</script>
+
 <style>
-  .site-footer {
-    margin-top: 5rem;
-    border-top: 1px solid var(--border-soft);
-    background: var(--bg-elev);
-    padding-top: 3.5rem;
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
-    gap: 2.5rem;
-    padding-bottom: 2.5rem;
-  }
-  .footer-brand .brand { display: inline-flex; align-items: center; margin-bottom: 0.9rem; }
-  .brand-logo { height: 28px; width: auto; display: block; }
-  .footer-brand p { max-width: 34ch; font-size: var(--step--1); }
-
-  .socials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-  .socials a {
-    font-size: var(--step--1);
-    font-weight: 600;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-soft);
-  }
-  .socials a:hover { border-color: var(--brand); color: var(--brand); }
-
-  .footer-col { display: flex; flex-direction: column; gap: 0.5rem; }
-  /* h2: sayfa başlık sırası atlamasın (axe heading-order); görünüm eski h3 ile aynı. */
-  .footer-col h2 { font-family: var(--font-sans); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.4rem; }
-  .footer-col a { color: var(--text-soft); font-size: var(--step--1); }
-  .footer-col a:hover { color: var(--brand); }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 1.4rem 0 2.5rem;
-    border-top: 1px solid var(--border-soft);
-    font-size: var(--step--1);
-  }
-  .disclaimer { max-width: 48ch; }
-  .legal-note { flex-basis: 100%; margin: 0; font-size: 0.78rem; line-height: 1.55; }
-
-  /* Masaüstü: 50+ linklik Hesaplayıcılar sütunu tek başına ~1.600px uzuyordu → kendi içinde 2 sütun. */
-  @media (min-width: 1081px) {
-    .footer-grid { grid-template-columns: 1.3fr 0.9fr 1fr 2fr 0.9fr; }
-    .footer-col--tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; row-gap: 0.5rem; align-content: start; }
-    .footer-col--tools h2 { grid-column: 1 / -1; }
-  }
-  @media (max-width: 1080px) {
-    .footer-grid { grid-template-columns: 1fr 1fr 1fr; grid-auto-flow: row dense; }
-    .footer-brand { grid-column: 1 / -1; }
-  }
-  /* Tablet: Hesaplayıcılar tam genişlikte 3 sütun (Site, Güncel Veri'nin yanına oturur). */
-  @media (min-width: 761px) and (max-width: 1080px) {
-    .footer-col--tools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.5rem; row-gap: 0.5rem; }
-    .footer-col--tools h2 { grid-column: 1 / -1; }
-  }
-  @media (max-width: 760px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
-    .footer-brand { grid-column: 1 / -1; }
-    /* Kısa sütunlar (Kategoriler + Site) yan yana; uzun listeler tam genişlikte 2 sütun. */
-    .footer-col--site { order: 1; }
-    .footer-col--wide { order: 2; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; row-gap: 0; }
-    .footer-col--wide h2 { grid-column: 1 / -1; }
-    .footer-col { gap: 0; }
-    /* Parmakla rahat dokunma: her link ~34px yükseklikte */
-    .footer-col a { padding: 0.45rem 0; line-height: 1.3; }
+  .alt { margin-top: clamp(3rem, 7vw, 5rem); padding: 2.4rem 0 2.6rem; background: var(--zemin); border-top: 1px solid var(--cizgi); }
+  .alt-ust { display: grid; gap: 0.7rem; margin-bottom: 1.6rem; }
+  .alt-ust p { margin: 0; max-width: 46ch; color: var(--murekkep-2); }
+  .alt-sosyal { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+  .alt-sosyal a { font-weight: 700; color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--kalem); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .alt-grup { border-top: 1px solid var(--cizgi); }
+  .alt-grup summary { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; cursor: pointer; list-style: none; }
+  .alt-grup summary::-webkit-details-marker { display: none; }
+  .alt-grup summary::after { content: ''; width: 0.55rem; height: 0.55rem; margin-right: 0.35rem; border-right: 2.5px solid var(--kalem); border-bottom: 2.5px solid var(--kalem); transform: rotate(45deg) translateY(-3px); }
+  .alt-grup[open] summary::after { transform: rotate(225deg) translateY(-3px); }
+  .alt-grup h2 { font-family: var(--font-sans); font-weight: 700; font-size: 1.05rem; letter-spacing: 0; margin: 0; line-height: 1.3; }
+  .alt-grup ul { list-style: none; margin: 0; padding: 0 0 0.8rem; }
+  .alt-grup li a { display: block; padding: 0.42rem 0; color: var(--murekkep-2); font-size: 0.98rem; line-height: 1.3; }
+  .alt-grup li a:hover { color: var(--kalem); text-decoration: underline; }
+  .alt-site { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; padding: 1.3rem 0; border-top: 1px solid var(--cizgi); }
+  .alt-site a { color: var(--murekkep); font-weight: 600; font-size: 0.98rem; padding: 0.3rem 0; }
+  .alt-yasal { font-size: 0.88rem; line-height: 1.55; color: var(--murekkep-3); margin: 0 0 0.7rem; max-width: 110ch; }
+  @media (min-width: 860px) {
+    .alt-ust { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2.2rem; }
+    .alt-kolon { columns: 4; column-gap: 2.2rem; padding-top: 1.4rem; border-top: 2px solid var(--murekkep); margin-bottom: 1.2rem; }
+    .alt-grup { break-inside: avoid-column; border: 0; margin-bottom: 1.4rem; }
+    .alt-grup summary { padding: 0 0 0.35rem; cursor: default; }
+    .alt-grup summary::after { display: none; }
+    .alt-grup li a { font-size: 0.94rem; padding: 0.22rem 0; }
   }
 </style>

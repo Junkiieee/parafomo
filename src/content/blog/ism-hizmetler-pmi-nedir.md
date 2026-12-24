@@ -13,7 +13,7 @@ faq:
   - q: "ISM Hizmetler PMI ile ISM İmalat PMI arasındaki fark nedir?"
     a: "İmalat PMI fabrikalar ve üretim tesislerini ölçerken, Hizmetler PMI bankacılık, perakende, restoran, sağlık ve lojistik gibi servis sektörlerini ölçer. Hizmetler PMI ekonominin daha büyük dilimini kapsar ve çoğu analist tarafından daha kapsayıcı gösterge olarak değerlendirilir."
   - q: "ISM Hizmetler PMI ne zaman açıklanır?"
-    a: "Bir önceki aya ait veri, her ayın üçüncü iş günü civarında ABD saatiyle 10:00'da açıklanır. Bu Türkiye saatiyle ABD yaz saati döneminde 17:00'ye, kış döneminde 18:00'e denk gelir. Yaklaşan tarihler ParaFOMO ekonomik takviminde yer alır."
+    a: "Bir önceki aya ait veri, her ayın üçüncü iş günü civarında ABD saatiyle 10:00'da açıklanır. Bu Türkiye saatiyle ABD yaz saati döneminde 17:00'ye, kış döneminde 18:00'e denk gelir. Yaklaşan tarihler Parafomo ekonomik takviminde yer alır."
   - q: "50 eşiğinin altına düşerse ne olur?"
     a: "PMI 50'nin altına indiğinde hizmetler sektörünün daraldığı sinyali verilir. ABD ekonomisinin büyük çoğunluğu hizmetlerden oluştuğu için bu durum resesyon endişesini imalat PMI'ına kıyasla çok daha hızlı tetikler."
   - q: "ISM Hizmetler PMI Türkiye'yi nasıl etkiler?"

@@ -1,16 +1,16 @@
 /**
- * ParaFOMO — merkezi site ayarları.
+ * Parafomo — merkezi site ayarları.
  * Marka bilgisi, navigasyon ve sosyal linkler buradan yönetilir.
  */
 export const SITE = {
-  name: 'ParaFOMO',
-  tagline: 'Parana akıl kat.',
+  name: 'Parafomo',
+  tagline: 'Paranı kaçırma.',
   description:
-    'ParaFOMO; yatırım, borsa, kripto ve kişisel finans üzerine sade, güvenilir ve uygulanabilir Türkçe rehberler sunar. Paranı korumayı ve büyütmeyi öğren.',
+    'Maaş, zam, emekli aylığı, sosyal yardım ve ödeme günleri: ne kadar, ne zaman, kimlere? Resmî rakamlarla, sade Türkçe ve ücretsiz hesaplayıcılarla.',
   url: 'https://parafomo.com',
   locale: 'tr_TR',
   lang: 'tr',
-  author: 'ParaFOMO',
+  author: 'Parafomo',
   // Kurucu ve yayın sorumlusu: Hakkımızda, KVKK veri sorumlusu, iletişim ve Organization.founder şeması.
   owner: 'Kaan Özdemir',
   email: 'info@parafomo.com',
@@ -32,16 +32,12 @@ export const GOOGLE_CLIENT_ID =
   '1020605001020-3o64jftksul1tkqj2gov24j7qj4o18f4.apps.googleusercontent.com';
 
 export const NAV = [
-  // Denetim 2026-10-22: araç merkezi ve altın fiyatları menüde yoktu; kategori linkleri /blog filtresinde duruyor.
-  { label: 'Anasayfa', href: '/' },
-  { label: 'Yazılar', href: '/blog' },
-  { label: 'Altın Fiyatları', href: '/altin-fiyatlari/' },
-  { label: 'Hesaplama Araçları', href: '/hesaplama-araclari/' },
-  { label: 'Halka Arz', href: '/halka-arz' },
-  { label: 'Ekonomik Takvim', href: '/ekonomik-takvim' },
-  { label: 'Faiz Hesaplama', href: '/faiz-hesaplama/' },
-  { label: 'Portföy Takip', href: 'https://app.parafomo.com/portfoy/?utm_source=parafomo&utm_medium=nav' },
-  { label: 'Hakkımızda', href: '/hakkimizda' },
+  // Marka 2027: menü ziyaretçinin sorusuyla adlandırılır. `alt` yalnız telefonda görünür.
+  { label: 'Ne zaman yatar?', href: '/odeme-takvimi/', alt: 'Maaş, aylık ve yardımların ödeme günleri' },
+  { label: 'Ne kadar?', href: '/ne-kadar/', alt: '2027 maaş, yardım, ücret ve harç tutarları' },
+  { label: 'Hesapla', href: '/hesaplama-araclari/', alt: 'Maaş, kira, kredi, vergi ve tazminat hesapları' },
+  { label: 'Altın ve döviz', href: '/altin-fiyatlari/', alt: 'Güncel fiyatlar ve geçmiş getiriler' },
+  { label: 'Yazılar', href: '/blog/', alt: 'Sade dille açıklamalar' },
 ];
 
 export const CATEGORIES = [

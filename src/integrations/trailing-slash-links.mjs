@@ -1,4 +1,4 @@
-// ParaFOMO — build sonrası iç link normalizasyonu.
+// Parafomo — build sonrası iç link normalizasyonu.
 //
 // Site `trailingSlash: 'always'` ile yayında; sonda '/' olmayan her iç link
 // (/blog, /kategori/borsa, /blog/x#y ...) bir yönlendirme hop'u demek ve Google'a

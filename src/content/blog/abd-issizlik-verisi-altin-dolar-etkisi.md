@@ -17,7 +17,7 @@ faq:
   - q: "NFP sonrası altın alınır mı?"
     a: "Veri zayıf çıkıp dolar gerileyen ortamda altın kısa vadeli hareket edebilir; ancak kalıcı yön birkaç günde netleşir. Kaldıraçsız ve kademeli alım tercih edilmeli."
   - q: "NFP verisi ne zaman açıklanır?"
-    a: "NFP, ortalama saatlik kazançlar ve işsizlik oranı genellikle her ayın ilk Cuma günü, bir önceki ayı kapsayacak şekilde ABD saatiyle 08:30'da açıklanır. Bu Türkiye saatiyle ABD yaz saati döneminde 15:30'a, kış döneminde 16:30'a denk gelir. Yaklaşan tarihler ParaFOMO ekonomik takviminde yer alır."
+    a: "NFP, ortalama saatlik kazançlar ve işsizlik oranı genellikle her ayın ilk Cuma günü, bir önceki ayı kapsayacak şekilde ABD saatiyle 08:30'da açıklanır. Bu Türkiye saatiyle ABD yaz saati döneminde 15:30'a, kış döneminde 16:30'a denk gelir. Yaklaşan tarihler Parafomo ekonomik takviminde yer alır."
 shorts:
   - "İşsizlik verisi neden altın fiyatını değiştiriyor?"
   - "ABD her ay ilk Cuma bir rapor açıklıyor ve bu rapor altın fiyatını doğrudan belirliyor."

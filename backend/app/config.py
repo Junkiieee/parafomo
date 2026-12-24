@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    smtp_from: str = "ParaFOMO <no-reply@parafomo.com>"
+    smtp_from: str = "Parafomo <no-reply@parafomo.com>"
     smtp_starttls: bool = True
 
     # ajan@parafomo.com gelen kutusu (routers/inbox.py). Boşsa uç kapalı.

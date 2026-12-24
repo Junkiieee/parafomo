@@ -17,7 +17,7 @@ const blog = defineCollection({
       'Emeklilik',
     ]),
     tags: z.array(z.string()).default([]),
-    author: z.string().default('ParaFOMO Editörlüğü'),
+    author: z.string().default('Parafomo Editörlüğü'),
     readingTime: z.number().optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),

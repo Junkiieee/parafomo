@@ -33,7 +33,7 @@ shorts_visuals:
   - "object|calculator"
   - "object|receipt paper"
   - "object|wall calendar"
-  - "logo|ParaFOMO logo"
+  - "logo|Parafomo logo"
 ---
 
 **Geçici vergi**, yıl sonunda ödenecek gelir veya kurumlar vergisinin yıl içinde, üç ayda bir peşin olarak ödenmesidir. Şirketin, şahıs işletmen ya da serbest meslek faaliyetin varsa, 2026'da dört kez geçici vergi beyannamesi vereceksin; en yakın son gün **17 Kasım 2026**. Bu rehberde geçici vergi dönemlerini, oranını, nasıl hesaplandığını ve yıl sonunda nasıl mahsup edildiğini sade bir dille anlatıyoruz.
