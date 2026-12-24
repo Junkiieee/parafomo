@@ -1,0 +1,218 @@
+{
+ "slug": "evde-bakim-zammi-ne-zaman-yatar-15-subat",
+ "title": "Evde bakım maaşı zammı ne zaman yatacak? 15 Ocak değil, 15 Şubat",
+ "engine": "hikaye",
+ "short": true,
+ "lead": 0.05,
+ "format": "cevap",
+ "link": "/evde-bakim-maasi/",
+ "description": "Evde bakım maaşında Ocak zammı 15 Ocak ödemesine yansımıyor; son iki yılda da zamlı tutar 15 Şubat'ta yattı. Bugünkü tutar 15.755 TL, Şubat'ta beklenen yaklaşık 17.239 TL (Kasım enflasyonuyla tahmin). Kesin tutar Aralık enflasyonuyla Ocak başında belli olur.\nKaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları; TÜİK; 2027 toplu sözleşme %5\nÖdeme takvimi: parafomo.com/odeme-takvimi/",
+ "tags": [
+  "evde bakım maaşı 2027",
+  "evde bakım zammı",
+  "evde bakım maaşı ne zaman yatacak",
+  "15 Şubat",
+  "evde bakım yardımı"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Evde bakım maaşının zammı on beş Ocak'ta yatmıyor.",
+   "cap": "Evde bakım maaşının zammı 15 Ocak'ta yatmıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Zamlı para on beş Şubat'ta hesapta olacak.",
+   "cap": "Zamlı para 15 Şubat'ta hesapta olacak."
+  },
+  {
+   "id": "s2",
+   "say": "Çünkü Ocak ödemesi hâlâ eski tutardan: on beş bin yedi yüz elli beş lira.",
+   "cap": "Çünkü Ocak ödemesi hâlâ eski tutardan: 15.755 TL."
+  },
+  {
+   "id": "s3",
+   "say": "Son dört zamda da aynısı oldu; artış bir ay sonra yattı.",
+   "cap": "Son dört zamda da aynısı oldu; artış bir ay sonra yattı."
+  },
+  {
+   "id": "s4",
+   "say": "Şubat'ta beklenen tutar yaklaşık on yedi bin iki yüz otuz dokuz lira.",
+   "cap": "Şubat'ta beklenen tutar yaklaşık 17.239 TL."
+  },
+  {
+   "id": "s5",
+   "say": "Kesin rakam, dört Ocak'ta enflasyon açıklanınca belli olacak.",
+   "cap": "Kesin rakam, 4 Ocak'ta enflasyon açıklanınca belli olacak."
+  },
+  {
+   "id": "s6",
+   "say": "Sen takvimde on beş Ocak'ı değil, on beş Şubat'ı işaretle.",
+   "cap": "Sen takvimde 15 Ocak'ı değil, 15 Şubat'ı işaretle."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "yatmıyor.",
+   "Şubat'ta",
+   "Şubat'ı"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Zamlı para",
+      "15 Ocak'ta yok"
+     ],
+     "hazir": [
+      15
+     ],
+     "eski": [
+      15
+     ],
+     "kelime": "15",
+     "not": "Evde bakım maaşı zammı"
+    }
+   },
+   {
+    "line": "s1",
+    "takvim": {
+     "ay": "2027-02",
+     "baslik": [
+      "15 Şubat'ta",
+      "yatıyor"
+     ],
+     "gun": [
+      15
+     ],
+     "kelime": "15"
+    }
+   },
+   {
+    "line": "s2",
+    "etiket": "15 Ocak ödemesi",
+    "sayi": {
+     "deger": 15755,
+     "bas": 15755,
+     "birim": "TL",
+     "say": false,
+     "kelime": "eski",
+     "y": 470,
+     "not": "bugünkü tutarla aynı"
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.72,
+      "giris": "alt"
+     }
+    ],
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı"
+   },
+   {
+    "line": "s3",
+    "tablo": {
+     "baslik": "Zam ne zaman hesaba geçti?",
+     "sutunlar": [
+      "Zam",
+      "Zamlı ödeme"
+     ],
+     "satirlar": [
+      [
+       "Ocak 2025",
+       "15 Şubat 2025"
+      ],
+      [
+       "Temmuz 2025",
+       "15 Ağustos 2025"
+      ],
+      [
+       "Ocak 2026",
+       "15 Şubat 2026"
+      ],
+      [
+       "Temmuz 2026",
+       "15 Ağustos 2026"
+      ],
+      [
+       "Ocak 2027",
+       "15 Şubat 2027"
+      ]
+     ],
+     "vurgu": 4,
+     "kelime": "sonra",
+     "not": "Bakanlığın \"artışlı şekilde yatırıldı\" duyuruları"
+    },
+    "kaynak": "Kaynak: aile.gov.tr haberleri"
+   },
+   {
+    "line": "s4",
+    "cevap": {
+     "ust": "Evde bakım maaşı, Şubat 2027",
+     "on": "≈",
+     "deger": 17239,
+     "birim": "TL",
+     "alt": "bugün 15.755 TL",
+     "kelime": "17.239",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.6,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "Tahmin: Kasım enflasyonu + %5 toplu sözleşme"
+   },
+   {
+    "line": "s5",
+    "baslik": [
+     "Kesin rakam",
+     "4 Ocak'ta"
+    ],
+    "oyuncular": [
+     {
+      "id": "z",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 540,
+      "y": 940,
+      "olcek": 0.85,
+      "giris": "zipla"
+     }
+    ],
+    "kaynak": "TÜİK veri takvimi: Aralık 2026 enflasyonu"
+   },
+   {
+    "line": "s6",
+    "takvim": {
+     "ay": "2027-02",
+     "baslik": [
+      "Zamlı ilk ödeme",
+      "15 Şubat"
+     ],
+     "gun": [
+      15
+     ],
+     "kelime": "Şubat'ı"
+    }
+   }
+  ]
+ },
+ "comment": "Senin ödemen hangi gün yatıyor? Bütün ödeme günleri: parafomo.com/odeme-takvimi/",
+ "scene": "generic.js",
+ "kits": [],
+ "style": "isometric",
+ "series": "Cevap"
+}

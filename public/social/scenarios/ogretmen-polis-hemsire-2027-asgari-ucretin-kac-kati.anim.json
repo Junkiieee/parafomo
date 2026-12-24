@@ -66,8 +66,8 @@
  "data": {
   "tema": "alacakaranlik",
   "kanca": [
-   "ZAM VAR,",
-   "FARK DARALIYOR"
+   "Zam var,",
+   "fark daralıyor"
   ],
   "vurgu": [
    "zam",
@@ -135,8 +135,8 @@
      }
     ],
     "baslik": [
-     "AYŞE ÖĞRETMEN",
-     "TEMMUZ 2026"
+     "Ayşe öğretmen,",
+     "Temmuz 2026"
     ],
     "sayi": {
      "deger": 2.97,
@@ -146,7 +146,6 @@
      "not": "2026 asgari ücretinin katı (yaklaşık)",
      "say": true
     },
-    "etiket": "Temmuz 2026",
     "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (öğretmen 1/4, kadrolu)"
    },
    {
@@ -181,8 +180,8 @@
      }
     },
     "baslik": [
-     "İKİ MAAŞ,",
-     "İKİ HIZ"
+     "İki maaş,",
+     "iki hız"
     ]
    },
    {
@@ -313,8 +312,8 @@
      }
     ],
     "baslik": [
-     "POLİS DE,",
-     "HEMŞİRE DE"
+     "Polis de,",
+     "hemşire de"
     ]
    },
    {
@@ -340,8 +339,8 @@
      }
     ],
     "baslik": [
-     "SEN",
-     "HANGİSİSİN?"
+     "Sen",
+     "hangisisin?"
     ],
     "soru": true
    },
