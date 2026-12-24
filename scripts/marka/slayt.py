@@ -3,6 +3,9 @@
 
   /root/.venvs/parafomo/bin/python scripts/marka/slayt.py <spec.json>            (hikaye senaryosu .anim.json ya da {"slug","scenes","caption"})
   /root/.venvs/parafomo/bin/python scripts/marka/slayt.py --ay 2027-01           (o ayın ödeme takvimi; veri: dist/veri/ozet.json)
+  /root/.venvs/parafomo/bin/python scripts/marka/slayt.py --hafta 2026-12-28     (o günden başlayan 7 günün ödemeleri)
+  /root/.venvs/parafomo/bin/python scripts/marka/slayt.py --tutar emekli         (emekli | destek | memur | calisan | ogrenci | ev-arac tutar tablosu)
+  --sira 2026-12-28 eklenirse: o gün 19:00'da Instagram'da paylaşılmak üzere sıraya yazar (kuyruk.py yayinla; görseller önce deploy edilmeli)
   --story eklenirse: aynı sahneler 1080x1920 (Instagram hikâyesi, WhatsApp durumu) → …/story-1.jpg …
   → public/social/carousel/<slug>/1.jpg … + slaytlar.json (yayın: scripts/instagram-carousel.py <slug>, önce commit + deploy)
 
@@ -78,7 +81,7 @@ def hikaye_uret_yerlesim(spec):
 
 def ay_slaytlari(ay):
     """O ayın ödeme takvimi: kapak (takvimde bütün ödeme günleri) + grup tabloları + zam notu + kapanış."""
-    o = json.load(open(os.path.join(KOK, "dist", "veri", "ozet.json"), encoding="utf-8"))
+    o = _ozet()
     y, m = int(ay[:4]), int(ay[5:])
     ad = f"{AYLAR[m - 1]} {y}"
     ol = [x for x in o["olaylar"] if x["bas"].startswith(ay) and x["tur"] == "odeme"]
@@ -103,13 +106,90 @@ def ay_slaytlari(ay):
     return {"slug": f"odeme-takvimi-{ay}", "title": f"{ad} ödeme takvimi", "scenes": S, "caption": cap}
 
 
+def _ozet():
+    return json.load(open(os.path.join(KOK, "dist", "veri", "ozet.json"), encoding="utf-8"))
+
+
+GUN = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+KAPANIS = {"cevap": {"ust": "Son hanene göre kendi gününü bul, telefon takvimine ekle", "metin": "parafomo.com", "alt": "Ödeme takvimi"},
+           "oyuncular": [{"k": "emekli", "ifade": "mutlu", "olcek": 0.58}], "kaynak": "Kaydet, lazım olur"}
+
+
+def hafta_slaytlari(bas):
+    """Yedi günün ödemeleri: kapak (takvimde günler) + liste + kapanış."""
+    import datetime as dt
+    b = dt.date.fromisoformat(bas)
+    e = b + dt.timedelta(days=6)
+    ol = [x for x in _ozet()["olaylar"] if x["tur"] in ("odeme", "rakam", "songun") and x["bas"] <= e.isoformat() and x["bit"] >= b.isoformat() and not x["id"].startswith("ppk")]
+    if sum(x["tur"] == "odeme" for x in ol) < 2:
+        sys.exit(f"[slayt] {bas} haftasında ikiden az ödeme var, slayt üretilmedi")
+    ay = max(b, e.replace(day=1)).isoformat()[:7] if b.month != e.month and (e.day >= 4) else b.isoformat()[:7]
+    ad = lambda t: f"{int(t[8:])} {AYLAR[int(t[5:7]) - 1]}"   # noqa: E731
+    gunler = set()
+    for x in ol:
+        if x["tur"] == "odeme":   # aralıklı ödemede haftaya düşen günlerin hepsi (en çok 6), tek günlükte o gün
+            t, son = max(dt.date.fromisoformat(x["bas"]), b), min(dt.date.fromisoformat(x["bit"]), e)
+            while t <= son:
+                if t.isoformat().startswith(ay):
+                    gunler.add(t.day)
+                t += dt.timedelta(days=1)
+    gunler = sorted(gunler)
+    S = [{"takvim": {"ay": ay, "baslik": ["Bu hafta kimlere", "para yatıyor?"], "hazir": gunler}, "kaynak": f"{ad(b.isoformat())} – {ad(e.isoformat())}"}]
+    sat = [[x["kisa"], (f"{GUN[dt.date.fromisoformat(x['bas']).weekday()]} {ad(x['bas'])}" if x["bas"] == x["bit"] else f"{int(x['bas'][8:])}–{ad(x['bit'])}" if x["bas"][:7] == x["bit"][:7] else f"{ad(x['bas'])} – {ad(x['bit'])}")]
+           for x in sorted(ol, key=lambda x: (x["tur"] != "odeme", x["bas"]))]
+    for i in range(0, len(sat), 6):
+        S.append({"tablo": {"baslik": f"{ad(b.isoformat())} – {ad(e.isoformat())}", "sutunlar": ["Ödeme", "Gün"], "satirlar": sat[i:i + 6], "hemen": True}, "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB, TÜİK"})
+    S.append(KAPANIS)
+    cap = (f"Bu hafta kimlere para yatıyor? ({ad(b.isoformat())} – {ad(e.isoformat())})\n\n" + "\n".join(f"{a}: {g}" for a, g in sat)
+           + "\n\nKendi gününü bul, telefon takvimine ekle: parafomo.com/odeme-takvimi\n\n#emeklimaaşı #evdebakım #engellimaaşı #memurmaaşı #ödemetakvimi")
+    return {"slug": f"hafta-{bas}", "title": "Bu hafta kimlere para yatıyor?", "scenes": S, "caption": cap}
+
+
+def tutar_slaytlari(grup):
+    """Bir grubun tutarları: kapak (en çok aranan tutar halkalı) + tablo + kapanış."""
+    o = _ozet()
+    g = next(x for x in o["tutarlar"] if x["id"] == grup)
+    st = [t for t in g["satirlar"] if t.get("yeni")] or g["satirlar"]
+    ilk = next((t for t in st if (t.get("yeni") or t["bugun"]).startswith("₺")), st[0])
+    yaz = lambda t: ("≈ " if t.get("durum") == "tahmin" else "") + (t.get("yeni") or t["bugun"])   # noqa: E731
+    kesin = all(t.get("durum") != "tahmin" for t in st)
+    S = [{"cevap": {"ust": f"{ilk['ad']}, {o['yeniDonem']}", "metin": yaz(ilk), "alt": f"bugün {ilk['bugun']}"}, "oyuncular": [{"k": "emekli" if grup == "emekli" else "kadin", "ifade": "mutlu", "olcek": 0.58}],
+          "kaynak": "Kaydır, hepsi tek tabloda"}]
+    sat = [[t["ad"].replace("Engelli aylığı", "Engelli").replace(" (bir kez)", "").replace(" (aylık)", "").replace(" çocuk ve sonrası", " çocuk +"), yaz(t)] for t in st]
+    for i in range(0, len(sat), 6):
+        S.append({"tablo": {"baslik": f"{g['ad']}, {o['yeniDonem']}", "sutunlar": ["", "Tutar"], "satirlar": sat[i:i + 6], "hemen": True,
+                            "not": "Kesinleşen tutarlar." if kesin else "≈ işaretliler tahmin; kesin rakam Aralık enflasyonuyla belli olur."}, "kaynak": "Kaynak: Resmî Gazete, TÜİK, bakanlıklar"})
+    S.append({**KAPANIS, "cevap": {"ust": "Kendi tutarını ve gününü bul", "metin": "parafomo.com", "alt": "Ne kadar? 2027 tutarları"}})
+    cap = (f"{g['ad']}: {o['yeniDonem']} tutarları\n\n" + "\n".join(f"{a}: {b}" for a, b in sat) + ("" if kesin else "\n\n≈ işaretli tutarlar tahmindir; kesin rakam Ocak başında açıklanır.")
+           + "\n\nBütün tutarlar ve kaynaklar: parafomo.com/ne-kadar\n\n#zam2027 #maaş #emeklimaaşı #memurmaaşı #asgariücret")
+    return {"slug": f"tutar-{grup}-{'kesin' if kesin else 'tahmin'}-2027-01", "title": g["ad"], "scenes": S, "caption": cap}
+
+
+def siraya_yaz(slug, tarih):
+    yol = "/root/parafomo-data/dash/carousel-sira.json"
+    try:
+        sira = json.load(open(yol, encoding="utf-8"))
+    except (OSError, ValueError):
+        sira = []
+    sira = [x for x in sira if x["slug"] != slug and x["tarih"] != tarih] + [{"slug": slug, "tarih": tarih}]
+    json.dump(sorted(sira, key=lambda x: x["tarih"]), open(yol + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(yol + ".tmp", yol)
+    print(f"[slayt] sıraya yazıldı: {tarih} 19:00 → {slug} (görseller önce yayında olmalı: bash scripts/deploy-push.sh)")
+
+
 def main():
-    if "--ay" in sys.argv:
+    if "--hafta" in sys.argv:
+        spec = hafta_slaytlari(sys.argv[sys.argv.index("--hafta") + 1])
+    elif "--tutar" in sys.argv:
+        spec = tutar_slaytlari(sys.argv[sys.argv.index("--tutar") + 1])
+    elif "--ay" in sys.argv:
         spec = ay_slaytlari(sys.argv[sys.argv.index("--ay") + 1])
     else:
         spec = json.load(open(sys.argv[1], encoding="utf-8"))
         spec.setdefault("caption", spec.get("description", ""))
     ciz(spec, os.path.join(KOK, "public", "social", "carousel", spec["slug"]), story="--story" in sys.argv)
+    if "--sira" in sys.argv:
+        siraya_yaz(spec["slug"], sys.argv[sys.argv.index("--sira") + 1])
 
 
 if __name__ == "__main__":

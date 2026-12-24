@@ -1,0 +1,107 @@
+{
+ "slug": "tutar-destek-tahmin-2027-01",
+ "title": "Engelli, bakım ve aile destekleri",
+ "caption": "Engelli, bakım ve aile destekleri: Ocak 2027 tutarları\n\nEvde bakım maaşı: ≈ ₺17.239\nEngelli (%40–69): ≈ ₺6.339\nEngelli (%70 ve üzeri): ≈ ₺9.508\n65 yaş aylığı: ≈ ₺7.941\nSED yardımı (1–8. sınıf): ≈ ₺12.282\nDoğum yardımı, ilk çocuk: ₺5.000\nDoğum yardımı, 2. çocuk: ₺2.000\nDoğum yardımı, 3. çocuk +: ₺5.000\n\n≈ işaretli tutarlar tahmindir; kesin rakam Ocak başında açıklanır.\n\nBütün tutarlar ve kaynaklar: parafomo.com/ne-kadar\n\n#zam2027 #maaş #emeklimaaşı #memurmaaşı #asgariücret",
+ "slaytlar": [
+  {
+   "cevap": {
+    "ust": "Evde bakım maaşı, Ocak 2027",
+    "metin": "≈ ₺17.239",
+    "alt": "bugün ₺15.755",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "kadin",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydır, hepsi tek tabloda",
+   "line": "s0"
+  },
+  {
+   "tablo": {
+    "baslik": "Engelli, bakım ve aile destekleri, Ocak 2027",
+    "sutunlar": [
+     "",
+     "Tutar"
+    ],
+    "satirlar": [
+     [
+      "Evde bakım maaşı",
+      "≈ ₺17.239"
+     ],
+     [
+      "Engelli (%40–69)",
+      "≈ ₺6.339"
+     ],
+     [
+      "Engelli (%70 ve üzeri)",
+      "≈ ₺9.508"
+     ],
+     [
+      "65 yaş aylığı",
+      "≈ ₺7.941"
+     ],
+     [
+      "SED yardımı (1–8. sınıf)",
+      "≈ ₺12.282"
+     ],
+     [
+      "Doğum yardımı, ilk çocuk",
+      "₺5.000"
+     ]
+    ],
+    "hemen": true,
+    "not": "≈ işaretliler tahmin; kesin rakam Aralık enflasyonuyla belli olur."
+   },
+   "kaynak": "Kaynak: Resmî Gazete, TÜİK, bakanlıklar",
+   "line": "s1"
+  },
+  {
+   "tablo": {
+    "baslik": "Engelli, bakım ve aile destekleri, Ocak 2027",
+    "sutunlar": [
+     "",
+     "Tutar"
+    ],
+    "satirlar": [
+     [
+      "Doğum yardımı, 2. çocuk",
+      "₺2.000"
+     ],
+     [
+      "Doğum yardımı, 3. çocuk +",
+      "₺5.000"
+     ]
+    ],
+    "hemen": true,
+    "not": "≈ işaretliler tahmin; kesin rakam Aralık enflasyonuyla belli olur."
+   },
+   "kaynak": "Kaynak: Resmî Gazete, TÜİK, bakanlıklar",
+   "line": "s2"
+  },
+  {
+   "cevap": {
+    "ust": "Kendi tutarını ve gününü bul",
+    "metin": "parafomo.com",
+    "alt": "Ne kadar? 2027 tutarları",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "emekli",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydet, lazım olur",
+   "line": "s3"
+  }
+ ]
+}

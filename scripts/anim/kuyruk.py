@@ -59,6 +59,8 @@ YARISMA = {"bas": "2026-11-07", "bit": "2026-12-07"}   # kazanan: olgun (≥OLGU
 # iso 41 / %33, hf 40 / %29, dossier 36 / %36, news 16 / %23; Kasım ortasından beri izlenmenin %60'ı "X ne kadar olacak" tablolarından.
 # Günde 2 video yerine 1 (19:00 TSİ, haftada 7): 21:00 şeridi kapandı. Yeniden açmak = ESKI_SERIT = True (kod duruyor).
 ESKI_SERIT = False
+IG_REEL_GUNLERI = {1, 3, 6}   # 2027 planı: Instagram'a haftada 3 Reel (Salı, Perşembe, Pazar); açıklama günü videosu her gün çıkar
+SLAYT_SIRA = "/root/parafomo-data/dash/carousel-sira.json"   # [{"slug", "tarih"}] — scripts/marka/slayt.py --sira yazar, 19:00 yayını paylaşır
 STILLER = ["iso", "paper", "riso", "blueprint", "cutpaper", "ink", "pixel", "sketch"]
 # Kaan 2026-10-31 katalog oyu: "izometrik kesik kağıt ile ekonomi defterini beğendim" → her gece 1. video FAVORİ
 # kaplamayla, 2. video kalan kaplamalardan sırayla (keşif; Kaan'ın oyuyla elenir/eklenir).
@@ -509,7 +511,28 @@ def adim(ad, cmd, env, timeout):
     return r.returncode, (out + "\n" + err).strip()[-600:]
 
 
+def slayt_yayinla():
+    """Sırası gelen Instagram kaydırmalı gönderisi (haftada 2: Pazartesi ve Cuma). Çift paylaşımı instagram-carousel.py engeller."""
+    try:
+        sira = json.load(open(SLAYT_SIRA, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    bugun = bugun_tr()
+    vakti = [x for x in sira if x.get("tarih", "") <= bugun]
+    if not vakti or not panel_acik("instagram"):
+        return
+    x = sorted(vakti, key=lambda y: y["tarih"])[-1]   # birikmişse yalnız en yenisi: eski haftanın takvimi paylaşılmaz
+    rc, tail = adim("instagram-carousel", [PY, "scripts/instagram-carousel.py", x["slug"]], {"ONAYLI_YAYIN": "1"}, 900)
+    if rc != 0:
+        uyari("ig-slayt-hata", "parafomo: Instagram kaydırmalı gönderi paylaşılamadı", f"{x['slug']} (çıkış {rc})\n\n{tail}")
+    kalan = [y for y in sira if y.get("tarih", "") > bugun]
+    json.dump(kalan, open(SLAYT_SIRA + ".tmp", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(SLAYT_SIRA + ".tmp", SLAYT_SIRA)
+
+
 def yayinla(a):
+    if not a.dry and not a.no and now().hour < 17:   # 19:00 TSİ yayını: önce sırası gelen kaydırmalı
+        slayt_yayinla()
     q = load()   # anlık görüntü yalnız SEÇİM için; her yazma guncelle() ile (kısa kilit + taze okuma)
     gun = bugun_tr()
     sira = [it for it in q["items"] if it["status"] == "onaylandi" and it.get("yayin_tarihi", "") <= gun]
@@ -559,7 +582,10 @@ def yayinla(a):
     guncelle(no, {"status": "yayinlandi", "published": now().isoformat(timespec="seconds"), "youtube_id": yt_id})
     adim("youtube-extras", [PY, "scripts/youtube-extras.py", slug, "--format", it["format"]], env, 600)
     alan = {}
-    if panel_acik("instagram"):
+    ig_gunu = (now() + dt.timedelta(hours=3)).weekday() in IG_REEL_GUNLERI or it.get("teknik") == "olay" or it.get("style") == "olay"
+    if panel_acik("instagram") and not ig_gunu:
+        print("[yayın] Instagram: bugün Reel günü değil (plan: Salı, Perşembe, Pazar) → yalnız YouTube")
+    elif panel_acik("instagram"):
         rc, tail = adim("instagram-reel", [PY, "scripts/instagram-reel.py", slug], env, 1800)
         if rc != 0:   # 0 = paylaşıldı / günlük sınır dolu (bilinçli atlama) / zaten IG'de
             alan["ig_hata"] = tail[-300:] or f"çıkış {rc}"

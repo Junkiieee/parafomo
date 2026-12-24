@@ -937,7 +937,7 @@ ONCELIK = ["emekli", "sosyal", "meslek", "altin-enflasyon", "ayni-maas", "cocuk"
 ZAM_SEZONU = ("2026-12-05", "2027-01-15")
 # asgari-altin dışarıda: zam tablosu değil ve zayıf (#41: 43 izlenme); asgari ücret açıklanınca asgari-saatlik tetiklenir.
 ZAM_AILELERI = {"emekli", "sosyal", "meslek", "kira", "asgari-saatlik", "takvim"}
-# 2027 haftalık düzeni (Kaan onayıyla kurulan plan, agent/plan/strateji-2027.md): haftada 7 video — Pazar "Bu hafta kimlere para yatıyor?",
+# 2027 haftalık düzeni (Kaan onayıyla kurulan plan, /root/parafomo-data/plan/strateji-2027.md): haftada 7 video — Pazar "Bu hafta kimlere para yatıyor?",
 # Pazartesi–Perşembe "Cevap", Cuma–Cumartesi "Para hikâyesi". 31 Mart 2027'ye kadar DEĞİŞMEZ; yalnız konu veriyle seçilir.
 HIKAYE_GUNLERI = {4, 5}   # Cuma, Cumartesi (Python haftanın günü: 0 = Pazartesi)
 TAKVIM_GUNU = 6           # Pazar
@@ -949,9 +949,7 @@ def sec(P, gecmis, bugun=None, yayin=None):
     varyantları art arda gelmesin); (3) aile içinde en uzun süredir kullanılmayan paket."""
     bugun = bugun or dt.date.today().isoformat()
     yayin = yayin or dt.date.fromisoformat(bugun)
-    if yayin.weekday() == TAKVIM_GUNU and (h := [p for p in P if p["id"] == "takvim-hafta"]):
-        return h[0], "Pazar takvimi"
-    P = [p for p in P if p["id"] != "takvim-hafta"] or P
+    P = [p for p in P if p["id"] != "takvim-hafta"] or P   # haftalık takvim yalnız Pazar gecesi, main() seçer
     if ZAM_SEZONU[0] <= bugun <= ZAM_SEZONU[1]:
         P = [p for p in P if p["aile"] in ZAM_AILELERI] or P
     else:
@@ -1105,14 +1103,20 @@ def main():
     P = paketler() + takvim_paketleri(yayin)
     if a.paket:
         P = [p for p in P if p["id"] == a.paket] or sys.exit(f"paket yok: {a.paket}")
-    p, neden = (P[0], "elle seçildi") if a.paket else sec(P, gecmis, yayin=yayin)
+    pazar = [x for x in takvim_paketleri(dt.date.today()) if x["id"] == "takvim-hafta"] if dt.date.today().weekday() == TAKVIM_GUNU else []
+    if a.paket:
+        p, neden = P[0], "elle seçildi"
+    elif pazar and not a.sadece_yeni_veri:   # Pazar 03:40 TSİ koşusu: "Bu hafta kimlere para yatıyor?" aynı gün 19:00'da çıkar, sırayı atlar
+        p, neden = pazar[0], "Pazar takvimi"
+    else:
+        p, neden = sec(P, gecmis, yayin=yayin)
     if a.yokla:   # event-short.py: ağ/LLM yok, yalnız karar satırı
         print("YENI_VERI " + json.dumps({"paket": p["id"], "olay": p.get("olay", "")}, ensure_ascii=False)
               if neden == "yeni veri" else "YENI_VERI_YOK")
         return 0
     if a.sadece_yeni_veri and neden != "yeni veri":
         print("[hikaye] yeni resmî veri yok — üretim yok"); return 0
-    if a.max_bekleyen and neden != "yeni veri":
+    if a.max_bekleyen and neden not in ("yeni veri", "Pazar takvimi"):
         n = hikaye_bekleyen()
         if n >= a.max_bekleyen:
             print(f"[hikaye] hikâye şeridinde {n} video yayın bekliyor (tavan {a.max_bekleyen}) — bu gece yeni hikâye yok"
@@ -1206,7 +1210,7 @@ def main():
     print(f"[hikaye] ✅ video: {mp4}")
     if a.kuyruk:
         tarih = []   # resmî veri yeni geldiyse (TÜFE, kira tavanı…) bugün 19:00'da çıksın; değilse 19:00 şeridinde sırasını bekler
-        if neden == "yeni veri":
+        if neden in ("yeni veri", "Pazar takvimi"):
             tarih = ["--tarih", dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat()]
         subprocess.run([PY, os.path.join(HERE, "kuyruk.py"), "ekle", slug, "--title", spec["title"] + " #Shorts",
                         "--style", "hikaye", "--format", bicim] + tarih, check=False)

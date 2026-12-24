@@ -1,4 +1,18 @@
-# Yol haritası — kalıcı fikir havuzu (RC 2026-10-28, Kaan: "sistemi geliştirecek her şeyi düşün, canlıya al")
+# Yol haritası (fikir havuzu)
+
+> **24 Aralık 2026:** Yürürlükteki plan `/root/parafomo-data/plan/strateji-2027.md` (Kaan'ın 2027 isteği). 31 Mart 2027'ye kadar düzen donduruldu: buradaki
+> maddeler kendiliğinden uygulanmaz. Yeni fikir "Durakta bakılacaklar"a yazılır; 31 Mart, 30 Haziran ve 30 Eylül'de veriyle seçilir.
+
+## Durakta bakılacaklar (31 Mart 2027)
+- [ ] Hak kontrolü: "Hakkım var mı?" üç soruluk ön kontrol (evde bakım, engelli, SED, doğum)
+- [ ] Gömülebilir ödeme takvimi kutusu (kurumlar için; /embed/altin kalıbı, veri /veri/ozet.json)
+- [ ] Unutulan para rehberi ve hazır dilekçe (Şubat'ta banka listeleri çıkınca; kampanya sayfası bu istisna ile Şubat'ta açılabilir)
+- [ ] Kapaklarda hazır fotoğraf yerine rakamlı özgün görsel (Discover koşulu)
+- [ ] Astro 7 geçişi (güvenlik; ayrı oturumda)
+
+---
+
+## Arşiv: önceki yol haritası (28 Ekim 2026)
 
 **Ne işe yarar:** `week.md` kuyruğunda bugün yapılabilir görev kalmadığında günlük koşu buradan en üstteki uygun
 `[ ]` maddeyi alır, week.md'ye `T<n>` olarak ekler ve uçtan uca yapar — **boş koşu yok** (10-26→10-28 koşuları 3-10 dk

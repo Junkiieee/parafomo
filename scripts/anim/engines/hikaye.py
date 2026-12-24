@@ -635,7 +635,10 @@ def compose(spec, lines, dur):
     cevap_no = None
     if isaretli and not any(sc.get("cevap") or sc.get("takvim") for sc in scenes):
         ss = [i for i, sc in enumerate(scenes) if sc.get("sayi")]
-        baslikta = [i for i in ss if fmt_num(round(float(scenes[i]["sayi"]["deger"]))) in spec.get("title", "") or fmt_num(float(scenes[i]["sayi"]["deger"])) in spec.get("title", "")]
+        def baslikta_mi(v):   # tam sayı olarak geçmeli ("9", "2,49"un içinde sayılmaz)
+            bicim = {fmt_num(v)} | ({fmt_num(round(v))} if abs(v) >= 100 else set())
+            return any(re.search(r"(?<![\d.,])" + re.escape(x) + r"(?![\d]|[.,]\d)", spec.get("title", "")) for x in bicim)
+        baslikta = [i for i in ss if baslikta_mi(float(scenes[i]["sayi"]["deger"]))]
         cevap_no = (baslikta or ss or [None])[-1]
     for i, sc in enumerate(scenes):
         ln = by_id.get(sc.get("line")) or lines[min(i, len(lines) - 1)]
@@ -662,7 +665,7 @@ def compose(spec, lines, dur):
         else:
             ks = ""
             if isaretli:   # en uzun satır 900 px'e sığsın
-                ks = f' style="font-size:{min(isaret.sigdir(x.replace("*", ""), "kalin", 132, 930, -0.03) for x in kanca[:2])}px"'
+                ks = f' style="font-size:{min(isaret.sigdir(x.replace("*", ""), "kalin", 132, 850, -0.03) for x in kanca[:2])}px"'
             kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7"{ks}>'
                           + "<br>".join(_vurgula(x) for x in kanca[:2]) + "</div>")
         # bolum (katalog #17, 22 Ara): dizi kapağı — kancanın üstünde dizi adı, altında "BÖLÜM 01" rozeti.

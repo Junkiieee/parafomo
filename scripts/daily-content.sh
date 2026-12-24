@@ -148,7 +148,7 @@ git_add_commit "içerik: otomatik günlük güncelleme ($(date -u '+%Y-%m-%d'))"
 #     genelde 30 gün" — arza göre değişir; yeni yazı yeni şirket sayfalarına link vermemişti). Ayrı bir
 #     şüpheci editör oturumu rakam/iddiaları veri dosyalarımızla kontrol eder, düzeltir, iç link ekler.
 if [ "$KIND" = "ok" ] && [ "${FACT_CHECK:-1}" = "1" ]; then
-  for POST in $(git diff --name-only --diff-filter=A "$HEAD_BEFORE" HEAD -- src/content/blog/ 2>/dev/null); do
+  for POST in $(git diff --name-only --diff-filter=AM "$HEAD_BEFORE" HEAD -- src/content/blog/ 2>/dev/null); do
     echo "[*] doğrulama: $POST"
     sed "s#{POST}#$POST#g" "$REPO/scripts/fact-check-prompt.md" | claude -p \
       --model "${FACTCHECK_MODEL:-opus}" --effort medium --max-budget-usd "${FACTCHECK_BUDGET:-2}" \
