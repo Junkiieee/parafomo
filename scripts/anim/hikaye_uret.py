@@ -447,6 +447,24 @@ def paketler():
                              "Kesin oran Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
                              "Kendi maaşını sitedeki memur zammı hesaplayıcısına girebilirsin"],
                     "kaynak": "Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
+    # 9c4) meslek maaşı 2027 asgari ücretin kaç katı (2026-12-24 kapak sayfası: Pararix "Maaş pazarlığını iyi yapan aşçı
+    #      asgari ücretin 1.5 katı maaş aldı" 1,2 günde 2,19M). Yalnız 2027 net asgari ücret açıklandıysa ve yukarıdaki
+    #      doğrulanmış meslek satırlarıyla; meslek tutarı TAHMİN, asgari ücret KESİN.
+    if yeni_asg and len(satir) >= 3:
+        an = yeni_asg["net"]
+        out.append({"id": "meslek-asgari-kat", "aile": "meslek", "link": "/asgari-ucret-hesaplama/",
+                    "konu": f"Öğretmen, polis, hemşire {yeni_asg['yil']}'de asgari ücretin kaç katı kazanacak", "kalip": "merak",
+                    "tema": "alacakaranlik",
+                    "veri": [f"{yeni_asg['yil']} net asgari ücret (KESİN, {yeni_asg['aciklanma']} açıklandı): {fmt(an, 2)} TL"] +
+                            [f"{ad}: Ocak 2027 tahmini net yaklaşık {fmt(t * (1 + memur_zam))} TL → asgari ücretin yaklaşık "
+                             f"{fmt(t * (1 + memur_zam) / an, 2)} katı (Temmuz 2026'da {fmt(t)} TL, 2026 asgari ücretinin {fmt(t / asg[son_asg], 2)} katıydı)"
+                             for ad, t in satir] +
+                            [f"Asgari ücret %{fmt((an / asg[son_asg] - 1) * 100, 2)} arttı; memur zammı tahmini %{fmt(memur_zam * 100, 2)} → kat sayısı düşüyor (fark daralıyor)",
+                             "Meslek tutarları tahmin: 'tahmini' ya da 'yaklaşık' de; asgari ücret kesin",
+                             "Tutarlar haber tablolarının varsayımıyla (aile yardımı dahil); ek ders, nöbet, fazla mesai kişiye göre değişir",
+                             "Kesin memur oranı Aralık enflasyonu açıklanınca (Ocak başı) belli olur",
+                             "2027 asgari ücretin brüt ve neti sitedeki asgari ücret sayfasında; kendi maaşını ona bölerek kaç kat olduğunu bulabilirsin"],
+                    "kaynak": "ÇSGB 2027 asgari ücret; Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"})
     # 9d) en düşük memur emeklisi aylığı Ocak 2027 (memur emeklisi memur zammı kadar artar; emekli-memur.json enDusukMemurEmeklisi)
     mem = em_.get("enDusukMemurEmeklisi")
     if mem:
