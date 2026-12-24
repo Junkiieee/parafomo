@@ -424,17 +424,17 @@ CARDS = {
         "kicker": "VERGİ BORCU SORGULAMA", "stat": "%3,7",
         "sub": "aylık gecikme zammı · e-Devlet ve GİB adımları"},
     "dogum-yardimi": lambda: {
-        # 633 s. KHK ek md.4 (7546 s.K.); tutar CB kararıyla değişirse güncelle
-        "kicker": "DOĞUM YARDIMI 2026", "stat": "₺5.000",
-        "sub": "2. çocuk 1.500 ₺/ay · 3. ve sonraki 5.000 ₺/ay · 60 ay"},
+        # ASHB 24.12.2026: ikinci çocuk 1.500 → 2.000 TL (Ocak 2027 hak edişi); tutar değişirse güncelle
+        "kicker": "DOĞUM YARDIMI 2027, 2. ÇOCUĞA AYLIK", "stat": "₺2.000",
+        "sub": "ilk çocuk 5.000 ₺ (bir kez) · 3. ve sonraki 5.000 ₺/ay"},
     "veraset-ve-intikal-vergisi-hesaplama": lambda: {
         # VİVK Genel Tebliği Seri 57 (RG 31.12.2025); Ocak 2027'de güncelle
         "kicker": "VERASET VE İNTİKAL VERGİSİ 2026", "stat": "₺2.907.136",
         "sub": "çocuk/eş istisnası · bağışta ₺66.935 · 2027 tahmini"},
     "noter-ucretleri": lambda: {
         # Harçlar K. Tebliğ Seri 98 + Noterlik Ücret Tarifesi 2026; Ocak 2027'de güncelle
-        "kicker": "NOTER ÜCRETLERİ 2026", "stat": "₺307,90",
-        "sub": "vekaletname harcı (imza başına) · araç satışında binde 2"},
+        "kicker": "NOTER YAZI ÜCRETİ 2027, SAYFA BAŞINA", "stat": "₺106,50",
+        "sub": "resmî tarife: bütün kalemler %32 arttı · en az ücret 77,64 ₺"},
     "tapu-harci-hesaplama": lambda: {
         # Harçlar K. (4) s. tarife binde 20+20; TKGM 2026 döner sermaye; Ocak 2027'de güncelle
         "kicker": "TAPU HARCI 2026", "stat": "%2 + %2",

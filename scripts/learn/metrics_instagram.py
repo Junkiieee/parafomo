@@ -22,7 +22,7 @@ import urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib  # noqa: E402
 
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 
 
 def get(url):

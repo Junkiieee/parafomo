@@ -27,7 +27,7 @@ GETIRI = os.path.join(ROOT, "data", "halka-arz-getiri.json")
 POSTED = os.path.join(ROOT, "logs", "halka-arz-posted.txt")
 ENV_FILE = os.path.expanduser("~/.config/parafomo/instagram.env")
 RAW = "https://raw.githubusercontent.com/Junkiieee/parafomo/main/public/social"
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 HASHTAGS = "#halkaarz #borsa #bist #borsaistanbul #yatırım #hisse #parafomo"
 
 

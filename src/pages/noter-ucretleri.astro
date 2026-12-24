@@ -20,21 +20,25 @@ import yd from '../../data/yeniden-degerleme.json';
 // Noterlik ücret tarifesi yeniden değerleme oranını İZLEMİYOR (2024 +%75, 2025 +%47, 2026 +%32) → 2027 tahmini
 // yalnız harçlar için verilir (HK mük. 138: maktu harçlar ve alt/üst sınırlar her yıl YD oranında artar).
 const BAZ = 2026;
-const DOGRULAMA = '2026-10-18';
+const DOGRULAMA = '2026-12-24';
+// 2027 Yılı Noterlik Ücret Tarifesi: RG 23.12.2026 (Çeşitli İlanlar, Adalet Bakanlığı 13320/1-1), 01.01.2027'den itibaren. Bütün kalemler %32.
+// Harçlar (492 s. K.) ayrı tebliğle gelir (31 Aralık): çıkınca HARC ve DK değerlerini güncelle, BAZ = 2027 yap.
+const RG27 = 'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-1.pdf';
+const Y27 = { asgari: 77.64, yazi: 106.5, defter: 33.28, defterEk: 12.47 };
 
 const TARIFE = { asgari: 58.82, oran: 0.3, yazi: 80.68, cevirme: 667.67, vasiyet: 2661.62 };
 const TARIFE_TABLO = [
-  { ad: 'Asgari noter ücreti (işlem başına)', y25: 44.56, y26: 58.82 },
-  { ad: 'Yazı ücreti (sayfa başına)', y25: 61.12, y26: 80.68 },
-  { ad: 'Karşılaştırma ücreti (sayfa başına)', y25: 61.12, y26: 80.68 },
-  { ad: 'Çevirme ücreti (sayfa başına)', y25: 505.81, y26: 667.67, not: '10 satır veya daha kısa sayfada yarısı' },
-  { ad: 'Vasiyetname ve vakıf senedi düzenleme ücreti', y25: 2016.38, y26: 2661.62 },
-  { ad: 'Harçtan muaf işlemlerde imza başına ücret', y25: 51.2, y26: 67.58 },
-  { ad: 'Emanet saklama ücreti (yıllık)', y25: 141.18, y26: 186.36 },
-  { ad: 'Tescil ücreti (işlem başına)', y25: 19.1, y26: 25.21 },
-  { ad: 'Bildirim yazı ücreti (yazı başına)', y25: 19.1, y26: 25.21 },
-  { ad: 'Yol ödeneği (daire dışı iş, günlük)', y25: 242.12, y26: 319.6 },
-  { ad: 'Elektronik tespit (ilk 1 MB)', y25: 27.27, y26: 36 },
+  { ad: 'Asgari noter ücreti (işlem başına)', y25: 44.56, y26: 58.82, y27: 77.64 },
+  { ad: 'Yazı ücreti (sayfa başına)', y25: 61.12, y26: 80.68, y27: 106.5 },
+  { ad: 'Karşılaştırma ücreti (sayfa başına)', y25: 61.12, y26: 80.68, y27: 106.5 },
+  { ad: 'Çevirme ücreti (sayfa başına)', y25: 505.81, y26: 667.67, y27: 881.32, not: '10 satır veya daha kısa sayfada yarısı' },
+  { ad: 'Vasiyetname ve vakıf senedi düzenleme ücreti', y25: 2016.38, y26: 2661.62, y27: 3513.34 },
+  { ad: 'Harçtan muaf işlemlerde imza başına ücret', y25: 51.2, y26: 67.58, y27: 89.21 },
+  { ad: 'Emanet saklama ücreti (yıllık)', y25: 141.18, y26: 186.36, y27: 246 },
+  { ad: 'Tescil ücreti (işlem başına)', y25: 19.1, y26: 25.21, y27: 33.28 },
+  { ad: 'Bildirim yazı ücreti (yazı başına)', y25: 19.1, y26: 25.21, y27: 33.28 },
+  { ad: 'Yol ödeneği (daire dışı iş, günlük)', y25: 242.12, y26: 319.6, y27: 421.87 },
+  { ad: 'Elektronik tespit (ilk 1 MB)', y25: 27.27, y26: 36, y27: 47.52 },
 ];
 const HARC = {
   vekalet: 307.9, // (2) II-3 vekaletnamelerde beher imza
@@ -69,6 +73,7 @@ const GECMIS = [
   { yil: 2024, rg: '6 Nisan 2024', yazi: 41.58, asgari: 30.31 },
   { yil: 2025, rg: '27 Aralık 2024', yazi: 61.12, asgari: 44.56 },
   { yil: 2026, rg: '30 Aralık 2025', yazi: 80.68, asgari: 58.82 },
+  { yil: 2027, rg: '23 Aralık 2026', yazi: 106.5, asgari: 77.64 },
 ].map((g, i, arr) => ({
   ...g,
   artis: i > 0 ? pct(g.yazi, arr[i - 1].yazi) : null,
@@ -76,7 +81,7 @@ const GECMIS = [
 }));
 const artislar = GECMIS.slice(1).map((g) => `%${g.artis}`);
 const sonUc = `${artislar.slice(0, -1).join(', ')} ve ${artislar[artislar.length - 1]}`;
-const tarifeArtis = pct(TARIFE_TABLO[0].y26, TARIFE_TABLO[0].y25); // 2025→2026: tüm kalemler %32
+const tarifeArtis = pct(TARIFE_TABLO[0].y27, TARIFE_TABLO[0].y26); // 2026→2027: tüm kalemler %32
 
 // 2027 harç tahmini: Cumhurbaşkanı kararı (uygulananOrani) > VUK tebliği > 12 aylık ortalama Yİ-ÜFE
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -115,6 +120,14 @@ const kiraDamga = (kiraToplam * DV.kira) / 1000;
 
 const faq = [
   {
+    q: '2027 noter ücretleri ne kadar oldu?',
+    a: `2027 Noterlik Ücret Tarifesi 23 Aralık 2026’da Resmî Gazete’de yayımlandı ve bütün kalemler %${tarifeArtis} arttı. 1 Ocak 2027’den itibaren bir işlemde noter ücreti ${tl(Y27.asgari)} TL’den az olamaz, yazı ücreti sayfa başına ${tl(Y27.yazi)} TL, çevirme ücreti sayfa başına 881,32 TL, vasiyetname düzenleme ücreti 3.513,34 TL. Vekaletname ve araç satış harçları ayrı tebliğle belirlenir; o tutarlar yılın son günlerinde açıklanır.`,
+  },
+  {
+    q: 'Defter onayı noter ücreti 2027 ne kadar?',
+    a: `Açılış onayında noter ücreti 100 sayfaya kadar ${tl(Y27.defter)} TL, sonraki her 100 sayfa için ${tl(Y27.defterEk)} TL. Ara ve kapanış onayında ${tl(Y27.defterEk)} TL alınır. Defterin harcı, mühürleme harcı ve KDV buna eklenir; 2026 harcı işletme defterinde ${tl(HARC.defterIsletme)} TL, bilanço defterinde ${tl(HARC.defterBilanco)} TL’dir.`,
+  },
+  {
     q: '2026 noter ücretleri ne kadar?',
     a: `Noterde ödenen tutar işleme göre değişir; harç, noter ücreti, yazı ücreti, değerli kağıt bedeli, varsa damga vergisi ve KDV’den oluşur. 2026’da noter ücreti harcın %30’udur ve bir işlemde ${tl(TARIFE.asgari)} TL’den az olamaz; yazı ücreti sayfa başına ${tl(TARIFE.yazi)} TL’dir. Harç vekaletnamede imza başına ${tl(HARC.vekalet)} TL, imza onayında ${tl(HARC.imza)} TL, ihtarnamede muhatap başına ${tl(HARC.ihtar)} TL, mirasçılık belgesinde ${tl(HARC.sabit)} TL’dir. Tutarlar 30 Aralık 2025 tarihli Resmî Gazete’de yayımlanan 2026 Yılı Noterlik Ücret Tarifesi ile Harçlar Kanunu tarifelerine dayanır.`,
   },
@@ -127,10 +140,10 @@ const faq = [
     a: `Vekaletnamede harç, vekalet veren kişi başına ${tl(HARC.vekalet)} TL; noter ücreti bunun %30’u olan ${tl(HARC.vekalet * TARIFE.oran)} TL’dir. Buna ${fmt(DK.vekalet)} TL vekaletname değerli kağıdı, noterde kalan nüsha ile size verilen asıl ve örneklerin her sayfası için ${tl(TARIFE.yazi)} TL yazı ücreti ve noterin ücretlerine %${KDV} KDV eklenir; damga vergisi alınmaz. Genel, özel veya avukat vekaletnamesi olması harcı değiştirmez; toplamı sayfa, nüsha ve vekalet veren sayısı belirler.`,
   },
   {
-    q: `${BAZ + 1}’de noter ücretleri ne kadar artacak?`,
+    q: `${BAZ + 1}’de vekaletname ve araç satış harcı ne kadar artacak?`,
     a: tahminGecerli
       ? `Harçlar 1 Ocak ${BAZ + 1}’de yeniden değerleme oranında artar; ${durumMetni}. Bu oranla vekaletname harcı yaklaşık ${fmt(HARC.vekalet * carpan)} TL, mirasçılık belgesi harcı yaklaşık ${fmt(HARC.sabit * carpan)} TL olur${durum === 'tahmin' ? ' (tahmin)' : ''}. Cumhurbaşkanı farklı oran belirleyebilir: 2026’da %25,49 yerine %18,95 uygulandı. Noterin kendi ücret tarifesi ise bu orana bağlı değildir; son üç tarifede artış ${sonUc} oldu. Son iki tarife Aralık sonunda Resmî Gazete’de yayımlandı.`
-      : `Harçlar her yıl 1 Ocak’ta yeniden değerleme oranında artar; Cumhurbaşkanı farklı oran belirleyebilir. Noterin kendi ücret tarifesi bu orana bağlı değildir; son üç tarifede artış ${sonUc} oldu.`,
+      : `Harçlar her yıl 1 Ocak’ta yeniden değerleme oranında artar; Cumhurbaşkanı farklı oran belirleyebilir. Noterin kendi ücret tarifesi bu orana bağlı değildir; son tarifelerde artış ${sonUc} oldu.`,
   },
   {
     q: 'Noter ücretlerine KDV dahil mi?',
@@ -144,14 +157,14 @@ const faq = [
 
 const breadcrumbs = [
   { name: 'Ana Sayfa', url: '/' },
-  { name: 'Noter Ücretleri 2026', url: '/noter-ucretleri/' },
+  { name: 'Noter Ücretleri 2027', url: '/noter-ucretleri/' },
 ];
 
 const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: `Noter ücretleri 2026: harç, noter ücreti, değerli kağıt ve ${BAZ + 1} harç tahmini`,
-  description: `2026 Noterlik Ücret Tarifesi (2025 karşılaştırmalı), Harçlar Kanunu (2) sayılı tarife noter harçları, noter değerli kağıt bedelleri, araç satış harcı ve kira sözleşmesi damga vergisi; ${BAZ + 1} harç tahmini ${oranLabel}.`,
+  name: 'Noter ücretleri 2027: resmî noterlik ücret tarifesi ve noter harçları',
+  description: `2027 Noterlik Ücret Tarifesi (2026 karşılaştırmalı), Harçlar Kanunu (2) sayılı tarife noter harçları, noter değerli kağıt bedelleri, araç satış harcı ve kira sözleşmesi damga vergisi; ${BAZ + 1} harç tahmini ${oranLabel}.`,
   url: 'https://parafomo.com/noter-ucretleri/',
   dateModified: yd.updated > DOGRULAMA ? yd.updated : DOGRULAMA,
   creator: { '@type': 'Organization', name: 'Parafomo', url: 'https://parafomo.com/' },
@@ -162,8 +175,8 @@ const dogrulamaLabel = new Date(DOGRULAMA + 'T12:00:00').toLocaleDateString('tr-
 ---
 
 <BaseLayout
-  title={`Noter Ücretleri 2026 ve ${BAZ + 1}: Araç Satışı, Vekaletname Harcı`}
-  description={`Noter ücretleri 2026: vekaletname harcı imza başına 307,90 TL, araç satışında binde 2 harç (en az 1.000 TL), yazı ücreti 80,68 TL. ${BAZ + 1} harç tahmini.`}
+  title="Noter Ücretleri 2027: Resmî Tarife, Vekaletname, Araç Satışı"
+  description={`Noter ücretleri 2027 tarifesi Resmî Gazete’de: en az ücret ${tl(Y27.asgari)} TL, yazı ücreti sayfa başına ${tl(Y27.yazi)} TL (%${tarifeArtis} zam). Vekaletname, araç satışı, defter onayı.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
   image="/og/noter-ucretleri.png"
@@ -172,11 +185,11 @@ const dogrulamaLabel = new Date(DOGRULAMA + 'T12:00:00').toLocaleDateString('tr-
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Harç ve ücretler · {BAZ + 1} zam sezonu</p>
-      <h1>Noter Ücretleri 2026: Araç Satışı, Vekaletname ve Diğer İşlemler</h1>
+      <h1>Noter Ücretleri 2027: Yeni Tarife, Vekaletname ve Araç Satışı</h1>
       <p class="lede">
-        Notere ödenen tutar; devlete giden <strong>harç</strong>, noterin <strong>ücreti</strong>, yazı ücreti,
-        değerli kağıt, varsa damga vergisi ve KDV’den oluşur. 2026 tutarlarının tamamı Resmî Gazete’den;
-        {BAZ + 1} için harç tahmini aşağıda.
+        2027 tarifesi <a href={RG27} target="_blank" rel="noopener">23 Aralık 2026 tarihli Resmî Gazete’de</a> yayımlandı: noterin kendi ücretleri <strong>%{tarifeArtis}</strong> arttı.
+        1 Ocak’tan itibaren bir işlemde en az <strong>{tl(Y27.asgari)} TL</strong> noter ücreti, sayfa başına <strong>{tl(Y27.yazi)} TL</strong> yazı ücreti ödenir.
+        Vekaletname ve araç satışındaki <strong>harç</strong> kısmı ayrı tebliğle gelir; aşağıda 2026 tutarı ve 2027 {durum === 'tahmin' ? 'tahmini' : 'hesabı'} var.
       </p>
     </header>
 
@@ -184,17 +197,17 @@ const dogrulamaLabel = new Date(DOGRULAMA + 'T12:00:00').toLocaleDateString('tr-
       <div class="kpi">
         <span class="kpi-label">Vekaletname harcı</span>
         <span class="kpi-val">₺{tl(HARC.vekalet)}</span>
-        <span class="kpi-sub">vekalet veren kişi başına · 2026</span>
+        <span class="kpi-sub">vekalet veren kişi başına, 2026</span>
       </div>
       <div class="kpi">
         <span class="kpi-label">Araç satış harcı</span>
         <span class="kpi-val">Binde 2</span>
-        <span class="kpi-sub">en az ₺{fmt(HARC.aracMin)} · 1 Ocak 2026’dan beri</span>
+        <span class="kpi-sub">en az ₺{fmt(HARC.aracMin)}, 1 Ocak 2026’dan beri</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label">{BAZ + 1} harç artışı {durum === 'tahmin' ? '(tahmin)' : ''}</span>
-        <span class="kpi-val">{tahminGecerli ? oranLabel : '—'}</span>
-        <span class="kpi-sub">noterin ücret tarifesi bu orana bağlı değil</span>
+        <span class="kpi-label">2027 yazı ücreti</span>
+        <span class="kpi-val">₺{tl(Y27.yazi)}</span>
+        <span class="kpi-sub">sayfa başına, 2026’da ₺{tl(TARIFE.yazi)}</span>
       </div>
     </div>
 
@@ -362,26 +375,42 @@ const dogrulamaLabel = new Date(DOGRULAMA + 'T12:00:00').toLocaleDateString('tr-
     </section>
 
     <section class="table-block">
-      <h2>2026 Noterlik Ücret Tarifesi: noterin kendi ücretleri</h2>
-      <p class="table-intro">Tarifedeki bütün kalemler 2025’e göre <strong>%{tarifeArtis}</strong> artırıldı.</p>
+      <h2>2027 Noterlik Ücret Tarifesi: noterin kendi ücretleri</h2>
+      <p class="table-intro">Bütün kalemler 2026’ya göre <strong>%{tarifeArtis}</strong> arttı. 1 Ocak 2027’den itibaren geçerli.</p>
       <div class="table-scroll">
         <table class="rate-table">
-          <thead><tr><th>Kalem</th><th>2025</th><th>2026</th></tr></thead>
+          <thead><tr><th>Kalem</th><th>2027</th><th>2026</th></tr></thead>
           <tbody>
             {TARIFE_TABLO.map((r) => (
               <tr>
                 <td>{r.ad}{r.not && <span class="row-note">{r.not}</span>}</td>
-                <td class="num">₺{tl(r.y25)}</td>
-                <td class="num"><strong>₺{tl(r.y26)}</strong></td>
+                <td class="num"><strong>₺{tl(r.y27)}</strong></td>
+                <td class="num">₺{tl(r.y26)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p class="table-note">
-        2026 tarifesi 30 Aralık 2025, 2025 tarifesi 27 Aralık 2024 tarihli Resmî Gazete’de yayımlandı. Tarifenin yol
-        ödeneği maddesi 26 Ağustos 2026’da yeniden düzenlendi; tutarlar değişmedi. Güncel metin:
-        <a href="https://higm.adalet.gov.tr/Home/SayfaDetay/ucret-tarifeleri" rel="nofollow noopener" target="_blank">Adalet Bakanlığı ücret tarifeleri</a>.
+        Kaynak: <a href={RG27} rel="noopener" target="_blank">2027 Yılı Noterlik Ücret Tarifesi</a>, Resmî Gazete 23 Aralık 2026. Taşınmaz satış sözleşmesinde noter ücreti satış
+        değerinin binde 1’idir. Bütün tarifeler: <a href="https://higm.adalet.gov.tr/Home/SayfaDetay/ucret-tarifeleri" rel="nofollow noopener" target="_blank">Adalet Bakanlığı</a>.
+      </p>
+
+      <h2 id="defter-onayi">Defter açılış ve kapanış onayı ücreti 2027</h2>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead><tr><th>Defter onayı</th><th>Noter ücreti</th></tr></thead>
+          <tbody>
+            <tr><td>Açılış onayı, 100 sayfaya kadar</td><td class="num"><strong>₺{tl(Y27.defter)}</strong></td></tr>
+            <tr><td>Açılış onayı, 200 sayfa</td><td class="num">₺{tl(Y27.defter + Y27.defterEk)}</td></tr>
+            <tr><td>Açılış onayı, 300 sayfa</td><td class="num">₺{tl(Y27.defter + 2 * Y27.defterEk)}</td></tr>
+            <tr><td>Ara ve kapanış onayı</td><td class="num">₺{tl(Y27.defterEk)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        100 sayfayı aşan her 100 sayfa için ₺{tl(Y27.defterEk)} eklenir; 50 sayfaya kadar olan artık için ücret alınmaz. Noter ücretine defter harcı eklenir: 2026’da işletme
+        defterinde ₺{tl(HARC.defterIsletme)}, bilanço ve serbest meslek defterinde ₺{tl(HARC.defterBilanco)}, ayrıca sayfa mühürleme harcı. 2027 harçları tebliğle güncellenecek.
       </p>
     </section>
 
@@ -418,9 +447,8 @@ const dogrulamaLabel = new Date(DOGRULAMA + 'T12:00:00').toLocaleDateString('tr-
       <p>
         Hayır. Harçlar kanun gereği yeniden değerleme oranına bağlıdır; ama noterin kendi ücretleri (asgari noter
         ücreti, yazı, çevirme ve düzenleme ücretleri) Adalet Bakanlığı’nın her yıl ayrıca yayımladığı tarifeyle
-        belirlenir ve bir formüle bağlı değildir. Son üç tarifede bütün kalemler aynı oranda artırıldı:
-        <strong>{sonUc}</strong>. Üç yılda da artış, o yılın yeniden değerleme oranının üzerinde kaldı. Bu yüzden
-        {BAZ + 1} tarifesi için rakam tahmini vermiyoruz; yeni tarife yayımlanana kadar 2026 tutarları uygulanır.
+        belirlenir ve bir formüle bağlı değildir. Son tarifelerde bütün kalemler aynı oranda artırıldı:
+        <strong>{sonUc}</strong>. 2027 tarifesindeki %{tarifeArtis} artış da yeniden değerleme oranının ({oranLabel}) üzerinde.
       </p>
       <div class="table-scroll">
         <table class="rate-table">

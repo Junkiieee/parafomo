@@ -35,7 +35,7 @@ LOG_FILE = os.path.join(ROOT, "docs", "daily-log.md")
 STATE_FILE = os.path.join(ROOT, "logs", "instagram-last.txt")
 ENV_FILE = os.path.expanduser("~/.config/parafomo/instagram.env")
 SITE = "https://parafomo.com"
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 
 # IG dikey format (4:5, feed'de en geniş alan)
 W, H = 1080, 1350

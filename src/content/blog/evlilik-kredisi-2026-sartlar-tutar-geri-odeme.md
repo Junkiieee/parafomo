@@ -1,27 +1,28 @@
 ---
-title: "Evlilik Kredisi 2026: Şartlar, Tutar ve Geri Ödeme"
-description: "Evlilik kredisi 2026: 250.000 ve 200.000 TL tutarlar, yaş ve gelir şartı, 2 yıl ödemesiz geri ödeme, çocukta hibe ve erteleme kuralı resmî kaynaktan, tabloyla."
+title: "Evlilik Kredisi 2027 Ne Kadar? 300.000 TL, Şartlar"
+description: "Evlilik kredisi 1 Ocak 2027'den itibaren 18-25 yaşta 300.000 TL, 26-29 yaşta 250.000 TL. Yaş ve gelir şartı, 24 ay ödemesiz geri ödeme, çocukta hibe kuralı."
 pubDate: 2026-11-03
+updatedDate: 2026-12-24
 category: "Kişisel Finans"
 tags: ["evlilik kredisi", "aile ve gençlik fonu", "faizsiz kredi", "evlenecek gençler", "e-devlet başvuru", "sosyal yardımlar"]
 readingTime: 8
 featured: false
 faq:
-  - q: "Evlilik kredisi 2026'da ne kadar?"
-    a: "Başvuru anında iki eş adayı da 18-25 yaş aralığındaysa (26 yaşını doldurmamışsa) kredi 250.000 TL, en az biri 26-29 yaş aralığındaysa 200.000 TL'dir. Bu tutarlar 1 Ekim 2025 ve sonrasındaki başvurulara uygulanıyor."
+  - q: "Evlilik kredisi 2027'de ne kadar?"
+    a: "1 Ocak 2027'den itibaren başvuru anında iki eş adayı da 18-25 yaş aralığındaysa kredi 300.000 TL, en az biri 26-29 yaş aralığındaysa 250.000 TL. Aile ve Sosyal Hizmetler Bakanı artışı 23 Aralık 2026'da açıkladı. 2026 sonuna kadar tutarlar 250.000 ve 200.000 TL."
   - q: "Evlilik kredisi için gelir sınırı nedir?"
-    a: "Çiftin son 6 aylık gelir toplamı ortalaması ve son aya ait gelir toplamı, brüt asgari ücretin 2,5 katını geçmemelidir. 2026 brüt asgari ücreti 33.030 TL olduğundan sınır çift için aylık brüt 82.575 TL'dir."
+    a: "Çiftin son 6 aylık gelir toplamı ortalaması ve son aya ait gelir toplamı, brüt asgari ücretin 2,5 katını geçmemelidir. 2027 brüt asgari ücreti 42.965,88 TL olduğundan sınır çift için aylık brüt 107.414,70 TL'ye çıkar (2026'da 82.575 TL)."
   - q: "Evlilik kredisi geri ödemesi nasıl yapılır?"
-    a: "Kredi faizsizdir ve 48 ay vadelidir. İlk 24 ay hiç ödeme yapılmaz; 25. aydan itibaren borç 24 eşit taksitle ödenir. 250.000 TL için aylık taksit yaklaşık 10.417 TL, 200.000 TL için yaklaşık 8.333 TL'dir."
+    a: "Kredi faizsizdir ve 48 ay vadelidir. İlk 24 ay hiç ödeme yapılmaz; 25. aydan itibaren borç 24 eşit taksitle ödenir. 300.000 TL için aylık taksit 12.500 TL, 250.000 TL için yaklaşık 10.417 TL'dir."
   - q: "Evlilik kredisinde çocuk olunca borç siliniyor mu?"
     a: "Bakanlığın 20 Mayıs 2026 duyurusuna göre 48 aylık süre içinde çocuk sahibi olan çiftlerin 12 aylık taksiti hibe edilir, kalan taksitler 12 ay ertelenir. Uzayan 60 aylık vade içinde ikinci çocuk doğarsa kalan tüm borç silinir."
   - q: "Evlilik kredisi başvurusu nereden yapılır?"
     a: "Başvuru yalnızca ailegenclikfonu.aile.gov.tr sayfasındaki 'Başvuru Yap' butonuyla, e-Devlet üzerinden yapılır. Eş adaylarından biri başvuruyu başlatır, diğeri onaylar; elden veya başka sitelerden başvuru alınmaz."
 ---
 
-**Evlilik kredisi**, Aile ve Sosyal Hizmetler Bakanlığı'nın Aile ve Gençlik Fonu üzerinden evlenecek gençlere verdiği **faizsiz, 48 ay vadeli ve ilk 2 yılı ödemesiz** bir destek. 2026'da tutar yaşa göre **250.000 TL veya 200.000 TL**; çocuk sahibi olan çiftlerin borcunun bir kısmı da artık siliniyor. Bu yazıda evlilik kredisi 2026 şartlarını, kimin ne kadar alabileceğini, gelir sınırının nasıl hesaplandığını ve geri ödemenin adım adım nasıl işlediğini resmî kaynaktan derledik.
+**Evlilik kredisi**, Aile ve Sosyal Hizmetler Bakanlığı'nın Aile ve Gençlik Fonu üzerinden evlenecek gençlere verdiği **faizsiz, 48 ay vadeli ve ilk 2 yılı ödemesiz** bir destek. 1 Ocak 2027'den itibaren tutar yaşa göre **300.000 TL veya 250.000 TL** (2026'da 250.000 ve 200.000 TL); çocuk sahibi olan çiftlerin borcunun bir kısmı da siliniyor. Bu yazıda evlilik kredisi şartlarını, kimin ne kadar alabileceğini, gelir sınırının nasıl hesaplandığını ve geri ödemenin adım adım nasıl işlediğini resmî kaynaktan derledik.
 
-> Kaynak: Bilgiler [Aile ve Gençlik Fonu resmî sitesindeki](https://ailegenclikfonu.aile.gov.tr/) başvuru koşulları, sıkça sorulan sorular ve duyurulardan (9 Eylül 2025 ve 20 Mayıs 2026) alındı; 3 Kasım 2026'da kontrol edildi. Kurallar değişebilir, başvurmadan önce resmî sayfayı yeniden kontrol et.
+> Kaynak: Bilgiler [Aile ve Gençlik Fonu resmî sitesindeki](https://ailegenclikfonu.aile.gov.tr/) başvuru koşulları, sıkça sorulan sorular ve duyurulardan (9 Eylül 2025 ve 20 Mayıs 2026) alındı. 2027 tutarları [Bakanlığın 23 Aralık 2026 açıklamasından](https://aile.gov.tr/haberler/bakanimiz-mahinur-ozdemir-goktas-basin-mensuplariyla-yil-sonu-degerlendirme-toplantisinda-konustu/); son kontrol 24 Aralık 2026. Kurallar değişebilir, başvurmadan önce resmî sayfayı yeniden kontrol et.
 
 ## Evlilik kredisi nedir, kim veriyor?
 
@@ -33,17 +34,16 @@ Bunun bir banka ürünü olmadığını baştan bilmek önemli:
 - **Şartlar arasında kredi notu yok:** Resmî başvuru koşulları banka kredisindeki gibi [Findeks kredi notu](/kredi-hesaplama/) saymaz; yaş, gelir, taşınmaz ve adli sicil gibi kriterlere bakar.
 - **Eğitim zorunlu:** Nikâhtan önce ve sonra Bakanlığın eğitim/danışmanlık programına katılma şartı var.
 
-## Evlilik kredisi 2026 ne kadar?
+## Evlilik kredisi 2027 ne kadar?
 
-Tutar, **başvuru anındaki** yaşlara göre belirleniyor. 1 Ekim 2025 ve sonrasındaki başvurularda (ve ödemesi 2026'da yapılan eski başvurularda) geçerli tablo:
+Tutar, **başvuru anındaki** yaşlara göre belirleniyor:
 
-| Durum | Kredi tutarı | Ödemesiz dönem | Taksit sayısı | Aylık taksit (yaklaşık) |
-|---|---|---|---|---|
-| İki eş adayı da 18-25 yaş (26'yı doldurmamış) | 250.000 TL | 24 ay | 24 | 10.417 TL |
-| En az biri 26-29 yaş | 200.000 TL | 24 ay | 24 | 8.333 TL |
-| Eski tutar (1 Ekim 2025 öncesi başvuru, 2025'te ödenen) | 150.000 TL | 24 ay | 24 | 6.250 TL |
+| Durum | 1 Ocak 2027'den itibaren | 2026 tutarı | Aylık taksit (2027) |
+|---|---|---|---|
+| İki eş adayı da 18-25 yaş (26'yı doldurmamış) | **300.000 TL** | 250.000 TL | 12.500 TL |
+| En az biri 26-29 yaş | **250.000 TL** | 200.000 TL | 10.417 TL |
 
-Taksitler basitçe tutar ÷ 24 olarak hesaplandı; faiz eklenmez. Bakanlığın verdiği örnek de önemli: nikâhı Kasım 2025'te yapılıp Aralık 2025'te bildirilen bir başvurunun ödemesi Ocak 2026'da yapıldığı için yükseltilmiş tutardan yararlandı.
+İlk 24 ay ödeme yok, sonra 24 taksit var; taksit basitçe tutar ÷ 24, faiz eklenmez. Başvurusu 2026'da yapılıp ödemesi 2027'ye kalan çiftlere hangi tutarın uygulanacağını Bakanlık henüz yazmadı. Geçen artışta ödemesi yeni dönemde yapılanlar yükseltilmiş tutarı almıştı: nikâhı Kasım 2025'te yapılıp Aralık 2025'te bildirilen bir başvurunun ödemesi Ocak 2026'da yeni tutardan yapıldı.
 
 Pratik ipucu: Eş adaylarından biri 26 yaşına yaklaşıyorsa **başvuru tarihi** 50.000 TL fark yaratabilir. Belirleyici olan nikâh tarihi değil, başvuru anındaki yaştır.
 
@@ -66,14 +66,14 @@ Medeni durumun **bekâr** olması gerekiyor; ancak eşini kaybetmiş ya da boşa
 
 Gelir, **SGK hizmet dökümündeki** ya da Kamu Bordro Sistemi'ndeki **brüt** kazançlar ile ticaret, tarım, hayvancılık, serbest meslek gibi faaliyet kazançlarından bakılır ve **brüt asgari ücretle** karşılaştırılır. Hizmet dökümündeki kazancını nasıl okuyacağını [SGK hizmet dökümü rehberimizde](/blog/sgk-hizmet-dokumu-nasil-alinir-nasil-okunur) anlattık.
 
-2026 brüt asgari ücreti 33.030 TL (bkz. [asgari ücret hesaplama](/asgari-ucret-hesaplama)). Buna göre:
+2027 brüt asgari ücreti 42.965,88 TL (bkz. [asgari ücret hesaplama](/asgari-ucret-hesaplama)). Buna göre:
 
-| Ölçüt | Hesap | Sınır (2026) |
-|---|---|---|
-| Çiftin aylık brüt gelir toplamı (6 ay ortalaması) | 33.030 × 2,5 | 82.575 TL |
-| Son aya ait gelir toplamı | 33.030 × 2,5 | 82.575 TL |
+| Ölçüt | Hesap | Sınır (2027) | 2026'da |
+|---|---|---|---|
+| Çiftin aylık brüt gelir toplamı (6 ay ortalaması) | 42.965,88 × 2,5 | 107.414,70 TL | 82.575 TL |
+| Son aya ait gelir toplamı | 42.965,88 × 2,5 | 107.414,70 TL | 82.575 TL |
 
-Örnek: İkisi de brüt asgari ücretle çalışan bir çiftin toplamı 66.060 TL'dir ve sınırın altında kalır. Biri asgari ücret, diğeri brüt 50.000 TL kazanıyorsa toplam 83.030 TL olur ve sınır aşılır. Ocak 2027'de brüt asgari ücret güncellenirse sınır da ona bağlı olarak değişir.
+Örnek: İkisi de brüt asgari ücretle çalışan bir çiftin toplamı 85.931,76 TL'dir ve sınırın altında kalır. Biri asgari ücret, diğeri brüt 65.000 TL kazanıyorsa toplam 107.965,88 TL olur ve sınır aşılır.
 
 ## Evlilik kredisi başvurusu adım adım
 
@@ -118,24 +118,24 @@ Sıkça sorulan sorular sayfasında hâlâ "her çocuk için borç 12 ay ertelen
 |---|---|---|
 | Faiz | Yok | Var (aylık faiz + KKDF + BSMV) |
 | Ödemesiz dönem | 24 ay | Genelde yok |
-| Tutar | 200.000 / 250.000 TL sabit | Gelire ve kredi notuna göre |
+| Tutar | 250.000 / 300.000 TL sabit (2027) | Gelire ve kredi notuna göre |
 | Şart | Yaş, gelir, taşınmaz, eğitim | Gelir ve kredi notu |
 | Çocukta hibe | 12 taksit silinir, 2. çocukta tamamı | Yok |
 
-Faizsiz ve 2 yıl ödemesiz bir borç, enflasyonun yüksek olduğu bir ortamda **reel olarak** zamanla hafifler: bugün başvurursan ilk taksitlerin 2029'a denk gelir ve o gün ödeyeceğin 10.417 TL'lik taksit, bugünkü 10.417 TL'den daha az alım gücü taşır. Ne kadar eridiğini [enflasyon hesaplama](/enflasyon-hesaplama) aracıyla kendi varsayımınla görebilirsin. Fonun tutarı yetmezse ve ek banka kredisi düşünüyorsan, toplam maliyeti önce [ihtiyaç kredisi hesaplama](/ihtiyac-kredisi-hesaplama) ya da [kredi hesaplama](/kredi-hesaplama) aracında gör.
+Faizsiz ve 2 yıl ödemesiz bir borç, enflasyonun yüksek olduğu bir ortamda **reel olarak** zamanla hafifler: bugün başvurursan ilk taksitlerin 2029'a denk gelir ve o gün ödeyeceğin 12.500 TL'lik taksit, bugünkü 12.500 TL'den daha az alım gücü taşır. Ne kadar eridiğini [enflasyon hesaplama](/enflasyon-hesaplama) aracıyla kendi varsayımınla görebilirsin. Fonun tutarı yetmezse ve ek banka kredisi düşünüyorsan, toplam maliyeti önce [ihtiyaç kredisi hesaplama](/ihtiyac-kredisi-hesaplama) ya da [kredi hesaplama](/kredi-hesaplama) aracında gör.
 
 ## Parayı nasıl planlamalı?
 
 Kredinin kullanımına ilişkin harcama listesi yok, ama "amacı dışında kullanma" yaptırımı var; evlilik ve yeni hane kurma giderleri için olduğunu unutma. Birkaç pratik öneri:
 
-- **Taksit tarihini bugünden takvime yaz:** 25. ay geldiğinde aylık 8-10 bin TL'lik yük bütçeye girecek. Bunu şimdiden [50/30/20 bütçe kuralı](/blog/butce-nasil-yapilir-50-30-20) gibi bir planın "zorunlu giderler" kısmına koy.
+- **Taksit tarihini bugünden takvime yaz:** 25. ay geldiğinde aylık 10-12 bin TL'lik yük bütçeye girecek. Bunu şimdiden [50/30/20 bütçe kuralı](/blog/butce-nasil-yapilir-50-30-20) gibi bir planın "zorunlu giderler" kısmına koy.
 - **Ödemesiz dönemi boşa harcama:** Taksitleri karşılayacak bir birikimi bu 24 ayda oluşturmak, ödeme döneminde kredi kartı borcuna düşmeni önler. Kartta biriken borcun neden pahalı olduğunu [asgari ödeme yazımızda](/blog/kredi-karti-asgari-odeme-tutari-2026) anlattık.
 - **Ortak karar ver:** Ödeme başvuranın hesabına yapılsa da borç planı boşanmada bile değişmiyor; kimin hangi taksiti üstleneceğini baştan konuşmak sağlıklı.
 
 ## Özet
 
-- **Evlilik kredisi 2026**'da iki eş de 18-25 yaşındaysa **250.000 TL**, en az biri 26-29 yaşındaysa **200.000 TL**; faizsiz, 48 ay vadeli, ilk 24 ayı ödemesiz.
-- Şartlar iki eş için ayrı ayrı aranıyor: 18-29 yaş, taşınmaz sahibi olmamak, çiftin gelirinin brüt asgari ücretin 2,5 katını (2026'da 82.575 TL) geçmemesi, nikâha 2-6 ay kalmış olması ve eğitim şartı.
+- **Evlilik kredisi 2027**'de iki eş de 18-25 yaşındaysa **300.000 TL**, en az biri 26-29 yaşındaysa **250.000 TL**; faizsiz, 48 ay vadeli, ilk 24 ayı ödemesiz.
+- Şartlar iki eş için ayrı ayrı aranıyor: 18-29 yaş, taşınmaz sahibi olmamak, çiftin gelirinin brüt asgari ücretin 2,5 katını (2027'de 107.414,70 TL) geçmemesi, nikâha 2-6 ay kalmış olması ve eğitim şartı.
 - Başvuru yalnızca **ailegenclikfonu.aile.gov.tr** / e-Devlet üzerinden; nikâh 30 gün içinde bildirilmeli.
 - 20 Mayıs 2026 düzenlemesiyle çocuk sahibi olan çiftin **12 taksiti hibe ediliyor**, ikinci çocukta kalan borç tamamen siliniyor.
 

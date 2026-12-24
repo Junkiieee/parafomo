@@ -17,7 +17,7 @@ import urllib.request
 import urllib.error
 
 ENV_FILE = os.path.expanduser("~/.config/parafomo/instagram.env")
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 
 
 def load_env():

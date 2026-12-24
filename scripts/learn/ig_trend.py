@@ -29,7 +29,7 @@ sys.path.insert(0, HERE)
 from yt_trend import SIYASI, PARA  # noqa: E402  (aynı süzgeçler)
 
 ENV = os.path.expanduser("~/.config/parafomo/instagram.env")
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 DIR = "/root/parafomo-data/trend"
 OUT = os.path.join(DIR, "ig-trend.json")
 LISTE = os.path.join(DIR, "ig-hesaplar.json")

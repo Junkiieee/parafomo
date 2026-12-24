@@ -32,7 +32,7 @@ SITE = "https://parafomo.com"
 # Görsel public URL: GitHub raw (repo public) — push'tan saniyeler sonra canlı,
 # site build'ini beklemeye gerek yok. IG bu URL'den görseli kendi çeker.
 RAW = "https://raw.githubusercontent.com/Junkiieee/parafomo/main/public/social"
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 
 # Her gün AYNI hashtag bloğu = IG'de tekrar-erişim baskısı riski (bkz. blog caption
 # düzeltmesi 2026-09-29). Çekirdek (daima konuya uygun) + gün-rotasyonlu havuz → her

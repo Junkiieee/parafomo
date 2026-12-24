@@ -40,7 +40,7 @@ LOGO_CACHE = "/root/.cache/parafomo/halka-arz-logos"
 PDF_CACHE = "/root/.cache/parafomo/spk"
 WORDMARK = os.path.join(ROOT, "public", "parafomo-wordmark.png")
 RAW = "https://raw.githubusercontent.com/Junkiieee/parafomo/main/public/social"
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 UA = {"User-Agent": "Mozilla/5.0 (ParaFOMO)"}
 

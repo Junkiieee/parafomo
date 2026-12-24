@@ -245,7 +245,7 @@ def takvim(s, tk, t):
     not_boy = 0
     if tk.get("not"):
         not_boy = 24 + 56 * max(1, len(kimlik.sar(_cizici(), str(tk["not"]).replace("*", ""), kimlik.yazi("koyu", 48), 890)))
-    hy = min(136, int((YAPRAK[1] + YAPRAK[3] - 62 - not_boy - y0) / satir))   # satır yüksekliği: yaprağı dolduracak kadar
+    hy = min(136, int((YAPRAK[1] + YAPRAK[3] - (62 if not_boy else 92) - not_boy - y0) / satir))   # satır yüksekliği: yaprağı dolduracak kadar
     h = [f'<div class="tkv" style="top:{ust}px">'
          + (f'<div class="tb" style="font-size:{bboy}px">' + "<br>".join(s.vurgula(x) for x in baslik) + "</div>" if baslik else "")
          + f'<div class="ta">{AYLAR[m - 1]} {y}</div><div class="tg">'

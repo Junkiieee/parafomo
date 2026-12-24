@@ -115,7 +115,7 @@ def instagram_items(limit=200):
     if not (ig and tok):
         print("[ig] kimlik yok, atlandı", file=sys.stderr)
         return []
-    api = "https://graph.facebook.com/v21.0"
+    api = "https://graph.facebook.com/v27.0"
     fields = "id,caption,media_type,permalink,timestamp"
     url = f"{api}/{ig}/media?" + urllib.parse.urlencode(
         {"fields": fields, "limit": 50, "access_token": tok})

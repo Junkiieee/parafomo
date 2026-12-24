@@ -31,7 +31,7 @@ import urllib.request
 import urllib.error
 
 ENV = os.path.expanduser("~/.config/parafomo/instagram.env")
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH = "https://graph.facebook.com/v27.0"
 
 # content_publish + comments + insights + FB sayfa paylaşımı → mevcut yayın hattı da çalışmaya devam eder
 NEEDED = [

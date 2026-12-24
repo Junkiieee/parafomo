@@ -113,7 +113,7 @@ Analık izninin uzamasıyla yarım çalışma ve ücretsiz izin sürelerinin ba�
 3. **İşveren onayı (e-Ödenek):** Özel sektörde işveren, çalışmadığına dair onayı SGK'nın e-Ödenek sistemine girer. Bu yapılmazsa ödenek gecikir.
 4. **Doğumdan sonra:** Doğum raporuyla doğum sonrası 16 haftalık izin başlar. Erken doğumda kullanılamayan doğum öncesi süreyi eklet.
 5. **Ödeneği takip et:** e-Devlet'te "SGK Rapor ve Ödeme Bilgileri" ekranından ödenecek tutarı ve tarihi görebilirsin.
-6. **Diğer destekleri unutma:** Bakanlık'ın [doğum yardımı](/dogum-yardimi/) (ilk çocuk 5.000 TL, ikinci çocuk aylık 1.500 TL, üçüncü ve sonrası aylık 5.000 TL) ve SGK emzirme ödeneği (2026'da 1.621 TL) analık ödeneğinden ayrıdır, birlikte alınabilir.
+6. **Diğer destekleri unutma:** Bakanlık'ın [doğum yardımı](/dogum-yardimi/) (ilk çocuk 5.000 TL, ikinci çocuk aylık 1.500 TL, Ocak 2027 hak edişinden itibaren 2.000 TL, üçüncü ve sonrası aylık 5.000 TL) ve SGK emzirme ödeneği (2026'da 1.621 TL) analık ödeneğinden ayrıdır, birlikte alınabilir.
 
 Prim günlerini ve hangi ayda ne kadar kazanç bildirildiğini kontrol etmek için [SGK hizmet dökümü nasıl alınır ve okunur](/blog/sgk-hizmet-dokumu-nasil-alinir-nasil-okunur) yazısına bakabilirsin. Doğum planlayan genç çiftler için [evlilik kredisi şartları ve geri ödemesi](/blog/evlilik-kredisi-2026-sartlar-tutar-geri-odeme) de ilgini çekebilir: çocuk doğduğunda geri ödemede erteleme/indirim imkânı var.
 

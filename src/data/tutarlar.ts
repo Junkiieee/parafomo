@@ -56,6 +56,13 @@ const polis = (ms.polis.rutbeler as { id: string; tutar: number | null }[]).find
 const tavan = kt.donemler.at(-1)!.tavan;
 const ydOran = (yd.tebligOrani ?? yd.onikiAyOrt) as number;
 
+// Doğum yardımı: açıklanan yeni tutar (data "yeni") yürürlüğe girene kadar "Ocak 2027" sütununda, sonra "bugün"
+const DY_BASLADI = !!dy.yeni && new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 7) >= dy.yeni.yururluk;
+const dogum = (k: 'ilk' | 'ikinciAylik' | 'ucuncuAylik') => {
+  const simdi = DY_BASLADI ? dy.yeni.tutar[k] : dy.tutar[k];
+  return { bugun: tl(simdi), sayi: simdi, ...(dy.yeni && !DY_BASLADI ? { yeni: tl(dy.yeni.tutar[k]), sayiYeni: dy.yeni.tutar[k], durum: 'kesin' as const } : { yeniYok: 'karar yok' }) };
+};
+
 export const TUTARLAR: TutarGrubu[] = [
   { id: 'emekli', ad: 'Emekli aylıkları', kim: 'Emekli', satirlar: [
     { id: 'emekli-zammi', ad: 'SSK ve Bağ-Kur emekli zammı', href: '/emekli-zammi-hesaplama/', bugun: '%17,75', yeni: ZAM_KESIN ? yz(cumKnown * 100) : yz(sskProj * 100, 1), durum: DURUM, not: '6 aylık enflasyon kadar' },
@@ -70,9 +77,9 @@ export const TUTARLAR: TutarGrubu[] = [
     { id: 'engelli-70', ad: 'Engelli aylığı (%70 ve üzeri)', href: '/engelli-maasi/', ...aylik2022(B26.agirEngelli, B.agirEngelli) },
     { id: 'yas-65', ad: '65 yaş aylığı', href: '/engelli-maasi/#65-yas', ...aylik2022(sa.kanun.yasli, sa.kanun.yasli) },
     { id: 'sed', ad: 'SED yardımı (1–8. sınıf)', href: '/sed-yardimi/', ...katsayili(Math.round(SED_TABAN * 0.75 * 100) / 100) },
-    { id: 'dogum-1', ad: 'Doğum yardımı, ilk çocuk (bir kez)', href: '/dogum-yardimi/', bugun: tl(dy.tutar.ilk), sayi: dy.tutar.ilk, not: 'Tek ödeme', yeniYok: 'karar yok' },
-    { id: 'dogum-2', ad: 'Doğum yardımı, 2. çocuk (aylık)', href: '/dogum-yardimi/', bugun: tl(dy.tutar.ikinciAylik), sayi: dy.tutar.ikinciAylik, not: '5 yaşına kadar', yeniYok: 'karar yok' },
-    { id: 'dogum-3', ad: 'Doğum yardımı, 3. çocuk ve sonrası (aylık)', href: '/dogum-yardimi/', bugun: tl(dy.tutar.ucuncuAylik), sayi: dy.tutar.ucuncuAylik, not: '5 yaşına kadar', yeniYok: 'karar yok' },
+    { id: 'dogum-1', ad: 'Doğum yardımı, ilk çocuk (bir kez)', href: '/dogum-yardimi/', ...dogum('ilk'), not: 'Tek ödeme' },
+    { id: 'dogum-2', ad: 'Doğum yardımı, 2. çocuk (aylık)', href: '/dogum-yardimi/', ...dogum('ikinciAylik'), not: '5 yaşına kadar' },
+    { id: 'dogum-3', ad: 'Doğum yardımı, 3. çocuk ve sonrası (aylık)', href: '/dogum-yardimi/', ...dogum('ucuncuAylik'), not: '5 yaşına kadar' },
   ] },
   { id: 'memur', ad: 'Memur maaşları', kim: 'Memur', satirlar: [
     { id: 'memur-zammi', ad: 'Memur ve memur emeklisi zammı', href: '/memur-zammi-hesaplama/', bugun: yz(em.memurKatsayi.zamOrani), ...(TAHMIN_VAR ? { yeni: yz(Z * 100, ZAM_KESIN ? 2 : 1), durum: DURUM } : {}), not: 'Toplu sözleşme + enflasyon farkı' },

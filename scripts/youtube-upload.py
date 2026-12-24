@@ -108,13 +108,13 @@ def with_funnel(description, slug, title="", link=""):
     # anılıyordu; yalnız /hesaplama-araclari/ eşleşiyordu.
     is_tool = "hesaplama" in base or "-takvimi" in base or "/halka-arz" in base
     if is_article:
-        lead = "📖 Konunun tam rehberi (ücretsiz):"
+        lead = "Yazılı hâli, tablo ve kaynaklarıyla:"
     elif is_tool:
-        lead = "🧮 İlgili ücretsiz hesaplama/veri aracı:"
+        lead = "Kendi tutarını ve gününü bul:"
     else:
-        lead = "📊 Günlük altın/dolar/borsa analizleri:"
-    footer = (f"\n\n———\n{lead}\n👉 {url}\n\n"
-              "🔔 Kaçırmamak için ABONE OL — her gün yeni finans içeriği.\n\n"
+        lead = "Maaş, zam, yardım: ne kadar, ne zaman?"
+    footer = (f"\n\n———\n{lead}\n{url}\n\n"
+              "Parafomo: her akşam 19.00'da tek soru, tek cevap. Paranı kaçırma.\n\n"
               + topic_hashtags(slug, title))
     return (description[:4900 - len(footer)] + footer)
 

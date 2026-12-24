@@ -18,16 +18,26 @@ import dy from '../../data/dogum-yardimi-2026.json';
 // tahmin değil yalnızca yasal TAVAN gösterilir: tutar × (1 + (tebligOrani ?? onikiAyOrt)), kuruşa aşağı.
 // Takvim hesabı: doğum ayı çocuğun 1. ayı sayılır → son hak ayı = doğum ayı + 59 (en fazla 60 ödeme, “60 ay” ile uyumlu).
 
-const Y: number = dy.yil;
+// 2026-12-24: ikinci çocuk 1.500 → 2.000 TL, Ocak 2027 hak edişinden itibaren (ASHB 23 ve 24 Aralık açıklamaları; data "yeni").
+// Yürürlük gününde (build her gün) sayfa kendiliğinden yeni yıla geçer: Y, T değişir, "karar" bölümü geçmişe döner.
+const TR_GUN = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+const YN = dy.yeni as { yil: number; yururluk: string; aciklandi: string; tutar: typeof dy.tutar; _kaynak: string; rg: string | null } | null;
+const yururlukte = !!YN && TR_GUN >= `${YN.yururluk}-01`;
+const Y: number = yururlukte ? YN!.yil : dy.yil;
 const HEDEF = Y + 1;
-const T = dy.tutar;
+const T = yururlukte ? YN!.tutar : dy.tutar;
+const ESKI2 = dy.tutar.ikinciAylik;                                  // artıştan önceki aylık tutar (2025–2026)
+const kararVar = !!YN && !yururlukte && YN.yil === HEDEF;             // artış açıklandı, henüz başlamadı
+const T2 = YN ? YN.tutar : dy.tutar;                                  // açıklanan son tutarlar
+const ek = (n: number) => ({ 0: '’da', 1: '’de', 2: '’de', 3: '’te', 4: '’te', 5: '’te', 6: '’da', 7: '’de', 8: '’de', 9: '’da' })[n % 10];
+const YDE = `${Y}${ek(Y)}`;
 const MAXAY: number = dy.azamiAy;
 const ILKAY: number = dy.ilkCocukBasvuruAy;
-const max2 = T.ikinciAylik * MAXAY;
+const max2 = T2.ikinciAylik * MAXAY;
 const max3 = T.ucuncuAylik * MAXAY;
 
 // Gelecek yıl tavanı (yalnızca üst sınır)
-const tavanVar = yd.hedefYil === HEDEF;
+const tavanVar = yd.hedefYil === HEDEF && !kararVar;
 const teblig = yd.tebligOrani as number | null;
 const oran: number = teblig ?? yd.onikiAyOrt;
 const durum: 'teblig' | 'hesap' | 'tahmin' = teblig ? 'teblig' : yd.ekimVerisiGeldi ? 'hesap' : 'tahmin';
@@ -68,6 +78,8 @@ const sonOdeme = OD[OD.length - 1];
 const gunler = OD.map((o) => +o.tarih.slice(8, 10));
 const minGun = Math.min(...gunler);
 const maxGun = Math.max(...gunler);
+const ODY = sonOdeme.ay.slice(0, 4);                                  // ödeme günlerinin yılı
+const ODYDE = `${ODY}${ek(+ODY)}`;
 const ST = dy.istatistik;
 const EM = dy.emzirme;
 const IZ = dy.izin;
@@ -81,7 +93,13 @@ const BUGUN = `${trSimdi.getUTCFullYear()}-${pad(trSimdi.getUTCMonth() + 1)}-${p
 const bugunIdx = trSimdi.getUTCFullYear() * 12 + trSimdi.getUTCMonth();
 const sonIdx0 = bugunIdx + MAXAY - 1;
 const yil0: [number, number][] = [];
+const yeniIdx = YN ? +YN.yururluk.slice(0, 4) * 12 + +YN.yururluk.slice(5) - 1 : Infinity;   // yeni tutarın ilk hak edişi
+let toplam0 = 0;
+const yilTutar0 = new Map<number, number>();
 for (let i = bugunIdx; i <= sonIdx0; i++) {
+  const ay2 = i >= yeniIdx ? T2.ikinciAylik : ESKI2;
+  toplam0 += ay2;
+  yilTutar0.set(Math.floor(i / 12), (yilTutar0.get(Math.floor(i / 12)) ?? 0) + ay2);
   const yy = Math.floor(i / 12);
   const r = yil0.find((x) => x[0] === yy);
   if (r) r[1]++;
@@ -90,27 +108,40 @@ for (let i = bugunIdx; i <= sonIdx0; i++) {
 
 // 2026-12-05 (zam sezonu): Aralık–Ocak aramaları "doğum yardımı 2027 ne kadar olacak / artacak mı" kalıbında.
 // tavanVar iken başlık, H1 ve ilk SSS gelecek yılı sorar; rakam (bugünkü tutar + yasal tavan) en üstte durur.
+const faqKarar = YN
+  ? [
+      {
+        q: `${YN.yil}${ek(YN.yil)} doğum yardımı ne kadar oldu, zam geldi mi?`,
+        a: `Evet, ikinci çocuk için geldi. Aile ve Sosyal Hizmetler Bakanlığı ${trTarih(YN.aciklandi)} günü ikinci çocuğun aylık desteğini ${tl(ESKI2)}’den ${tl(YN.tutar.ikinciAylik)}’ye çıkardığını açıkladı; yeni tutar Ocak ${YN.yil} hak edişinden itibaren geçerli. İlk çocuk için tek seferlik ${tl(YN.tutar.ilk)} ile üçüncü ve sonraki çocuklar için aylık ${tl(YN.tutar.ucuncuAylik)} aynı kaldı.`,
+      },
+      {
+        q: `Hâlen aylık alan ikinci çocuklar da ${tl(YN.tutar.ikinciAylik)} alacak mı?`,
+        a: `Bakanlığın ifadesi şöyle: “1 Ocak itibarıyla yürürlüğe girecek ve Ocak hak edişinden itibaren ödemeler yeni tutardan devam edecek.” Buna göre ödemesi süren ikinci çocuklar için de Ocak ayından itibaren ${tl(YN.tutar.ikinciAylik)} yatar. Doğum yardımı ayın son haftasında yattığı için ilk zamlı ödeme Ocak ${YN.yil}’nin son haftasında beklenir.`.replace(`${YN.yil}’nin`, `${YN.yil}${{ 7: '’nin', 8: '’in', 9: '’un', 0: '’un' }[YN.yil % 10] ?? '’nin'}`),
+      },
+    ]
+  : [];
 const faqTavan = tavanVar
   ? [
       {
         q: `${HEDEF}’de doğum yardımı ne kadar olacak, artacak mı?`,
-        a: `Şimdilik bir artış kararı yok. Tutarlar kanunda sabit yazılıdır ve kendiliğinden artmaz; karar çıkmazsa ${HEDEF}’de de ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki çocuklara aylık ${tl(T.ucuncuAylik)} ödenir. Cumhurbaşkanı bunları yeniden değerleme oranını geçmemek üzere artırmaya yetkilidir ama bu zorunlu değildir: ${Y}’da yetki kullanılmadı. ${HEDEF} için oranın tamamı uygulanırsa (${oranAciklama}) üst sınır ilk çocukta ${approx}${fmt2(TV.ilk)} TL, ikinci çocukta aylık ${approx}${fmt2(TV.ikinci)} TL, üçüncü ve sonraki çocukta aylık ${approx}${fmt2(TV.ucuncu)} TL olur. Bu bir tahmin değil, yasal tavandır.`,
+        a: `Şimdilik ${HEDEF} için bir artış kararı yok. Tutarlar kanunda sabit yazılıdır ve kendiliğinden artmaz; karar çıkmazsa ${HEDEF}’de de ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki çocuklara aylık ${tl(T.ucuncuAylik)} ödenir. Cumhurbaşkanı bunları yeniden değerleme oranını geçmemek üzere artırmaya yetkilidir ama bu zorunlu değildir: ${YDE} yetki kullanılmadı. ${HEDEF} için oranın tamamı uygulanırsa (${oranAciklama}) üst sınır ilk çocukta ${approx}${fmt2(TV.ilk)} TL, ikinci çocukta aylık ${approx}${fmt2(TV.ikinci)} TL, üçüncü ve sonraki çocukta aylık ${approx}${fmt2(TV.ucuncu)} TL olur. Bu bir tahmin değil, yasal tavandır.`,
       },
     ]
   : [];
 const faq = [
+  ...faqKarar,
   ...faqTavan,
   {
     q: `Doğum yardımı ne kadar ${Y}?`,
-    a: `${Y}’da doğum yardımı, 1 Ocak 2025 ve sonrasında doğan çocuklar için ilk çocukta tek seferlik ${tl(T.ilk)}, ikinci çocukta aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki her çocukta aylık ${tl(T.ucuncuAylik)}. Aylık ödemeler başvuru ayından çocuk 5 yaşını tamamlayana kadar, en fazla ${MAXAY} ay sürer; doğum ayında başvurulursa ikinci çocukta toplam ${tl(max2)}, üçüncü ve sonraki çocukta ${tl(max3)} eder. Tutarlar 2025’teki düzenlemeden bu yana değişmedi.`,
+    a: `${YDE} doğum yardımı, 1 Ocak 2025 ve sonrasında doğan çocuklar için ilk çocukta tek seferlik ${tl(T.ilk)}, ikinci çocukta aylık ${tl(T.ikinciAylik)}${kararVar ? ` (Ocak ${YN!.yil} hak edişinden itibaren ${tl(T2.ikinciAylik)})` : ''}, üçüncü ve sonraki her çocukta aylık ${tl(T.ucuncuAylik)}. Aylık ödemeler başvuru ayından çocuk 5 yaşını tamamlayana kadar, en fazla ${MAXAY} ay sürer; doğum ayında başvurulursa ikinci çocukta ${kararVar ? 'yeni tutarla ' : ''}toplam ${tl(max2)}, üçüncü ve sonraki çocukta ${tl(max3)} eder.`,
   },
   {
     q: 'Doğum yardımı ne zaman yatar?',
-    a: `Başvuru onaylandıktan sonra ilk ödeme, onay tarihini izleyen ayın son haftasında yapılır; aylık ödemeler de her ayın son haftasında Halkbank aracılığıyla hesaba geçer. ${Y}’da ödemeler ayın ${minGun}. ile ${maxGun}. günleri arasında yatırıldı; son olarak ${ayAdi(sonOdeme.ay)} ödemesi ${trTarih(sonOdeme.tarih, true)} günü yattı. Ödemenin yatıp yatmadığını e-Devlet’te ve “İlk Öğretmenim Ailem” uygulamasında görebilirsiniz.`,
+    a: `Başvuru onaylandıktan sonra ilk ödeme, onay tarihini izleyen ayın son haftasında yapılır; aylık ödemeler de her ayın son haftasında Halkbank aracılığıyla hesaba geçer. ${ODYDE} ödemeler ayın ${minGun}. ile ${maxGun}. günleri arasında yatırıldı; son olarak ${ayAdi(sonOdeme.ay)} ödemesi ${trTarih(sonOdeme.tarih, true)} günü yattı. Ödemenin yatıp yatmadığını e-Devlet’te ve “İlk Öğretmenim Ailem” uygulamasında görebilirsiniz.`,
   },
   {
     q: 'İkinci çocuk doğum yardımı ne kadar?',
-    a: `İkinci çocuk için başvurunun yapıldığı aydan itibaren çocuk 5 yaşını tamamlayana kadar (60. ay dahil) her ay ${tl(T.ikinciAylik)} ödenir. Doğduğu ay başvurursanız ${MAXAY} ödemeyle toplam ${tl(max2)} alırsınız; geç kalınan her ay bir aylık ödeme kaybı demektir. Sıra annenin daha önce canlı doğurduğu çocuklara göre belirlenir: ilk çocuğunuz 2025’ten önce doğduysa yeni bebeğiniz ikinci çocuk sayılır.`,
+    a: `İkinci çocuk için başvurunun yapıldığı aydan itibaren çocuk 5 yaşını tamamlayana kadar (60. ay dahil) her ay ${kararVar ? `${tl(ESKI2)}, Ocak ${YN!.yil} hak edişinden itibaren ${tl(T2.ikinciAylik)}` : tl(T.ikinciAylik)} ödenir. Yeni tutarla ${MAXAY} ödemenin toplamı ${tl(max2)}; geç kalınan her ay bir aylık ödeme kaybı demektir. Sıra annenin daha önce canlı doğurduğu çocuklara göre belirlenir: ilk çocuğunuz 2025’ten önce doğduysa yeni bebeğiniz ikinci çocuk sayılır.`,
   },
   {
     q: 'Doğum yardımı başvurusu nasıl yapılır?',
@@ -132,7 +163,7 @@ const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: `Doğum yardımı tutarları ve ödeme tarihleri ${Y}`,
-  description: `Aile ve Sosyal Hizmetler Bakanlığı doğum yardımı: çocuk sırasına göre tutarlar (ilk çocuk ${tl(T.ilk)} tek seferlik, ikinci çocuk aylık ${tl(T.ikinciAylik)}, üçüncü ve sonraki aylık ${tl(T.ucuncuAylik)}), en fazla ${MAXAY} aylık süre, ${Y} aylık ödeme tarihleri ve yeniden değerleme oranına göre ${HEDEF} yasal artış tavanı.`,
+  description: `Aile ve Sosyal Hizmetler Bakanlığı doğum yardımı: çocuk sırasına göre tutarlar (ilk çocuk ${tl(T.ilk)} tek seferlik, ikinci çocuk aylık ${tl(T2.ikinciAylik)}, üçüncü ve sonraki aylık ${tl(T2.ucuncuAylik)}), en fazla ${MAXAY} aylık süre ve ${ODY} aylık ödeme tarihleri.`,
   url: 'https://parafomo.com/dogum-yardimi/',
   dateModified: dy.dogrulama,
   creator: { '@type': 'Organization', name: 'Parafomo', url: 'https://parafomo.com/' },
@@ -142,10 +173,14 @@ const dataset = {
 ---
 
 <BaseLayout
-  title={tavanVar
+  title={kararVar || yururlukte
+    ? `Doğum Yardımı ${YN!.yil} Ne Kadar Oldu? 2. Çocuğa Aylık ${tl(T2.ikinciAylik)}`
+    : tavanVar
     ? `Doğum Yardımı ${HEDEF} Ne Kadar Olacak? ${tl(T.ilk)}, Aylık ${tl(T.ikinciAylik)}`
     : `Doğum Yardımı ${Y} Ne Kadar? Ne Zaman Yatar, Hesaplama`}
-  description={tavanVar
+  description={kararVar || yururlukte
+    ? `Doğum yardımına ${YN!.yil} zammı geldi: ikinci çocuğa aylık ${tl(ESKI2)} yerine ${tl(T2.ikinciAylik)}. İlk çocuk ${tl(T2.ilk)}, üçüncü çocuk aylık ${tl(T2.ucuncuAylik)}. Ödeme günü ve hesaplama.`
+    : tavanVar
     ? `Doğum yardımı ${HEDEF}: artış kararı yok; ilk çocuğa ${tl(T.ilk)}, ikinciye aylık ${tl(T.ikinciAylik)}, üçüncüye aylık ${tl(T.ucuncuAylik)}. Yasal tavan, ödeme günü, hesaplama.`
     : `Doğum yardımı ${Y}: ilk çocuğa ${tl(T.ilk)}, ikinci çocuğa aylık ${tl(T.ikinciAylik)}, üçüncüye aylık ${tl(T.ucuncuAylik)} (${MAXAY} ay). Ne zaman yatar, şartlar, başvuru, hesaplama.`}
   faq={faq}
@@ -156,20 +191,13 @@ const dataset = {
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Aile · Sosyal Destek</p>
-      <h1>{tavanVar ? `Doğum Yardımı ${HEDEF}: Ne Kadar Olacak, Artacak mı?` : `Doğum Yardımı ${Y}: Ne Kadar, Ne Zaman Yatar?`}</h1>
+      <h1>{kararVar || yururlukte ? `Doğum Yardımı ${YN!.yil}: İkinci Çocuğa Aylık ${tl(T2.ikinciAylik)}` : tavanVar ? `Doğum Yardımı ${HEDEF}: Ne Kadar Olacak, Artacak mı?` : `Doğum Yardımı ${Y}: Ne Kadar, Ne Zaman Yatar?`}</h1>
       <CevapKutusu tutarId="dogum-2" ek={['dogum-1', 'dogum-3']} odemeId="dogum" />
       <p class="lede">
-        1 Ocak 2025 ve sonrasında doğan çocuklar için Aile ve Sosyal Hizmetler Bakanlığı ilk çocukta
-        <strong>tek seferlik {tl(T.ilk)}</strong>, ikinci çocukta <strong>aylık {tl(T.ikinciAylik)}</strong>, üçüncü ve
-        sonraki çocuklarda <strong>aylık {tl(T.ucuncuAylik)}</strong> öder. Aylık ödemeler çocuk 5 yaşını tamamlayana
-        kadar, en fazla {MAXAY} ay sürer.
-        {tavanVar && (
-          <>
-            {' '}{HEDEF} için artış kararı yok: karar çıkmazsa aynı tutarlar ödenir; artırılırsa en fazla ilk çocukta{' '}
-            {approx}{fmt2(TV.ilk)} TL, ikinci çocukta aylık {approx}{fmt2(TV.ikinci)} TL olabilir
-            (<a href="#tavan">yasal tavan</a>).
-          </>
-        )}
+        {YN && <>Doğum yardımına zam geldi: ikinci çocuğun aylık desteği {tl(ESKI2)} yerine <strong>{tl(T2.ikinciAylik)}</strong> {yururlukte ? 'oldu' : 'olacak'}.
+        Yeni tutar <strong>Ocak {YN.yil} hak edişinden</strong> itibaren geçerli, ödemesi süren çocukları da kapsıyor (Bakanlığın <a href={YN._kaynak} target="_blank" rel="noopener">{trTarih(YN.aciklandi)} açıklaması</a>).{' '}</>}
+        İlk çocukta <strong>tek seferlik {tl(T2.ilk)}</strong>, üçüncü ve sonraki çocuklarda <strong>aylık {tl(T2.ucuncuAylik)}</strong> aynı kaldı.
+        Yardım 1 Ocak 2025 ve sonrasında doğan çocuklar için, çocuk 5 yaşını tamamlayana kadar en fazla {MAXAY} ay ödenir.
       </p>
     </header>
 
@@ -177,17 +205,17 @@ const dataset = {
       <div class="kpi">
         <span class="kpi-label">1. çocuk</span>
         <span class="kpi-val">{tl(T.ilk)}</span>
-        <span class="kpi-sub">tek seferlik · doğumdan sonraki {ILKAY} ay içinde başvuru</span>
+        <span class="kpi-sub">tek seferlik, doğumdan sonraki {ILKAY} ay içinde başvuru</span>
       </div>
       <div class="kpi">
         <span class="kpi-label">2. çocuk</span>
-        <span class="kpi-val">{tl(T.ikinciAylik)}<small>/ay</small></span>
-        <span class="kpi-sub">{MAXAY} aya kadar · en fazla {tl(max2)}</span>
+        <span class="kpi-val">{tl(T2.ikinciAylik)}<small>/ay</small></span>
+        <span class="kpi-sub">{kararVar ? `Ocak ${YN!.yil} hak edişinden, bugün ${tl(ESKI2)}` : `${MAXAY} aya kadar, en fazla ${tl(max2)}`}</span>
       </div>
       <div class="kpi">
         <span class="kpi-label">3. ve sonraki çocuk</span>
         <span class="kpi-val">{tl(T.ucuncuAylik)}<small>/ay</small></span>
-        <span class="kpi-sub">{MAXAY} aya kadar · en fazla {tl(max3)}</span>
+        <span class="kpi-sub">{MAXAY} aya kadar, en fazla {tl(max3)}</span>
       </div>
     </div>
 
@@ -223,12 +251,12 @@ const dataset = {
         <div class="calc-results">
           <div class="result-main" aria-live="polite" aria-atomic="true">
             <span class="result-label">Toplam doğum yardımı</span>
-            <span class="result-value" id="out-toplam">{tl(max2)}</span>
+            <span class="result-value" id="out-toplam">{tl(toplam0)}</span>
           </div>
           <div class="result-split">
             <div class="split-item">
               <span class="split-label">Ödeme şekli</span>
-              <span class="split-val" id="out-sekil">Aylık {tl(T.ikinciAylik)}</span>
+              <span class="split-val" id="out-sekil">Aylık {tl(T2.ikinciAylik)}</span>
             </div>
             <div class="split-item">
               <span class="split-label">Ödeme sayısı</span>
@@ -260,7 +288,7 @@ const dataset = {
           <table class="rate-table">
             <thead><tr><th>Yıl</th><th>Ay sayısı</th><th>Tutar</th></tr></thead>
             <tbody id="out-yil">
-              {yil0.map(([yy, n]) => <tr><td>{yy}</td><td>{n} ay</td><td>{tl(n * T.ikinciAylik)}</td></tr>)}
+              {yil0.map(([yy, n]) => <tr><td>{yy}</td><td>{n} ay</td><td>{tl(yilTutar0.get(yy) ?? 0)}</td></tr>)}
             </tbody>
           </table>
         </div>
@@ -273,33 +301,33 @@ const dataset = {
     </section>
 
     <section class="table-block">
-      <h2>Doğum yardımı tutarları {Y}</h2>
+      <h2>Doğum yardımı tutarları {YN ? YN.yil : Y}</h2>
       <p class="table-intro">
-        Tutarlar 633 sayılı Kanun Hükmünde Kararname’nin ek 4. maddesinde ve Doğum Yardımı Yönetmeliği’nde yazılıdır;
-        2025’ten bu yana değişmedi. Ödeme vergi ve kesintiye tabi değildir, haczedilemez.
+        Tutarlar 633 sayılı Kanun Hükmünde Kararname’nin ek 4. maddesine dayanır. Ödeme vergi ve kesintiye tabi değildir, haczedilemez.
       </p>
       <div class="table-wrap">
         <table class="rate-table">
-          <thead><tr><th>Çocuk sırası</th><th>{Y} tutarı</th><th>Süre</th><th>En fazla toplam</th><th>Başvuru süresi</th></tr></thead>
+          <thead><tr><th>Çocuk sırası</th><th>{YN ? `Ocak ${YN.yil} ve sonrası` : `${Y} tutarı`}</th>{YN && <th>2025–2026</th>}<th>En fazla toplam</th></tr></thead>
           <tbody>
-            <tr><td>1. çocuk</td><td><strong>{tl(T.ilk)}</strong><span class="row-note">tek seferlik</span></td><td>—</td><td>{tl(T.ilk)}</td><td>Doğumdan sonraki {ILKAY} ay</td></tr>
-            <tr><td>2. çocuk</td><td><strong>{tl(T.ikinciAylik)}</strong><span class="row-note">her ay</span></td><td>Başvuru ayından 60. aya kadar</td><td>{tl(max2)}</td><td>5 yaşını doldurana kadar</td></tr>
-            <tr><td>3. ve sonraki</td><td><strong>{tl(T.ucuncuAylik)}</strong><span class="row-note">her ay, her çocuk için</span></td><td>Başvuru ayından 60. aya kadar</td><td>{tl(max3)}</td><td>5 yaşını doldurana kadar</td></tr>
+            <tr><td>1. çocuk</td><td><strong>{tl(T2.ilk)}</strong><span class="row-note">tek seferlik</span></td>{YN && <td>{tl(dy.tutar.ilk)}</td>}<td>{tl(T2.ilk)}<span class="row-note">başvuru: ilk {ILKAY} ay</span></td></tr>
+            <tr class={YN ? 'current' : ''}><td>2. çocuk</td><td><strong>{tl(T2.ikinciAylik)}</strong><span class="row-note">her ay</span></td>{YN && <td>{tl(ESKI2)}</td>}<td>{tl(max2)}<span class="row-note">{MAXAY} ay</span></td></tr>
+            <tr><td>3. ve sonraki</td><td><strong>{tl(T2.ucuncuAylik)}</strong><span class="row-note">her ay, her çocuk için</span></td>{YN && <td>{tl(dy.tutar.ucuncuAylik)}</td>}<td>{tl(max3)}<span class="row-note">{MAXAY} ay</span></td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-note">
         “En fazla toplam” doğum ayında başvuru içindir. İkiz ve üçüzlerde her bebek için ayrı başvuru yapılır, sıra
         nüfus kayıt sırasına göre belirlenir: 2025’ten önce doğmuş bir çocuğu olan anne ikiz doğurursa bebeklerden biri
-        ikinci, diğeri üçüncü çocuk sayılır ve aylık toplam {tl(T.ikinciAylik + T.ucuncuAylik)} ödenir.
+        ikinci, diğeri üçüncü çocuk sayılır ve aylık toplam {tl(T2.ikinciAylik + T2.ucuncuAylik)} ödenir.
+        {YN && !YN.rg && ' Yeni tutarı Bakanlık duyurdu; kararın Resmî Gazete metni yayımlanınca bağlantısını buraya ekleyeceğiz.'}
       </p>
     </section>
 
     <section class="table-block">
-      <h2>Doğum yardımı ne zaman yatar? {Y} ödeme tarihleri</h2>
+      <h2>Doğum yardımı ne zaman yatar, yattı mı?</h2>
       <p class="table-intro">
         Başvuru onaylanınca ilk ödeme, onay tarihini izleyen ayın son haftasında yapılır. Aylık ödemeler her ayın son
-        haftasında Halkbank aracılığıyla annenin hesabına yatar; Bakanlık her ayın ödeme gününü ayrıca duyurur.
+        haftasında Halkbank aracılığıyla annenin hesabına yatar; Bakanlık her ayın ödeme gününü ayrıca duyurur. Son ödeme {trTarih(sonOdeme.tarih, true)} günü yattı{YN && !yururlukte ? `; Ocak ${YN.yil} ödemesi ikinci çocukta ${tl(T2.ikinciAylik)} üzerinden yapılacak` : ''}.
       </p>
       <div class="table-wrap">
         <table class="rate-table">
@@ -312,7 +340,7 @@ const dataset = {
         </table>
       </div>
       <p class="table-note">
-        Kaynak: Aile ve Sosyal Hizmetler Bakanlığı aylık ödeme duyuruları. {Y}’da ödemeler ayın {minGun}. ile {maxGun}.
+        Kaynak: Aile ve Sosyal Hizmetler Bakanlığı aylık ödeme duyuruları. {ODYDE} ödemeler ayın {minGun}. ile {maxGun}.
         günleri arasında yattı. Hesaba geçen tutar 6 ay boyunca hiç çekilmezse Bakanlık’a iade edilir: ilk çocuk
         ödemesi için çocuk 12. ayını doldurmadan yeniden başvurulabilir; aylık yardım kesilir ve yeni başvuruyla başvuru
         ayından itibaren yeniden başlar.
@@ -374,7 +402,7 @@ const dataset = {
         hâlinde yardım izleyen aydan kesilir; bu durumları 1 ay içinde bildirmek gerekir.
       </p>
 
-      <h2>2025’te ne değişti, {Y}’da ne var?</h2>
+      <h2>2025’te ne değişti, {YN ? `${YN.yil}${ek(YN.yil)}` : YDE} ne var?</h2>
       <p>
         2024 sonuna kadar doğan çocuklar için doğum yardımı tek seferlikti: ilk çocukta {tl(ES.ilk)}, ikincide
         {tl(ES.ikinci)}, üçüncü ve sonrakilerde {tl(ES.ucuncu)}. Mart 2025’te 7546 sayılı Kanun ile 633 sayılı KHK’nin
@@ -383,7 +411,7 @@ const dataset = {
         tutarlara başvuru süresi {trTarih(ES.basvuruSonTarih)} tarihinde doldu.
       </p>
       <p>
-        {Y}’da tutarlar değişmedi. Doğumla ilgili asıl değişiklik izin sürelerinde oldu: {IZ.kanun} sayılı Kanun’la
+        2026’da tutarlar değişmedi. {YN && <>İlk artış {YN.yil} için geldi: ikinci çocuğun aylık desteği {tl(ESKI2)}’den {tl(T2.ikinciAylik)}’ye çıkıyor, yani yılda {tl((T2.ikinciAylik - ESKI2) * 12)} fazla. </>}2026’daki asıl değişiklik izin sürelerinde oldu: {IZ.kanun} sayılı Kanun’la
         (Resmî Gazete {trTarih(IZ.rgTarih)}) doğum sonrası analık izni 8 haftadan {IZ.dogumSonrasiHafta} haftaya çıktı,
         toplam süre {IZ.analikHafta} hafta oldu; özel sektörde babalık izni 5 günden {IZ.babalikGun} güne uzadı. Bu
         düzenleme doğum yardımı tutarlarını etkilemedi.
@@ -429,7 +457,7 @@ const dataset = {
             <tr>
               <td><strong>Doğum yardımı</strong></td>
               <td>Aile ve Sosyal Hizmetler Bakanlığı</td>
-              <td>{tl(T.ilk)} tek sefer · aylık {tl(T.ikinciAylik)} / {tl(T.ucuncuAylik)}</td>
+              <td>{tl(T2.ilk)} tek sefer, aylık {tl(T2.ikinciAylik)} / {tl(T2.ucuncuAylik)}</td>
               <td>Türk vatandaşlığı ve Türkiye’de ikamet; prim şartı yok</td>
             </tr>
             <tr>
@@ -459,8 +487,7 @@ const dataset = {
         Aile bütçesi için → <a href="/asgari-ucret-hesaplama/">asgari ücret hesaplama</a> ·
         <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a> · Bakanlık’ın diğer aylık ödemeleri →
         {hasEngelli ? <a href="/engelli-maasi/">engelli maaşı</a> : 'engelli maaşı'} ve <a href="/evde-bakim-maasi/">evde bakım maaşı</a> ·
-        {HEDEF} artış tavanının dayanağı → <a href="/yeniden-degerleme-orani/">yeniden değerleme oranı</a> · tüm
-        hesaplayıcılar → <a href="/hesaplama-araclari/">hesaplama araçları</a>.
+        Bütün ödeme günleri: <a href="/odeme-takvimi/">ödeme takvimi</a>.
       </p>
       <p class="source-note">
         Kaynak: 633 sayılı KHK ek madde 4 ve geçici madde 12
@@ -470,7 +497,7 @@ const dataset = {
         (<a href="https://www.mevzuat.gov.tr/MevzuatMetin/21.5.9721.pdf" rel="noopener">RG 10.04.2025, sayı 32866</a>);
         Aile ve Sosyal Hizmetler Bakanlığı
         <a href="https://www.aile.gov.tr/sss/sosyal-yardimlar-genel-mudurlugu/yeni-dogum-yardimi/" rel="noopener">“Yeni
-        Doğum Yardımı” sıkça sorulan sorular</a> ve Mart–{AYLAR[+sonOdeme.ay.slice(5, 7) - 1]} {Y} aylık ödeme duyuruları
+        Doğum Yardımı” sıkça sorulan sorular</a> ve Mart–{AYLAR[+sonOdeme.ay.slice(5, 7) - 1]} {ODY} aylık ödeme duyuruları
         (<a href={dy._kaynakOdeme} rel="noopener">{trTarih(sonOdeme.tarih)}</a>); SGK
         <a href="https://www.sgk.gov.tr/Content/Post/5a130212-a95b-4346-a85f-522ac508347e/Emzirme-Odenegi-2026-01-09-02-11-47" rel="noopener">Emzirme
         Ödeneği</a> sayfası; 657, 4857 ve 5510 sayılı kanunların {IZ.kanun} sayılı Kanun değişikliklerini içeren güncel
@@ -494,7 +521,7 @@ const dataset = {
   <script
     is:inline
     define:vars={{
-      D: { ilk: T.ilk, ikinci: T.ikinciAylik, ucuncu: T.ucuncuAylik, max: MAXAY, ilkAy: ILKAY, kapsam: dy.kapsamBaslangic, ssr: BUGUN },
+      D: { ilk: T2.ilk, ikinci: T2.ikinciAylik, ikinciEski: ESKI2, yeniIdx: YN ? yeniIdx : 0, ucuncu: T2.ucuncuAylik, max: MAXAY, ilkAy: ILKAY, kapsam: dy.kapsamBaslangic, ssr: BUGUN },
     }}
   >
     (function () {
@@ -576,11 +603,13 @@ const dataset = {
         }
 
         const aylik = sira === '2' ? D.ikinci : D.ucuncu;
+        const ayTutar = (i) => (sira === '2' && i < D.yeniIdx ? D.ikinciEski : aylik);   // ikinci çocuk: Ocak 2027'den önceki aylar eski tutar
+        const topla = (i, j) => { let t = 0; for (; i <= j; i++) t += ayTutar(i); return t; };
         const sonIdx = bIdx + D.max - 1;
         const besYas = new Date(b.getFullYear() + 5, b.getMonth(), b.getDate());
         const n = a < besYas ? Math.max(0, Math.min(D.max, sonIdx - aIdx + 1)) : 0;
-        set('out-toplam', tl(n * aylik));
-        set('out-sekil', 'Aylık ' + tl(aylik));
+        set('out-toplam', tl(n ? topla(aIdx, sonIdx) : 0));
+        set('out-sekil', 'Aylık ' + tl(aylik) + (n && aIdx < D.yeniIdx && sira === '2' ? ' (' + idxAd(D.yeniIdx - 1) + ' sonuna kadar ' + tl(D.ikinciEski) + ')' : ''));
         set('out-sayi', n + ' ay');
         set('out-bas', n ? idxAd(aIdx) : '—');
         set('out-son', idxAd(sonIdx));
@@ -591,7 +620,7 @@ const dataset = {
           not.push('Doğum ayında başvurduğunuz için ' + D.max + ' ödemenin tamamını alırsınız. Son başvuru: ' + tarihAd(besYas) + ' (5. yaş günü) öncesi.');
         } else {
           const kayip = D.max - n;
-          not.push('Başvuru doğumdan ' + kayip + ' ay sonra yapıldığı için ' + kayip + ' aylık ödeme (' + tl(kayip * aylik) + ') kaybedilir; yardım geçmişe dönük ödenmez.');
+          not.push('Başvuru doğumdan ' + kayip + ' ay sonra yapıldığı için ' + kayip + ' aylık ödeme (' + tl(topla(bIdx, aIdx - 1)) + ') kaybedilir; yardım geçmişe dönük ödenmez.');
         }
         set('out-note', not.join(' '));
 
@@ -599,10 +628,10 @@ const dataset = {
         for (let i = aIdx; n && i <= sonIdx; i++) {
           const y = Math.floor(i / 12);
           const r = satir.find((s) => s[0] === y);
-          if (r) r[1]++;
-          else satir.push([y, 1]);
+          if (r) { r[1]++; r[2] += ayTutar(i); }
+          else satir.push([y, 1, ayTutar(i)]);
         }
-        $('out-yil').innerHTML = satir.map((s) => '<tr><td>' + s[0] + '</td><td>' + s[1] + ' ay</td><td>' + tl(s[1] * aylik) + '</td></tr>').join('');
+        $('out-yil').innerHTML = satir.map((s) => '<tr><td>' + s[0] + '</td><td>' + s[1] + ' ay</td><td>' + tl(s[2]) + '</td></tr>').join('');
         $('yil-wrap').hidden = !n;
       }
 

@@ -48,9 +48,13 @@ PLAYLIST_TITLES = {
     "ekonomi_defteri": "Ekonomi Defteri",
     # 2026-11-17: karakterli kısa animasyon hikâyeler (scripts/anim/engines/hikaye.py, otomatik hat hikaye_uret.py)
     "para_hikayesi": "Para Hikâyeleri",
+    # 2026-12-24 (2027 planı): aranan soruya ilk cümlede cevap — maaş, zam, yardım, ödeme günü
+    "cevap": "Ne kadar, ne zaman?",
 }
 DEFAULT_PL = "ParaFOMO Shorts"
 PLAYLIST_DESC = {
+    "Ne kadar, ne zaman?": "Maaş, zam ve yardımlar: ne kadar, hangi gün, kimlere? Cevap ilk cümlede. Rakamlar Resmî Gazete, TÜİK, SGK ve "
+                           "bakanlık duyurularından; açıklanmamış rakam 'tahmin' diye söylenir. Yatırım tavsiyesi değildir.",
     "Para Hikâyeleri": "Paranın başına gelenler: eriyen yüzlük, şişip küçülen maaş zarfı, enflasyon canavarı... "
                        "Resmî rakamlarla (TÜİK, Resmî Gazete, TCMB) 40 saniyelik animasyon hikâyeler. Yatırım tavsiyesi değildir.",
 }
@@ -74,15 +78,12 @@ def funnel_comment(slug, meta=None):
         return text
     if link:
         url = link if link.startswith("http") else "https://parafomo.com/" + link.lstrip("/")
-        return (f"🧮 Kendi rakamını hesapla (ücretsiz): {url}\n\n"
-                "🔔 Faiz kararı, enflasyon, kira ve emekli zammı açıklanır açıklanmaz rakamı ilk burada gör — "
-                "ABONE OL, bildirimi aç.")
+        return (f"Kendi tutarını ve gününü bul: {url}\n\n"
+                "Zam, enflasyon ve kira oranı açıklandığı gün rakam burada. Senin durumun farklıysa yaz, birlikte bakalım.")
     if os.path.exists(os.path.join(BLOG_DIR, f"{slug}.md")):
         url = f"https://parafomo.com/blog/{slug}/"
-        return (f"📖 Bu videonun tam yazısı (ücretsiz rehber):\n👉 {url}\n\n"
-                "🔔 Her gün finans için ABONE OL!")
-    return ("👉 Her gün altın, dolar, borsa ve halka arz analizleri burada. "
-            "Kaçırmamak için ABONE OL! 📊 Detaylar: https://parafomo.com")
+        return f"Videonun yazılı hâli, tablo ve kaynaklarıyla: {url}"
+    return "Maaş, zam ve yardımlar: ne kadar, hangi gün? Kendi gününü bul: https://parafomo.com/odeme-takvimi/"
 
 
 def get_service():

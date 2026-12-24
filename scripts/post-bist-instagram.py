@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "scripts")
 ENV_FILE = os.path.expanduser("~/.config/parafomo/instagram.env")
 RAW = "https://raw.githubusercontent.com/Junkiieee/parafomo/main/public/social"
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v27.0"
 # Çekirdek tag'ler her gönderide sabit; ekstra havuzdan gün-bazlı 4 tanesi eklenir.
 # Amaç: aynı tag bloğunu her gönderide tekrarlamamak (IG erişim baskısı) + keşif yüzeyini genişletmek.
 CORE_HASHTAGS = "#borsa #bist #bist100 #borsaistanbul #parafomo"

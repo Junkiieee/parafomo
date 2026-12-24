@@ -1,0 +1,147 @@
+{
+ "slug": "odeme-takvimi-2027-01",
+ "title": "Ocak 2027 ödeme takvimi",
+ "caption": "Ocak 2027 ödeme takvimi: emekli aylığı, engelli ve 65 yaş aylığı, evde bakım, SED, memur maaşı, KYK ve işsizlik maaşı hangi gün yatıyor?\n\nSon hanene göre kendi gününü bulmak ve telefon takvimine eklemek için: parafomo.com/odeme-takvimi\n\nKaynak: SGK, Aile ve Sosyal Hizmetler Bakanlığı, GSB ödeme günleri. Yatış günlerinde değişiklik olursa sitede güncellenir.\n\n#emeklimaaşı #evdebakım #engellimaaşı #kyk #ocak2027",
+ "slaytlar": [
+  {
+   "takvim": {
+    "ay": "2027-01",
+    "baslik": [
+     "Ocak'ta kim",
+     "hangi gün alıyor?"
+    ],
+    "hazir": [
+     5,
+     15,
+     16,
+     21
+    ],
+    "gun": []
+   },
+   "kaynak": "Kaydır, kendi gününü bul",
+   "line": "s0"
+  },
+  {
+   "tablo": {
+    "baslik": "Emekliler",
+    "sutunlar": [
+     "Ödeme",
+     "Gün"
+    ],
+    "satirlar": [
+     [
+      "Memur emeklisi",
+      "1–5 Ocak"
+     ],
+     [
+      "SSK emeklisi",
+      "17–26 Ocak"
+     ],
+     [
+      "Bağ-Kur emeklisi",
+      "25–28 Ocak"
+     ]
+    ],
+    "hemen": true,
+    "not": "SSK ve Bağ-Kur'da gün, tahsis numarasının son hanesine göre."
+   },
+   "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB",
+   "line": "s1"
+  },
+  {
+   "tablo": {
+    "baslik": "Engelli, bakım, aile",
+    "sutunlar": [
+     "Ödeme",
+     "Gün"
+    ],
+    "satirlar": [
+     [
+      "Engelli ve 65 yaş",
+      "5 Ocak"
+     ],
+     [
+      "Evde bakım",
+      "15 Ocak"
+     ],
+     [
+      "SED",
+      "15 Ocak"
+     ],
+     [
+      "Koruyucu aile",
+      "16 Ocak"
+     ],
+     [
+      "Doğum yardımı",
+      "22–30 Ocak"
+     ]
+    ],
+    "hemen": true,
+    "not": "Kesin günü Bakanlık her ay duyurur."
+   },
+   "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB",
+   "line": "s2"
+  },
+  {
+   "tablo": {
+    "baslik": "Memur, öğrenci, işsiz",
+    "sutunlar": [
+     "Ödeme",
+     "Gün"
+    ],
+    "satirlar": [
+     [
+      "Memur maaşı",
+      "15 Ocak"
+     ],
+     [
+      "KYK burs",
+      "6–10 Ocak"
+     ],
+     [
+      "İşsizlik maaşı",
+      "5 Ocak"
+     ]
+    ],
+    "hemen": true,
+    "not": "KYK'da gün, T.C. kimlik numarasının son hanesine göre."
+   },
+   "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB",
+   "line": "s3"
+  },
+  {
+   "takvim": {
+    "ay": "2027-02",
+    "baslik": [
+     "Evde bakım zammı",
+     "15 Şubat'ta"
+    ],
+    "gun": [
+     15
+    ]
+   },
+   "kaynak": "Son dört zamda da bir ay sonra yattı (Bakanlık duyuruları)",
+   "line": "s4"
+  },
+  {
+   "cevap": {
+    "ust": "Son hanene göre kendi gününü bul, telefon takvimine ekle",
+    "metin": "parafomo.com",
+    "alt": "Ödeme takvimi",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "emekli",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydet, ay boyunca lazım olur",
+   "line": "s5"
+  }
+ ]
+}
