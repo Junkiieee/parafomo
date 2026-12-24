@@ -216,6 +216,16 @@ const faq = [
           : `${donemAd(DONEM)} döneminde aylık ${fmt2(TUTAR)} TL.`
     } Özel olarak tutulan bir bakıcının ücreti bu yardımdan bağımsızdır.`,
   },
+  // 2026-12-24: sayfanın en çok gösterim alan sorgusu "2027 ocak bakım aylığı zammı ne kadar olacak" (sıra ~50); sayfada "bakım aylığı" hiç geçmiyordu.
+  // Yalnız Ocak tahmini/kesinleşme döneminde (TUTAR_HEDEF yalnız o zaman dolu).
+  ...(OCAK_HEDEF ? [{
+    q: `${HEDEF_AD} bakım aylığı zammı ne kadar?`,
+    a: `Bakım aylığı (evde bakım yardımı) için ayrı bir zam kararı çıkmaz; memur aylık katsayısı ${HEDEF_AD} itibarıyla memur zammı oranında güncellenir ve yardım da aynı oranda artar. ${
+      KESIN_ZAM && OCAK_HEDEF
+        ? `Memur zammı %${nf(ZAM * 100)} olarak kesinleşti; bakım aylığı yaklaşık ${fmt0(TUTAR_HEDEF)} TL oldu.`
+        : `Tahmini memur zammı %${nf(ZAM * 100)}; bakım aylığı ${fmt2(TUTAR)} TL’den yaklaşık ${fmt0(TUTAR_HEDEF)} TL’ye çıkar (tahmin, kesin oran Aralık enflasyonuyla belli olur).`
+    }`,
+  }] : []),
 ];
 
 const breadcrumbs = [
@@ -461,7 +471,7 @@ const breadcrumbs = [
       <p class="table-intro">
         Tutar Kanun’da formüle bağlıdır (2828 sayılı Kanun ek madde 7; Evde Bakım Yardımı Yönetmeliği madde 5):
         <strong>10.000 gösterge × memur aylık katsayısı</strong>. Yardım her ay engelliye bakan yakına (bakım verene) ödenir;
-        bu yüzden halk arasında <strong>bakıcı maaşı</strong> ya da evde bakım parası da denir.
+        bu yüzden halk arasında <strong>bakıcı maaşı</strong>, <strong>bakım aylığı</strong> ya da evde bakım parası da denir.
         Katsayı her Ocak ve Temmuz’da memur zammı oranında güncellendiği için yardım da yılda iki kez artar (aynı katsayı
         <a href="/bedelli-askerlik-ucreti/">bedelli askerlik ücretini</a> de belirler).
         <strong>Asgari ücret tutarı belirlemez</strong>, yalnızca gelir şartında kullanılır. Bakanlığın
