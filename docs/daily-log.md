@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-24
+**Yayınlanan yazı:** [2026'da Hangi Yatırım Ne Kazandırdı? Altın, Dolar, Borsa](/blog/2026-hangi-yatirim-ne-kazandirdi-altin-dolar-borsa-mevduat)
+Seçim kaynağı: backlog yerine yıl sonu fırsatı (kuyruk+backlog boş, 1-3 gün içinde TR 🔴 olay yok, GSC fırsatları mevcut sayfalarca karşılanıyor); 7 aracın 2026 TL getirisi + 100.000 TL + reel getiri tablosu, getiri sayfalarına iç link.
+
 ## 2026-12-23
 **Yayınlanan yazı:** [Asgari Ücret 2027 Zammı Neleri Etkiler? 12 Ödeme Tablosu](/blog/2027-asgari-ucret-zammi-neleri-etkiler-bagli-odemeler)
 Seçim kaynağı: fırsat motoru/zam sezonu ("asgari ücret" hacim 1.721; kuyruk+backlog boş, takvimde izinli 🔴 olay yok — PCE dün yazıldı, GSC fırsatları mevcut sayfalarca karşılanıyor; 22 Ara net 36.521 TL'den bağlı 12 ödeme hesaplandı)
