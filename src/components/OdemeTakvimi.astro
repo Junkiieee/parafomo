@@ -3,7 +3,7 @@
 // tükenmez kalemle daire içine alınır; yanında o ayın listesi. Ana sayfa (4 ay) ve /odeme-takvimi/ (13 ay) kullanır.
 // İçerik build'de basılır (JS'siz de okunur); betik yalnız ay/grup değiştirir, bugünü işaretler ve seçimi hatırlar
 // (localStorage 'pf-kim' — cihazda kalır, sunucuya gitmez).
-import { AYLIK, AYLAR, GUNLER, haftaGunu, gunAy, TUM_OLAYLAR, type Olay } from '../data/odeme-takvimi';
+import { GUN_KISA, AYLIK, AYLAR, GUNLER, haftaGunu, gunAy, TUM_OLAYLAR, type Olay } from '../data/odeme-takvimi';
 import { TUTARLAR } from '../data/tutarlar';
 interface Props { ay?: number; baslikEtiketi?: string }
 const { ay: ayAdet = 4 } = Astro.props;
@@ -64,7 +64,7 @@ const paket = AY.map((a) => ({ ay: a.ay, ad: a.ad, o: a.olaylar.map((o) => [o.ba
         <ol class="ot-liste" data-ay={a.ay} hidden={i !== acik}>
           {a.olaylar.map((o) => (
             <li class:list={['ot-o', `ot-${o.tur}`, { gecti: (o.yatti?.tarih ?? o.bit) < simdi, yatti: !!o.yatti }]} data-grup={o.grup} data-bas={o.bas} data-bit={o.bit}>
-              <span class="ot-tarih"><b class:list={[{ uzun: !!aralik(o) }]}>{aralik(o) || +o.bas.slice(8)}</b><i>{o.bas === o.bit ? GUNLER[haftaGunu(o.bas)].slice(0, 3) : AYLAR[a.m - 1].slice(0, 3)}</i></span>
+              <span class="ot-tarih"><b class:list={[{ uzun: !!aralik(o) }]}>{aralik(o) || +o.bas.slice(8)}</b><i>{o.bas === o.bit ? GUN_KISA[haftaGunu(o.bas)] : AYLAR[a.m - 1].slice(0, 3)}</i></span>
               <span class="ot-ne">
                 <a href={o.href}>{o.ad}</a>
                 <small>

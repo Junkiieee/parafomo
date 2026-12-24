@@ -6,7 +6,7 @@ import OdemeTakvimi from '../components/OdemeTakvimi.astro';
 import ZamAlarmi from '../components/ZamAlarmi.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { ZAM_SEZONU } from '../data/zam-sezonu';
-import { ODEMELER, hatirlatmaGunu, YATIS_GECMISI, AYLAR, GUNLER, haftaGunu, gunAy, duzen, odeme, DURUM_GUNCEL } from '../data/odeme-takvimi';
+import { GUN_KISA, ODEMELER, hatirlatmaGunu, YATIS_GECMISI, AYLAR, GUNLER, haftaGunu, gunAy, duzen, odeme, DURUM_GUNCEL } from '../data/odeme-takvimi';
 
 const D = YATIS_GECMISI;
 const SUTUN = [['engelli', 'Engelli ve 65 yaş'], ['evde-bakim', 'Evde bakım'], ['sed', 'SED'], ['dogum', 'Doğum yardımı']] as const;
@@ -70,7 +70,7 @@ const breadcrumbs = [{ name: 'Ana Sayfa', url: '/' }, { name: 'Ödeme takvimi', 
             {aylar.map((a, i) => (
               <tr class={i === 0 ? 'current' : ''}>
                 <td>{AYLAR[+a.slice(5) - 1]} {a.slice(0, 4)}</td>
-                {SUTUN.map(([k]) => { const x = D[k]?.[a]; return <td>{x ? <a href={x.url} target="_blank" rel="noopener">{+x.tarih.slice(8)} {GUNLER[haftaGunu(x.tarih)].slice(0, 3)}</a> : <span class="muted">henüz yok</span>}</td>; })}
+                {SUTUN.map(([k]) => { const x = D[k]?.[a]; return <td>{x ? <a href={x.url} target="_blank" rel="noopener">{+x.tarih.slice(8)} {GUN_KISA[haftaGunu(x.tarih)]}</a> : <span class="muted">henüz yok</span>}</td>; })}
               </tr>
             ))}
           </tbody>
@@ -151,7 +151,7 @@ const breadcrumbs = [{ name: 'Ana Sayfa', url: '/' }, { name: 'Ödeme takvimi', 
   .hn { display: grid; gap: 1rem; padding: 1.25rem; background: var(--not); border-radius: 4px; margin-bottom: 1.8rem; }
   .hn label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
   .hn select { min-height: 50px; padding: 0 0.8rem; border: 1.5px solid var(--murekkep); border-radius: 8px; background: var(--kagit); font: 600 1.1rem/1 var(--font-sans); color: var(--murekkep); }
-  .hn-sonuc { display: flex; align-items: center; gap: 1.6rem; font-weight: 600; }
+  .hn-sonuc { display: flex; align-items: center; gap: 2rem; font-weight: 600; }
   .hn-sonuc b { font-family: var(--font-kalin); font-weight: 800; font-size: 2.5rem; line-height: 1; letter-spacing: -0.03em; }
   .hn-tablolar { display: grid; gap: 1.6rem 2.2rem; }
   .hn-tablolar h3 { margin: 0 0 0.3rem; }

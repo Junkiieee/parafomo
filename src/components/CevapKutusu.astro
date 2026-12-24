@@ -2,13 +2,15 @@
 // Zam ve yardım sayfalarının ilk ekranı: aranan rakam (kalem halkalı) + bugünkü tutar + yatış günü + takvime ekle.
 // Rakam src/data/tutarlar.ts, gün src/data/odeme-takvimi.ts — sayfanın kendi hesabıyla aynı modüller.
 import { tutar, YENI_AD } from '../data/tutarlar';
-import { odeme, YATIS_GECMISI, gunAy } from '../data/odeme-takvimi';
+import { odeme, YATIS_GECMISI, gunAy, iso } from '../data/odeme-takvimi';
 interface Props { tutarId: string; odemeId?: string; ad?: string; ek?: string[]; gunAd?: string; gunMetni?: string }
 const { tutarId, odemeId, ad, ek = [], gunAd = 'Yatış günü', gunMetni } = Astro.props;
 const t = tutar(tutarId)!;
 const o = odemeId ? odeme(odemeId) : null;
 const son = odemeId && YATIS_GECMISI[odemeId] ? Object.values(YATIS_GECMISI[odemeId]).sort((a, b) => b.tarih.localeCompare(a.tarih))[0] : null;
 const tahmin = t.durum === 'tahmin';
+// Bakanlık ödemelerinde (evde bakım, engelli) Ocak zammı Şubat ödemesiyle geçer: son dört zamda da böyle oldu (Bakanlığın "artışlı" duyuruları)
+const zamliIlk = o?.gecikme && t.yeni && new Date().toISOString().slice(0, 10) <= iso(2027, 2, o.gun[0]) ? gunAy(iso(2027, 2, o.gun[0])) : null;
 const ekler = ek.map((id) => tutar(id)).filter(Boolean) as NonNullable<ReturnType<typeof tutar>>[];
 // "5 Ekim’de", "15 Aralık’ta" — bulunma eki ay adına göre
 const EK = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’ta', '’de', '’de', '’da', '’ta'];
@@ -20,6 +22,7 @@ const EK = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’t
   <dl>
     {t.yeni && <div><dt>Bugün</dt><dd>{t.bugun}</dd></div>}
     {(o || gunMetni) && <div><dt>{gunAd}</dt><dd>{gunMetni ?? o!.kural}</dd></div>}
+    {zamliIlk && <div><dt>Zamlı ilk ödeme</dt><dd>{zamliIlk}</dd></div>}
     {son && <div><dt>Son ödeme</dt><dd><a href={son.url} target="_blank" rel="noopener">{gunAy(son.tarih)}{EK[+son.tarih.slice(5, 7) - 1]} yattı</a></dd></div>}
   </dl>
   {o && <a class="ck-ekle" href="/odeme-takvimi/#takvime-ekle">Ödeme gününü takvimime ekle</a>}

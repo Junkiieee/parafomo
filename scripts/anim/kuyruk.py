@@ -55,6 +55,10 @@ TEKNIKLER = ["iso", "hf", "dossier", "news"]
 YARISMA = {"bas": "2026-11-07", "bit": "2026-12-07"}   # kazanan: olgun (≥OLGUN_GUN) videolarda ortanca YouTube izlenmesi
 # Not (denetim video-4, 2026-11-18): 11-17 öncesi news/hf videolarının çoğu 13:00 TSİ (ölü saat), dossier 19:00'da
 # çıktı → yarışma verisi saatle karışık. rapor her karneyi ayrıca yayın saatine göre böler; karar Kaan'da.
+# YARIŞMA BİTTİ (2026-12-24, 2027 planı): kazanan `hikaye`. Ortanca izlenme / izlenme yüzdesi (olgun videolar): hikaye 73 / %47,
+# iso 41 / %33, hf 40 / %29, dossier 36 / %36, news 16 / %23; Kasım ortasından beri izlenmenin %60'ı "X ne kadar olacak" tablolarından.
+# Günde 2 video yerine 1 (19:00 TSİ, haftada 7): 21:00 şeridi kapandı. Yeniden açmak = ESKI_SERIT = True (kod duruyor).
+ESKI_SERIT = False
 STILLER = ["iso", "paper", "riso", "blueprint", "cutpaper", "ink", "pixel", "sketch"]
 # Kaan 2026-10-31 katalog oyu: "izometrik kesik kağıt ile ekonomi defterini beğendim" → her gece 1. video FAVORİ
 # kaplamayla, 2. video kalan kaplamalardan sırayla (keşif; Kaan'ın oyuyla elenir/eklenir).
@@ -336,6 +340,10 @@ def uret(a):
             hikaye_dolu = hikaye_ok and "bu gece yeni hikâye yok" in r.stdout
         except subprocess.TimeoutExpired:
             print("[üret] Para hikâyesi zaman aşımı (süreç grubu sonlandırıldı) — eski hatla devam")
+    if not ESKI_SERIT:   # tek şerit: günde bir video (hikaye motoru: "Cevap", "Para hikâyesi", Pazar takvimi)
+        if hikaye_dolu or not panel_acik("hikaye_uretim"):   # health.py bu satırı başarı sayar
+            print("[üret] ⏸ kuyruk dolu: bu gece bilerek yeni video yok, yayın kuyruktan sürüyor")
+        return 0 if hikaye_ok or a.dry or not panel_acik("hikaye_uretim") else 2
     q = load()   # anlık görüntü: konu/stil seçimi için; yazma aşağıda kilit altında taze okumayla
     day = now().date()
     taken = {it["style"] for it in q["items"] if it.get("created", "")[:10] == day.isoformat()}

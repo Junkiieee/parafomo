@@ -151,6 +151,7 @@ function withCache(path, res) {
   const policy = res.status === 200 ? cachePolicy(path) : null;
   const out = new Response(res.body, res);
   if (policy) out.headers.set('Cache-Control', policy);
+  if (path.endsWith('.ics')) out.headers.set('Content-Type', 'text/calendar; charset=utf-8');   // Türkçe harfler takvim uygulamalarında bozulmasın
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
   // /embed/ araçları başka sitelerde iframe ile gösterilmek için var (/sitene-ekle/): çerçeve yasağı yalnız orada kalkar.
   if (path.startsWith('/embed/')) {

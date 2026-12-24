@@ -12,7 +12,8 @@ Senaryo kitabındaki görsel kurallar burada uygulanır:
   - Rakamlar ekranda en az 1,5 sn kalır; her sahne bir anlatı vuruşu (satır).
 
 spec["data"] = {
-  "tema": "gece" | "alacakaranlik" | "dram",
+  "stil": "isaret" (varsayılan, Marka 2027: sarı zemin + takvim yaprağı + kalem halkası, isaret.py) | "koyu" (eski görünüm),
+  "tema": "gece" | "alacakaranlik" | "dram",    # yalnız "koyu" stilde
   "kanca": ["ERİYEN", "*YÜZLÜK*"],
   "scenes": [{
      "line": "s0",
@@ -44,6 +45,7 @@ import shutil
 import subprocess
 
 from . import hikaye_kit as kit
+from . import isaret
 from .hf import GSAP, HF_BIN, INSTALL, _env, _norm, check, find_t, fmt_num, word_times
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -136,9 +138,10 @@ def captions(lines, dur, vurgu_kelimeler=()):
 
 # ---------------------------------------------------------------- sahne
 class Sahne:
-    def __init__(self, i, sc, line, s, e, kanca=False):
+    def __init__(self, i, sc, line, s, e, kanca=False, isaretli=False, cevap_mi=False):
         self.i, self.sc, self.line, self.s, self.e = i, sc, line, s, e
-        self.kanca = kanca
+        self.kanca, self.isaretli, self.cevap_mi = kanca, isaretli, cevap_mi   # cevap_mi: kalem halkası bu sahnenin sayısına çizilir
+        self.vurgula = _vurgula
         self.js, self.parca = [], []
 
     def at(self, t):
@@ -223,10 +226,20 @@ class Sahne:
         on, bir = sy.get("onek", ""), sy.get("birim", "")
         if _yuzde(bir) and not on:   # Türkçe yazım: %21,2 (21,2% değil)
             on, bir = "%", ""
-        self.parca.append(f'<div class="sayi" id="s{self.i}sy" style="top:{y}px"><span class="on">{E(on)}</span>'
+        boy, boy_not = "", ""
+        if self.isaretli:   # Archivo Kalın Anton'dan geniş: rakam + birim yaprağa sığacak punto
+            px = isaret.sigdir(f"{on}{fmt_num(v, d)}{bir}", "kalin", 168, 660 if self.cevap_mi else 800, -0.02)
+            boy = f";font-size:{px}px"
+            if self.cevap_mi and not self.sc.get("gorsel"):
+                gen = isaret.en(fmt_num(v, d), "kalin", px) * 0.95 + isaret.en(on + bir, "kalin", px * 0.62) + 0.12 * px
+                hh, hj = isaret.halka(f"s{self.i}hs", 540, y + px * 0.5, gen / 2 + 56, px * 0.60 + 30, t + (0.95 if sy.get("say", True) else 0.3), sure=0.7, k=15)
+                self.parca.append(hh)
+                self.js += hj
+                boy_not = ' style="margin-top:78px"'
+        self.parca.append(f'<div class="sayi" id="s{self.i}sy" style="top:{y}px{boy}"><span class="on">{E(on)}</span>'
                           f'<span id="s{self.i}n">{fmt_num(float(sy.get("bas", 0)) if sy.get("say", True) else v, d)}</span>'
                           f'<span class="bir">{E(bir)}</span>'
-                          f'{"<div class=not>" + E(sy["not"]) + "</div>" if sy.get("not") else ""}</div>')
+                          f'{"<div class=not" + boy_not + ">" + E(sy["not"]) + "</div>" if sy.get("not") else ""}</div>')
         if sy.get("say", True):
             self.js.append(f"(() => {{ const o = {{ v: {float(sy.get('bas', 0))} }}; tl.to(o, {{ v: {v}, duration: 0.9, ease: 'power2.out', onUpdate: () => {{ "
                            f"document.getElementById('s{self.i}n').textContent = fmtN(o.v, {d}); }} }}, {t:.3f}); }})();")
@@ -241,6 +254,8 @@ class Sahne:
             # (2026-11-19 gece hikâyesi bu yüzden izometriğe düştü) → uzunluğa göre küçült
             boy = "" if len(dg) <= 7 else (' style="font-size:60px;line-height:1.05"' if len(dg) <= 12
                                            else ' style="font-size:44px;line-height:1.1"')
+            if self.isaretli:
+                boy = f' style="font-size:{isaret.sigdir(dg, "kalin", 66, 380, -0.02) if len(dg) <= 14 else 40}px;line-height:1.08"'
             self.parca.append(f'<div class="vs-et" style="left:{x - 200}px">{E(o.get("etiket", ""))}'
                               f'<b class="vz"{boy}>{E(dg)}</b></div>')
         self.parca.append('<div class="vs-rozet" id="s%dvs">VS</div>' % self.i)
@@ -256,7 +271,7 @@ class Sahne:
             self.parca.append(f'<div class="cubuk" style="left:{x - 150}px"><div class="cd">'
                               + (f'<small>%</small>{fmt_num(float(o["deger"]))}' if _yuzde(c.get("birim")) else
                                  f'{fmt_num(float(o["deger"]))} <small>{E(c.get("birim", ""))}</small>') + f'</div><div class="cb" id="{bid}" style="height:{h:.0f}px'
-                              f';background:{"#4fa3e0" if k == 0 else VURGU}"></div><div class="ce">{E(o["etiket"])}</div></div>')
+                              f';background:{("#aab0c4" if k == 0 else isaret.KALEM) if self.isaretli else ("#4fa3e0" if k == 0 else VURGU)}"></div><div class="ce">{E(o["etiket"])}</div></div>')
             self.js.append(f"tl.fromTo('#{bid}', {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.6, ease: 'power2.out', "
                            f"transformOrigin: '50% 100%' }}, {self.s + 0.2 + k * 0.35:.3f});")
         if c.get("not"):
@@ -268,7 +283,10 @@ class Sahne:
         sut = tb.get("sutunlar") or []
         sat = (tb.get("satirlar") or [])[:8]
         t0 = self.s + 0.25
-        h = [f'<div class="tablo" id="s{self.i}tb">']
+        td = ""
+        if self.isaretli and len(sat) <= 5:   # az satır: satırlar ferahlasın, yaprak boş kalmasın
+            td = f' style="--tp:{ {1: 60, 2: 54, 3: 46, 4: 38, 5: 30}.get(len(sat), 30) }px;--tf:{52 if max((len(str(r[0])) for r in sat), default=0) <= 18 else 46}px"'
+        h = [f'<div class="tablo" id="s{self.i}tb"{td}>']
         if tb.get("baslik"):
             h.append(f'<div class="tb">{E(tb["baslik"])}</div>')
         h.append("<table>")
@@ -289,7 +307,8 @@ class Sahne:
         self.parca.append("".join(h))
         if not hemen and isinstance(v, int) and 0 <= v < len(sat):
             tv = max(t0 + len(sat) * 0.14 + 0.2, self.at(_t(self.line, tb.get("kelime"), 0.6)))
-            self.js.append(f"tl.to('#s{self.i}t{v} td', {{ backgroundColor: '#f4c26b', color: '#3a2606', duration: 0.2 }}, {tv:.3f});")
+            zr, yr = (isaret.SARI, isaret.MUREKKEP) if self.isaretli else ("#f4c26b", "#3a2606")
+            self.js.append(f"tl.to('#s{self.i}t{v} td', {{ backgroundColor: '{zr}', color: '{yr}', duration: 0.2 }}, {tv:.3f});")
             self.js.append(f"tl.fromTo('#s{self.i}t{v}', {{ scale: 1 }}, {{ scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, "
                            f"transformOrigin: '50% 50%' }}, {tv:.3f});")
 
@@ -433,6 +452,13 @@ class Sahne:
         sc = self.sc
         if sc.get("gorsel"):   # en alttaki katman: önce eklenir
             self.gorsel(sc)
+        elif self.isaretli:
+            self.parca.append(isaret.yaprak())
+        for ad, fn in (("cevap", isaret.cevap), ("takvim", isaret.takvim)):   # Marka 2027 öğeleri
+            if sc.get(ad):
+                pr, jj = fn(self, sc[ad], self.at(_t(self.line, sc[ad].get("kelime"), 0.3)))
+                self.parca += pr
+                self.js += jj
         if sc.get("baslik"):
             satirlar = sc["baslik"] if isinstance(sc["baslik"], list) else [sc["baslik"]]
             self.parca.append(f'<div class="baslik" id="s{self.i}b">' + "<br>".join(_vurgula(x) for x in satirlar[:2]) + "</div>")
@@ -604,14 +630,25 @@ def compose(spec, lines, dur):
         ln = by_id.get(sc.get("line")) or lines[min(i, len(lines) - 1)]
         starts.append(0.0 if i == 0 else max(starts[-1] + 0.8, ln["t0"] - 0.12))
     html_sc, js = [], []
+    isaretli = data.get("stil", "isaret") == "isaret"
+    # Kalem halkası yalnız cevaba: cevap/takvim öğesi varsa onlar çizer; yoksa başlıktaki rakamı taşıyan (o da yoksa son) sayı sahnesi
+    cevap_no = None
+    if isaretli and not any(sc.get("cevap") or sc.get("takvim") for sc in scenes):
+        ss = [i for i, sc in enumerate(scenes) if sc.get("sayi")]
+        baslikta = [i for i in ss if fmt_num(round(float(scenes[i]["sayi"]["deger"]))) in spec.get("title", "") or fmt_num(float(scenes[i]["sayi"]["deger"])) in spec.get("title", "")]
+        cevap_no = (baslikta or ss or [None])[-1]
     for i, sc in enumerate(scenes):
         ln = by_id.get(sc.get("line")) or lines[min(i, len(lines) - 1)]
         e = starts[i + 1] if i + 1 < len(scenes) else dur
-        s = Sahne(i, sc, ln, starts[i], e, kanca=bool(data.get("kanca")))
+        s = Sahne(i, sc, ln, starts[i], e, kanca=bool(data.get("kanca")), isaretli=isaretli, cevap_mi=i == cevap_no)
         html_sc.append(s.build())
         js += s.js
         if i > 0 and sc.get("gorsel"):   # resimli sahne: kaydırma kenar boşluğu gösterirdi → hızlı geçiş
             js.append(f"tl.fromTo('#sc{i}', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12, ease: 'none' }}, {starts[i]:.3f});")
+        elif i > 0 and isaretli:   # yaprak kopar: eski yaprak yukarı uçar, yenisi altında hazırdır
+            kh, kj = isaret.kopan(i, starts[i])
+            html_sc.append(kh)
+            js.append(kj)
         elif i > 0:   # sahne geçişi: kısa beyaz parlama yerine yumuşak kayma (vuruş değişimi görünür olsun)
             js.append(f"tl.fromTo('#sc{i}', {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }}, {starts[i]:.3f});")
     # kanca kartı: t=0'da hazır, ~2,2 sn sonra kalkar
@@ -623,7 +660,10 @@ def compose(spec, lines, dur):
             kanca_html = (f'<div id="kanca" class="clip soru" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
                           + "<br>".join(f'<span class="kutu">{_vurgula(x)}</span>' for x in kanca[:2]) + "</div>")
         else:
-            kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7">'
+            ks = ""
+            if isaretli:   # en uzun satır 900 px'e sığsın
+                ks = f' style="font-size:{min(isaret.sigdir(x.replace("*", ""), "kalin", 132, 930, -0.03) for x in kanca[:2])}px"'
+            kanca_html = (f'<div id="kanca" class="clip" data-start="0" data-duration="{min(2.4, dur):.3f}" data-track-index="7"{ks}>'
                           + "<br>".join(_vurgula(x) for x in kanca[:2]) + "</div>")
         # bolum (katalog #17, 22 Ara): dizi kapağı — kancanın üstünde dizi adı, altında "BÖLÜM 01" rozeti.
         # data.bolum = {"dizi": "ZAM DEFTERİ", "no": 1}; aynı karakterle süren hikâye serisi için.
@@ -631,14 +671,14 @@ def compose(spec, lines, dur):
         if b.get("no"):
             ust = f'<div class="dizi">{H_.escape(str(b.get("dizi", "")))}</div>' if b.get("dizi") else ""
             alt = f'<div class="bolumr">BÖLÜM {int(b["no"]):02d}</div>'
-            kanca_html = kanca_html.replace('data-track-index="7">', 'data-track-index="7">' + ust, 1)[:-len("</div>")] + alt + "</div>"
+            kanca_html = re.sub(r"^(<div[^>]*>)", lambda m: m.group(1) + ust, kanca_html, count=1)[:-len("</div>")] + alt + "</div>"
         js.append("tl.fromTo('#kanca', { scale: 1.08 }, { scale: 1, duration: 0.5, ease: 'power2.out' }, 0);")
         js.append("tl.to('#kanca', { opacity: 0, y: -40, duration: 0.25, ease: 'power2.in' }, 2.1);")
     # toz parçacıkları (sabit tohum → her render aynı)
     import random
     rnd = random.Random(7)
     tozlar = []
-    for k in range(34):
+    for k in range(0 if isaretli else 34):
         x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(2, 5)
         tozlar.append(f'<i class="toz" id="tz{k}" style="left:{x:.0f}px;top:{y:.0f}px;width:{r:.1f}px;height:{r:.1f}px;'
                       f'background:{toz};opacity:{rnd.uniform(.15, .45):.2f}"></i>')
@@ -650,6 +690,8 @@ def compose(spec, lines, dur):
              "@font-face { font-family: 'InterP'; src: url('assets/fonts/inter-latin-ext.woff2') format('woff2'); font-weight: 400 700; "
              "unicode-range: U+0100-02BA, U+02BD-02C5, U+1E00-1EFF, U+20A0-20C0; }\n"
              "@font-face { font-family: 'AntonP'; src: url('assets/fonts/Anton-Regular.ttf'); }\n")
+    if isaretli:
+        fonts += isaret.FONT_FACE
     gsap = open(GSAP, encoding="utf-8").read()
     script = ("const tl = gsap.timeline({ paused: true });\n"
               "const fmtN = (v, d) => { const s = Math.abs(v).toFixed(d).split('.'); s[0] = s[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.'); "
@@ -661,15 +703,15 @@ def compose(spec, lines, dur):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
 <script>{gsap}</script>
-<style>{fonts}{CSS}</style>
+<style>{fonts}{CSS}{isaret.CSS if isaretli else ""}</style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{dur:.3f}" data-width="1080" data-height="1920">
-  <div id="bg" class="clip" data-start="0" data-duration="{dur:.3f}" data-track-index="0" data-layout-ignore style="background:{bg}">{"".join(tozlar)}
+<div id="root"{' class="isaret"' if isaretli else ""} data-composition-id="main" data-start="0" data-duration="{dur:.3f}" data-width="1080" data-height="1920">
+  <div id="bg" class="clip" data-start="0" data-duration="{dur:.3f}" data-track-index="0" data-layout-ignore style="background:{isaret.SARI if isaretli else bg}">{"".join(tozlar)}
 </div>
   {chr(10).join(html_sc)}
   {kanca_html}
-  <div id="marka" class="clip" data-start="0" data-duration="{dur:.3f}" data-track-index="3">PARAFOMO</div>
+  <div id="marka" class="clip" data-start="0" data-duration="{dur:.3f}" data-track-index="3">{"" if isaretli else "PARAFOMO"}</div>
   {chr(10).join(cap_h)}
 </div>
 <script>{script}</script>
@@ -716,7 +758,7 @@ def project(spec, lines, dur, wd):
     if os.path.isdir(proj):
         shutil.rmtree(proj)
     os.makedirs(os.path.join(proj, "assets", "fonts"))
-    for name, src in FONTS.items():
+    for name, src in {**FONTS, **isaret.FONTS}.items():
         shutil.copy(src, os.path.join(proj, "assets", "fonts", name))
     data = spec.get("data") or {}
     adlar = sorted({gorsel_adi(sc["gorsel"]) for sc in data.get("scenes", []) if sc.get("gorsel")})

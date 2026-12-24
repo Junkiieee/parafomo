@@ -550,6 +550,79 @@ def paketler():
     return out
 
 
+# ---------------------------------------------------------------- "Cevap" paketleri: ödeme takvimi (Marka 2027 planı)
+OZET = os.path.join(ROOT, "dist", "veri", "ozet.json")   # son build'in verisi: videodaki rakam = sayfadaki rakam
+CEVAP_AILELERI = {"emekli", "sosyal", "meslek", "kira", "asgari-saatlik", "takvim"}   # aranan soruya ilk cümlede cevap veren tür
+GUN_AD = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def tur_of(p):
+    """"cevap": arama sorusu, cevap ilk cümlede (18-30 sn) · "hikaye": karakterli para hikâyesi (35-50 sn)."""
+    return "cevap" if p["aile"] in CEVAP_AILELERI else "hikaye"
+
+
+def _gun_ay(iso):
+    return f"{int(iso[8:])} {AYLAR_TR[int(iso[5:7]) - 1]}"
+
+
+def takvim_paketleri(bugun=None):
+    """Sitenin ödeme takviminden (dist/veri/ozet.json) paketler: yaklaşan 7 günün ödemeleri, zamlı ilk ödeme, son haneye göre günler."""
+    try:
+        o = json.load(open(OZET, encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    bugun = bugun or dt.date.today()
+    od = {x["id"]: x for x in o["odemeler"]}
+    tutar = {t["id"]: t for g in o["tutarlar"] for t in g["satirlar"]}
+    out = []
+    # 1) Bu hafta kimlere para yatıyor? (yarından başlayan 7 gün; en az 2 ödeme varsa)
+    b0, b1 = bugun + dt.timedelta(days=1), bugun + dt.timedelta(days=7)
+    hafta = [x for x in o["olaylar"] if x["tur"] in ("odeme", "rakam", "songun") and x["bas"] <= b1.isoformat() and x["bit"] >= b0.isoformat() and x["id"].split("-")[0] != "ppk"]
+    odeme_say = sum(x["tur"] == "odeme" for x in hafta)
+    if odeme_say >= 2:
+        sat = []
+        for x in hafta[:7]:
+            g = dt.date.fromisoformat(x["bas"])
+            aralik = _gun_ay(x["bas"]) if x["bas"] == x["bit"] else f"{_gun_ay(x['bas'])} – {_gun_ay(x['bit'])}"
+            sat.append(f"{x['ad']}: {aralik}{' ' + GUN_AD[g.weekday()] if x['bas'] == x['bit'] else ''}"
+                       + (f", tutar {x['tutar']}" if x.get("tutar") else "") + (f" ({x['not']})" if x.get("not") else ""))
+        out.append({"id": "takvim-hafta", "aile": "takvim", "olay": None, "link": "/odeme-takvimi/", "kalip": "merak", "tema": "gece",
+                    "konu": f"Bu hafta ({_gun_ay(b0.isoformat())} – {_gun_ay(b1.isoformat())}) kimlere para yatıyor?",
+                    "veri": [f"Hafta: {_gun_ay(b0.isoformat())} – {_gun_ay(b1.isoformat())} {b1.year}"] + sat, "kaynak": "SGK, Aile ve Sosyal Hizmetler Bakanlığı ve GSB ödeme günleri"})
+    # 2) Zam hangi ödemeyle geçiyor? (Bakanlık ödemeleri: Ocak/Temmuz zammı bir ay sonra; duyurularla doğrulandı)
+    if bugun <= dt.date(2027, 2, 15) and o.get("tahminVar"):
+        eb, en = tutar.get("evde-bakim"), tutar.get("engelli-40")
+        if eb and eb.get("yeni"):
+            t = "tahmini yaklaşık" if eb.get("durum") == "tahmin" else "kesinleşen"
+            out.append({"id": "takvim-evde-bakim-zam", "aile": "takvim", "olay": None, "link": "/evde-bakim-maasi/", "kalip": "merak", "tema": "gece",
+                        "konu": "Evde bakım maaşı zammı ne zaman hesaba geçer? 15 Ocak değil, 15 Şubat",
+                        "veri": [f"Evde bakım maaşı bugün {eb['bugun']}; 15 Ocak 2027 ödemesi bu tutardan yapılır", f"Zamlı ilk ödeme 15 Şubat 2027 Pazartesi; {t} tutar {eb['yeni']}",
+                                 "Bakanlığın 'artışlı şekilde yatırıldı' duyuruları: 15 Şubat 2025, 15 Ağustos 2025, 15 Şubat 2026, 15 Ağustos 2026 (Ocak ve Temmuz zamları hep bir ay sonra geçti)",
+                                 "Kesin oran 4 Ocak 2027'de Aralık enflasyonuyla belli olur"], "kaynak": "Aile ve Sosyal Hizmetler Bakanlığı duyuruları; TÜİK"})
+        if en and en.get("yeni"):
+            t = "tahmini yaklaşık" if en.get("durum") == "tahmin" else "kesinleşen"
+            out.append({"id": "takvim-engelli-zam", "aile": "takvim", "olay": None, "link": "/engelli-maasi/", "kalip": "merak", "tema": "gece",
+                        "konu": "Engelli ve 65 yaş aylığına zam ne zaman yansır? 5 Ocak değil, 5 Şubat",
+                        "veri": [f"%40–69 engelli aylığı bugün {en['bugun']}, zamlı {t} {en['yeni']}"]
+                        + [f"{a} bugün {tutar[k]['bugun']}, zamlı {t} {tutar[k]['yeni']}" for k, a in (("engelli-70", "%70 ve üzeri engelli aylığı"), ("yas-65", "65 yaş aylığı")) if tutar.get(k, {}).get("yeni")]
+                        + ["Ocak ödemesi 5 Ocak civarı eski tutardan; artış 5 Şubat civarındaki ödemeyle gelir (2025 ve 2026'da da böyle oldu)", "Kesin oran 4 Ocak 2027'de Aralık enflasyonuyla belli olur"],
+                        "kaynak": "Aile ve Sosyal Hizmetler Bakanlığı duyuruları; TÜİK"})
+    # 3) Son haneye göre gün
+    for k, soru, kisa in (("ssk", "SSK emekli maaşı hangi gün yatar? Son hanene bak", "Tahsis numarasının son hanesi"),
+                          ("bagkur", "Bağ-Kur emekli maaşı hangi gün yatar? Son hanene bak", "Tahsis numarasının son hanesi"),
+                          ("kyk", "KYK burs ve kredi hangi gün yatar? Son hanene bak", "T.C. kimlik numarasının son hanesi")):
+        x = od.get(k)
+        if x and x.get("hane"):
+            out.append({"id": f"takvim-{k}", "aile": "takvim", "olay": None, "link": "/odeme-takvimi/", "kalip": "merak", "tema": "gece", "konu": soru,
+                        "veri": [f"{kisa} {', '.join(map(str, h))} ise ayın {g}. günü" for h, g in x["hane"]] + ["Ödeme günü her ay aynıdır; resmî tatile denk gelirse SGK öne çekebilir ve duyurur"] * (k != "kyk"),
+                        "kaynak": x["kaynak"]})
+    ay = (bugun.replace(day=1) + dt.timedelta(days=32)).strftime("%Y-%m") if bugun.day > 15 else bugun.strftime("%Y-%m")
+    for p in out:   # "takvim" sahnesi doğru ayı göstersin (zam paketlerinde ay kendi metninde yazıyor)
+        if p["id"] in ("takvim-ssk", "takvim-bagkur", "takvim-kyk"):
+            p["veri"].append(f"'takvim' sahnesinde ay: {ay}")
+    return out
+
+
 # ---------------------------------------------------------------- senaryo isteği
 SEMA = """{
  "slug": "kucuk-harf-tireli-baslik",
@@ -558,8 +631,7 @@ SEMA = """{
  "tags": ["5-7 Türkçe etiket"],
  "lines": [{"id": "s0", "say": "seslendirme metni (rakamlar okunacağı gibi: 'yüzde 5', '23 bin 552')", "cap": "altyazı (rakamlar: '%5', '23.552')"}],
  "data": {
-  "tema": "gece | alacakaranlik | dram",
-  "kanca": ["1. SATIR", "2. SATIR (toplam en çok 5 kelime, BÜYÜK HARF)"],
+  "kanca": ["1. satır", "2. satır (toplam en çok 5 kelime; CÜMLE DÜZENİ, tamamı büyük harf YASAK)"],
   "vurgu": ["altyazıda renklenecek 6-10 anahtar kelime (rakamlar zaten renklenir)"],
   "scenes": [ {"line": "s0", "...": "her satıra bir sahne"} ]
  },
@@ -567,7 +639,12 @@ SEMA = """{
  "link": "/varsa-ilgili-sayfa/"
 }"""
 
-SAHNE = f"""Sahne alanları (hepsi isteğe bağlı, sahne başına 1-3 öğe; sahne = satır):
+SAHNE = f"""Sahne alanları (hepsi isteğe bağlı, sahne başına 1-3 öğe; sahne = satır). Görünüm: sarı zemin üstünde beyaz takvim yaprağı; aranan
+rakam tükenmez kalemle daire içine alınır; her sahnede yaprak kopar. Yazılar cümle düzeninde (tamamı büyük harf yok):
+- "cevap": {{"ust": "Evde bakım maaşı, Ocak 2027", "on": "≈" (yalnız tahminse), "deger": 17239, "birim": "TL|%", "alt": "bugün 15.755 TL", "kelime": "rakamın geçtiği kelime"}}
+   (ARANAN CEVAP: kalem rakamı daire içine alır; videoda en çok 2 sahne; altına en çok 1 küçük karakter: y 1085, olcek 0.55; sayı yerine kısa metin: "metin": "15 Şubat")
+- "takvim": {{"ay": "2027-02", "baslik": ["Zamlı ilk ödeme", "15 Şubat"], "gun": [15], "hazir": [], "eski": [], "kelime": "15"}}
+   (ay takvimi: "gun" söylenince kalem o günü daire içine alır; "hazir" baştan işaretli gün; "eski" üstü çizilen yanlış gün; başka öğe ve karakter koyma)
 - "oyuncular": [{{"id": "a", "k": KARAKTER, "ifade": IFADE, "x": 200-880, "y": 800-1100, "olcek": 0.5-1.0, "giris": "yok|zipla|sol|sag|alt",
    "olaylar": [{{"kelime": "satırdaki bir kelime", "ifade": IFADE, "eylem": "kucul|erit|titre|zipla|git", "deger": 0.4-0.9}}]}}]
 - "baslik": ["üst başlık 1. satır", "2. satır"] (kısa)
@@ -591,6 +668,18 @@ KARAKTER = {KARAKTER}  (yuzluk = gözlü 100 TL, dolar = yeşil dolar, yuzde = %
 ev = kiralık ev, enflasyon = aç mor canavar (kötü karakter), kumbara = kumbara,
 kadin = genç çalışan kadın, erkek = genç çalışan erkek, emekli = emekli amca (gözlüklü), evsahibi = ev sahibi / patron (takım elbise))
 IFADE = {IFADE} · DEKOR = {DEKOR}"""
+
+KURALLAR_CEVAP = """CEVAP VİDEOSU KURALLARI (uymazsan senaryo reddedilir). İzleyici bu soruyu arıyor; cevabı saklamak yok:
+1. İlk satır (s0) CEVABIN KENDİSİ: aranan rakam ya da gün ilk cümlede, en fazla 10 kelime, soru değil. "Evde bakım maaşı Ocak'ta yaklaşık 17.239 lira."
+2. İlk sahnede "cevap" ya da "takvim" öğesi ZORUNLU; ilk karede ne aradığı ve cevabı görünür. "kanca" alanını YAZMA.
+3. İkinci satır "Ama" ile başlar ve yeni bir merak açar: hangi gün yatar, kim farklı alır, hangi koşulda değişir, ne zaman kesinleşir.
+4. 6-9 satır, toplam 45-85 kelime (18-32 sn). Cümleler 5-9 kelime, hiçbiri 13 kelimeden uzun. Sade konuşma dili, "sen" dili. İzleyici 35 yaş üstü: yavaş ve net.
+5. Ortada bir hesap ya da tablo sahnesi ("adimlar" ya da "tablo"): rakam nereden geliyor, tek bakışta. Sonraki satır somut bir sonuç söyler (kaç lira fark, hangi gün).
+6. Rakam: YALNIZ VERİ PAKETİNDEKİ rakamlar; cümle başına en çok 1, seste yuvarlanabilir ("yaklaşık"). Altyazıda rakamı rakamla yaz ("17.239 TL"); "~" yok, "yaklaşık" yaz. Tahminse "tahmin"/"yaklaşık" sözü ve kesinleşeceği gün mutlaka geçer.
+7. Son satır ilk satıra bağlanır (döngü): aynı rakamı ya da günü tekrar eder ve tek bir işe yönlendirir ("takvimde 15 Şubat'ı işaretle"). "Abone ol, beğen, kaydet, paylaş, etiketle" YOK.
+8. Yatırım tavsiyesi ve siyaset YOK: kişi, parti, hükümet, kurum yorumu yok; yalnız rakam ve tarih. Kalıp ifadeler yasak: "peki ya", "bu videoda", "merhaba", "sonuna kadar izle".
+9. Rakamlı her sahnede "kaynak" alanı. Karakter en çok 3 sahnede ve küçük.
+10. Başlık = arama sorusu + cevap: "Evde bakım maaşı Ocak 2027 ne kadar? Tahmin 17.239 TL", "SSK emekli maaşı hangi gün yatar? Son hanene bak". Tamamı büyük harf yok."""
 
 KURALLAR = """SENARYO KİTABI (uymazsan senaryo reddedilir):
 1. İlk satır (s0) SORU DEĞİL, İDDİA: en fazla 9 kelime, tek ve belirli merak boşluğu, sessizde de anlaşılır. İlk sahnede karakter zaten olayın içinde.
@@ -638,20 +727,23 @@ def trend_blok():
 
 
 def istem(p, gecmis_basliklar, duzeltme=""):
-    return f"""Sen Parafomo'nun "Para hikâyeleri" senaristisin: Türkçe, 35-50 saniyelik, düz vektör karakterli animasyon Shorts/Reels.
-Kaan'ın beğendiği tarz: yüzü olan karakter, ilk saniyede merak, rakamlar çizimle, izleyiciye soruyla biten kısa hikâye.
+    cevap = tur_of(p) == "cevap"
+    giris = ("""Sen Parafomo'nun "Cevap" videolarının senaristisin: Türkçe, 18-32 saniyelik Shorts/Reels. İzleyici telefonda maaşını, yardımını,
+ödeme gününü arayan biri; ilk saniyede cevabı görür, kalan sürede kendi durumunu anlar.""" if cevap else
+             """Sen Parafomo'nun "Para hikâyeleri" senaristisin: Türkçe, 35-50 saniyelik, düz vektör karakterli animasyon Shorts/Reels.
+Kaan'ın beğendiği tarz: yüzü olan karakter, ilk saniyede merak, rakamlar çizimle, izleyiciye soruyla biten kısa hikâye.""")
+    return f"""{giris}
 
 KONU: {p['konu']}
-KALIP: {p['kalip']} (merak = mekanizma açıklayıcı; dram = para karakteri birinci ağızdan konuşur; vs = kim kazanır;
-ozaman = o zaman/şimdi; efsane = yanlış inanışı yıkar; kissa = kısa ders hikâyesi, karakterlerle)
-TEMA: {p['tema']}
+{"" if cevap else f"""KALIP: {p['kalip']} (merak = mekanizma açıklayıcı; dram = para karakteri birinci ağızdan konuşur; vs = kim kazanır;
+ozaman = o zaman/şimdi; efsane = yanlış inanışı yıkar; kissa = kısa ders hikâyesi, karakterlerle)"""}
 
 VERİ PAKETİ (doğrulanmış; BAŞKA RAKAM KULLANMA):
 - """ + "\n- ".join(p["veri"]) + f"""
 Kaynak: {p['kaynak']}
 Sitedeki ilgili sayfa (açıklama ve "link" alanında kullan): {('parafomo.com' + p['link']) if p.get('link') else 'yok'}
-{trend_blok()}
-{KURALLAR}
+{"" if cevap else trend_blok()}
+{KURALLAR_CEVAP if cevap else KURALLAR}
 
 {SAHNE}
 
@@ -681,11 +773,13 @@ def sayilar(metin):
 def kontrol(spec, p):
     hata = []
     L = spec.get("lines") or []
-    if not 8 <= len(L) <= 12:
-        hata.append(f"satır sayısı {len(L)} (8-11 olmalı)")
+    cevap = tur_of(p) == "cevap"
+    enaz, encok = (6, 10) if cevap else (8, 12)
+    if not enaz <= len(L) <= encok:
+        hata.append(f"satır sayısı {len(L)} ({'6-9' if cevap else '8-11'} olmalı)")
     toplam = sum(len(l.get("say", "").split()) for l in L)
-    if not 70 <= toplam <= 115:
-        hata.append(f"toplam {toplam} kelime (75-105 olmalı)")
+    if not ((42 <= toplam <= 100) if cevap else (70 <= toplam <= 115)):
+        hata.append(f"toplam {toplam} kelime ({'45-85' if cevap else '75-105'} olmalı)")
     for l in L:
         for cumle in re.split(r"[.!?]", l.get("say", "")):
             if len(cumle.split()) > 13:
@@ -694,11 +788,18 @@ def kontrol(spec, p):
         s0 = L[0].get("say", "")
         if "?" in s0:
             hata.append("ilk satır soru olmamalı (iddia)")
-        if len(s0.split()) > 10:
-            hata.append(f"ilk satır {len(s0.split())} kelime (en çok 9)")
+        if len(s0.split()) > (14 if cevap else 10):   # seste yazıyla rakam ("on yedi bin iki yüz otuz dokuz") kelime sayısını şişirir
+            hata.append(f"ilk satır {len(s0.split())} kelime (en çok {13 if cevap else 9})")
+        if cevap:
+            c0 = L[0].get("cap", "")
+            sc0 = ((spec.get("data") or {}).get("scenes") or [{}])[0]
+            if not (sc0.get("cevap") or sc0.get("takvim")):
+                hata.append("ilk sahnede 'cevap' ya da 'takvim' öğesi yok (izleyici cevabı ilk karede görmeli)")
+            if not re.search(r"\d", c0):
+                hata.append("ilk satırın altyazısında aranan rakam ya da gün yok")
         if not any(_norm(l.get("say", "")).startswith("ama") for l in L[1:4]):
             hata.append("ilk 'Ama…' satırı s1-s3 arasında olmalı")
-        if not any("?" in l.get("say", "") for l in L[-3:]):
+        if not cevap and not any("?" in l.get("say", "") for l in L[-3:]):
             hata.append("son 3 satırda açık uçlu soru yok")
         # Kök eşleşmesi (ilk 5 harf) + rakamlar: Türkçe ekler ("altın"/"altına", "lira"/"lirayı") tam kelime
         # eşleşmesini bozuyordu → 30.11 gecesi on-yil-10-bin 3 turda da düştü.
@@ -729,11 +830,25 @@ def kontrol(spec, p):
         if not yakin:
             hata.append(f"pakette olmayan rakam: {n}")
     d = spec.get("data") or {}
-    if d.get("tema") not in ("gece", "alacakaranlik", "dram"):
-        hata.append("tema geçersiz")
     k = d.get("kanca") or []
-    if not k or sum(len(x.split()) for x in k) > 6:
+    if cevap:
+        d.pop("kanca", None)   # cevap türünde kanca kartı yok: ilk sahnenin kendisi cevap
+    elif not k or sum(len(x.split()) for x in k) > 6:
         hata.append("kanca kartı boş ya da 6 kelimeden uzun")
+    buyuk = [x for x in list(k) + [y for sc in d.get("scenes") or [] for y in (sc.get("baslik") if isinstance(sc.get("baslik"), list) else [sc.get("baslik") or ""])]
+             if len(re.findall(r"[A-ZÇĞİÖŞÜ]{4,}", x)) >= 2]
+    if buyuk:
+        hata.append(f"tamamı büyük harf başlık: {buyuk[0][:40]} (cümle düzeni yaz)")
+    for sc in d.get("scenes") or []:
+        tk = sc.get("takvim")
+        if tk:
+            if not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", str(tk.get("ay", ""))):
+                hata.append(f"takvim ayı geçersiz: {tk.get('ay')} (YYYY-AA)")
+            elif not all(isinstance(g, int) and 1 <= g <= 31 for a in ("gun", "hazir", "eski") for g in tk.get(a) or []):
+                hata.append("takvim günleri 1-31 arası tam sayı olmalı")
+        cv = sc.get("cevap")
+        if cv and not cv.get("metin") and not isinstance(cv.get("deger"), (int, float)):
+            hata.append("cevap.deger sayı olmalı (ya da 'metin' ver)")
     ids = {l.get("id") for l in L}
     for sc in d.get("scenes") or []:
         if sc.get("line") not in ids:
@@ -821,16 +936,27 @@ ONCELIK = ["emekli", "sosyal", "meslek", "altin-enflasyon", "ayni-maas", "cocuk"
 # "emeklinin Ocak 2027 zamlı maaş tablosu" 285–470 bin. Sezon dışında eski sıra (tüm aileler) geri gelir.
 ZAM_SEZONU = ("2026-12-05", "2027-01-15")
 # asgari-altin dışarıda: zam tablosu değil ve zayıf (#41: 43 izlenme); asgari ücret açıklanınca asgari-saatlik tetiklenir.
-ZAM_AILELERI = {"emekli", "sosyal", "meslek", "kira", "asgari-saatlik"}
+ZAM_AILELERI = {"emekli", "sosyal", "meslek", "kira", "asgari-saatlik", "takvim"}
+# 2027 haftalık düzeni (Kaan onayıyla kurulan plan, agent/plan/strateji-2027.md): haftada 7 video — Pazar "Bu hafta kimlere para yatıyor?",
+# Pazartesi–Perşembe "Cevap", Cuma–Cumartesi "Para hikâyesi". 31 Mart 2027'ye kadar DEĞİŞMEZ; yalnız konu veriyle seçilir.
+HIKAYE_GUNLERI = {4, 5}   # Cuma, Cumartesi (Python haftanın günü: 0 = Pazartesi)
+TAKVIM_GUNU = 6           # Pazar
 
 
-def sec(P, gecmis, bugun=None):
+def sec(P, gecmis, bugun=None, yayin=None):
     """Konu seçimi: (0) zam sezonunda yalnız zam aileleri; (1) resmî verisi değişmiş aile (olay: yeni TÜFE ayı, yeni kira
     tavanı, yeni asgari ücret, yeni kart faizi) öne geçer; (2) yoksa en uzun süredir kullanılmayan AİLE (aynı ailenin yıl
     varyantları art arda gelmesin); (3) aile içinde en uzun süredir kullanılmayan paket."""
     bugun = bugun or dt.date.today().isoformat()
+    yayin = yayin or dt.date.fromisoformat(bugun)
+    if yayin.weekday() == TAKVIM_GUNU and (h := [p for p in P if p["id"] == "takvim-hafta"]):
+        return h[0], "Pazar takvimi"
+    P = [p for p in P if p["id"] != "takvim-hafta"] or P
     if ZAM_SEZONU[0] <= bugun <= ZAM_SEZONU[1]:
         P = [p for p in P if p["aile"] in ZAM_AILELERI] or P
+    else:
+        istenen = "hikaye" if yayin.weekday() in HIKAYE_GUNLERI else "cevap"
+        P = [p for p in P if tur_of(p) == istenen] or P
     aile_t, paket_t, olay = gecmis.get("aileler", {}), gecmis.get("paketler", {}), gecmis.get("olay", {})
     tetik = [p for p in P if p.get("olay") and olay.get(p["id"]) not in (None, p["olay"])]
     if tetik:
@@ -855,6 +981,21 @@ def yerlesim_duzelt(spec):
             sc.pop("baslik", None)
         if sc.get("cubuk") and sc.get("vs"):
             sc.pop("vs")
+        if sc.get("takvim"):   # ay takvimi yaprağı doldurur: tek başına (Marka 2027)
+            for k in ("oyuncular", "dekor", "sayi", "soru", "vs", "cubuk", "baslik", "tablo", "liste", "sohbet", "adimlar", "cevap", "etiket"):
+                sc.pop(k, None)
+            sc["takvim"].pop("y", None)
+            continue
+        if sc.get("cevap"):   # cevap kartı üstte; altında en çok bir küçük karakter
+            for k in ("dekor", "sayi", "soru", "vs", "cubuk", "baslik", "tablo", "liste", "sohbet", "adimlar", "etiket"):
+                sc.pop(k, None)
+            sc["cevap"]["y"] = 330
+            for o in (sc.get("oyuncular") or [])[:1]:
+                o.update({"x": 540, "y": 1090, "olcek": min(0.58, float(o.get("olcek", 0.55)))})
+                for ev in o.get("olaylar", []):
+                    ev.pop("x", None); ev.pop("y", None)
+            sc["oyuncular"] = (sc.get("oyuncular") or [])[:1]
+            continue
         if sc.get("adimlar"):   # adım adım hesap kartı tek başına (katalog #3, 2026-11-30)
             for k in ("oyuncular", "dekor", "sayi", "soru", "vs", "cubuk", "baslik", "tablo", "liste", "sohbet"):
                 sc.pop(k, None)
@@ -960,10 +1101,11 @@ def main():
         pass
     if not a.sadece_yeni_veri:   # gündüz yoklamasında radarlar yenilenmez (ucuz kalsın); üretilecekse aşağıda
         trend_tazele()
-    P = paketler()
+    yayin = dt.date.today() + dt.timedelta(days=hikaye_bekleyen())   # videonun çıkacağı gün (şeritte bekleyenler önce çıkar)
+    P = paketler() + takvim_paketleri(yayin)
     if a.paket:
         P = [p for p in P if p["id"] == a.paket] or sys.exit(f"paket yok: {a.paket}")
-    p, neden = sec(P, gecmis)
+    p, neden = (P[0], "elle seçildi") if a.paket else sec(P, gecmis, yayin=yayin)
     if a.yokla:   # event-short.py: ağ/LLM yok, yalnız karar satırı
         print("YENI_VERI " + json.dumps({"paket": p["id"], "olay": p.get("olay", "")}, ensure_ascii=False)
               if neden == "yeni veri" else "YENI_VERI_YOK")
@@ -1012,8 +1154,9 @@ def main():
             slug = slug[:54].strip("-") + "-" + dt.date.today().strftime("%m%d")
     except Exception:
         pass
-    spec.update({"slug": slug, "format": "para_hikayesi", "style": "isometric", "scene": "generic.js", "short": True,
-                 "engine": "hikaye", "lead": 0.05, "series": "Para Hikâyeleri", "skin": "iso"})
+    bicim = "cevap" if tur_of(p) == "cevap" else "para_hikayesi"
+    spec.update({"slug": slug, "format": bicim, "style": "isometric", "scene": "generic.js", "short": True,
+                 "engine": "hikaye", "lead": 0.05, "series": "Cevap" if bicim == "cevap" else "Para Hikâyeleri", "skin": "iso"})
     spec["title"] = re.sub(r"\s*#shorts\s*$", "", spec["title"], flags=re.I)[:85]
     yerlesim_duzelt(spec)
     sp = os.path.join(ROOT, "public", "social", "scenarios", f"{slug}.anim.json")
@@ -1066,7 +1209,7 @@ def main():
         if neden == "yeni veri":
             tarih = ["--tarih", dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat()]
         subprocess.run([PY, os.path.join(HERE, "kuyruk.py"), "ekle", slug, "--title", spec["title"] + " #Shorts",
-                        "--style", "hikaye", "--format", "para_hikayesi"] + tarih, check=False)
+                        "--style", "hikaye", "--format", bicim] + tarih, check=False)
         try:   # panel senaryo kartı
             plan = json.load(open(PLAN, encoding="utf-8"))
             plan.setdefault("senaryolar", []).insert(0, {

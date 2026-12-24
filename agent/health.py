@@ -161,8 +161,8 @@ def kuyruk_status():
         pass
     except Exception as e:
         out["uyari"].append(f"oto.json okunamadı ({type(e).__name__})")
-    if out["onayli"] < 3:
-        out["uyari"].append(f"onaylı video stoğu {out['onayli']} (<3; günde 2 yayın yuvası) → kuyruk.py liste + onayla")
+    if out["onayli"] < 1:   # 2027 planı: günde bir video (19:00); gece bir tane üretilir
+        out["uyari"].append("onaylı video stoğu 0 (günde 1 yayın yuvası) → kuyruk.py liste + onayla ya da hikaye_uret.py --kuyruk")
     return out
 
 

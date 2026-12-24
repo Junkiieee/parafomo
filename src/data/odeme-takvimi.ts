@@ -17,6 +17,7 @@ import { releaseOf } from './tuik';
 import { TAHMIN_VAR, ZAM_KESIN, kisaTutar, tutar, type GrupId } from './tutarlar';
 
 export const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+export const GUN_KISA = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];   // "Paz" yalnız Pazar (Pazartesi = Pzt)
 export const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 type Yatis = { tarih: string; url: string };
 const D = durum.odemeler as Record<string, Record<string, Yatis>>;

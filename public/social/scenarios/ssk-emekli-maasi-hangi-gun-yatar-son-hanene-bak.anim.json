@@ -1,0 +1,263 @@
+{
+ "slug": "ssk-emekli-maasi-hangi-gun-yatar-son-hanene-bak",
+ "title": "SSK emekli maaşı hangi gün yatar? Son hanene bak",
+ "description": "SSK emekli maaşı ayın 17'si ile 26'sı arasında yatar. Hangi gün yatacağını tahsis numaranın son hanesi belirler. Tek hanelerle bitenler önce, çift hanelerle bitenler sonra alır. Ödeme günü her ay aynıdır. Resmî tatile denk gelirse SGK günü öne çekebilir ve bunu duyurur.\nKaynak: SGK ödeme takvimi\nKendi hesabını yap: parafomo.com/odeme-takvimi/",
+ "tags": [
+  "ssk emekli maaşı",
+  "emekli maaşı hangi gün yatar",
+  "tahsis numarası son hane",
+  "sgk ödeme takvimi",
+  "emekli maaş günü",
+  "emekli maaşı ödeme günü"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "SSK emekli maaşı ayın on yedisinden itibaren yatar.",
+   "cap": "SSK emekli maaşı ayın 17'sinden itibaren yatar."
+  },
+  {
+   "id": "s1",
+   "say": "Ama senin günün tahsis numaranın son hanesine bağlı.",
+   "cap": "Ama senin günün tahsis numaranın son hanesine bağlı."
+  },
+  {
+   "id": "s2",
+   "say": "Tek rakamla bitenler önce, çift rakamla bitenler sonra alır.",
+   "cap": "Tek rakamla bitenler önce, çift rakamla bitenler sonra alır."
+  },
+  {
+   "id": "s3",
+   "say": "Tabloda kendi son haneni bul.",
+   "cap": "Tabloda kendi son haneni bul."
+  },
+  {
+   "id": "s4",
+   "say": "Sıfırla bitiyorsa maaşın ayın yirmi altısında yatar.",
+   "cap": "Sıfırla bitiyorsa maaşın ayın 26'sında yatar."
+  },
+  {
+   "id": "s5",
+   "say": "Senin günün her ay aynı kalır.",
+   "cap": "Senin günün her ay aynı kalır."
+  },
+  {
+   "id": "s6",
+   "say": "Tatile denk gelirse SGK öne çekip duyurur.",
+   "cap": "Tatile denk gelirse SGK öne çekip duyurur."
+  },
+  {
+   "id": "s7",
+   "say": "Ödemeler ayın on yedisinden başlar; kendi gününü takvime işaretle.",
+   "cap": "Ödemeler ayın 17'sinden başlar; kendi gününü takvime işaretle."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "tahsis numaranın",
+   "son hanesine",
+   "tek haneyle",
+   "çiftler",
+   "son haneni",
+   "her ay aynı",
+   "tatile",
+   "öne çekip",
+   "takvime işaretle"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "SSK emekli maaşı ödeme günü",
+     "metin": "Ayın 17'si",
+     "alt": "son haneye göre 26'sına kadar",
+     "kelime": "17'sinden",
+     "y": 330
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi",
+    "oyuncular": []
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "Senin günün",
+     "son haneye bağlı"
+    ],
+    "etiket": "Tahsis no",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "hanesine",
+        "ifade": "normal",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "liste": {
+     "sol": {
+      "baslik": "Tek hane",
+      "kalemler": [
+       "9, 7, 5",
+       "3, 1",
+       "Önce yatar"
+      ]
+     },
+     "sag": {
+      "baslik": "Çift hane",
+      "kalemler": [
+       "8, 6, 4",
+       "2, 0",
+       "Sonra yatar"
+      ]
+     },
+     "kelime": "çiftler",
+     "y": 300
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s3",
+    "adimlar": {
+     "baslik": "Son haneye göre ödeme günü",
+     "adimlar": [
+      {
+       "etiket": "Son hane 9, 7, 5",
+       "islem": "Tek haneler önce yatar",
+       "sonuc": "17-18-19",
+       "kelime": "Tabloda"
+      },
+      {
+       "etiket": "Son hane 3, 1",
+       "islem": "Tek hanelerin sonu",
+       "sonuc": "20-21",
+       "kelime": "kendi"
+      },
+      {
+       "etiket": "Son hane 8, 6, 4",
+       "islem": "Çift haneler başlar",
+       "sonuc": "22-23-24",
+       "kelime": "son"
+      },
+      {
+       "etiket": "Son hane 2, 0",
+       "islem": "Son sıra",
+       "sonuc": "25-26",
+       "kelime": "haneni"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s4",
+    "takvim": {
+     "ay": "2027-02",
+     "baslik": [
+      "Son hane 0",
+      "Ayın 26'sı"
+     ],
+     "gun": [
+      26
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "26'sında"
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s5",
+    "etiket": "Her ay",
+    "baslik": [
+     "Günün değişmez"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "aynı",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "Tatile denk gelirse",
+     "SGK öne çekebilir"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "öne",
+        "ifade": "normal",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "takvim": {
+     "ay": "2027-02",
+     "baslik": [
+      "İlk ödeme günü",
+      "Ayın 17'si"
+     ],
+     "gun": [
+      17
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "17'sinden"
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   }
+  ]
+ },
+ "comment": "Senin tahsis numaran hangi haneyle bitiyor, maaşın ayın kaçında yatıyor? Kaynak: SGK ödeme takvimi. Kendi gününü bul: parafomo.com/odeme-takvimi/",
+ "link": "/odeme-takvimi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}
