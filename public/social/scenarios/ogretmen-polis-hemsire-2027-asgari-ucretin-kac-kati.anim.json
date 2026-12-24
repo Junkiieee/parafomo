@@ -1,0 +1,392 @@
+{
+ "slug": "ogretmen-polis-hemsire-2027-asgari-ucretin-kac-kati",
+ "title": "Öğretmen, polis, hemşire 2027'de kaç asgari ücret kazanır? Öğretmen 2,49",
+ "description": "Öğretmen 2027'de zam alıyor ama asgari ücretle arasındaki fark daralıyor. Temmuz 2026'da asgari ücretin yaklaşık 2,97 katını alan kadrolu öğretmen, Ocak 2027'de tahminen 2,49 katına iniyor. Sebebi basit: asgari ücret %30,08 arttı, memur zammı ise tahminen %9,42. Meslek tutarları tahminidir; aile yardımı dahil haber tablolarının varsayımıyla hesaplanmıştır, ek ders, nöbet ve fazla mesai kişiye göre değişir. Kesin memur oranı Aralık enflasyonu açıklanınca belli olur.\nKaynak: ÇSGB 2027 asgari ücret; Temmuz 2026 memur maaş tabloları; HMB memur katsayıları; TÜİK TÜFE.\nKendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "tags": [
+  "asgari ücret 2027",
+  "öğretmen maaşı 2027",
+  "polis maaşı 2027",
+  "hemşire maaşı 2027",
+  "memur zammı ocak 2027",
+  "memur maaşı asgari ücret farkı",
+  "parafomo"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Öğretmen 2027'de zam alıyor, fark yine daralıyor.",
+   "cap": "Öğretmen 2027'de zam alıyor, fark yine daralıyor."
+  },
+  {
+   "id": "s1",
+   "say": "Temmuzda Ayşe öğretmen, asgari ücretin yaklaşık iki virgül doksan yedi katını alıyordu.",
+   "cap": "Temmuzda Ayşe öğretmen, asgari ücretin yaklaşık 2,97 katını alıyordu."
+  },
+  {
+   "id": "s2",
+   "say": "Ama Ocakta bu kat tahminen iki virgül kırk dokuza iniyor.",
+   "cap": "Ama Ocakta bu kat tahminen 2,49'a iniyor."
+  },
+  {
+   "id": "s3",
+   "say": "Sebep basit: iki maaş aynı hızda koşmuyor.",
+   "cap": "Sebep basit: iki maaş aynı hızda koşmuyor."
+  },
+  {
+   "id": "s4",
+   "say": "Asgari ücret tam yüzde otuz virgül sıfır sekiz arttı.",
+   "cap": "Asgari ücret tam %30,08 arttı."
+  },
+  {
+   "id": "s5",
+   "say": "Ama memur zammı tahminen yalnız yüzde dokuz virgül kırk iki.",
+   "cap": "Ama memur zammı tahminen yalnız %9,42."
+  },
+  {
+   "id": "s6",
+   "say": "Bu yüzden maaş büyüse de kat sayısı küçülüyor.",
+   "cap": "Bu yüzden maaş büyüse de kat sayısı küçülüyor."
+  },
+  {
+   "id": "s7",
+   "say": "Asıl şaşırtıcı olan: polis de hemşire de aynı yoldan geçiyor.",
+   "cap": "Asıl şaşırtıcı olan: polis de hemşire de aynı yoldan geçiyor."
+  },
+  {
+   "id": "s8",
+   "say": "Sen hangisisin: kat sayısı düşen mi, yükselen mi?",
+   "cap": "Sen hangisisin: kat sayısı düşen mi, yükselen mi?"
+  },
+  {
+   "id": "s9",
+   "say": "Maaşını otuz altı bin beş yüz yirmi bir liraya böl. Fark daralıyor mu, kendin gör.",
+   "cap": "Maaşını 36.521 TL'ye böl. Fark daralıyor mu, kendin gör."
+  }
+ ],
+ "data": {
+  "tema": "alacakaranlik",
+  "kanca": [
+   "ZAM VAR,",
+   "FARK DARALIYOR"
+  ],
+  "vurgu": [
+   "zam",
+   "fark",
+   "daralıyor",
+   "kat",
+   "asgari ücret",
+   "memur zammı",
+   "tahminen",
+   "polis",
+   "hemşire",
+   "böl"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.667,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "daralıyor",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "z",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "daralıyor",
+        "eylem": "kucul",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "etiket": "2027"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 300,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "sol"
+     }
+    ],
+    "baslik": [
+     "AYŞE ÖĞRETMEN",
+     "TEMMUZ 2026"
+    ],
+    "sayi": {
+     "deger": 2.97,
+     "bas": 0,
+     "kelime": "2,97",
+     "y": 520,
+     "not": "2026 asgari ücretinin katı (yaklaşık)",
+     "say": true
+    },
+    "etiket": "Temmuz 2026",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları (öğretmen 1/4, kadrolu)"
+   },
+   {
+    "line": "s2",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 2.97
+     },
+     "b": {
+      "etiket": "Ocak 2027 (tahmini)",
+      "deger": 2.49
+     },
+     "birim": "kat",
+     "not": "Asgari ücretin kaç katı"
+    },
+    "etiket": "Tahmini",
+    "kaynak": "Kaynak: ÇSGB 2027 asgari ücret; memur maaş tabloları, HMB katsayıları"
+   },
+   {
+    "line": "s3",
+    "vs": {
+     "sol": {
+      "k": "zarf",
+      "etiket": "Asgari ücret",
+      "deger": "?"
+     },
+     "sag": {
+      "k": "zarf",
+      "etiket": "Memur maaşı",
+      "deger": "?"
+     }
+    },
+    "baslik": [
+     "İKİ MAAŞ,",
+     "İKİ HIZ"
+    ]
+   },
+   {
+    "line": "s4",
+    "oyuncular": [
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "arttı",
+        "eylem": "zipla",
+        "deger": 0.7
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 30.08,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "30,08",
+     "y": 520,
+     "not": "2027 asgari ücret artışı (kesin)",
+     "say": true
+    },
+    "etiket": "Kesin",
+    "kaynak": "Kaynak: ÇSGB 2027 asgari ücret (22.12.2026)"
+   },
+   {
+    "line": "s5",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 1070,
+      "olcek": 0.667,
+      "giris": "yok"
+     },
+     {
+      "id": "y",
+      "k": "yuzde",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1060,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "yalnız",
+        "eylem": "kucul",
+        "deger": 0.6
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 9.42,
+     "bas": 0,
+     "birim": "%",
+     "kelime": "9,42",
+     "y": 520,
+     "not": "Ocak 2027 memur zammı (tahmini)",
+     "say": true
+    },
+    "etiket": "Tahmini",
+    "kaynak": "Kaynak: HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"
+   },
+   {
+    "line": "s6",
+    "cubuk": {
+     "a": {
+      "etiket": "Asgari ücret",
+      "deger": 30.08
+     },
+     "b": {
+      "etiket": "Memur (tahmini)",
+      "deger": 9.42
+     },
+     "birim": "%",
+     "not": "Zam hızı farkı = kat sayısı düşüyor"
+    },
+    "kaynak": "Kaynak: ÇSGB; HMB memur katsayıları; TÜİK TÜFE"
+   },
+   {
+    "line": "s7",
+    "oyuncular": [
+     {
+      "id": "p",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 320,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "aynı",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "h",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 760,
+      "y": 1020,
+      "olcek": 0.667,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "aynı",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "baslik": [
+     "POLİS DE,",
+     "HEMŞİRE DE"
+    ]
+   },
+   {
+    "line": "s8",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 300,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "yok"
+     },
+     {
+      "id": "h",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 780,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ],
+    "baslik": [
+     "SEN",
+     "HANGİSİSİN?"
+    ],
+    "soru": true
+   },
+   {
+    "line": "s9",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1085,
+      "olcek": 0.717,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "gör",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "sayi": {
+     "deger": 36521,
+     "birim": "₺",
+     "kelime": "36.521",
+     "y": 520,
+     "not": "2027 net asgari ücret (kesin)",
+     "say": false
+    },
+    "etiket": "Kesin",
+    "kaynak": "Kaynak: ÇSGB 2027 asgari ücret (22.12.2026)"
+   }
+  ]
+ },
+ "comment": "Senin maaşın 2027'de asgari ücretin kaç katı kalıyor: fark daralıyor mu, aynı mı? Not: Meslek tutarları tahmini; kesin memur oranı Aralık enflasyonuyla belli olur. Kaynak: ÇSGB 2027 asgari ücret; Temmuz 2026 memur maaş tabloları; HMB memur katsayıları; TÜİK TÜFE. Kendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "link": "/asgari-ucret-hesaplama/",
+ "format": "para_hikayesi",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Para Hikâyeleri",
+ "skin": "iso"
+}

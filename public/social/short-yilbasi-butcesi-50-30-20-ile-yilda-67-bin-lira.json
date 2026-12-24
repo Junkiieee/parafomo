@@ -1,0 +1,126 @@
+{
+  "title": "Yılbaşı bütçesi: 50-30-20 ile yılda 87 bin lira #Shorts",
+  "description": "2027 net asgari ücrete (36.521 TL) 50-30-20 kuralı uygulanınca ayda yaklaşık 7.304 TL, yılda yaklaşık 87 bin TL birikim çıkıyor. Kira zammı ve enflasyon bu planı nasıl zorluyor?\nKaynak/hesap: 36.521 x 0,20 = 7.304,20 TL/ay; 7.304,20 x 12 = 87.650,40 TL (örnek hesap); 2027 asgari ücret net tutarı (resmî, 22.12.2026); kira artış tavanı %31,13 ve Kasım yıllık TÜFE %30,08 (TÜİK)",
+  "tags": [
+    "50-30-20",
+    "bütçe planı",
+    "yılbaşı",
+    "birikim",
+    "asgari ücret",
+    "enflasyon",
+    "parafomo"
+  ],
+  "file": "/root/parafomo/public/social/short-yilbasi-butcesi-50-30-20-ile-yilda-67-bin-lira.mp4",
+  "slug": "yilbasi-butcesi-50-30-20-ile-yilda-67-bin-lira",
+  "format": "shock_number",
+  "engine": "anim",
+  "teknik": "iso",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.35,
+      "t1": 3.974,
+      "cap": "Maaşının yüzde 20'si, yılda yaklaşık 87 bin lira.",
+      "words": [
+        0.35,
+        1.07,
+        1.41,
+        2.01,
+        2.29,
+        2.75,
+        3.09,
+        3.51
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.254,
+      "t1": 13.686,
+      "cap": "2027'nin net asgari ücreti 36.521 lira; yüzde 20'si ayda 7.304 lira, 12 ayda yaklaşık 87 bin.",
+      "words": [
+        4.254,
+        5.594,
+        5.754,
+        6.194,
+        6.674,
+        8.154,
+        8.974,
+        9.314,
+        9.774,
+        10.094,
+        11.034,
+        11.674,
+        11.854,
+        12.234,
+        12.674,
+        13.034
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 13.966,
+      "t1": 20.278,
+      "cap": "Ama kira yüzde 31,13'e kadar artabilir; ihtiyaç payı yüzde 50'yi kolayca aşar.",
+      "words": [
+        13.966,
+        14.486,
+        14.846,
+        15.266,
+        16.466,
+        16.686,
+        17.766,
+        18.166,
+        18.406,
+        18.766,
+        19.266,
+        19.686
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 20.558,
+      "t1": 26.51,
+      "cap": "Çözüm: eğlence dilimini kıs, tasarrufa dokunma; yoksa yüzde 30,08 enflasyon birikimi yer.",
+      "words": [
+        20.558,
+        21.218,
+        21.578,
+        21.978,
+        22.458,
+        22.978,
+        23.678,
+        23.978,
+        24.278,
+        25.018,
+        25.798,
+        26.158
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 26.79,
+      "t1": 34.134,
+      "cap": "Senin maaşında yüzde 20 kaç lira ediyor? Hesapla, yaz. Abone ol, her gün 60 saniyede tek net hesap.",
+      "words": [
+        26.79,
+        27.47,
+        27.97,
+        28.31,
+        28.51,
+        28.83,
+        29.03,
+        29.71,
+        30.51,
+        31.15,
+        31.47,
+        32.03,
+        32.17,
+        32.33,
+        32.57,
+        33.15,
+        33.43,
+        33.59
+      ]
+    }
+  ]
+}

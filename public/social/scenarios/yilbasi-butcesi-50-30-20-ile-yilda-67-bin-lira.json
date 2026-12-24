@@ -1,0 +1,64 @@
+{
+  "slug": "yilbasi-butcesi-50-30-20-ile-yilda-67-bin-lira",
+  "title": "Yılbaşı bütçesi: 50-30-20 ile yılda 67 bin lira",
+  "category": "ŞOK VERİ",
+  "format": "shock_number",
+  "description": "Net asgari ücrete 50-30-20 kuralı uygulanınca ayda yaklaşık 5.615 TL, yılda yaklaşık 67 bin TL birikim çıkıyor. Kira zammı ve enflasyon bu planı nasıl zorluyor, ne yapmalı?\nKaynak/hesap: 28.075,50 x 0,20 = 5.615,10 TL/ay; 5.615,10 x 12 = 67.381,20 TL · senaryodaki hesap; 2026 asgari ücret net tutarı (resmî)",
+  "tags": [
+    "50-30-20",
+    "bütçe planı",
+    "yılbaşı",
+    "birikim",
+    "asgari ücret",
+    "enflasyon",
+    "parafomo"
+  ],
+  "segments": [
+    {
+      "kind": "hook",
+      "eyebrow": "ŞOK VERİ",
+      "spoken": "Maaşının yüzde 20'si, yılda yaklaşık 67 bin lira.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank with coins"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Net 28.075,50 liralık maaşta yüzde 20, ayda 5.615,10 lira eder; 12 ay, yaklaşık 67 bin.",
+      "visual": {
+        "type": "object",
+        "query": "calculator"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Ama kira yüzde 31,13'e kadar artabilir, ihtiyaç dilimi yüzde 50'yi hızla aşar.",
+      "visual": {
+        "type": "object",
+        "query": "house keys"
+      }
+    },
+    {
+      "kind": "point",
+      "spoken": "Çözüm: eğlence dilimini kıs, tasarrufa dokunma; yoksa yüzde 30,08 enflasyon birikimi yer.",
+      "visual": {
+        "type": "object",
+        "query": "wallet"
+      }
+    },
+    {
+      "kind": "cta",
+      "spoken": "Senin maaşında yüzde 20 kaç lira ediyor? Hesapla, yaz. Abone ol, her gün 60 saniyede tek net hesap.",
+      "visual": {
+        "type": "object",
+        "query": "piggy bank with coins"
+      }
+    }
+  ],
+  "number_source": {
+    "number": "yılda yaklaşık 67 bin lira",
+    "calc": "28.075,50 x 0,20 = 5.615,10 TL/ay; 5.615,10 x 12 = 67.381,20 TL",
+    "source": "senaryodaki hesap; 2026 asgari ücret net tutarı (resmî)"
+  }
+}

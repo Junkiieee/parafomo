@@ -1,57 +1,57 @@
 {
-  "updated": "2026-12-23T06:00+00:00",
+  "updated": "2026-12-24T06:00+00:00",
   "source": "Yahoo Finance (GC=F ons altın, USDTRY=X kur); gram = ons/31.1035 × USDTRY",
-  "gram_tl_now": 5968.1,
-  "oz_usd_now": 3607.3,
+  "gram_tl_now": 5989.87,
+  "oz_usd_now": 3618.6,
   "ytd": {
     "label": "Yıl başından beri",
     "gram_tl_then": 5994.79,
-    "gram_tl_now": 5968.1,
-    "return_tl_pct": -0.4,
+    "gram_tl_now": 5989.87,
+    "return_tl_pct": -0.1,
     "oz_usd_then": 4341.1,
-    "oz_usd_now": 3607.3,
-    "return_usd_pct": -16.9
+    "oz_usd_now": 3618.6,
+    "return_usd_pct": -16.6
   },
   "periods": [
     {
       "label": "1 yıl",
       "years": 1,
       "gram_tl_then": 5994.79,
-      "gram_tl_now": 5968.1,
-      "return_tl_pct": -0.4,
+      "gram_tl_now": 5989.87,
+      "return_tl_pct": -0.1,
       "oz_usd_then": 4341.1,
-      "oz_usd_now": 3607.3,
-      "return_usd_pct": -16.9
+      "oz_usd_now": 3618.6,
+      "return_usd_pct": -16.6
     },
     {
       "label": "3 yıl",
       "years": 3,
       "gram_tl_then": 1966.31,
-      "gram_tl_now": 5968.1,
-      "return_tl_pct": 203.5,
+      "gram_tl_now": 5989.87,
+      "return_tl_pct": 204.6,
       "oz_usd_then": 2071.8,
-      "oz_usd_now": 3607.3,
-      "return_usd_pct": 74.1
+      "oz_usd_now": 3618.6,
+      "return_usd_pct": 74.7
     },
     {
       "label": "5 yıl",
       "years": 5,
       "gram_tl_then": 781.36,
-      "gram_tl_now": 5968.1,
-      "return_tl_pct": 663.8,
+      "gram_tl_now": 5989.87,
+      "return_tl_pct": 666.6,
       "oz_usd_then": 1828.6,
-      "oz_usd_now": 3607.3,
-      "return_usd_pct": 97.3
+      "oz_usd_now": 3618.6,
+      "return_usd_pct": 97.9
     },
     {
       "label": "10 yıl",
       "years": 10,
       "gram_tl_then": 130.33,
-      "gram_tl_now": 5968.1,
-      "return_tl_pct": 4479.2,
+      "gram_tl_now": 5989.87,
+      "return_tl_pct": 4495.9,
       "oz_usd_then": 1150.0,
-      "oz_usd_now": 3607.3,
-      "return_usd_pct": 213.7
+      "oz_usd_now": 3618.6,
+      "return_usd_pct": 214.7
     }
   ],
   "yearly": [
@@ -117,6 +117,6 @@
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 4479.2,
-  "headline_return_usd_pct": 213.7
+  "headline_return_tl_pct": 4495.9,
+  "headline_return_usd_pct": 214.7
 }

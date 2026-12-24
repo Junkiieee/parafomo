@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
@@ -23,7 +23,7 @@
     },
     {
       "date": "2026-12-24",
-      "time": "1:05am",
+      "time": "3:44am",
       "region": "JPY",
       "impact": "High",
       "title": "BOJ Gov Ueda Speaks",
@@ -45,6 +45,15 @@
       "impact": "High",
       "title": "TCMB faiz kararı (PPK)",
       "hook": "Yılın ilk faiz kararı — Aralık enflasyonu ve Ocak zamlarından sonra; faiz kararı explainer'ı.",
+      "time": "",
+      "source": "tcmb"
+    },
+    {
+      "date": "2027-01-28",
+      "region": "TR",
+      "impact": "Medium",
+      "title": "TCMB PPK toplantı özeti",
+      "hook": "Karar gerekçesi yorumu.",
       "time": "",
       "source": "tcmb"
     }

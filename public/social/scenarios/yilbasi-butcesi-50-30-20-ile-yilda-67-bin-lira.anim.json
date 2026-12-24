@@ -1,0 +1,119 @@
+{
+  "slug": "yilbasi-butcesi-50-30-20-ile-yilda-67-bin-lira",
+  "title": "Yılbaşı bütçesi: 50-30-20 ile yılda 87 bin lira",
+  "description": "2027 net asgari ücrete (36.521 TL) 50-30-20 kuralı uygulanınca ayda yaklaşık 7.304 TL, yılda yaklaşık 87 bin TL birikim çıkıyor. Kira zammı ve enflasyon bu planı nasıl zorluyor?\nKaynak/hesap: 36.521 x 0,20 = 7.304,20 TL/ay; 7.304,20 x 12 = 87.650,40 TL (örnek hesap); 2027 asgari ücret net tutarı (resmî, 22.12.2026); kira artış tavanı %31,13 ve Kasım yıllık TÜFE %30,08 (TÜİK)",
+  "tags": [
+    "50-30-20",
+    "bütçe planı",
+    "yılbaşı",
+    "birikim",
+    "asgari ücret",
+    "enflasyon",
+    "parafomo"
+  ],
+  "format": "shock_number",
+  "style": "isometric",
+  "scene": "generic.js",
+  "short": true,
+  "data": {
+    "eyebrow": "%20 TASARRUF KURALI",
+    "scenes": [
+      {
+        "type": "big_number",
+        "head": "Maaşının beşte biri",
+        "data": {
+          "icon": "piggy",
+          "value": 87,
+          "unit": "₺",
+          "suffix": "bin",
+          "label": "Yılda yaklaşık 87 bin lira"
+        },
+        "line": "s0"
+      },
+      {
+        "type": "compare",
+        "head": "Aylık pay, yıllık birikim",
+        "data": {
+          "a": {
+            "label": "Ayda",
+            "value": 7304.2
+          },
+          "b": {
+            "label": "12 ayda",
+            "value": 87650
+          },
+          "unit": "₺",
+          "note": "12 AY BİRİKİM"
+        },
+        "line": "s1"
+      },
+      {
+        "type": "bars",
+        "head": "İhtiyaç payı zorlanıyor",
+        "data": {
+          "items": [
+            {
+              "label": "Kira artış tavanı",
+              "value": 31.13
+            },
+            {
+              "label": "İhtiyaç payı",
+              "value": 50
+            }
+          ],
+          "unit": "%",
+          "suffix": "",
+          "hl": 1
+        },
+        "line": "s2"
+      },
+      {
+        "type": "icon_text",
+        "head": "Çözüm: harcamayı kıs",
+        "data": {
+          "icon": "percent",
+          "text": "*Eğlenceyi* kıs, *tasarrufa* dokunma"
+        },
+        "line": "s3"
+      },
+      {
+        "type": "cta",
+        "head": "Sıra sende",
+        "data": {
+          "l1": "SENİN MAAŞINDA",
+          "l2": "YÜZDE 20 KAÇ TL?",
+          "sub": "NET MAAŞ HESAPLAMA · ÜCRETSİZ"
+        },
+        "line": "s4"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "s0",
+      "say": "Maaşının yüzde 20'si, yılda yaklaşık 87 bin lira.",
+      "cap": "Maaşının yüzde 20'si, yılda yaklaşık 87 bin lira."
+    },
+    {
+      "id": "s1",
+      "say": "2027'nin net asgari ücreti 36.521 lira; yüzde 20'si ayda 7.304 lira, 12 ayda yaklaşık 87 bin.",
+      "cap": "2027'nin net asgari ücreti 36.521 lira; yüzde 20'si ayda 7.304 lira, 12 ayda yaklaşık 87 bin."
+    },
+    {
+      "id": "s2",
+      "say": "Ama kira yüzde 31,13'e kadar artabilir; ihtiyaç payı yüzde 50'yi kolayca aşar.",
+      "cap": "Ama kira yüzde 31,13'e kadar artabilir; ihtiyaç payı yüzde 50'yi kolayca aşar."
+    },
+    {
+      "id": "s3",
+      "say": "Çözüm: eğlence dilimini kıs, tasarrufa dokunma; yoksa yüzde 30,08 enflasyon birikimi yer.",
+      "cap": "Çözüm: eğlence dilimini kıs, tasarrufa dokunma; yoksa yüzde 30,08 enflasyon birikimi yer."
+    },
+    {
+      "id": "s4",
+      "say": "Senin maaşında yüzde 20 kaç lira ediyor? Hesapla, yaz. Abone ol, her gün 60 saniyede tek net hesap.",
+      "cap": "Senin maaşında yüzde 20 kaç lira ediyor? Hesapla, yaz. Abone ol, her gün 60 saniyede tek net hesap."
+    }
+  ],
+  "skin": "cutpaper"
+}
