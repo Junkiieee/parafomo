@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-25
+**Yenilenen yazı:** [Brüt Asgari Ücret 2027 Ne Kadar? 42.966 TL ve Netten Farkı](/blog/brut-asgari-ucret-2026-ne-kadar-netten-farki)
+Neden: yazı 2027 için %20-35 senaryo tablosu taşıyordu; 25 Ara Resmî Gazete (sayı 33471) brütü 42.966 TL kesinleştirdi → ilk paragraf, başlık, 2027 kesinti/işveren tabloları, SSS güncellendi, senaryo bölümü silindi.
+
 ## 2026-12-24
 **Yayınlanan yazı:** [2026'da Hangi Yatırım Ne Kazandırdı? Altın, Dolar, Borsa](/blog/2026-hangi-yatirim-ne-kazandirdi-altin-dolar-borsa-mevduat)
 Seçim kaynağı: backlog yerine yıl sonu fırsatı (kuyruk+backlog boş, 1-3 gün içinde TR 🔴 olay yok, GSC fırsatları mevcut sayfalarca karşılanıyor); 7 aracın 2026 TL getirisi + 100.000 TL + reel getiri tablosu, getiri sayfalarına iç link.
