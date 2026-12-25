@@ -1,7 +1,7 @@
 {
  "_aciklama": "Asgari ücret — /asgari-ucret-hesaplama tek kaynağı. guncel = yürürlükteki yıl; yeni = Aralık'ta açıklanan gelecek yıl (null → henüz açıklanmadı). Yeni tutar açıklanınca: yeni = {yil, brut, net, aciklanma (YYYY-MM-DD), kaynak: [≥2 URL]} yaz (brut veya net yeterli; diğeri brut×0,85 ile hesaplanır — asgari ücret 2022'den beri gelir ve damga vergisinden istisna, kesinti yalnız SGK %14 + işsizlik %1). 1 Ocak'ta yeni → guncel'e taşınır, eski guncel gecmis'e eklenir.",
  "_kaynak": "Resmî Gazete / ÇSGB (2026 tutarları: Alomaliye, EY, ÇSGB — doğrulandı 2026-08); işveren oranları 2026: SGK işveren %21,75 + işsizlik işveren %2 = 40.874,63 ₺ (Kolay İK, Hesapkurdu, Av. Kazım Ceylan — doğrulandı 2026-10-18)",
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "guncel": {
   "yil": 2026,
   "brut": 33030.0,
@@ -10,9 +10,10 @@
  },
  "yeni": {
   "yil": 2027,
-  "brut": 42965.88,
-  "net": 36521.0,
+  "brut": 42966.0,
+  "net": 36521.1,
   "aciklanma": "2026-12-22",
+  "resmi_gazete": "2026-12-25 sayı 33471: Asgari Ücret Tespit Komisyonu Kararı 2026/1, günlük brüt 1.432,20 TL <https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf>",
   "kaynak": [
    "Gazete Oksijen: 2027 asgari ücreti belli oldu: Net 36 bin 521 lira - Gazete Oksijen <https://news.google.com/rss/articles/CBMilAFBVV95cUxQUVd4eEdIazRyZk5SR0ZmS0t3U0FidWdyTHVNazI3SWpEUHdHV3dnb19XX0lqZzZGNFZzYXloVmVaWGRpTTVWZmdSV0JsTlY2Qm9RdUxTUC1KQ1pRcTY4WkJnbTdjWC1uc3B6UUE4d0lHZ0g2QXhkU1JsU21JelNBbmpjLURuMVdNb0traHo1U21NZXl5?oc=5>",
    "CGTN Türk: 2027 \"Asgari Ücret\" belli oldu: Net 36.521 TL - CGTN Türk <https://news.google.com/rss/articles/CBMifEFVX3lxTE1IdXI0cDFmS3dFTFpwOFJsLW5JZ0d4d3dxMmVPQVN1cmJUTzQ0eGFIdnNsN1V5b2VydzlFUUlrS0dEMWQzeE5zVTJmQk94RmJtUDc2dWk5ZmRDWDRFNUNaYldSb1ZmZm12NTloZy1KUVdfc1hvNC03c1pKR3A?oc=5>",

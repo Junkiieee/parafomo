@@ -2,17 +2,18 @@
 title: "Asgari Ücret 2027 Zammı Neleri Etkiler? 12 Ödeme Tablosu"
 description: "Asgari ücret 2027'de net 36.521 TL oldu (%30,08). Bağ-Kur, GSS, işsizlik maaşı, MESEM, borçlanma ve yardım sınırları ne kadar oldu? Tek tabloda."
 pubDate: 2026-12-23
+updatedDate: 2026-12-25
 category: "Kişisel Finans"
 tags: ["asgari ücret 2027", "asgari ücrete bağlı ödemeler", "bağ-kur primi 2027", "işsizlik maaşı 2027", "gss primi 2027", "mesem maaşı 2027"]
 readingTime: 8
 featured: false
 faq:
   - q: "2027 asgari ücret ne kadar oldu?"
-    a: "2027 asgari ücreti 22 Aralık 2026'da net 36.521 TL olarak açıklandı. 2026'daki 28.075,50 TL'ye göre artış yüzde 30,08'dir. Asgari ücret vergiden istisna olduğu için brüt tutar net ÷ 0,85 ile yaklaşık 42.965,88 TL'dir."
+    a: "2027 asgari ücreti 22 Aralık 2026'da net 36.521 TL olarak açıklandı. 2026'daki 28.075,50 TL'ye göre artış yüzde 30,08'dir. 25 Aralık 2026 tarihli Resmî Gazete'de yayımlanan karara göre günlük brüt 1.432,20 TL, aylık brüt 42.966 TL'dir (kuruşuyla net 36.521,10 TL)."
   - q: "Asgari ücret artınca Bağ-Kur primi ne kadar olur?"
-    a: "En düşük Bağ-Kur primi brüt asgari ücretin yüzde 35,75'idir; primini zamanında ödeyene 5 puan Hazine indirimi uygulanır. Oranlar değişmezse 2027'de en düşük prim indirimle 13.212,01 TL, indirimsiz 15.360,30 TL olur."
+    a: "En düşük Bağ-Kur primi brüt asgari ücretin yüzde 35,75'idir; primini zamanında ödeyene 5 puan Hazine indirimi uygulanır. Oranlar değişmezse 2027'de en düşük prim indirimle 13.212,05 TL, indirimsiz 15.360,34 TL olur."
   - q: "2027'de işsizlik maaşı en fazla ne kadar?"
-    a: "İşsizlik ödeneği brüt asgari ücretin yüzde 80'ini geçemez. 2027'de tavan brüt 34.372,70 TL, damga vergisi düşüldükten sonra net yaklaşık 34.111,82 TL'dir. 2027 asgari ücretiyle çalışmış biri ise net yaklaşık 17.055,91 TL alır."
+    a: "İşsizlik ödeneği brüt asgari ücretin yüzde 80'ini geçemez. 2027'de tavan brüt 34.372,80 TL, damga vergisi düşüldükten sonra net yaklaşık 34.111,91 TL'dir. 2027 asgari ücretiyle çalışmış biri ise net yaklaşık 17.055,96 TL alır."
   - q: "Emekli maaşı ve kıdem tazminatı tavanı asgari ücrete bağlı mı?"
     a: "Hayır. SSK ve Bağ-Kur emekli zammı Temmuz-Aralık enflasyonuna, kıdem tazminatı tavanı memur maaş katsayısına bağlıdır. Asgari ücret zammı bu iki tutarı doğrudan değiştirmez."
   - q: "Yeni tutarlar ne zaman geçerli olur?"
@@ -21,7 +22,7 @@ faq:
 
 **Asgari ücret 2027'de net 36.521 TL oldu.** 22 Aralık 2026'da açıklanan bu tutar, 2026'daki 28.075,50 TL'ye göre **%30,08 artış** demek. Ama asgari ücret zammı yalnızca maaş bordrosunu değiştirmiyor: Bağ-Kur primi, GSS primi, işsizlik maaşı, MESEM öğrenci ücreti, doğum ve askerlik borçlanması, sosyal yardım gelir sınırları da asgari ücrete bağlı. Bu yazıda **asgari ücrete bağlı 12 ödemenin 2027 tutarını** tek tabloda, formülüyle birlikte veriyoruz. Ayrıca asgari ücretle ilgisi olmadığı halde öyle sanılan kalemleri de ayırıyoruz.
 
-> **Not:** Açıklanan rakam net tutardır. Asgari ücret 2022'den beri gelir ve damga vergisinden istisna olduğu için işçiden yalnızca %15 kesinti yapılır (SGK %14 + işsizlik %1). Bu yüzden brüt asgari ücret **36.521 ÷ 0,85 ≈ 42.965,88 TL**. Resmî Gazete'de yayımlanan brüt tutarda kuruş farkı olabilir; aşağıdaki hesaplar bu brüt tutara dayanır.
+> **Resmî Gazete (25 Aralık 2026, sayı 33471):** Asgari Ücret Tespit Komisyonu kararıyla günlük brüt asgari ücret **1.432,20 TL**, aylık (30 gün) brüt **42.966 TL**. Asgari ücret 2022'den beri gelir ve damga vergisinden istisna olduğu için işçiden yalnızca %15 kesinti yapılır (SGK %14 + işsizlik %1); kuruşuyla net **36.521,10 TL**. Aşağıdaki hesaplar bu resmî brüt tutara dayanır.
 
 ## Asgari ücret 2027: net, brüt ve işveren maliyeti
 
@@ -29,11 +30,11 @@ faq:
 
 | Kalem | 2026 | 2027 | Değişim |
 |---|---|---|---|
-| Net asgari ücret | 28.075,50 TL | 36.521,00 TL | +8.445,50 TL |
-| Brüt asgari ücret | 33.030,00 TL | ≈42.965,88 TL | +9.935,88 TL |
-| Günlük brüt | 1.101,00 TL | ≈1.432,20 TL | %30,08 |
-| İşçi kesintisi (%15) | 4.954,50 TL | ≈6.444,88 TL | %30,08 |
-| İşverene maliyet (teşviksiz, %23,75) | 40.874,63 TL | ≈53.170,28 TL | %30,08 |
+| Net asgari ücret | 28.075,50 TL | 36.521,10 TL | +8.445,60 TL |
+| Brüt asgari ücret | 33.030,00 TL | 42.966,00 TL | +9.936,00 TL |
+| Günlük brüt | 1.101,00 TL | 1.432,20 TL | %30,08 |
+| İşçi kesintisi (%15) | 4.954,50 TL | 6.444,90 TL | %30,08 |
+| İşverene maliyet (teşviksiz, %23,75) | 40.874,63 TL | 53.170,43 TL | %30,08 |
 | Asgari ücret desteği (işveren) | 1.270 TL | 2.270 TL | +1.000 TL |
 
 İşveren maliyeti, 2026 prim oranları (SGK işveren %21,75 + işsizlik işveren %2) aynen sürerse geçerli. 5 puanlık (imalat) ya da 2 puanlık prim teşviki 2027'de de uygulanırsa maliyet bunun altında kalır. Brüt ile net arasındaki farkın ayrıntısını [brüt asgari ücret ve netten farkı](/blog/brut-asgari-ucret-2026-ne-kadar-netten-farki) yazısında anlattık.
@@ -44,20 +45,20 @@ Aşağıdaki kalemlerin hepsi kanun ya da yönetmelikle asgari ücrete bağlı. 
 
 | # | Ödeme | Formül | 2026 | 2027 |
 |---|---|---|---|---|
-| 1 | En düşük Bağ-Kur primi (indirimli) | Brüt × %30,75 | 10.156,73 TL | 13.212,01 TL |
-| 2 | En düşük Bağ-Kur primi (indirimsiz) | Brüt × %35,75 | 11.808,23 TL | 15.360,30 TL |
-| 3 | GSS primi (aylık) | Brüt × %6 | 1.981,80 TL | 2.577,95 TL |
-| 4 | GSS'yi devletin ödediği gelir sınırı (kişi başı) | Brüt ÷ 3 | 11.010,00 TL | 14.321,96 TL |
-| 5 | SGK prime esas kazanç üst sınırı | Brüt × 9 | 297.270,00 TL | 386.692,92 TL |
-| 6 | İşsizlik maaşı tavanı (net) | Brüt × %80 − damga | 26.223,44 TL | 34.111,82 TL |
-| 7 | Asgari ücretlinin işsizlik maaşı (net) | Brüt × %40 − damga | 13.111,72 TL | 17.055,91 TL |
-| 8 | MESEM 9-11. sınıf (aylık en az) | Net × %30 | 8.422,65 TL | 10.956,30 TL |
-| 9 | MESEM 12. sınıf kalfa (aylık en az) | Net × %50 | 14.037,75 TL | 18.260,50 TL |
+| 1 | En düşük Bağ-Kur primi (indirimli) | Brüt × %30,75 | 10.156,73 TL | 13.212,05 TL |
+| 2 | En düşük Bağ-Kur primi (indirimsiz) | Brüt × %35,75 | 11.808,23 TL | 15.360,34 TL |
+| 3 | GSS primi (aylık) | Brüt × %6 | 1.981,80 TL | 2.577,96 TL |
+| 4 | GSS'yi devletin ödediği gelir sınırı (kişi başı) | Brüt ÷ 3 | 11.010,00 TL | 14.322,00 TL |
+| 5 | SGK prime esas kazanç üst sınırı | Brüt × 9 | 297.270,00 TL | 386.694,00 TL |
+| 6 | İşsizlik maaşı tavanı (net) | Brüt × %80 − damga | 26.223,44 TL | 34.111,91 TL |
+| 7 | Asgari ücretlinin işsizlik maaşı (net) | Brüt × %40 − damga | 13.111,72 TL | 17.055,96 TL |
+| 8 | MESEM 9-11. sınıf (aylık en az) | Net × %30 | 8.422,65 TL | 10.956,33 TL |
+| 9 | MESEM 12. sınıf kalfa (aylık en az) | Net × %50 | 14.037,75 TL | 18.260,55 TL |
 | 10 | Doğum borçlanması (günlük en az) | Günlük brüt × %32 | 352,32 TL | 458,30 TL |
 | 11 | Askerlik borçlanması (günlük en az) | Günlük brüt × %45 | 495,45 TL | 644,49 TL |
-| 12 | Evde bakım maaşı gelir sınırı (kişi başı) | Net × 2/3 | 18.717,00 TL | 24.347,33 TL |
+| 12 | Evde bakım maaşı gelir sınırı (kişi başı) | Net × 2/3 | 18.717,00 TL | 24.347,40 TL |
 
-Bu tabloya engelli aylığının (2022 sayılı Kanun) gelir sınırı da eklenebilir: net asgari ücretin 1/3'ü olduğu için 2027'de kişi başı **12.173,67 TL**. Ayrıntılar [engelli maaşı](/engelli-maasi) sayfasında.
+Bu tabloya engelli aylığının (2022 sayılı Kanun) gelir sınırı da eklenebilir: net asgari ücretin 1/3'ü olduğu için 2027'de kişi başı **12.173,70 TL**. Ayrıntılar [engelli maaşı](/engelli-maasi) sayfasında.
 
 ## Prim ödeyenler için: Bağ-Kur, GSS ve isteğe bağlı sigorta
 
@@ -69,11 +70,11 @@ Esnaf ve şirket ortakları için prim, beyan edilen kazanç × %35,75. Kazanç 
 
 ### GSS primi
 
-Hiçbir yerden sağlık güvencesi olmayanların ödediği genel sağlık sigortası primi, brüt asgari ücretin %6'sı. 2027'de aylık **2.577,95 TL**, yıllık yaklaşık **30.935 TL**. Hanede kişi başı aylık gelir brüt asgari ücretin üçte birinin (2027'de 14.321,96 TL) altındaysa primi devlet öder. Gelir testinin nasıl yapıldığı [GSS primi hesaplama](/gss-primi-hesaplama) sayfasında.
+Hiçbir yerden sağlık güvencesi olmayanların ödediği genel sağlık sigortası primi, brüt asgari ücretin %6'sı. 2027'de aylık **2.577,96 TL**, yıllık yaklaşık **30.936 TL**. Hanede kişi başı aylık gelir brüt asgari ücretin üçte birinin (2027'de 14.322 TL) altındaysa primi devlet öder. Gelir testinin nasıl yapıldığı [GSS primi hesaplama](/gss-primi-hesaplama) sayfasında.
 
 ### Yüksek maaşlılar: SGK tavanı
 
-Prim tavanı brüt asgari ücretin 9 katı olduğu için yüksek maaşlıların kesintisi de artıyor. 2027'de aylık **386.692,92 TL** üzerindeki brüt maaşın üstüne SGK primi kesilmez.
+Prim tavanı brüt asgari ücretin 9 katı olduğu için yüksek maaşlıların kesintisi de artıyor. 2027'de aylık **386.694 TL** üzerindeki brüt maaşın üstüne SGK primi kesilmez.
 
 ## Ödenek ve destek alanlar için: işsizlik maaşı ve MESEM
 
@@ -81,14 +82,14 @@ Prim tavanı brüt asgari ücretin 9 katı olduğu için yüksek maaşlıların 
 
 İşsizlik ödeneği, son 4 aylık brüt kazanç ortalamasının %40'ı. Brüt asgari ücretin %80'ini geçemez. Ödenekten yalnızca binde 7,59 damga vergisi kesilir. Ocak 2027'den itibaren:
 
-- **En fazla:** net ≈34.111,82 TL (brüt 34.372,70 TL)
-- **2027 asgari ücretiyle çalışmış biri:** net ≈17.055,91 TL
+- **En fazla:** net ≈34.111,91 TL (brüt 34.372,80 TL)
+- **2027 asgari ücretiyle çalışmış biri:** net ≈17.055,96 TL
 
 Ödenek tutarı son 4 aylık prime esas kazanç ortalamasından hesaplanır; asgari ücretle çalışmış birinin ortalaması 2026 ücretinden oluştuğu için Ocak'taki ilk ödemeler bu tablodan farklı olabilir. Kesin tutarı İŞKUR bildirir. Şartları [işsizlik maaşı şartları](/blog/issizlik-maasi-sartlari-2026-kimler-alabilir-basvuru) yazısında, kendi tutarını [işsizlik maaşı hesaplama](/issizlik-maasi-hesaplama) aracında bulabilirsin.
 
 ### MESEM öğrenci ücreti
 
-3308 sayılı Kanun'a göre mesleki eğitim merkezi (MESEM) öğrencisine net asgari ücretin en az %30'u, kalfalık yeterliğini kazanan 12. sınıf öğrencisine en az %50'si ödenir. 2027'de bu tutarlar **10.956,30 TL** ve **18.260,50 TL**. Devlet katkısı ve sigorta primi ayrıntıları [MESEM maaşı](/mesem-maasi) sayfasında.
+3308 sayılı Kanun'a göre mesleki eğitim merkezi (MESEM) öğrencisine net asgari ücretin en az %30'u, kalfalık yeterliğini kazanan 12. sınıf öğrencisine en az %50'si ödenir. 2027'de bu tutarlar **10.956,33 TL** ve **18.260,55 TL**. Devlet katkısı ve sigorta primi ayrıntıları [MESEM maaşı](/mesem-maasi) sayfasında.
 
 ## Borçlanma yapacaklar: Ocak öncesi başvurmak neden önemli?
 
@@ -96,7 +97,7 @@ Doğum ve askerlik borçlanmasında tutar, **başvuru tarihindeki** brüt asgari
 
 | Borçlanma | Gün | 2026'da başvuru | 2027'de başvuru | Fark |
 |---|---|---|---|---|
-| Doğum (1 çocuk, azami) | 720 | 253.670,40 TL | 329.976,00 TL | 76.305,60 TL |
+| Doğum (1 çocuk, azami) | 720 | 253.670,40 TL | 329.978,88 TL | 76.308,48 TL |
 | Askerlik (18 ay) | 540 | 267.543,00 TL | 348.024,60 TL | 80.481,60 TL |
 
 **Adım adım:**
@@ -130,9 +131,9 @@ Asgari ücret %30,08 arttı. Bu oran, TÜİK'in açıkladığı Kasım 2026 yıl
 
 ## Özet
 
-- **Asgari ücret 2027:** net 36.521 TL, brüt ≈42.965,88 TL. Artış %30,08.
+- **Asgari ücret 2027:** net 36.521 TL (kuruşuyla 36.521,10), brüt 42.966 TL (Resmî Gazete, 25 Aralık 2026). Artış %30,08.
 - **Bağlı 12 ödeme** (Bağ-Kur, GSS, işsizlik maaşı, MESEM, borçlanma, yardım gelir sınırları, SGK tavanı) aynı oranda, %30,08 artıyor. Çoğu 1 Ocak 2027'de yürürlüğe giriyor.
 - **Borçlanmada** başvuru tarihi belirleyici: 31 Aralık 2026'ya kadar başvuru, 720 günlük doğum borçlanmasında yaklaşık 76 bin TL fark ediyor.
 - **Emekli zammı, memur maaşı, kıdem tavanı ve kira tavanı** asgari ücrete bağlı değil. Bunlar enflasyon ve memur katsayısıyla belirleniyor.
 
-*Yasal uyarı: Bu yazı bilgilendirme amaçlıdır, yatırım, hukuk veya mali müşavirlik tavsiyesi değildir. Tutarlar 22 Aralık 2026'da açıklanan net asgari ücretten ve 2026 yılında geçerli oranlardan hesaplanmıştır. Resmî Gazete'de yayımlanacak brüt tutar ve 2027 prim oranları kesinleşince küçük farklar olabilir. İşlem yapmadan önce SGK ve İŞKUR'un resmî duyurularını kontrol edin.*
+*Yasal uyarı: Bu yazı bilgilendirme amaçlıdır, yatırım, hukuk veya mali müşavirlik tavsiyesi değildir. Tutarlar 25 Aralık 2026 tarihli Resmî Gazete'de yayımlanan brüt asgari ücretten ve 2026 yılında geçerli prim oranlarından hesaplanmıştır. 2027 prim oranları değişirse küçük farklar olabilir. İşlem yapmadan önce SGK ve İŞKUR'un resmî duyurularını kontrol edin.*

@@ -2,7 +2,7 @@
 title: "Evlilik Kredisi 2027 Ne Kadar? 300.000 TL, Şartlar"
 description: "Evlilik kredisi 1 Ocak 2027'den itibaren 18-25 yaşta 300.000 TL, 26-29 yaşta 250.000 TL. Yaş ve gelir şartı, 24 ay ödemesiz geri ödeme, çocukta hibe kuralı."
 pubDate: 2026-11-03
-updatedDate: 2026-12-24
+updatedDate: 2026-12-25
 category: "Kişisel Finans"
 tags: ["evlilik kredisi", "aile ve gençlik fonu", "faizsiz kredi", "evlenecek gençler", "e-devlet başvuru", "sosyal yardımlar"]
 readingTime: 8
@@ -11,7 +11,7 @@ faq:
   - q: "Evlilik kredisi 2027'de ne kadar?"
     a: "1 Ocak 2027'den itibaren başvuru anında iki eş adayı da 18-25 yaş aralığındaysa kredi 300.000 TL, en az biri 26-29 yaş aralığındaysa 250.000 TL. Aile ve Sosyal Hizmetler Bakanı artışı 23 Aralık 2026'da açıkladı. 2026 sonuna kadar tutarlar 250.000 ve 200.000 TL."
   - q: "Evlilik kredisi için gelir sınırı nedir?"
-    a: "Çiftin son 6 aylık gelir toplamı ortalaması ve son aya ait gelir toplamı, brüt asgari ücretin 2,5 katını geçmemelidir. 2027 brüt asgari ücreti 42.965,88 TL olduğundan sınır çift için aylık brüt 107.414,70 TL'ye çıkar (2026'da 82.575 TL)."
+    a: "Çiftin son 6 aylık gelir toplamı ortalaması ve son aya ait gelir toplamı, brüt asgari ücretin 2,5 katını geçmemelidir. 2027 brüt asgari ücreti 42.966 TL olduğundan (Resmî Gazete, 25 Aralık 2026) sınır çift için aylık brüt 107.415 TL'ye çıkar (2026'da 82.575 TL)."
   - q: "Evlilik kredisi geri ödemesi nasıl yapılır?"
     a: "Kredi faizsizdir ve 48 ay vadelidir. İlk 24 ay hiç ödeme yapılmaz; 25. aydan itibaren borç 24 eşit taksitle ödenir. 300.000 TL için aylık taksit 12.500 TL, 250.000 TL için yaklaşık 10.417 TL'dir."
   - q: "Evlilik kredisinde çocuk olunca borç siliniyor mu?"
@@ -66,14 +66,14 @@ Medeni durumun **bekâr** olması gerekiyor; ancak eşini kaybetmiş ya da boşa
 
 Gelir, **SGK hizmet dökümündeki** ya da Kamu Bordro Sistemi'ndeki **brüt** kazançlar ile ticaret, tarım, hayvancılık, serbest meslek gibi faaliyet kazançlarından bakılır ve **brüt asgari ücretle** karşılaştırılır. Hizmet dökümündeki kazancını nasıl okuyacağını [SGK hizmet dökümü rehberimizde](/blog/sgk-hizmet-dokumu-nasil-alinir-nasil-okunur) anlattık.
 
-2027 brüt asgari ücreti 42.965,88 TL (bkz. [asgari ücret hesaplama](/asgari-ucret-hesaplama)). Buna göre:
+2027 brüt asgari ücreti 42.966 TL (25 Aralık 2026 Resmî Gazete; bkz. [asgari ücret hesaplama](/asgari-ucret-hesaplama)). Buna göre:
 
 | Ölçüt | Hesap | Sınır (2027) | 2026'da |
 |---|---|---|---|
-| Çiftin aylık brüt gelir toplamı (6 ay ortalaması) | 42.965,88 × 2,5 | 107.414,70 TL | 82.575 TL |
-| Son aya ait gelir toplamı | 42.965,88 × 2,5 | 107.414,70 TL | 82.575 TL |
+| Çiftin aylık brüt gelir toplamı (6 ay ortalaması) | 42.966 × 2,5 | 107.415 TL | 82.575 TL |
+| Son aya ait gelir toplamı | 42.966 × 2,5 | 107.415 TL | 82.575 TL |
 
-Örnek: İkisi de brüt asgari ücretle çalışan bir çiftin toplamı 85.931,76 TL'dir ve sınırın altında kalır. Biri asgari ücret, diğeri brüt 65.000 TL kazanıyorsa toplam 107.965,88 TL olur ve sınır aşılır.
+Örnek: İkisi de brüt asgari ücretle çalışan bir çiftin toplamı 85.932 TL'dir ve sınırın altında kalır. Biri asgari ücret, diğeri brüt 65.000 TL kazanıyorsa toplam 107.966 TL olur ve sınır aşılır.
 
 ## Evlilik kredisi başvurusu adım adım
 
@@ -135,7 +135,7 @@ Kredinin kullanımına ilişkin harcama listesi yok, ama "amacı dışında kull
 ## Özet
 
 - **Evlilik kredisi 2027**'de iki eş de 18-25 yaşındaysa **300.000 TL**, en az biri 26-29 yaşındaysa **250.000 TL**; faizsiz, 48 ay vadeli, ilk 24 ayı ödemesiz.
-- Şartlar iki eş için ayrı ayrı aranıyor: 18-29 yaş, taşınmaz sahibi olmamak, çiftin gelirinin brüt asgari ücretin 2,5 katını (2027'de 107.414,70 TL) geçmemesi, nikâha 2-6 ay kalmış olması ve eğitim şartı.
+- Şartlar iki eş için ayrı ayrı aranıyor: 18-29 yaş, taşınmaz sahibi olmamak, çiftin gelirinin brüt asgari ücretin 2,5 katını (2027'de 107.415 TL) geçmemesi, nikâha 2-6 ay kalmış olması ve eğitim şartı.
 - Başvuru yalnızca **ailegenclikfonu.aile.gov.tr** / e-Devlet üzerinden; nikâh 30 gün içinde bildirilmeli.
 - 20 Mayıs 2026 düzenlemesiyle çocuk sahibi olan çiftin **12 taksiti hibe ediliyor**, ikinci çocukta kalan borç tamamen siliniyor.
 
