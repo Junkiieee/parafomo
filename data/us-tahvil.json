@@ -1,28 +1,28 @@
 {
   "_aciklama": "ABD Hazine tahvil faizleri (getiri eğrisi). Yahoo Finance. Site günlük rebuild'de tazelenir; anlık/kesin işlem değeri değildir, göstergedir.",
   "_kaynak": "Yahoo Finance (CBOE tahvil getiri endeksleri: ^IRX, ^FVX, ^TNX, ^TYX)",
-  "guncellenme": "2026-12-24T19:30:06+03:00",
-  "guncellemeEtiket": "24 Aralık 2026, 19:30",
+  "guncellenme": "2026-12-25T09:00:47+03:00",
+  "guncellemeEtiket": "25 Aralık 2026, 09:00",
   "us10y": 5.028,
   "us10yChangeBps": 0.0,
-  "spread10y3m": 0.696,
+  "spread10y3m": 0.698,
   "inverted": false,
-  "usdtry": 51.6202,
+  "usdtry": 51.6113,
   "tenors": [
     {
       "symbol": "^IRX",
       "label": "3 Aylık (13 hafta)",
       "key": "3A",
-      "yield": 4.332,
-      "changeBps": -0.3,
+      "yield": 4.33,
+      "changeBps": -0.5,
       "prev": 4.335
     },
     {
       "symbol": "^FVX",
       "label": "5 Yıllık",
       "key": "5Y",
-      "yield": 4.868,
-      "changeBps": -0.1,
+      "yield": 4.862,
+      "changeBps": -0.7,
       "prev": 4.869
     },
     {
@@ -37,8 +37,8 @@
       "symbol": "^TYX",
       "label": "30 Yıllık",
       "key": "30Y",
-      "yield": 5.43,
-      "changeBps": 0.4,
+      "yield": 5.432,
+      "changeBps": 0.6,
       "prev": 5.426
     }
   ]
