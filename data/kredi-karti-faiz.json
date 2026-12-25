@@ -1,14 +1,14 @@
 {
-  "gecerli": "2026-12-01",
+  "gecerli": "2027-01-01",
   "referans": 2.94,
   "tl": [
     {
-      "ust": 30000,
+      "ust": 40000,
       "akdi": 3.08,
       "gecikme": 3.38
     },
     {
-      "ust": 180000,
+      "ust": 200000,
       "akdi": 3.58,
       "gecikme": 3.88
     },
@@ -27,7 +27,7 @@
     "gecikme": 3.16
   },
   "kaynak": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari",
-  "kontrol": "2026-11-26",
+  "kontrol": "2026-12-25",
   "asgari": {
     "esik": 100000,
     "alt": 20,
