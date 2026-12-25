@@ -1,12 +1,12 @@
 {
   "_aciklama": "Dolar Endeksi (DXY) ve bileşenleri. Yahoo Finance. Site günlük rebuild'de tazelenir; anlık/kesin işlem değeri değildir, göstergedir.",
   "_kaynak": "Yahoo Finance (ICE US Dollar Index DX-Y.NYB)",
-  "guncellenme": "2026-12-25T15:30:25+03:00",
-  "guncellemeEtiket": "25 Aralık 2026, 15:30",
+  "guncellenme": "2026-12-25T17:30:25+03:00",
+  "guncellemeEtiket": "25 Aralık 2026, 17:30",
   "dxy": 106.064,
   "dxyChange": -0.29,
   "dxyPrev": 106.37,
-  "usdtry": 51.6113,
+  "usdtry": 51.6115,
   "usdtryChange": -0.01,
   "components": [
     {
@@ -41,8 +41,8 @@
       "symbol": "USDSEK=X",
       "label": "İsveç Kronu (SEK)",
       "weight": 4.2,
-      "rate": 10.4855,
-      "change": -0.23
+      "rate": 10.4963,
+      "change": -0.13
     },
     {
       "symbol": "USDCHF=X",
