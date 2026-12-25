@@ -17,7 +17,7 @@ faq:
   - q: "Asgari ücretin 2027'de işverene maliyeti ne kadar?"
     a: "Teşviksiz hesapta aylık 53.170,43 TL: 42.966 TL brüt, yüzde 21,75 işveren SGK primi ve yüzde 2 işveren işsizlik primi. 2026'daki 5 puan (imalat) ve 2 puan (diğer) prim indirimi sürerse maliyet 51.022 TL ve 52.311 TL olur."
   - q: "Brüt asgari ücret neyi belirler?"
-    a: "İşsizlik maaşı tavanı, SGK prim tabanı ve tavanı, en düşük Bağ-Kur primi, GSS primi ve bazı yardım gelir sınırları brüt asgari ücrete bağlıdır. Ocak'ta brüt değişince bunların hepsi aynı oranda değişir."
+    a: "İşsizlik maaşı tavanı, SGK prim tabanı ve tavanı, en düşük Bağ-Kur primi, GSS primi ve bazı yardım gelir sınırları brüt asgari ücrete bağlıdır. Ocak'ta brüt değişince, prim oranları sabit kaldıkça bunlar da aynı oranda değişir."
 ---
 
 **Brüt asgari ücret 2027'de aylık 42.966 TL, günlük 1.432,20 TL.** 1 Ocak 2027'den itibaren tüm çalışanlar için geçerli. Hesabına yatan tutar ise net 36.521,10 TL. Aradaki 6.444,90 TL, yüzde 14 SGK ve yüzde 1 işsizlik primi. Gelir vergisi ve damga vergisi kesilmez.
