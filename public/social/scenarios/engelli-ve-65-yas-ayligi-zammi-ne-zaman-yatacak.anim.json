@@ -1,0 +1,234 @@
+{
+ "slug": "engelli-ve-65-yas-ayligi-zammi-ne-zaman-yatacak",
+ "title": "Engelli maaşı zammı ne zaman yatacak? 5 Ocak değil, 5 Şubat",
+ "description": "Engelli ve 65 yaş aylığında zamlı ilk ödeme 5 Şubat civarında gelir; 5 Ocak ödemesi eski tutardan yatar. 2025 ve 2026'da da böyle oldu. Zamlı tutarlar şimdilik tahmin, kesin oran 4 Ocak 2027'de Aralık enflasyonuyla belli olur.\nKaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları; TÜİK\nKendi hesabını yap: parafomo.com/engelli-maasi/",
+ "tags": [
+  "engelli maaşı",
+  "65 yaş aylığı",
+  "engelli maaşı zammı",
+  "engelli aylığı ne zaman yatacak",
+  "yaşlı aylığı 2027",
+  "engelli maaşı şubat"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Zamlı engelli aylığı 5 Şubat'ta yatar.",
+   "cap": "Zamlı engelli aylığı 5 Şubat'ta yatar."
+  },
+  {
+   "id": "s1",
+   "say": "Ama 5 Ocak ödemesi hâlâ eski tutardan.",
+   "cap": "Ama 5 Ocak ödemesi hâlâ eski tutardan."
+  },
+  {
+   "id": "s2",
+   "say": "Yani Ocak'ta zammı görmezsen hiç telaşlanma.",
+   "cap": "Yani Ocak'ta zammı görmezsen hiç telaşlanma."
+  },
+  {
+   "id": "s3",
+   "say": "Tahmini zamlı tutarlar tek tabloda burada.",
+   "cap": "Tahmini zamlı tutarlar tek tabloda burada."
+  },
+  {
+   "id": "s4",
+   "say": "Yaşlı aylığı Şubat'ta yaklaşık 7.941 lira.",
+   "cap": "Yaşlı aylığı Şubat'ta yaklaşık 7.941 TL."
+  },
+  {
+   "id": "s5",
+   "say": "Bunlar şimdilik tahmin, kesin oran bekleniyor.",
+   "cap": "Bunlar şimdilik tahmin, kesin oran bekleniyor."
+  },
+  {
+   "id": "s6",
+   "say": "Kesin oran 4 Ocak'ta enflasyonla belli olur.",
+   "cap": "Kesin oran 4 Ocak'ta enflasyonla belli olur."
+  },
+  {
+   "id": "s7",
+   "say": "Takviminde 5 Şubat'ı işaretle, zam orada.",
+   "cap": "Takviminde 5 Şubat'ı işaretle, zam orada."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "Şubat'ta",
+   "eski",
+   "telaşlanma",
+   "zamlı",
+   "tahmin",
+   "kesin",
+   "enflasyonla",
+   "işaretle"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "takvim": {
+     "ay": "2027-02",
+     "baslik": [
+      "Zamlı ilk ödeme",
+      "5 Şubat"
+     ],
+     "gun": [
+      5
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "5"
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları"
+   },
+   {
+    "line": "s1",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Ocak ödemesi",
+      "Eski tutar"
+     ],
+     "gun": [],
+     "hazir": [],
+     "eski": [
+      5
+     ],
+     "kelime": "Ocak"
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları"
+   },
+   {
+    "line": "s2",
+    "etiket": "2025 ve 2026'da da böyle",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.7,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "telaşlanma",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "adimlar": {
+     "baslik": "Bugün ve zamlı tahmin",
+     "adimlar": [
+      {
+       "etiket": "%40–69 engelli aylığı",
+       "islem": "bugün 5.793 TL",
+       "sonuc": "6.339 TL",
+       "kelime": "Tahmini"
+      },
+      {
+       "etiket": "%70 ve üzeri engelli",
+       "islem": "bugün 8.690 TL",
+       "sonuc": "9.508 TL",
+       "kelime": "zamlı"
+      },
+      {
+       "etiket": "65 yaş aylığı",
+       "islem": "bugün 7.257 TL",
+       "sonuc": "7.941 TL",
+       "kelime": "tutarlar"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı; TÜİK (tahmin)"
+   },
+   {
+    "line": "s4",
+    "cevap": {
+     "ust": "65 yaş aylığı, Şubat 2027",
+     "on": "≈",
+     "deger": 7941,
+     "birim": "TL",
+     "alt": "bugün 7.257 TL",
+     "kelime": "7.941",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı; TÜİK (tahmin)",
+    "oyuncular": []
+   },
+   {
+    "line": "s5",
+    "etiket": "Tahmin",
+    "baslik": [
+     "Rakamlar henüz",
+     "kesin değil"
+    ],
+    "oyuncular": [
+     {
+      "id": "b",
+      "k": "yuzde",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.65,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "kesin",
+        "ifade": "normal",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Kesin oran",
+      "4 Ocak"
+     ],
+     "gun": [
+      4
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "4"
+    },
+    "kaynak": "Kaynak: TÜİK"
+   },
+   {
+    "line": "s7",
+    "cevap": {
+     "ust": "Zamlı ilk ödeme",
+     "metin": "5 Şubat",
+     "alt": "5 Ocak ödemesi eski tutardan",
+     "kelime": "5",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları",
+    "oyuncular": []
+   }
+  ]
+ },
+ "comment": "Ocak ödemende tutarın değişmediğini fark ettin mi, yoksa zammı Ocak'ta mı bekliyordun? Kaynak: Aile ve Sosyal Hizmetler Bakanlığı duyuruları; TÜİK. Tutarlar: parafomo.com/engelli-maasi/",
+ "link": "/engelli-maasi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}

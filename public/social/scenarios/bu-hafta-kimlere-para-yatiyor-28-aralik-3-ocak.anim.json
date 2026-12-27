@@ -1,0 +1,268 @@
+{
+ "slug": "bu-hafta-kimlere-para-yatiyor-28-aralik-3-ocak",
+ "title": "Bu hafta kimlere para yatıyor? Bağ-Kur'a 28 Aralık, memur emeklisine 1 Ocak",
+ "description": "28 Aralık – 3 Ocak haftasında Bağ-Kur emeklisi için son ödeme günü 28 Aralık; aylık en az 23.552 TL. Memur emeklisi aylığı 1 Ocak'ta başlar, 5 Ocak'a kadar peşin yatar. Yeni asgari ücret 36.521,10 TL ile 1 Ocak'ta yürürlüğe girer, Ocak ayı ücretinden başlar.\nKaynak: SGK ödeme günleri, Çalışma ve Sosyal Güvenlik Bakanlığı (asgari ücret)\nKendi hesabını yap: parafomo.com/odeme-takvimi/",
+ "tags": [
+  "bu hafta kimlere para yatıyor",
+  "bağ-kur emekli maaşı ne zaman yatar",
+  "memur emeklisi maaş günü",
+  "asgari ücret 2027",
+  "ödeme takvimi",
+  "emekli maaşı ocak 2027"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Bağ-Kur'a 28 Aralık, memur emeklisine 1 Ocak.",
+   "cap": "Bağ-Kur'a 28 Aralık, memur emeklisine 1 Ocak."
+  },
+  {
+   "id": "s1",
+   "say": "Ama Bağ-Kur'da günü tahsis numaranın son hanesi seçer.",
+   "cap": "Ama Bağ-Kur'da günü tahsis numaranın son hanesi seçer."
+  },
+  {
+   "id": "s2",
+   "say": "Ödeme 25 Aralık'ta başlar, 28 Aralık'ta biter.",
+   "cap": "Ödeme 25 Aralık'ta başlar, 28 Aralık'ta biter."
+  },
+  {
+   "id": "s3",
+   "say": "Aylık en az yirmi üç bin beş yüz elli iki lira.",
+   "cap": "Aylık en az 23.552 TL."
+  },
+  {
+   "id": "s4",
+   "say": "Haftanın takvimi tek bakışta şöyle görünüyor.",
+   "cap": "Haftanın takvimi tek bakışta şöyle görünüyor."
+  },
+  {
+   "id": "s5",
+   "say": "Memur emeklisinin parası 1 Ocak Cuma başlıyor.",
+   "cap": "Memur emeklisinin parası 1 Ocak Cuma başlıyor."
+  },
+  {
+   "id": "s6",
+   "say": "Yeni asgari ücret otuz altı bin beş yüz yirmi bir lira.",
+   "cap": "Yeni asgari ücret 36.521,10 TL."
+  },
+  {
+   "id": "s7",
+   "say": "Bu tutar Ocak maaşında gelir, bu hafta değil.",
+   "cap": "Bu tutar Ocak maaşında gelir, bu hafta değil."
+  },
+  {
+   "id": "s8",
+   "say": "Bağ-Kur'luysan takvimde 28 Aralık'ı işaretle.",
+   "cap": "Bağ-Kur'luysan takvimde 28 Aralık'ı işaretle."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "Bağ-Kur",
+   "memur emeklisine",
+   "tahsis numaranın",
+   "son hanesi",
+   "Cuma",
+   "asgari ücret",
+   "Ocak maaşında",
+   "işaretle"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "Bu hafta kimlere para yatıyor?",
+     "metin": "28 Aralık · 1 Ocak",
+     "alt": "Bağ-Kur ve memur emeklisi",
+     "kelime": "28",
+     "y": 330
+    },
+    "kaynak": "Kaynak: SGK ödeme günleri",
+    "oyuncular": []
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "Ödeme günün",
+     "tahsis numaranın son hanesi"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.7,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "seçer",
+        "ifade": "normal",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "takvim": {
+     "ay": "2026-12",
+     "baslik": [
+      "Bağ-Kur emekli aylığı",
+      "25 – 28 Aralık"
+     ],
+     "gun": [
+      28
+     ],
+     "hazir": [
+      25,
+      26,
+      27
+     ],
+     "eski": [],
+     "kelime": "28"
+    },
+    "kaynak": "Kaynak: SGK ödeme günleri"
+   },
+   {
+    "line": "s3",
+    "cevap": {
+     "ust": "Bağ-Kur emekli aylığı",
+     "deger": 23552,
+     "birim": "TL",
+     "alt": "en az",
+     "kelime": "Aylık",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.55,
+      "giris": "yok"
+     }
+    ],
+    "kaynak": "Kaynak: SGK"
+   },
+   {
+    "line": "s4",
+    "adimlar": {
+     "baslik": "28 Aralık – 3 Ocak haftası",
+     "adimlar": [
+      {
+       "etiket": "Bağ-Kur emeklisi",
+       "islem": "25–28 Aralık, son haneye",
+       "sonuc": "28 Aralık",
+       "kelime": "Haftanın"
+      },
+      {
+       "etiket": "Memur emeklisi",
+       "islem": "1–5 Ocak arası, peşin",
+       "sonuc": "1 Ocak",
+       "kelime": "takvimi"
+      },
+      {
+       "etiket": "Yeni asgari ücret",
+       "islem": "1 Ocak'ta yürürlükte",
+       "sonuc": "36.521,10 TL",
+       "kelime": "tek"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: SGK ödeme günleri ve ÇSGB"
+   },
+   {
+    "line": "s5",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Memur emeklisi aylığı",
+      "1 – 5 Ocak, peşin"
+     ],
+     "gun": [
+      1
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "1"
+    },
+    "kaynak": "Kaynak: SGK ödeme günleri"
+   },
+   {
+    "line": "s6",
+    "etiket": "1 Ocak Cuma",
+    "sayi": {
+     "deger": 36521,
+     "birim": "₺",
+     "kelime": "asgari",
+     "y": 520,
+     "not": "Yeni asgari ücret, net",
+     "say": true
+    },
+    "kaynak": "Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı"
+   },
+   {
+    "line": "s7",
+    "baslik": [
+     "Asgari ücret zammı",
+     "Ocak ayı ücretinden başlar"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.7,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "değil",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.4
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı"
+   },
+   {
+    "line": "s8",
+    "takvim": {
+     "ay": "2026-12",
+     "baslik": [
+      "Bağ-Kur'luysan işaretle",
+      "28 Aralık Pazartesi"
+     ],
+     "gun": [
+      28
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "28"
+    },
+    "kaynak": "Kaynak: SGK ödeme günleri"
+   }
+  ]
+ },
+ "comment": "Sen bu hafta hangi ödemeyi bekliyorsun: Bağ-Kur mu, memur emeklisi mi? Kaynak: SGK ödeme günleri ve ÇSGB. Tüm günler: parafomo.com/odeme-takvimi/",
+ "link": "/odeme-takvimi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}
