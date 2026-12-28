@@ -1,0 +1,139 @@
+{
+  "title": "Bağ-Kur emekli maaşı hangi gün yatar? Son hanene bak #Shorts",
+  "description": "Bağ-Kur emekli maaşı her ay 25'i ile 28'i arasında yatar. Hangi gün yatacağı, tahsis numaranın son hanesine bağlıdır. Ödeme günü her ay aynıdır. Resmî tatile denk gelirse tarih öne çekilebilir ve önceden duyurulur.\nKaynak: SGK ödeme takvimi\nKendi gününü bul: parafomo.com/odeme-takvimi/",
+  "tags": [
+    "bağ-kur emekli maaşı",
+    "bağkur maaş ödeme günü",
+    "emekli maaşı hangi gün yatar",
+    "tahsis numarası son hane",
+    "emekli ödeme takvimi",
+    "ocak 2027 emekli maaşı"
+  ],
+  "file": "/root/parafomo/public/social/short-bag-kur-emekli-maasi-hangi-gun-yatar-son-hanene-bak.mp4",
+  "slug": "bag-kur-emekli-maasi-hangi-gun-yatar-son-hanene-bak",
+  "format": "cevap",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.482,
+      "cap": "Bağ-Kur emekli maaşı ayın 25'inden itibaren yatar.",
+      "words": [
+        0.05,
+        0.69,
+        1.03,
+        1.49,
+        1.75,
+        2.39,
+        2.89
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 3.762,
+      "t1": 5.61,
+      "cap": "Ama senin günün tahsis numarana bağlı.",
+      "words": [
+        3.762,
+        3.922,
+        4.142,
+        4.502,
+        4.802,
+        5.202
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 5.89,
+      "t1": 9.082,
+      "cap": "Numaranın son hanesini bul, tablodan gününü gör.",
+      "words": [
+        5.89,
+        6.65,
+        6.79,
+        7.35,
+        7.85,
+        8.43,
+        8.71
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 9.362,
+      "t1": 12.434,
+      "cap": "Son hanen 4 ise maaşın ayın 27'sinde.",
+      "words": [
+        9.362,
+        9.842,
+        10.262,
+        10.382,
+        10.682,
+        11.242,
+        11.462
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 12.714,
+      "t1": 14.562,
+      "cap": "Bu gün her ay aynı kalır.",
+      "words": [
+        12.714,
+        13.054,
+        13.274,
+        13.614,
+        13.834,
+        14.114
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 14.842,
+      "t1": 17.674,
+      "cap": "Resmî tatile denk gelirse tarih öne çekilebilir.",
+      "words": [
+        14.842,
+        14.842,
+        15.442,
+        15.642,
+        16.082,
+        16.682,
+        16.882
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 17.954,
+      "t1": 20.426,
+      "cap": "Öyle olursa yeni tarih önceden duyurulur.",
+      "words": [
+        17.954,
+        18.434,
+        18.854,
+        19.014,
+        19.334,
+        19.874
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 20.706,
+      "t1": 24.09,
+      "cap": "Ocak'ta ilk ödeme 25'inde, kendi gününü işaretle.",
+      "words": [
+        20.706,
+        21.346,
+        21.506,
+        21.826,
+        22.666,
+        22.866,
+        23.246
+      ]
+    }
+  ],
+  "link": "/odeme-takvimi/",
+  "comment": "Senin tahsis numaranın son hanesi kaç, maaşın hangi gün yatıyor? Kaynak: SGK ödeme takvimi. Tüm günler: parafomo.com/odeme-takvimi/",
+  "series": "Cevap"
+}

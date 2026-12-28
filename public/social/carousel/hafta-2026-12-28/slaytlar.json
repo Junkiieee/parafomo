@@ -1,0 +1,66 @@
+{
+ "slug": "hafta-2026-12-28",
+ "title": "Bu hafta kimlere para yatıyor?",
+ "caption": "Bu hafta kimlere para yatıyor? (28 Aralık – 3 Ocak)\n\nBağ-Kur emeklisi: 25–28 Aralık\nMemur emeklisi: 1–5 Ocak\nYeni asgari ücret yürürlükte: Cum 1 Ocak\n\nKendi gününü bul, telefon takvimine ekle: parafomo.com/odeme-takvimi\n\n#emeklimaaşı #evdebakım #engellimaaşı #memurmaaşı #ödemetakvimi",
+ "slaytlar": [
+  {
+   "takvim": {
+    "ay": "2026-12",
+    "baslik": [
+     "Bu hafta kimlere",
+     "para yatıyor?"
+    ],
+    "hazir": [
+     28
+    ]
+   },
+   "kaynak": "28 Aralık – 3 Ocak",
+   "line": "s0"
+  },
+  {
+   "tablo": {
+    "baslik": "28 Aralık – 3 Ocak",
+    "sutunlar": [
+     "Ödeme",
+     "Gün"
+    ],
+    "satirlar": [
+     [
+      "Bağ-Kur emeklisi",
+      "25–28 Aralık"
+     ],
+     [
+      "Memur emeklisi",
+      "1–5 Ocak"
+     ],
+     [
+      "Yeni asgari ücret yürürlükte",
+      "Cum 1 Ocak"
+     ]
+    ],
+    "hemen": true
+   },
+   "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB, TÜİK",
+   "line": "s1"
+  },
+  {
+   "cevap": {
+    "ust": "Son hanene göre kendi gününü bul, telefon takvimine ekle",
+    "metin": "parafomo.com",
+    "alt": "Ödeme takvimi",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "emekli",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydet, lazım olur",
+   "line": "s2"
+  }
+ ]
+}

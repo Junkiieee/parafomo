@@ -135,7 +135,8 @@ def hafta_slaytlari(bas):
                 t += dt.timedelta(days=1)
     gunler = sorted(gunler)
     S = [{"takvim": {"ay": ay, "baslik": ["Bu hafta kimlere", "para yatıyor?"], "hazir": gunler}, "kaynak": f"{ad(b.isoformat())} – {ad(e.isoformat())}"}]
-    sat = [[x["kisa"], (f"{GUN[dt.date.fromisoformat(x['bas']).weekday()]} {ad(x['bas'])}" if x["bas"] == x["bit"] else f"{int(x['bas'][8:])}–{ad(x['bit'])}" if x["bas"][:7] == x["bit"][:7] else f"{ad(x['bas'])} – {ad(x['bit'])}")]
+    # "rakam" olayı ödeme değil, yürürlük günüdür (ör. yeni asgari ücret 1 Ocak'ta yatmaz): uzun adı ("… yürürlükte") yaz
+    sat = [[x.get("ad", x["kisa"]) if x["tur"] == "rakam" else x["kisa"], (f"{GUN[dt.date.fromisoformat(x['bas']).weekday()]} {ad(x['bas'])}" if x["bas"] == x["bit"] else f"{int(x['bas'][8:])}–{ad(x['bit'])}" if x["bas"][:7] == x["bit"][:7] else f"{ad(x['bas'])} – {ad(x['bit'])}")]
            for x in sorted(ol, key=lambda x: (x["tur"] != "odeme", x["bas"]))]
     for i in range(0, len(sat), 6):
         S.append({"tablo": {"baslik": f"{ad(b.isoformat())} – {ad(e.isoformat())}", "sutunlar": ["Ödeme", "Gün"], "satirlar": sat[i:i + 6], "hemen": True}, "kaynak": "Kaynak: SGK, Aile Bakanlığı, GSB, TÜİK"})

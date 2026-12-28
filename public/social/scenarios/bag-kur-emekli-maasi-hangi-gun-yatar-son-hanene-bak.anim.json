@@ -1,0 +1,253 @@
+{
+ "slug": "bag-kur-emekli-maasi-hangi-gun-yatar-son-hanene-bak",
+ "title": "Bağ-Kur emekli maaşı hangi gün yatar? Son hanene bak",
+ "description": "Bağ-Kur emekli maaşı her ay 25'i ile 28'i arasında yatar. Hangi gün yatacağı, tahsis numaranın son hanesine bağlıdır. Ödeme günü her ay aynıdır. Resmî tatile denk gelirse tarih öne çekilebilir ve önceden duyurulur.\nKaynak: SGK ödeme takvimi\nKendi gününü bul: parafomo.com/odeme-takvimi/",
+ "tags": [
+  "bağ-kur emekli maaşı",
+  "bağkur maaş ödeme günü",
+  "emekli maaşı hangi gün yatar",
+  "tahsis numarası son hane",
+  "emekli ödeme takvimi",
+  "ocak 2027 emekli maaşı"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Bağ-Kur emekli maaşı ayın 25'inden itibaren yatar.",
+   "cap": "Bağ-Kur emekli maaşı ayın 25'inden itibaren yatar."
+  },
+  {
+   "id": "s1",
+   "say": "Ama senin günün tahsis numarana bağlı.",
+   "cap": "Ama senin günün tahsis numarana bağlı."
+  },
+  {
+   "id": "s2",
+   "say": "Numaranın son hanesini bul, tablodan gününü gör.",
+   "cap": "Numaranın son hanesini bul, tablodan gününü gör."
+  },
+  {
+   "id": "s3",
+   "say": "Son hanen 4 ise maaşın ayın 27'sinde.",
+   "cap": "Son hanen 4 ise maaşın ayın 27'sinde."
+  },
+  {
+   "id": "s4",
+   "say": "Bu gün her ay aynı kalır.",
+   "cap": "Bu gün her ay aynı kalır."
+  },
+  {
+   "id": "s5",
+   "say": "Tatile denk gelirse tarih öne çekilebilir.",
+   "cap": "Resmî tatile denk gelirse tarih öne çekilebilir."
+  },
+  {
+   "id": "s6",
+   "say": "Öyle olursa yeni tarih önceden duyurulur.",
+   "cap": "Öyle olursa yeni tarih önceden duyurulur."
+  },
+  {
+   "id": "s7",
+   "say": "Ocak'ta ilk ödeme 25'inde, kendi gününü işaretle.",
+   "cap": "Ocak'ta ilk ödeme 25'inde, kendi gününü işaretle."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "Bağ-Kur",
+   "tahsis numarana",
+   "son hanesini",
+   "her ay",
+   "aynı",
+   "Tatile",
+   "öne çekilebilir",
+   "işaretle"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Bağ-Kur emekli maaşı",
+      "25-28 Ocak"
+     ],
+     "gun": [
+      25
+     ],
+     "hazir": [
+      26,
+      27,
+      28
+     ],
+     "eski": [],
+     "kelime": "25'inden"
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s1",
+    "etiket": "Tahsis numarası",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "tahsis",
+        "ifade": "normal",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "adimlar": {
+     "baslik": "Son haneye göre ödeme günü",
+     "adimlar": [
+      {
+       "etiket": "Son hane 9, 7, 5",
+       "islem": "Tahsis numarası",
+       "sonuc": "25'i",
+       "kelime": "Numaranın"
+      },
+      {
+       "etiket": "Son hane 3, 1",
+       "islem": "Tahsis numarası",
+       "sonuc": "26'sı",
+       "kelime": "son"
+      },
+      {
+       "etiket": "Son hane 8, 6, 4",
+       "islem": "Tahsis numarası",
+       "sonuc": "27'si",
+       "kelime": "hanesini"
+      },
+      {
+       "etiket": "Son hane 2, 0",
+       "islem": "Tahsis numarası",
+       "sonuc": "28'i",
+       "kelime": "bul"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s3",
+    "cevap": {
+     "ust": "Son hane 4 ise, Ocak 2027",
+     "metin": "27 Ocak",
+     "kelime": "27'sinde",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "27'sinde",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s4",
+    "baslik": [
+     "Her ay",
+     "aynı gün"
+    ],
+    "dekor": [
+     {
+      "d": "cay",
+      "adet": 1,
+      "kelime": "aynı",
+      "x": 540,
+      "y": 1050,
+      "olcek": 1.0
+     }
+    ],
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s5",
+    "etiket": "Resmî tatil",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "emekli",
+      "ifade": "endiseli",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "öne",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "Tarih değişirse",
+     "önceden duyurulur"
+    ],
+    "etiket": "Duyuru",
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   },
+   {
+    "line": "s7",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Ocak'ta ilk ödeme",
+      "25 Ocak"
+     ],
+     "gun": [
+      25
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "25'inde"
+    },
+    "kaynak": "Kaynak: SGK ödeme takvimi"
+   }
+  ]
+ },
+ "comment": "Senin tahsis numaranın son hanesi kaç, maaşın hangi gün yatıyor? Kaynak: SGK ödeme takvimi. Tüm günler: parafomo.com/odeme-takvimi/",
+ "link": "/odeme-takvimi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}

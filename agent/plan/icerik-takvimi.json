@@ -100,6 +100,33 @@
        "Ocak kira artış oranı: ev sahibi en fazla ne kadar artırabilir",
        "Kıdem tazminatı tavanı Ocak'ta ne oldu",
        "Yılın enflasyonu: 2026 nasıl kapandı"
+     ]},
+    {"start": "2027-01-11", "theme": "Zamlı tutarlar: kime ne kadar",
+     "events": [],
+     "topics": [
+       "65 yaş aylığı 2027 ne kadar oldu",
+       "Engelli maaşı 2027: yüzde 40-69 ve yüzde 70 üzeri tutarlar",
+       "Stajyer ve MESEM öğrencisi 2027'de ne kadar alır",
+       "Rapor parası nasıl hesaplanır: günlük kazancın yarısı mı üçte ikisi mi",
+       "Memur eş ve çocuk yardımı 2027"
+     ]},
+    {"start": "2027-01-18", "theme": "Kira geliri ve Temmuz 2027",
+     "events": [],
+     "topics": [
+       "Kira geliri beyannamesi 2027: istisna tutarı ve son gün",
+       "Ev sahibi kira gelirini beyan etmezse ne olur",
+       "Temmuz 2027 emekli zammı için ilk ay enflasyonu ne gösteriyor",
+       "Şubat 2027 kira artış oranı",
+       "Kıdem tazminatı tavanı 2027 ile hesap örneği"
+     ]},
+    {"start": "2027-01-25", "theme": "Zamlı ilk ödemeler ne zaman yatar",
+     "events": [{"date": "2027-02-01", "what": "MTV ilk taksit son gün (Ocak sonu; tebliğle teyit)"}],
+     "topics": [
+       "Zamlı emekli maaşı hangi gün yatar: SSK, Bağ-Kur, memur emeklisi",
+       "Engelli ve 65 yaş aylığı zamlı ilk ödeme 5 Şubat",
+       "Evde bakım maaşı zamlı ilk ödeme 15 Şubat",
+       "Zam farkı ne zaman yatar",
+       "MTV son gün kaçırılırsa gecikme zammı ne kadar"
      ]}
   ]
 }
