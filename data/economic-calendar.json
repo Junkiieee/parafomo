@@ -1,34 +1,16 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
     {
-      "date": "2026-12-23",
-      "time": "1:30pm",
+      "date": "2026-12-30",
+      "time": "7:00pm",
       "region": "USD",
       "impact": "High",
-      "title": "Core PCE Price Index m/m",
+      "title": "FOMC Meeting Minutes",
       "source": "forexfactory",
-      "hook": "ABD çekirdek enflasyon (PCE) — Fed'in tercih ettiği gösterge, dolar yönü."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "1:30pm",
-      "region": "USD",
-      "impact": "High",
-      "title": "Final GDP q/q",
-      "source": "forexfactory",
-      "hook": "Büyüme verisi — küresel görünüm."
-    },
-    {
-      "date": "2026-12-24",
-      "time": "3:44am",
-      "region": "JPY",
-      "impact": "High",
-      "title": "BOJ Gov Ueda Speaks",
-      "source": "forexfactory",
-      "hook": ""
+      "hook": "Fed/FOMC — küresel faiz beklentisi TL'yi etkiler."
     },
     {
       "date": "2027-01-04",
@@ -54,6 +36,15 @@
       "impact": "Medium",
       "title": "TCMB PPK toplantı özeti",
       "hook": "Karar gerekçesi yorumu.",
+      "time": "",
+      "source": "tcmb"
+    },
+    {
+      "date": "2027-02-01",
+      "region": "TR",
+      "impact": "Medium",
+      "title": "MTV 1. taksit son ödeme günü",
+      "hook": "Kanunda 31 Ocak; 2027'de Pazar'a denk geldiği için süre 1 Şubat Pazartesi biter (VUK md. 18). /mtv-hesaplama'ya son gün hatırlatması, gecikme zammı için /vergi-borcu-sorgulama.",
       "time": "",
       "source": "tcmb"
     }
