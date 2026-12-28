@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-28
+**Yenilenen yazı:** [Doğum ve Askerlik Borçlanması Ücreti 2027: Ne Kadar?](/blog/dogum-askerlik-borclanmasi-ucreti-2026-2027)
+Neden: yazı 2026 tutarları + %20-30 senaryo tablosu taşıyordu; 25 Ara Resmî Gazete (sayı 33471) günlük brütü 1.432,20 TL kesinleştirdi → 2027 tutarları (doğum 458,30 / askerlik 644,49 TL/gün), 31 Aralık farkı tablosu, senaryo bölümü silindi.
+
 ## 2026-12-25
 **Yenilenen yazı:** [Brüt Asgari Ücret 2027 Ne Kadar? 42.966 TL ve Netten Farkı](/blog/brut-asgari-ucret-2026-ne-kadar-netten-farki)
 Neden: yazı 2027 için %20-35 senaryo tablosu taşıyordu; 25 Ara Resmî Gazete (sayı 33471) brütü 42.966 TL kesinleştirdi → ilk paragraf, başlık, 2027 kesinti/işveren tabloları, SSS güncellendi, senaryo bölümü silindi.
