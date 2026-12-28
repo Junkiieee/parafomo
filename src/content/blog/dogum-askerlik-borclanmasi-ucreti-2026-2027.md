@@ -26,7 +26,7 @@ faq:
 
 ## Doğum borçlanması ücreti 2027
 
-Doğumda prim oranı %32'dir (yaşlılık-malullük-ölüm %20 + genel sağlık %12). Günlük kazanç en az brüt asgari ücretin günlüğü olur; çoğu kişi bu alt sınırdan borçlanır.
+Doğumda prim oranı %32'dir (yaşlılık-malullük-ölüm %20 + genel sağlık %12). Günlük kazanç en az brüt asgari ücretin günlüğü olur; borçlanma genellikle bu alt sınırdan yapılır.
 
 1. Brüt asgari ücret 2027: **42.966 ₺** ([asgari ücret hesaplama](/asgari-ucret-hesaplama/))
 2. Günlük kazanç: 42.966 ÷ 30 = **1.432,20 ₺**
