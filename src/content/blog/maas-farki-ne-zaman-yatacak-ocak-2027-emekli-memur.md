@@ -33,7 +33,7 @@ Kaynaklar: 23 Ocak 2026 günü Çalışma ve Sosyal Güvenlik Bakanı'nın 22 Oc
 
 ## Memur emeklisinin farkı neden oluyor?
 
-Memur emeklisinin aylığı her ayın 1'i ile 5'i arasında **peşin** ödenir. Ocak zammı ise TÜİK'in Aralık enflasyonuyla, **4 Ocak 2027 Pazartesi saat 10:00**'da belli olacak. Ardından Hazine ve Maliye Bakanlığı yeni katsayıları yayımlar. Bu yüzden Ocak aylığı ilk günlerde eski katsayıyla yatar; zamlı tutarla arasındaki fark ayın sonuna doğru ödenir.
+Memur emeklisinin aylığı her ayın 1'i ile 5'i arasında **peşin** ödenir. Ocak zammı ise TÜİK'in Aralık enflasyonuyla, **4 Ocak 2027 Pazartesi saat 10:00**'da belli olacak ([enflasyon takvimi](/enflasyon-takvimi/)). Ardından Hazine ve Maliye Bakanlığı yeni katsayıları yayımlar. Bu yüzden Ocak aylığı ilk günlerde eski katsayıyla yatar; zamlı tutarla arasındaki fark ayın sonuna doğru ödenir.
 
 Geçen yılın iki dönemi de aynı düzeni izledi:
 
