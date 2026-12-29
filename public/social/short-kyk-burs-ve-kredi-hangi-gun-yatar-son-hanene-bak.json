@@ -1,0 +1,142 @@
+{
+  "title": "KYK burs ve kredi hangi gün yatar? Son hanene bak #Shorts",
+  "description": "KYK burs ve kredi ödemeleri Ocak 2027'de ayın 6'sından itibaren yatar. Hangi gün yatacağı T.C. kimlik numaranın son hanesine göre değişir: 0 ise 6 Ocak, 2 ise 7 Ocak, 4 ise 8 Ocak, 6 ise 9 Ocak, 8 ise 10 Ocak.\nKaynak: Gençlik ve Spor Bakanlığı\nKendi gününü bul: parafomo.com/odeme-takvimi/",
+  "tags": [
+    "KYK burs",
+    "KYK kredi",
+    "KYK burs ne zaman yatar",
+    "KYK ödeme günü",
+    "Ocak 2027 KYK",
+    "öğrenci bursu",
+    "ödeme takvimi"
+  ],
+  "file": "/root/parafomo/public/social/short-kyk-burs-ve-kredi-hangi-gun-yatar-son-hanene-bak.mp4",
+  "slug": "kyk-burs-ve-kredi-hangi-gun-yatar-son-hanene-bak",
+  "format": "cevap",
+  "engine": "anim",
+  "teknik": "hikaye",
+  "timeline": [
+    {
+      "id": "s0",
+      "t0": 0.05,
+      "t1": 3.866,
+      "cap": "KYK bursu Ocak'ta 6'sından itibaren yatmaya başlar.",
+      "words": [
+        0.05,
+        0.81,
+        1.31,
+        1.79,
+        2.31,
+        2.81,
+        3.23
+      ]
+    },
+    {
+      "id": "s1",
+      "t0": 4.146,
+      "t1": 6.498,
+      "cap": "Ama herkesin parası aynı gün gelmez.",
+      "words": [
+        4.146,
+        4.546,
+        5.006,
+        5.346,
+        5.586,
+        5.786
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 6.778,
+      "t1": 9.13,
+      "cap": "Kimlik numaranın son hanesine bir bak.",
+      "words": [
+        6.778,
+        7.318,
+        7.818,
+        7.998,
+        8.558,
+        8.678
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 9.41,
+      "t1": 12.482,
+      "cap": "Sıfırsa 6'sı, sonra her hane bir gün kayar.",
+      "words": [
+        9.41,
+        10.01,
+        10.73,
+        11.01,
+        11.27,
+        11.57,
+        11.73,
+        11.91
+      ]
+    },
+    {
+      "id": "s4",
+      "t0": 12.762,
+      "t1": 15.522,
+      "cap": "Son hanen sekizse paran 10 Ocak'ta yatar.",
+      "words": [
+        12.762,
+        13.242,
+        13.642,
+        14.162,
+        14.402,
+        14.662,
+        15.062
+      ]
+    },
+    {
+      "id": "s5",
+      "t0": 15.802,
+      "t1": 17.77,
+      "cap": "Burs da kredi de bu sırayla yatar.",
+      "words": [
+        15.802,
+        16.262,
+        16.382,
+        16.762,
+        16.822,
+        16.962,
+        17.322
+      ]
+    },
+    {
+      "id": "s6",
+      "t0": 18.05,
+      "t1": 21.242,
+      "cap": "Kimliğini aç, son haneni şimdi kontrol et.",
+      "words": [
+        21.03,
+        21.21,
+        21.21,
+        21.21,
+        21.21,
+        21.21,
+        21.21
+      ]
+    },
+    {
+      "id": "s7",
+      "t0": 21.522,
+      "t1": 24.834,
+      "cap": "Takvimde 6 Ocak'tan başlayıp kendi gününü işaretle.",
+      "words": [
+        21.522,
+        22.242,
+        22.462,
+        22.962,
+        23.442,
+        23.682,
+        24.042
+      ]
+    }
+  ],
+  "link": "/odeme-takvimi/",
+  "comment": "Senin kimlik numaranın son hanesi kaç, paran hangi gün yatıyor? Kaynak: Gençlik ve Spor Bakanlığı. Tüm ödeme günleri: parafomo.com/odeme-takvimi/",
+  "series": "Cevap"
+}

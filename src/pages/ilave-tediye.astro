@@ -15,7 +15,9 @@ import { ZAM_SEZONU } from '../data/zam-sezonu';
 // GÜN SAYISI YAZILMAZ: kanun md.1/md.2 "birer aylık istihkak", md.3 "bir aylık istihkakı geçmemek üzere Cumhurbaşkanı
 // kararıyla" der; 2026 kararında md.3'ün gün sayısı yok (haberlerdeki "22 gün/52 gün" resmî metinde doğrulanamadı).
 // 2027 KARARI YAYIMLANINCA: ODEMELER'e 2027 satırlarını ekle, DURUM_TARIHI'ni ve başlığı güncelle.
-const DURUM_TARIHI = '8 Aralık 2026';
+// 29 Ara 2026 (Salı hedef sayfa işi): 2026 ödemeleri bitti; sayfa "2027 tediye tarihleri" (28g 682 gös, p7) sorgusuna eşlendi.
+// RG 28–29 Ara 2026 fihristi okundu: 2027 kararı yok.
+const DURUM_TARIHI = '29 Aralık 2026';
 type Odeme = { tarih: string; kalem: string; kim: string; karar: string };
 const ODEMELER: Odeme[] = [
   { tarih: '2026-01-26', kalem: '1. madde tediyesi, birinci yarı', kim: 'Tüm kamu işçileri', karar: '10820' },
@@ -50,7 +52,11 @@ const faq = [
   },
   {
     q: 'Tediye 18 Aralık’ta mı, 23 Aralık’ta mı?',
-    a: 'İkisi de doğru, ama farklı kişiler için. 18 Aralık 2026’da bütün kamu işçilerine 3. madde tediyesinin ikinci yarısı yatar. 23 Aralık 2026’da ise yalnız maden işletmelerinin yer altı işlerinde çalışanlara, 2. madde gereği verilen ek tediyenin tamamı ödenir. Yer altında çalışan maden işçisi ikisini de alır.',
+    a: 'İkisi de doğru, ama farklı kişiler için. 18 Aralık 2026’da bütün kamu işçilerine 3. madde tediyesinin ikinci yarısı yattı. 23 Aralık 2026’da ise yalnız maden işletmelerinin yer altı işlerinde çalışanlara, 2. madde gereği verilen ek tediyenin tamamı ödendi. Yer altında çalışan maden işçisi ikisini de aldı.',
+  },
+  {
+    q: 'Ocak 2027’de tediye var mı?',
+    a: `Ödeme günü 2027 kararıyla belli olacak; ${DURUM_TARIHI} itibarıyla karar yayımlanmadı. Geçmiş yıllarda 1. madde tediyesinin ilk yarısı Ocak’ın son haftasında ödendi: 2023’te 27 Ocak, 2026’da 26 Ocak. Bu geçmiş tarihlerdir, 2027 için kesin gün değildir.`,
   },
   {
     q: '2027 ilave tediye tarihleri belli oldu mu?',
@@ -85,28 +91,36 @@ const breadcrumbs = [
 ];
 const baslik = genel
   ? `İlave Tediye Ne Zaman Yatacak? ${kisa(genel.tarih)}${maden ? ` (Maden ${kisa(maden.tarih)})` : ''} 2026-2027`
-  : 'İlave Tediye Ödeme Tarihleri 2026 ve 2027';
+  : '2027 Tediye Tarihleri: Ocak Tediyesi Ne Zaman Yatacak?';
 ---
 
 <BaseLayout
   title={baslik}
   description={genel
     ? `Kamu işçilerine ilave tediye ${gunAd(genel.tarih)} yatıyor${maden ? `; yer altı maden işçilerine ${kisa(maden.tarih)}` : ''}. Resmî Gazete kararlarıyla takvim ve 2027 tarihleri.`
-    : 'Kamu işçilerine 2026 ilave tediye ödemeleri yapıldı. Resmî Gazete kararlarıyla 2026 takvimi ve 2027 tarihleri ne zaman belli olur.'}
+    : `2027 ilave tediye tarihleri: Cumhurbaşkanı kararı ${DURUM_TARIHI} itibarıyla yayımlanmadı. 2026'da karar 8 Ocak'ta çıktı, ilk yarı 26 Ocak'ta yattı. Kamu işçisi takvimi.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
 >
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Kamu işçisi · İlave tediye</p>
-      <h1>{genel ? 'İlave Tediye Ne Zaman Yatacak?' : 'İlave Tediye Ödeme Tarihleri'}</h1>
+      <h1>{genel ? 'İlave Tediye Ne Zaman Yatacak?' : '2027 İlave Tediye Tarihleri'}</h1>
       <GuncellemeSatiri kaynak="Resmî Gazete (Cumhurbaşkanı kararları), 6772 sayılı Kanun" />
       <p class="lede">
         {genel
           ? <>Kamu işçilerine 2026'nın son ilave tediyesi <strong>{gunAd(genel.tarih)}</strong> günü yatıyor.{maden && <> Yer altı maden işçilerine ayrıca <strong>{gunAd(maden.tarih)}</strong> günü ek tediye ödeniyor.</>}</>
-          : <>2026 ilave tediye ödemelerinin hepsi yapıldı. 2027 tarihleri Cumhurbaşkanı kararıyla belli olacak; {DURUM_TARIHI} itibarıyla karar yayımlanmadı.</>}
+          : <><strong>2027 tediye tarihleri henüz belli değil:</strong> günleri belirleyen Cumhurbaşkanı kararı {DURUM_TARIHI} itibarıyla Resmî Gazete'de yayımlanmadı. Geçmiş yıllarda karar Ocak'ın ilk haftasında çıktı, ilk yarı Ocak'ın son haftasında yattı. 2026'nın bütün tediyeleri ödendi.</>}
       </p>
     </header>
+
+    {hepsiBitti && (
+      <div class="stats">
+        <div class="stat"><span class="k">2027 kararı</span><span class="v">Bekleniyor</span><span class="s">{DURUM_TARIHI} itibarıyla yayımlanmadı</span></div>
+        <div class="stat"><span class="k">2026'da</span><span class="v">26 Ocak</span><span class="s">karar 8 Ocak 2026, ilk yarı</span></div>
+        <div class="stat"><span class="k">2023'te</span><span class="v">27 Ocak</span><span class="s">karar 6 Ocak 2023, ilk yarı</span></div>
+      </div>
+    )}
 
     {!hepsiBitti && (
       <div class="stats">
@@ -141,9 +155,9 @@ const baslik = genel
       <p>
         6772 sayılı Kanun kamu işçilerine üç ayrı ilave tediye tanır. <strong>1. madde</strong> tediyesi bütün kamu
         işçilerine verilir; 2026'da 26 Ocak ve 16 Mart'ta iki yarı hâlinde ödendi. <strong>3. madde</strong> tediyesi de
-        bütün kamu işçilerine verilir; birinci yarısı 22 Mayıs'ta ödendi, ikinci yarısı <strong>18 Aralık 2026</strong>'da
-        yatar. <strong>2. madde</strong> tediyesi yalnız maden işletmelerinin yer altı işlerinde çalışanlara ek olarak
-        verilir; 2026'da tamamı <strong>23 Aralık 2026</strong>'da ödenir. Haberlerde iki tarihin birbirine karışması
+        bütün kamu işçilerine verilir; birinci yarısı 22 Mayıs'ta, ikinci yarısı <strong>18 Aralık 2026</strong>'da
+        ödendi. <strong>2. madde</strong> tediyesi yalnız maden işletmelerinin yer altı işlerinde çalışanlara ek olarak
+        verilir; 2026'da tamamı <strong>23 Aralık 2026</strong>'da ödendi. Haberlerde iki tarihin birbirine karışması
         buradan geliyor: 18 Aralık herkes için, 23 Aralık yalnız yer altı maden işçileri için.
       </p>
 

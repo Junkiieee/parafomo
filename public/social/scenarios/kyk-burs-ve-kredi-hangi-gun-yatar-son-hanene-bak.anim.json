@@ -1,0 +1,273 @@
+{
+ "slug": "kyk-burs-ve-kredi-hangi-gun-yatar-son-hanene-bak",
+ "title": "KYK burs ve kredi hangi gün yatar? Son hanene bak",
+ "description": "KYK burs ve kredi ödemeleri Ocak 2027'de ayın 6'sından itibaren yatar. Hangi gün yatacağı T.C. kimlik numaranın son hanesine göre değişir: 0 ise 6 Ocak, 2 ise 7 Ocak, 4 ise 8 Ocak, 6 ise 9 Ocak, 8 ise 10 Ocak.\nKaynak: Gençlik ve Spor Bakanlığı\nKendi gününü bul: parafomo.com/odeme-takvimi/",
+ "tags": [
+  "KYK burs",
+  "KYK kredi",
+  "KYK burs ne zaman yatar",
+  "KYK ödeme günü",
+  "Ocak 2027 KYK",
+  "öğrenci bursu",
+  "ödeme takvimi"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "KYK bursu Ocak'ta altısından itibaren yatmaya başlar.",
+   "cap": "KYK bursu Ocak'ta 6'sından itibaren yatmaya başlar."
+  },
+  {
+   "id": "s1",
+   "say": "Ama herkesin parası aynı gün gelmez.",
+   "cap": "Ama herkesin parası aynı gün gelmez."
+  },
+  {
+   "id": "s2",
+   "say": "Kimlik numaranın son hanesine bir bak.",
+   "cap": "Kimlik numaranın son hanesine bir bak."
+  },
+  {
+   "id": "s3",
+   "say": "Sıfırsa altısı, sonra her hane bir gün kayar.",
+   "cap": "Sıfırsa 6'sı, sonra her hane bir gün kayar."
+  },
+  {
+   "id": "s4",
+   "say": "Son hanen sekizse paran on Ocak'ta yatar.",
+   "cap": "Son hanen sekizse paran 10 Ocak'ta yatar."
+  },
+  {
+   "id": "s5",
+   "say": "Burs da kredi de bu sırayla yatar.",
+   "cap": "Burs da kredi de bu sırayla yatar."
+  },
+  {
+   "id": "s6",
+   "say": "Kimliğini aç, son haneni şimdi kontrol et.",
+   "cap": "Kimliğini aç, son haneni şimdi kontrol et."
+  },
+  {
+   "id": "s7",
+   "say": "Takvimde altı Ocak'tan başlayıp kendi gününü işaretle.",
+   "cap": "Takvimde 6 Ocak'tan başlayıp kendi gününü işaretle."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "KYK",
+   "burs",
+   "kredi",
+   "son hane",
+   "kimlik",
+   "aynı gün",
+   "Ocak",
+   "işaretle"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "KYK burs ve kredi",
+      "Ocak 2027"
+     ],
+     "gun": [
+      6
+     ],
+     "hazir": [],
+     "eski": [],
+     "kelime": "6'sından"
+    },
+    "kaynak": "Kaynak: Gençlik ve Spor Bakanlığı"
+   },
+   {
+    "line": "s1",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 320,
+      "y": 980,
+      "olcek": 0.55,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "gelmez",
+        "ifade": "uzgun",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "erkek",
+      "ifade": "saskin",
+      "x": 760,
+      "y": 980,
+      "olcek": 0.55,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "aynı",
+        "ifade": "endiseli",
+        "eylem": "zipla",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "baslik": [
+     "Kimlik numaran",
+     "son haneye bak"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "bak",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s3",
+    "adimlar": {
+     "baslik": "Son hane, ödeme günü",
+     "adimlar": [
+      {
+       "etiket": "Son hane 0",
+       "islem": "İlk ödeme günü",
+       "sonuc": "6 Ocak",
+       "kelime": "Sıfırsa"
+      },
+      {
+       "etiket": "Son hane 2",
+       "islem": "Bir gün sonra",
+       "sonuc": "7 Ocak",
+       "kelime": "6'sı"
+      },
+      {
+       "etiket": "Son hane 4",
+       "islem": "Bir gün sonra",
+       "sonuc": "8 Ocak",
+       "kelime": "sonra"
+      },
+      {
+       "etiket": "Son hane 6 / 8",
+       "islem": "Sırayla birer gün sonra",
+       "sonuc": "9 / 10 Ocak",
+       "kelime": "her"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: Gençlik ve Spor Bakanlığı"
+   },
+   {
+    "line": "s4",
+    "takvim": {
+     "ay": "2027-01",
+     "baslik": [
+      "Son hane 8",
+      "10 Ocak"
+     ],
+     "gun": [
+      10
+     ],
+     "hazir": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "eski": [],
+     "kelime": "10"
+    },
+    "kaynak": "Kaynak: Gençlik ve Spor Bakanlığı"
+   },
+   {
+    "line": "s5",
+    "baslik": [
+     "Burs da kredi de",
+     "aynı sırayla"
+    ],
+    "etiket": "Ocak 2027",
+    "dekor": [
+     {
+      "d": "deste",
+      "adet": 3,
+      "kelime": "kredi",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.8
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "Kimliğini aç",
+     "son haneyi bul"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "zipla",
+      "olaylar": [
+       {
+        "kelime": "kontrol",
+        "ifade": "mutlu",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s7",
+    "cevap": {
+     "ust": "KYK burs ve kredi, Ocak 2027",
+     "metin": "6 Ocak'tan itibaren",
+     "kelime": "6",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Gençlik ve Spor Bakanlığı",
+    "oyuncular": []
+   }
+  ]
+ },
+ "comment": "Senin kimlik numaranın son hanesi kaç, paran hangi gün yatıyor? Kaynak: Gençlik ve Spor Bakanlığı. Tüm ödeme günleri: parafomo.com/odeme-takvimi/",
+ "link": "/odeme-takvimi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}

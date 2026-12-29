@@ -23,9 +23,21 @@ const gun = (iso: string) => {
 };
 const ORNEK_AY = [12, 24, 36, 48];
 
-const title = `KYK Burs Miktarı ${YIL}: Lisans ${fmt0(G.lisans)} TL, YL ${fmt0(G.yuksekLisans)} TL`;
-const h1 = `KYK Burs ve Kredi Miktarı ${YIL}: Lisans ${fmt0(G.lisans)} TL`;
-const description = `KYK bursu ve öğrenim kredisi ${YIL}’da aylık lisans ${fmt0(G.lisans)} TL, yüksek lisans ${fmt0(G.yuksekLisans)} TL, doktora ${fmt0(G.doktora)} TL (GSB). Kredi borcu ve geri ödeme taksiti hesaplama.`;
+// 29 Ara 2026 (Salı hedef sayfa işi): GSC 28g 1.620 gösterim 0 tık; aramalar "kyk burs 2027". Aralık'tan yeni tutar
+// açıklanana kadar (data/kyk-burs.json'a yeni yıl girilene kadar) başlık/ilk ekran "YIL+1 ne kadar?" sorusuna cevap verir.
+// Geçmiş: 2025 tutarı 9 Ara 2024'te, 2026 tutarı 5 Oca 2026'da açıklandı (data kaynakları).
+const BUGUN = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);   // TSİ, build günü
+const BEKLENIYOR = BUGUN >= `${YIL}-12-01`;
+const DURUM = (() => { const [y, m, d] = BUGUN.split('-').map(Number); return `${d} ${AYLAR[m - 1]} ${y}`; })();
+const title = BEKLENIYOR
+  ? `KYK Burs ${YIL + 1} Ne Kadar? Şu An Lisans ${fmt0(G.lisans)} TL, Zam Bekleniyor`
+  : `KYK Burs Miktarı ${YIL}: Lisans ${fmt0(G.lisans)} TL, YL ${fmt0(G.yuksekLisans)} TL`;
+const h1 = BEKLENIYOR
+  ? `KYK Burs ${YIL + 1} Ne Kadar? Şu An Lisans ${fmt0(G.lisans)} TL`
+  : `KYK Burs ve Kredi Miktarı ${YIL}: Lisans ${fmt0(G.lisans)} TL`;
+const description = BEKLENIYOR
+  ? `KYK burs ve kredi ${YIL + 1} tutarı ${DURUM} itibarıyla açıklanmadı. Şu an aylık lisans ${fmt0(G.lisans)} TL, yüksek lisans ${fmt0(G.yuksekLisans)} TL, doktora ${fmt0(G.doktora)} TL (GSB). Kredi borcu hesaplama.`
+  : `KYK bursu ve öğrenim kredisi ${YIL}’da aylık lisans ${fmt0(G.lisans)} TL, yüksek lisans ${fmt0(G.yuksekLisans)} TL, doktora ${fmt0(G.doktora)} TL (GSB). Kredi borcu ve geri ödeme taksiti hesaplama.`;
 
 const faq = [
   {
@@ -50,9 +62,10 @@ const faq = [
   },
   {
     q: `KYK bursu ${YIL + 1}’de ne kadar olacak?`,
-    a: `${YIL + 1} tutarı henüz açıklanmadı. Son yıllarda yeni tutar Ocak başında Cumhurbaşkanlığı Kabine Toplantısı sonrasında duyuruldu (2025’te %50, ${YIL}’da %${G.artis} artış). Açıklama yapılınca bu sayfa resmî rakamla güncellenir.`,
+    a: `${YIL + 1} tutarı ${BEKLENIYOR ? `${DURUM} itibarıyla` : 'henüz'} açıklanmadı. Önceki iki yılda yeni tutar Aralık ya da Ocak başında duyuruldu: 2025 tutarı 9 Aralık 2024’te (%50 artış), ${YIL} tutarı 5 Ocak ${YIL}’da (%${G.artis} artış) açıklandı ve 6 Ocak ödemesinden itibaren yattı. Açıklama yapılınca bu sayfa resmî rakamla güncellenir.`,
   },
 ];
+if (BEKLENIYOR) faq.unshift(faq.pop()!);   // "YIL+1 ne kadar?" sorusu en üstte
 
 const breadcrumbs = [
   { name: 'Ana Sayfa', url: '/' },
@@ -67,6 +80,13 @@ const breadcrumbs = [
       <p class="eyebrow">Öğrenci Desteği · Resmî Tutar</p>
       <h1>{h1}</h1>
       <CevapKutusu tutarId="kyk" ek={['kyk-yl']} odemeId="kyk" />
+      {BEKLENIYOR && (
+        <p class="lede">
+          <strong>{YIL + 1} KYK burs ve kredi tutarı henüz açıklanmadı</strong> ({DURUM} itibarıyla, GSB). Şu an ödenen
+          tutar aylık <strong>{fmt0(G.lisans)} TL</strong>. Geçen yıl yeni tutar 5 Ocak'ta açıklandı ve 6 Ocak ödemesinden
+          itibaren yattı; açıklama gelince bu sayfa aynı gün güncellenir.
+        </p>
+      )}
       <p class="lede">
         KYK bursu ve öğrenim kredisi {YIL}’da aylık <strong>{fmt0(G.lisans)} TL</strong> (ön lisans/lisans),
         <strong>{fmt0(G.yuksekLisans)} TL</strong> (yüksek lisans) ve <strong>{fmt0(G.doktora)} TL</strong> (doktora).
