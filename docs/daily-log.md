@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-29
+**Yayınlanan yazı:** [Maaş Farkı Ne Zaman Yatacak? Ocak 2027 Emekli ve Memur](/blog/maas-farki-ne-zaman-yatacak-ocak-2027-emekli-memur)
+Neden: kuyruğun 📅 29 Aralık satırı; 2027 günü açıklanmadığından geçen yılın resmî günleri (4/c Ocak 23.01.2026 Bakan, Temmuz 24.07.2026 SGK, taban aylık farkı 04.02.2026 SGK) "geçen yıl" etiketiyle, kimin farkı olur/olmaz tablosu.
+
 ## 2026-12-28
 **Yenilenen yazı:** [Doğum ve Askerlik Borçlanması Ücreti 2027: Ne Kadar?](/blog/dogum-askerlik-borclanmasi-ucreti-2026-2027)
 Neden: yazı 2026 tutarları + %20-30 senaryo tablosu taşıyordu; 25 Ara Resmî Gazete (sayı 33471) günlük brütü 1.432,20 TL kesinleştirdi → 2027 tutarları (doğum 458,30 / askerlik 644,49 TL/gün), 31 Aralık farkı tablosu, senaryo bölümü silindi.
