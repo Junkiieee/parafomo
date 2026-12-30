@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-30T12:15+00:00",
+  "updated": "2026-12-30T18:15+00:00",
   "source": "Halka arz fiyatı: halkarz.com · Güncel fiyat: Yahoo Finance (BIST)",
   "year": 2026,
   "count": 35,
-  "avg_return_pct": -24.1,
+  "avg_return_pct": -23.9,
   "positive_count": 9,
   "positive_pct": 26,
   "best": {
     "code": "NETCD",
-    "return_pct": 61.3
+    "return_pct": 63.0
   },
   "worst": {
     "code": "SOHOE",
-    "return_pct": -73.3
+    "return_pct": -73.1
   },
   "items": [
     {
@@ -22,8 +22,8 @@
       "start": "2026-01-28",
       "date_text": "28-29-30 Ocak 2026",
       "ipo_price": 46.0,
-      "current_price": 74.2,
-      "return_pct": 61.3
+      "current_price": 75.0,
+      "return_pct": 63.0
     },
     {
       "code": "EMPAE",
@@ -32,8 +32,8 @@
       "start": "2026-02-19",
       "date_text": "19-20 Şubat 2026",
       "ipo_price": 22.0,
-      "current_price": 30.88,
-      "return_pct": 40.4
+      "current_price": 31.0,
+      "return_pct": 40.9
     },
     {
       "code": "CITAS",
@@ -42,8 +42,8 @@
       "start": "2026-08-10",
       "date_text": "10-11-12 Ağustos 2026",
       "ipo_price": 73.7,
-      "current_price": 102.7,
-      "return_pct": 39.3
+      "current_price": 103.2,
+      "return_pct": 40.0
     },
     {
       "code": "MCARD",
@@ -52,8 +52,8 @@
       "start": "2026-03-02",
       "date_text": "2-3-4 Mart 2026",
       "ipo_price": 80.0,
-      "current_price": 97.55,
-      "return_pct": 21.9
+      "current_price": 97.75,
+      "return_pct": 22.2
     },
     {
       "code": "AKHAN",
@@ -62,18 +62,8 @@
       "start": "2026-01-28",
       "date_text": "28-29-30 Ocak 2026",
       "ipo_price": 21.5,
-      "current_price": 25.78,
-      "return_pct": 19.9
-    },
-    {
-      "code": "ZGYO",
-      "company": "Z Gayrimenkul Yatırım Ortaklığı A.Ş.",
-      "link": "https://halkarz.com/z-gayrimenkul-yatirim-ortakligi-a-s/",
-      "start": "2026-01-07",
-      "date_text": "7-8-9 Ocak 2026",
-      "ipo_price": 9.77,
-      "current_price": 11.58,
-      "return_pct": 18.5
+      "current_price": 26.28,
+      "return_pct": 22.2
     },
     {
       "code": "BETAE",
@@ -82,8 +72,18 @@
       "start": "2026-06-23",
       "date_text": "23-24-25 Haziran 2026",
       "ipo_price": 40.0,
-      "current_price": 46.82,
-      "return_pct": 17.1
+      "current_price": 47.86,
+      "return_pct": 19.6
+    },
+    {
+      "code": "ZGYO",
+      "company": "Z Gayrimenkul Yatırım Ortaklığı A.Ş.",
+      "link": "https://halkarz.com/z-gayrimenkul-yatirim-ortakligi-a-s/",
+      "start": "2026-01-07",
+      "date_text": "7-8-9 Ocak 2026",
+      "ipo_price": 9.77,
+      "current_price": 11.37,
+      "return_pct": 16.4
     },
     {
       "code": "METEN",
@@ -102,8 +102,8 @@
       "start": "2026-07-22",
       "date_text": "22-23-24 Temmuz 2026",
       "ipo_price": 35.0,
-      "current_price": 38.0,
-      "return_pct": 8.6
+      "current_price": 37.62,
+      "return_pct": 7.5
     },
     {
       "code": "ORZAX",
@@ -112,8 +112,8 @@
       "start": "2026-06-29",
       "date_text": "29-30 Haziran, 1 Temmuz 2026",
       "ipo_price": 69.0,
-      "current_price": 67.2,
-      "return_pct": -2.6
+      "current_price": 67.6,
+      "return_pct": -2.0
     },
     {
       "code": "BESTE",
@@ -122,8 +122,8 @@
       "start": "2026-02-05",
       "date_text": "5-6 Şubat 2026",
       "ipo_price": 14.7,
-      "current_price": 14.13,
-      "return_pct": -3.9
+      "current_price": 14.02,
+      "return_pct": -4.6
     },
     {
       "code": "MEYSU",
@@ -132,8 +132,8 @@
       "start": "2026-01-05",
       "date_text": "5-6-7 Ocak 2026",
       "ipo_price": 7.5,
-      "current_price": 6.64,
-      "return_pct": -11.5
+      "current_price": 6.72,
+      "return_pct": -10.4
     },
     {
       "code": "ISVEA",
@@ -146,24 +146,24 @@
       "return_pct": -16.8
     },
     {
-      "code": "NETGL",
-      "company": "Net Global Endüstriyel Yatırımlar A.Ş.",
-      "link": "https://halkarz.com/net-global-endustriyel-yatirimlar-a-s/",
-      "start": "2026-09-09",
-      "date_text": "9-10-11 Eylül 2026",
-      "ipo_price": 25.52,
-      "current_price": 19.82,
-      "return_pct": -22.3
-    },
-    {
       "code": "QUICK",
       "company": "Quick Sigorta A.Ş.",
       "link": "https://halkarz.com/quick-sigorta-a-s/",
       "start": "2026-07-29",
       "date_text": "29-30-31 Temmuz 2026",
       "ipo_price": 76.6,
-      "current_price": 59.05,
-      "return_pct": -22.9
+      "current_price": 58.05,
+      "return_pct": -24.2
+    },
+    {
+      "code": "NETGL",
+      "company": "Net Global Endüstriyel Yatırımlar A.Ş.",
+      "link": "https://halkarz.com/net-global-endustriyel-yatirimlar-a-s/",
+      "start": "2026-09-09",
+      "date_text": "9-10-11 Eylül 2026",
+      "ipo_price": 25.52,
+      "current_price": 19.25,
+      "return_pct": -24.6
     },
     {
       "code": "SVGYO",
@@ -172,8 +172,8 @@
       "start": "2026-02-26",
       "date_text": "26-27 Şubat, 2 Mart 2026",
       "ipo_price": 3.64,
-      "current_price": 2.64,
-      "return_pct": -27.5
+      "current_price": 2.61,
+      "return_pct": -28.3
     },
     {
       "code": "INTET",
@@ -182,18 +182,8 @@
       "start": "2026-08-26",
       "date_text": "26-27 Ağustos 2026",
       "ipo_price": 53.6,
-      "current_price": 37.12,
-      "return_pct": -30.7
-    },
-    {
-      "code": "SARAE",
-      "company": "Şa-Ra Enerji İnşaat Tic. ve San. A.Ş.",
-      "link": "https://halkarz.com/sa-ra-enerji-insaat-tic-ve-san-a-s/",
-      "start": "2026-07-08",
-      "date_text": "8-9-10 Temmuz 2026",
-      "ipo_price": 70.0,
-      "current_price": 43.9,
-      "return_pct": -37.3
+      "current_price": 37.26,
+      "return_pct": -30.5
     },
     {
       "code": "MASFN",
@@ -202,18 +192,18 @@
       "start": "2026-07-22",
       "date_text": "22-23-24 Temmuz 2026",
       "ipo_price": 45.68,
-      "current_price": 28.52,
-      "return_pct": -37.6
+      "current_price": 28.94,
+      "return_pct": -36.6
     },
     {
-      "code": "VEYAS",
-      "company": "Türker Vangölü Enerji Yatırım A.Ş.",
-      "link": "https://halkarz.com/turker-vangolu-enerji-yatirim-a-s/",
-      "start": "2026-08-12",
-      "date_text": "12-13-14 Ağustos 2026",
-      "ipo_price": 136.0,
-      "current_price": 84.05,
-      "return_pct": -38.2
+      "code": "SARAE",
+      "company": "Şa-Ra Enerji İnşaat Tic. ve San. A.Ş.",
+      "link": "https://halkarz.com/sa-ra-enerji-insaat-tic-ve-san-a-s/",
+      "start": "2026-07-08",
+      "date_text": "8-9-10 Temmuz 2026",
+      "ipo_price": 70.0,
+      "current_price": 43.88,
+      "return_pct": -37.3
     },
     {
       "code": "GOLDA",
@@ -222,8 +212,18 @@
       "start": "2026-07-01",
       "date_text": "1-2 Temmuz 2026",
       "ipo_price": 9.2,
-      "current_price": 5.62,
-      "return_pct": -38.9
+      "current_price": 5.66,
+      "return_pct": -38.5
+    },
+    {
+      "code": "VEYAS",
+      "company": "Türker Vangölü Enerji Yatırım A.Ş.",
+      "link": "https://halkarz.com/turker-vangolu-enerji-yatirim-a-s/",
+      "start": "2026-08-12",
+      "date_text": "12-13-14 Ağustos 2026",
+      "ipo_price": 136.0,
+      "current_price": 83.5,
+      "return_pct": -38.6
     },
     {
       "code": "UCAYM",
@@ -232,8 +232,8 @@
       "start": "2026-01-14",
       "date_text": "14-15-16 Ocak 2026",
       "ipo_price": 18.0,
-      "current_price": 9.94,
-      "return_pct": -44.8
+      "current_price": 10.01,
+      "return_pct": -44.4
     },
     {
       "code": "FRMPL",
@@ -242,18 +242,8 @@
       "start": "2026-01-07",
       "date_text": "7-8-9 Ocak 2026",
       "ipo_price": 30.24,
-      "current_price": 16.6,
-      "return_pct": -45.1
-    },
-    {
-      "code": "KPEKS",
-      "company": "Kapeks Kimya Sanayi A.Ş.",
-      "link": "https://halkarz.com/kapeks-kimya-sanayi-a-s/",
-      "start": "2026-08-12",
-      "date_text": "12-13-14 Ağustos 2026",
-      "ipo_price": 94.0,
-      "current_price": 49.92,
-      "return_pct": -46.9
+      "current_price": 16.34,
+      "return_pct": -46.0
     },
     {
       "code": "LXGYO",
@@ -262,18 +252,18 @@
       "start": "2026-03-02",
       "date_text": "2-3-4 Mart 2026",
       "ipo_price": 12.05,
-      "current_price": 6.31,
-      "return_pct": -47.6
+      "current_price": 6.47,
+      "return_pct": -46.3
     },
     {
-      "code": "GENKM",
-      "company": "Gentaş Kimya San. ve Tic. Pazarlama A.Ş.",
-      "link": "https://halkarz.com/gentas-kimya-san-ve-tic-pazarlama-a-s/",
-      "start": "2026-03-02",
-      "date_text": "2-3 Mart 2026",
-      "ipo_price": 11.0,
-      "current_price": 5.49,
-      "return_pct": -50.1
+      "code": "KPEKS",
+      "company": "Kapeks Kimya Sanayi A.Ş.",
+      "link": "https://halkarz.com/kapeks-kimya-sanayi-a-s/",
+      "start": "2026-08-12",
+      "date_text": "12-13-14 Ağustos 2026",
+      "ipo_price": 94.0,
+      "current_price": 50.0,
+      "return_pct": -46.8
     },
     {
       "code": "ALBTN",
@@ -282,8 +272,18 @@
       "start": "2026-07-22",
       "date_text": "22-23 Temmuz 2026",
       "ipo_price": 38.6,
-      "current_price": 19.08,
-      "return_pct": -50.6
+      "current_price": 19.72,
+      "return_pct": -48.9
+    },
+    {
+      "code": "GENKM",
+      "company": "Gentaş Kimya San. ve Tic. Pazarlama A.Ş.",
+      "link": "https://halkarz.com/gentas-kimya-san-ve-tic-pazarlama-a-s/",
+      "start": "2026-03-02",
+      "date_text": "2-3 Mart 2026",
+      "ipo_price": 11.0,
+      "current_price": 5.48,
+      "return_pct": -50.2
     },
     {
       "code": "EKDMR",
@@ -292,8 +292,8 @@
       "start": "2026-05-13",
       "date_text": "13-14-15 Mayıs 2026",
       "ipo_price": 45.0,
-      "current_price": 20.04,
-      "return_pct": -55.5
+      "current_price": 20.12,
+      "return_pct": -55.3
     },
     {
       "code": "EKIM",
@@ -302,8 +302,8 @@
       "start": "2026-07-01",
       "date_text": "1-2-3 Temmuz 2026",
       "ipo_price": 30.26,
-      "current_price": 13.38,
-      "return_pct": -55.8
+      "current_price": 13.13,
+      "return_pct": -56.6
     },
     {
       "code": "TKNKA",
@@ -312,8 +312,8 @@
       "start": "2026-08-12",
       "date_text": "12-13-14 Ağustos 2026",
       "ipo_price": 85.4,
-      "current_price": 33.98,
-      "return_pct": -60.2
+      "current_price": 34.1,
+      "return_pct": -60.1
     },
     {
       "code": "SSAAT",
@@ -322,8 +322,8 @@
       "start": "2026-07-06",
       "date_text": "6-7-8 Temmuz 2026",
       "ipo_price": 56.0,
-      "current_price": 20.86,
-      "return_pct": -62.8
+      "current_price": 20.8,
+      "return_pct": -62.9
     },
     {
       "code": "AAGYO",
@@ -332,8 +332,8 @@
       "start": "2026-04-01",
       "date_text": "1-2-3 Nisan 2026",
       "ipo_price": 21.1,
-      "current_price": 7.73,
-      "return_pct": -63.4
+      "current_price": 7.66,
+      "return_pct": -63.7
     },
     {
       "code": "ATATR",
@@ -342,8 +342,8 @@
       "start": "2026-02-11",
       "date_text": "11-12-13 Şubat 2026",
       "ipo_price": 11.2,
-      "current_price": 3.79,
-      "return_pct": -66.2
+      "current_price": 3.83,
+      "return_pct": -65.8
     },
     {
       "code": "BKRGY",
@@ -352,8 +352,8 @@
       "start": "2026-08-24",
       "date_text": "24-25-26 Ağustos 2026",
       "ipo_price": 12.93,
-      "current_price": 4.01,
-      "return_pct": -69.0
+      "current_price": 4.02,
+      "return_pct": -68.9
     },
     {
       "code": "SOHOE",
@@ -362,8 +362,8 @@
       "start": "2026-06-30",
       "date_text": "30 Haziran, 1 Temmuz 2026",
       "ipo_price": 15.0,
-      "current_price": 4.01,
-      "return_pct": -73.3
+      "current_price": 4.03,
+      "return_pct": -73.1
     }
   ],
   "all_items": [
@@ -374,8 +374,8 @@
       "start": "2026-01-28",
       "date_text": "28-29-30 Ocak 2026",
       "ipo_price": 46.0,
-      "current_price": 74.2,
-      "return_pct": 61.3
+      "current_price": 75.0,
+      "return_pct": 63.0
     },
     {
       "code": "EMPAE",
@@ -384,8 +384,8 @@
       "start": "2026-02-19",
       "date_text": "19-20 Şubat 2026",
       "ipo_price": 22.0,
-      "current_price": 30.88,
-      "return_pct": 40.4
+      "current_price": 31.0,
+      "return_pct": 40.9
     },
     {
       "code": "CITAS",
@@ -394,8 +394,8 @@
       "start": "2026-08-10",
       "date_text": "10-11-12 Ağustos 2026",
       "ipo_price": 73.7,
-      "current_price": 102.7,
-      "return_pct": 39.3
+      "current_price": 103.2,
+      "return_pct": 40.0
     },
     {
       "code": "MCARD",
@@ -404,8 +404,8 @@
       "start": "2026-03-02",
       "date_text": "2-3-4 Mart 2026",
       "ipo_price": 80.0,
-      "current_price": 97.55,
-      "return_pct": 21.9
+      "current_price": 97.75,
+      "return_pct": 22.2
     },
     {
       "code": "AKHAN",
@@ -414,18 +414,8 @@
       "start": "2026-01-28",
       "date_text": "28-29-30 Ocak 2026",
       "ipo_price": 21.5,
-      "current_price": 25.78,
-      "return_pct": 19.9
-    },
-    {
-      "code": "ZGYO",
-      "company": "Z Gayrimenkul Yatırım Ortaklığı A.Ş.",
-      "link": "https://halkarz.com/z-gayrimenkul-yatirim-ortakligi-a-s/",
-      "start": "2026-01-07",
-      "date_text": "7-8-9 Ocak 2026",
-      "ipo_price": 9.77,
-      "current_price": 11.58,
-      "return_pct": 18.5
+      "current_price": 26.28,
+      "return_pct": 22.2
     },
     {
       "code": "BETAE",
@@ -434,8 +424,18 @@
       "start": "2026-06-23",
       "date_text": "23-24-25 Haziran 2026",
       "ipo_price": 40.0,
-      "current_price": 46.82,
-      "return_pct": 17.1
+      "current_price": 47.86,
+      "return_pct": 19.6
+    },
+    {
+      "code": "ZGYO",
+      "company": "Z Gayrimenkul Yatırım Ortaklığı A.Ş.",
+      "link": "https://halkarz.com/z-gayrimenkul-yatirim-ortakligi-a-s/",
+      "start": "2026-01-07",
+      "date_text": "7-8-9 Ocak 2026",
+      "ipo_price": 9.77,
+      "current_price": 11.37,
+      "return_pct": 16.4
     },
     {
       "code": "METEN",
@@ -454,8 +454,8 @@
       "start": "2026-07-22",
       "date_text": "22-23-24 Temmuz 2026",
       "ipo_price": 35.0,
-      "current_price": 38.0,
-      "return_pct": 8.6
+      "current_price": 37.62,
+      "return_pct": 7.5
     },
     {
       "code": "ORZAX",
@@ -464,8 +464,8 @@
       "start": "2026-06-29",
       "date_text": "29-30 Haziran, 1 Temmuz 2026",
       "ipo_price": 69.0,
-      "current_price": 67.2,
-      "return_pct": -2.6
+      "current_price": 67.6,
+      "return_pct": -2.0
     },
     {
       "code": "BESTE",
@@ -474,8 +474,8 @@
       "start": "2026-02-05",
       "date_text": "5-6 Şubat 2026",
       "ipo_price": 14.7,
-      "current_price": 14.13,
-      "return_pct": -3.9
+      "current_price": 14.02,
+      "return_pct": -4.6
     },
     {
       "code": "MEYSU",
@@ -484,8 +484,8 @@
       "start": "2026-01-05",
       "date_text": "5-6-7 Ocak 2026",
       "ipo_price": 7.5,
-      "current_price": 6.64,
-      "return_pct": -11.5
+      "current_price": 6.72,
+      "return_pct": -10.4
     },
     {
       "code": "ISVEA",
@@ -498,24 +498,24 @@
       "return_pct": -16.8
     },
     {
-      "code": "NETGL",
-      "company": "Net Global Endüstriyel Yatırımlar A.Ş.",
-      "link": "https://halkarz.com/net-global-endustriyel-yatirimlar-a-s/",
-      "start": "2026-09-09",
-      "date_text": "9-10-11 Eylül 2026",
-      "ipo_price": 25.52,
-      "current_price": 19.82,
-      "return_pct": -22.3
-    },
-    {
       "code": "QUICK",
       "company": "Quick Sigorta A.Ş.",
       "link": "https://halkarz.com/quick-sigorta-a-s/",
       "start": "2026-07-29",
       "date_text": "29-30-31 Temmuz 2026",
       "ipo_price": 76.6,
-      "current_price": 59.05,
-      "return_pct": -22.9
+      "current_price": 58.05,
+      "return_pct": -24.2
+    },
+    {
+      "code": "NETGL",
+      "company": "Net Global Endüstriyel Yatırımlar A.Ş.",
+      "link": "https://halkarz.com/net-global-endustriyel-yatirimlar-a-s/",
+      "start": "2026-09-09",
+      "date_text": "9-10-11 Eylül 2026",
+      "ipo_price": 25.52,
+      "current_price": 19.25,
+      "return_pct": -24.6
     },
     {
       "code": "SVGYO",
@@ -524,8 +524,8 @@
       "start": "2026-02-26",
       "date_text": "26-27 Şubat, 2 Mart 2026",
       "ipo_price": 3.64,
-      "current_price": 2.64,
-      "return_pct": -27.5
+      "current_price": 2.61,
+      "return_pct": -28.3
     },
     {
       "code": "INTET",
@@ -534,8 +534,8 @@
       "start": "2026-08-26",
       "date_text": "26-27 Ağustos 2026",
       "ipo_price": 53.6,
-      "current_price": 37.12,
-      "return_pct": -30.7
+      "current_price": 37.26,
+      "return_pct": -30.5
     },
     {
       "code": "ARFYE",
@@ -544,18 +544,8 @@
       "start": "2025-12-25",
       "date_text": "25-26 Aralık 2025",
       "ipo_price": 19.5,
-      "current_price": 13.23,
-      "return_pct": -32.2
-    },
-    {
-      "code": "SARAE",
-      "company": "Şa-Ra Enerji İnşaat Tic. ve San. A.Ş.",
-      "link": "https://halkarz.com/sa-ra-enerji-insaat-tic-ve-san-a-s/",
-      "start": "2026-07-08",
-      "date_text": "8-9-10 Temmuz 2026",
-      "ipo_price": 70.0,
-      "current_price": 43.9,
-      "return_pct": -37.3
+      "current_price": 13.16,
+      "return_pct": -32.5
     },
     {
       "code": "MASFN",
@@ -564,18 +554,18 @@
       "start": "2026-07-22",
       "date_text": "22-23-24 Temmuz 2026",
       "ipo_price": 45.68,
-      "current_price": 28.52,
-      "return_pct": -37.6
+      "current_price": 28.94,
+      "return_pct": -36.6
     },
     {
-      "code": "VEYAS",
-      "company": "Türker Vangölü Enerji Yatırım A.Ş.",
-      "link": "https://halkarz.com/turker-vangolu-enerji-yatirim-a-s/",
-      "start": "2026-08-12",
-      "date_text": "12-13-14 Ağustos 2026",
-      "ipo_price": 136.0,
-      "current_price": 84.05,
-      "return_pct": -38.2
+      "code": "SARAE",
+      "company": "Şa-Ra Enerji İnşaat Tic. ve San. A.Ş.",
+      "link": "https://halkarz.com/sa-ra-enerji-insaat-tic-ve-san-a-s/",
+      "start": "2026-07-08",
+      "date_text": "8-9-10 Temmuz 2026",
+      "ipo_price": 70.0,
+      "current_price": 43.88,
+      "return_pct": -37.3
     },
     {
       "code": "GOLDA",
@@ -584,8 +574,18 @@
       "start": "2026-07-01",
       "date_text": "1-2 Temmuz 2026",
       "ipo_price": 9.2,
-      "current_price": 5.62,
-      "return_pct": -38.9
+      "current_price": 5.66,
+      "return_pct": -38.5
+    },
+    {
+      "code": "VEYAS",
+      "company": "Türker Vangölü Enerji Yatırım A.Ş.",
+      "link": "https://halkarz.com/turker-vangolu-enerji-yatirim-a-s/",
+      "start": "2026-08-12",
+      "date_text": "12-13-14 Ağustos 2026",
+      "ipo_price": 136.0,
+      "current_price": 83.5,
+      "return_pct": -38.6
     },
     {
       "code": "UCAYM",
@@ -594,8 +594,8 @@
       "start": "2026-01-14",
       "date_text": "14-15-16 Ocak 2026",
       "ipo_price": 18.0,
-      "current_price": 9.94,
-      "return_pct": -44.8
+      "current_price": 10.01,
+      "return_pct": -44.4
     },
     {
       "code": "FRMPL",
@@ -604,28 +604,8 @@
       "start": "2026-01-07",
       "date_text": "7-8-9 Ocak 2026",
       "ipo_price": 30.24,
-      "current_price": 16.6,
-      "return_pct": -45.1
-    },
-    {
-      "code": "KPEKS",
-      "company": "Kapeks Kimya Sanayi A.Ş.",
-      "link": "https://halkarz.com/kapeks-kimya-sanayi-a-s/",
-      "start": "2026-08-12",
-      "date_text": "12-13-14 Ağustos 2026",
-      "ipo_price": 94.0,
-      "current_price": 49.92,
-      "return_pct": -46.9
-    },
-    {
-      "code": "VAKFA",
-      "company": "Vakıf Faktoring A.Ş.",
-      "link": "https://halkarz.com/vakif-faktoring-a-s/",
-      "start": "2025-11-12",
-      "date_text": "12-13-14 Kasım 2025",
-      "ipo_price": 14.2,
-      "current_price": 7.48,
-      "return_pct": -47.3
+      "current_price": 16.34,
+      "return_pct": -46.0
     },
     {
       "code": "LXGYO",
@@ -634,18 +614,28 @@
       "start": "2026-03-02",
       "date_text": "2-3-4 Mart 2026",
       "ipo_price": 12.05,
-      "current_price": 6.31,
-      "return_pct": -47.6
+      "current_price": 6.47,
+      "return_pct": -46.3
     },
     {
-      "code": "GENKM",
-      "company": "Gentaş Kimya San. ve Tic. Pazarlama A.Ş.",
-      "link": "https://halkarz.com/gentas-kimya-san-ve-tic-pazarlama-a-s/",
-      "start": "2026-03-02",
-      "date_text": "2-3 Mart 2026",
-      "ipo_price": 11.0,
-      "current_price": 5.49,
-      "return_pct": -50.1
+      "code": "KPEKS",
+      "company": "Kapeks Kimya Sanayi A.Ş.",
+      "link": "https://halkarz.com/kapeks-kimya-sanayi-a-s/",
+      "start": "2026-08-12",
+      "date_text": "12-13-14 Ağustos 2026",
+      "ipo_price": 94.0,
+      "current_price": 50.0,
+      "return_pct": -46.8
+    },
+    {
+      "code": "VAKFA",
+      "company": "Vakıf Faktoring A.Ş.",
+      "link": "https://halkarz.com/vakif-faktoring-a-s/",
+      "start": "2025-11-12",
+      "date_text": "12-13-14 Kasım 2025",
+      "ipo_price": 14.2,
+      "current_price": 7.49,
+      "return_pct": -47.3
     },
     {
       "code": "ALBTN",
@@ -654,8 +644,18 @@
       "start": "2026-07-22",
       "date_text": "22-23 Temmuz 2026",
       "ipo_price": 38.6,
-      "current_price": 19.08,
-      "return_pct": -50.6
+      "current_price": 19.72,
+      "return_pct": -48.9
+    },
+    {
+      "code": "GENKM",
+      "company": "Gentaş Kimya San. ve Tic. Pazarlama A.Ş.",
+      "link": "https://halkarz.com/gentas-kimya-san-ve-tic-pazarlama-a-s/",
+      "start": "2026-03-02",
+      "date_text": "2-3 Mart 2026",
+      "ipo_price": 11.0,
+      "current_price": 5.48,
+      "return_pct": -50.2
     },
     {
       "code": "EKDMR",
@@ -664,8 +664,8 @@
       "start": "2026-05-13",
       "date_text": "13-14-15 Mayıs 2026",
       "ipo_price": 45.0,
-      "current_price": 20.04,
-      "return_pct": -55.5
+      "current_price": 20.12,
+      "return_pct": -55.3
     },
     {
       "code": "EKIM",
@@ -674,8 +674,8 @@
       "start": "2026-07-01",
       "date_text": "1-2-3 Temmuz 2026",
       "ipo_price": 30.26,
-      "current_price": 13.38,
-      "return_pct": -55.8
+      "current_price": 13.13,
+      "return_pct": -56.6
     },
     {
       "code": "PAHOL",
@@ -694,8 +694,8 @@
       "start": "2026-08-12",
       "date_text": "12-13-14 Ağustos 2026",
       "ipo_price": 85.4,
-      "current_price": 33.98,
-      "return_pct": -60.2
+      "current_price": 34.1,
+      "return_pct": -60.1
     },
     {
       "code": "SSAAT",
@@ -704,8 +704,8 @@
       "start": "2026-07-06",
       "date_text": "6-7-8 Temmuz 2026",
       "ipo_price": 56.0,
-      "current_price": 20.86,
-      "return_pct": -62.8
+      "current_price": 20.8,
+      "return_pct": -62.9
     },
     {
       "code": "AAGYO",
@@ -714,8 +714,8 @@
       "start": "2026-04-01",
       "date_text": "1-2-3 Nisan 2026",
       "ipo_price": 21.1,
-      "current_price": 7.73,
-      "return_pct": -63.4
+      "current_price": 7.66,
+      "return_pct": -63.7
     },
     {
       "code": "ATATR",
@@ -724,8 +724,8 @@
       "start": "2026-02-11",
       "date_text": "11-12-13 Şubat 2026",
       "ipo_price": 11.2,
-      "current_price": 3.79,
-      "return_pct": -66.2
+      "current_price": 3.83,
+      "return_pct": -65.8
     },
     {
       "code": "BKRGY",
@@ -734,8 +734,8 @@
       "start": "2026-08-24",
       "date_text": "24-25-26 Ağustos 2026",
       "ipo_price": 12.93,
-      "current_price": 4.01,
-      "return_pct": -69.0
+      "current_price": 4.02,
+      "return_pct": -68.9
     },
     {
       "code": "SOHOE",
@@ -744,8 +744,8 @@
       "start": "2026-06-30",
       "date_text": "30 Haziran, 1 Temmuz 2026",
       "ipo_price": 15.0,
-      "current_price": 4.01,
-      "return_pct": -73.3
+      "current_price": 4.03,
+      "return_pct": -73.1
     },
     {
       "code": "ZERGY",
@@ -754,8 +754,8 @@
       "start": "2025-12-10",
       "date_text": "10-11-12 Aralık 2025",
       "ipo_price": 13.0,
-      "current_price": 3.16,
-      "return_pct": -75.7
+      "current_price": 3.2,
+      "return_pct": -75.4
     }
   ]
 }
