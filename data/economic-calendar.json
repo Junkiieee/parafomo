@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "fetch_ok": true,
   "source": "forexfactory+tuik (yedek)",
   "events": [
@@ -47,6 +47,15 @@
       "hook": "Kanunda 31 Ocak; 2027'de Pazar'a denk geldiği için süre 1 Şubat Pazartesi biter (VUK md. 18). /mtv-hesaplama'ya son gün hatırlatması, gecikme zammı için /vergi-borcu-sorgulama.",
       "time": "",
       "source": "tcmb"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "10:00",
+      "region": "TR",
+      "impact": "High",
+      "title": "TÜİK enflasyon (TÜFE) verisi",
+      "source": "tuik-rule",
+      "hook": "Enflasyon verisi öncesi 'enflasyon nasıl okunur / paranı nasıl korursun' explainer'ı."
     }
   ]
 }
