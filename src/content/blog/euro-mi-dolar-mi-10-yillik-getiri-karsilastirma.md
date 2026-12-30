@@ -1,28 +1,26 @@
 ---
-title: "Dolar mı Euro mu Daha Çok Kazandırır? 2026 ve 10 Yıllık Getiri"
-description: "Dolar mı euro mu daha çok kazandırır? 2026'da dolar önde: yıl başından beri %18'e %10,2. 1, 3, 5, 10 yıllık TL getirisi ve farkı belirleyen parite."
+title: "Dolar mı Euro mu Daha Çok Kazandırır? 2026 ve 10 Yıllık"
+description: "2026'da dolar kazandırdı: TL karşısında %20,3, euro %9,0. 3 ve 5 yılda da dolar, 10 yılda euro az farkla önde. Farkı EUR/USD paritesi belirliyor."
 pubDate: 2026-10-09
-updatedDate: 2026-11-28
+updatedDate: 2026-12-30
 category: "Yatırım"
 tags: ["euro", "dolar", "döviz", "euro mu dolar mı", "EUR/USD paritesi", "döviz sepeti"]
-readingTime: 8
+readingTime: 6
 featured: false
 faq:
+  - q: "2026'da dolar mı euro mu daha çok kazandırdı?"
+    a: "Dolar. 2026 yıl başından 30 Aralık'a kadar dolar TL karşısında %20,3, euro %9,0 yükseldi. Aynı dönemde EUR/USD paritesi 1,178'den 1,068'e indi; euro dolara karşı %9,4 değer kaybetti."
   - q: "Son 10 yılda euro mu dolar mı daha çok kazandırdı?"
-    a: "27 Kasım 2026 verisine göre euro 10 yılda TL karşısında yaklaşık %1.436, dolar %1.386 değer kazandı. Fark, aynı dönemde EUR/USD paritesinin 1,065'ten 1,100'e çıkmasından kaynaklanıyor."
-  - q: "2026'da euro mu dolar mı daha çok kazandırdı?"
-    a: "Yıl başından 27 Kasım 2026'ya kadar dolar TL karşısında %18,0, euro %10,2 yükseldi. Çünkü bu dönemde EUR/USD paritesi 1,178'den 1,100'e geriledi, yani euro dolara karşı değer kaybetti."
+    a: "30 Aralık 2026 verisiyle euro 10 yılda TL karşısında %1.384,8, dolar %1.365,4 kazandırdı. Euro az farkla önde; çünkü EUR/USD paritesi bu dönemde 1,054'ten 1,068'e çıktı."
   - q: "Euro ile dolar arasındaki getiri farkını ne belirler?"
-    a: "TL'nin genel değer kaybı iki dövizi de birlikte yukarı taşır; aradaki farkı belirleyen şey EUR/USD paritesidir. Parite yükselirse euro, düşerse dolar TL bazında daha çok kazandırır."
+    a: "TL'nin değer kaybı iki dövizi birlikte yukarı taşır. Aradaki farkı EUR/USD paritesi belirler: parite yükselirse euro, düşerse dolar TL bazında daha çok kazandırır."
   - q: "Euro ve doları birlikte tutmak mantıklı mı?"
-    a: "Hangisinin öne geçeceğini önceden bilmek zor olduğu için bazı kişiler yarı euro yarı dolar 'döviz sepeti' tutar. Sepet, parite dalgalanmasının etkisini yumuşatır ama TL bazındaki getiriyi artırmaz; bu bir yatırım tavsiyesi değildir."
-  - q: "Euro mu dolar mı alırken nelere dikkat etmeliyim?"
-    a: "Harcamalarının hangi para biriminde olduğuna, bankanın alış-satış makasına ve vadeli döviz hesabındaki faize bak. Avrupa'da harcaman olacaksa euro, dolar bazlı borç ya da harcaman varsa dolar kur riskini doğal olarak azaltır."
+    a: "Hangisinin öne geçeceğini önceden bilmek zor. Bu yüzden bazı kişiler yarı euro yarı dolar 'döviz sepeti' tutar. Sepet parite dalgalanmasını yumuşatır ama TL bazındaki getiriyi artırmaz. Bu bir yatırım tavsiyesi değildir."
 shorts:
-  - "10 yıl önce 10 bin TL'lik euro alsan: 152 bin TL"
-  - "On yıl önce euroya yatırılan 10.000 TL bugün yaklaşık 152.600 TL, dolarda ise 144.700 TL ediyor."
-  - "Ama 2026'da tablo ters: dolar yüzde 13,5 kazandırırken euro yalnızca yüzde 6,7'de kaldı."
-  - "Kazananı belirleyen TL değil, euro ile dolar arasındaki parite."
+  - "2026'da dolar euroyu ikiye katladı"
+  - "2026 başında dolara yatırılan 10.000 TL bugün yaklaşık 12.030 TL. Euroya yatırılan ise 10.900 TL."
+  - "Dolar TL karşısında yüzde 20,3 kazandırdı, euro yüzde 9'da kaldı."
+  - "Sebep TL değil: euro dolara karşı yüzde 9,4 değer kaybetti."
   - "Sen euro mu tutuyorsun dolar mı? Abone ol, her gün sade yatırım verisi gelsin. Detaylar parafomo.com'da."
 shorts_broll:
   - "euro banknotes"
@@ -37,107 +35,88 @@ shorts_visuals:
   - "logo|Parafomo logo"
 ---
 
-> **Kısa cevap (27 Kasım 2026 verisi):** 2026'da **dolar** daha çok kazandırdı. Yıl başından beri dolar TL karşısında **%18,0**, euro **%10,2** yükseldi. 10 yıllık resimde ise euro az farkla önde (%1.436'ya %1.386). İkisi arasındaki farkı EUR/USD paritesi belirliyor. Her gün güncel rakamlar: [dolar getirisi](/dolar-getiri/) · [euro getirisi](/euro-getiri/).
+> **Kısa cevap (30 Aralık 2026 verisi):** 2026'da **dolar** daha çok kazandırdı. Yıl başından beri dolar TL karşısında **%20,3**, euro **%9,0** yükseldi. 2026 başında dolara koyduğun 10.000 TL bugün ≈ 12.030 TL, euroya koyduğun ≈ 10.900 TL. 3 ve 5 yılda da dolar önde; 10 yılda euro az farkla önde. Farkı EUR/USD paritesi belirliyor. Her gün güncel: [dolar getirisi](/dolar-getiri/) · [euro getirisi](/euro-getiri/).
 
-Birikimini dövizde tutmak isteyenlerin ilk sorusu genelde aynı: **euro mu dolar mı?** Bu yazıda "euro mu dolar mı 2026" sorusunu tahminle değil, gerçek kur verisiyle cevaplıyoruz: euro ve doların son 1, 3, 5 ve 10 yılda TL karşısında ne kadar kazandırdığını yan yana koyuyor, farkı neyin belirlediğini ve karar verirken nelere bakman gerektiğini anlatıyoruz.
+## Dolar ve euro: TL bazında getiri tablosu
 
-Kısa cevap şu: **uzun vadede ikisi arasındaki fark, TL'nin değer kaybının yanında küçük kalıyor.** Asıl farkı belirleyen şey, euro ile dolar arasındaki parite (EUR/USD). Aşağıda rakamlarla göreceksin.
-
-## Euro mu dolar mı 2026: TL bazında getiri tablosu
-
-Tablodaki rakamlar Yahoo Finance aylık kapanış kurlarından (EURTRY ve USDTRY) hesaplandı, son güncelleme 27 Kasım 2026. Dönem başlangıç fiyatları 27 Ekim 2026'da düzeltildi: önceki sürümde aylık kapanışlar bir ay kayıktı (yıl başı değeri Ocak sonu kapanışıydı). Güncel değerleri her gün yenilenen [Euro getiri sayfamızda](/euro-getiri) ve [Dolar getiri sayfamızda](/dolar-getiri) görebilirsin.
+Rakamlar Yahoo Finance kurlarından (EURTRY, USDTRY; dönem başı aylık kapanış) hesaplandı. Son güncelleme 30 Aralık 2026. Yıl sonuna geldiğimiz için "yıl başından beri" ile "1 yıl" aynı.
 
 | Dönem | Euro (TL getirisi) | Dolar (TL getirisi) | EUR/USD değişimi | Kazanan |
 |-------|-------------------|---------------------|------------------|---------|
-| Yıl başından beri | %10,2 | %18,0 | %-6,6 | Dolar |
-| 1 yıl | %13,6 | %19,3 | %-4,7 | Dolar |
-| 3 yıl | %75,6 | %75,1 | %+0,3 | Euro (başa baş) |
-| 5 yıl | %288,6 | %299,1 | %-2,6 | Dolar |
-| 10 yıl | %1.436,1 | %1.386,4 | %+3,3 | Euro |
+| 2026 (yıl başından beri) | %9,0 | %20,3 | %-9,4 | Dolar |
+| 3 yıl | %68,7 | %75,0 | %-3,6 | Dolar |
+| 5 yıl | %267,9 | %288,7 | %-5,3 | Dolar |
+| 10 yıl | %1.384,8 | %1.365,4 | %+1,3 | Euro |
 
-Şu anki kurlar: 1 euro ≈ 55,76 TL, 1 dolar ≈ 50,68 TL, EUR/USD ≈ 1,100.
+Şu anki kurlar: 1 euro ≈ 55,16 TL, 1 dolar ≈ 51,65 TL, EUR/USD ≈ 1,068. Yıl başında 1 euro 50,60 TL, 1 dolar 42,95 TL idi.
 
-Tablodan çıkan en önemli ders: **kazanan döneme göre değişiyor.** 10 yılda euro, 5 yılda, son 1 yılda ve 2026'da dolar önde; 3 yılda ikisi başa baş. Ve her satırda kazananı belirleyen sütun aynı: EUR/USD değişimi. Parite yükseldiği dönemlerde euro, düştüğü dönemlerde dolar öne geçmiş.
+Her satırda kazananı aynı sütun belirliyor: EUR/USD değişimi. Parite düştüğü dönemde dolar, yükseldiği dönemde euro öne geçmiş.
 
-## 10.000 TL ile somut örnek
+## 10.000 TL ile örnek
 
-Rakamları daha elle tutulur yapalım. Her dönemin başında 10.000 TL'lik euro ya da dolar alıp bugüne kadar tutsaydın (alış-satış makası ve faiz hariç):
+Dönem başında 10.000 TL'lik euro ya da dolar alıp bugüne kadar tutsaydın (makas ve faiz hariç):
 
-| Dönem | Euroya yatırılan 10.000 TL bugün | Dolara yatırılan 10.000 TL bugün | Fark |
-|-------|-------------------------------|-------------------------------|------|
-| 1 yıl | ≈ 11.360 TL | ≈ 11.930 TL | Dolar +570 TL |
-| 3 yıl | ≈ 17.560 TL | ≈ 17.510 TL | Euro +50 TL |
-| 5 yıl | ≈ 38.860 TL | ≈ 39.910 TL | Dolar +1.050 TL |
-| 10 yıl | ≈ 153.610 TL | ≈ 148.640 TL | Euro +4.970 TL |
+| Dönem | Euro ile bugün | Dolar ile bugün | Fark |
+|-------|---------------|-----------------|------|
+| 2026 | ≈ 10.900 TL | ≈ 12.030 TL | Dolar +1.130 TL |
+| 3 yıl | ≈ 16.870 TL | ≈ 17.500 TL | Dolar +630 TL |
+| 5 yıl | ≈ 36.790 TL | ≈ 38.870 TL | Dolar +2.080 TL |
+| 10 yıl | ≈ 148.480 TL | ≈ 146.540 TL | Euro +1.940 TL |
 
-10 yıllık örnekte iki döviz de paranı yaklaşık 15 katına çıkarmış; yıllık bileşik olarak euro ≈ %31,4, dolar ≈ %31,0 TL getirisi demek. Yani 10 yılda **getirinin %95'inden fazlası TL'nin değer kaybından** geliyor; euro ile dolar arasındaki fark bu büyük resmin yanında küçük bir ayrıntı.
+10 yılda iki döviz de paranı yaklaşık 15 katına çıkarmış. Bu, yıllık bileşik ≈ %31 TL getirisi demek, ikisi için de. Yani uzun vadede getirinin neredeyse tamamı TL'nin değer kaybından geliyor. Euro ile dolar arasındaki fark bunun yanında küçük.
 
-Bu yüzden "euro mu dolar mı" sorusu çoğu zaman "döviz mi TL mi" sorusundan daha az önemli. O soruyu ayrıca [dövize yatırım mantıklı mı](/blog/dovize-yatirim-mantikli-mi-2026) yazımızda ele aldık.
+Bu yüzden "euro mu dolar mı" sorusu, "döviz mi TL mi" sorusundan daha az önemli. O soruyu [dövize yatırım mantıklı mı](/blog/dovize-yatirim-mantikli-mi-2026) yazısında ele aldık. 2026'da altın, borsa ve mevduatın ne kazandırdığını da [2026'da hangi yatırım ne kazandırdı](/blog/2026-hangi-yatirim-ne-kazandirdi-altin-dolar-borsa-mevduat) yazısında yan yana gördük.
 
-## Farkı belirleyen şey: EUR/USD paritesi
+## Farkı belirleyen: EUR/USD paritesi
 
-TL hem euroya hem dolara karşı değer kaybettiğinde iki döviz de TL bazında yükselir. Ama hangisinin **daha çok** yükseleceği, euro ile dolar arasındaki kura bağlıdır:
+TL iki dövize karşı da değer kaybedince ikisi de TL bazında yükselir. Hangisinin daha çok yükseleceğini euro ile dolar arasındaki kur belirler:
 
-- **EUR/USD yükselirse** (euro dolara karşı güçlenirse) → euro TL bazında daha çok kazandırır.
-- **EUR/USD düşerse** (dolar euroya karşı güçlenirse) → dolar TL bazında daha çok kazandırır.
+- **EUR/USD yükselirse** euro TL bazında daha çok kazandırır.
+- **EUR/USD düşerse** dolar TL bazında daha çok kazandırır.
 
-2026'da tam olarak ikinci senaryo yaşandı: parite yıl başındaki 1,178'den 1,100'e indi (%-6,6). Bu yüzden aynı dönemde dolar TL karşısında %18,0 kazandırırken euro %10,2'de kaldı.
+2026'da ikincisi oldu. Parite yıl başındaki 1,178'den 1,068'e indi. Bu yüzden dolar %20,3 kazandırırken euro %9,0'da kaldı.
 
-### Pariteyi ne hareket ettirir?
+Pariteyi şunlar hareket ettirir:
 
-1. **Faiz farkı:** Fed ile Avrupa Merkez Bankası (ECB) arasındaki faiz farkı açıldıkça yüksek faizli taraftaki para genelde güçlenir. Ayrıntılar için [ECB faiz kararı nedir](/blog/ecb-faiz-karari-nedir-etkisi) yazımıza bakabilirsin.
-2. **Büyüme beklentisi:** ABD ve Euro Bölgesi ekonomilerinden hangisi daha güçlü görünüyorsa sermaye oraya akma eğilimindedir.
-3. **Risk iştahı:** Küresel kriz dönemlerinde dolar "güvenli liman" olarak talep görür; bu da EUR/USD'yi aşağı çekebilir.
-4. **Doların genel gücü:** Doların altı büyük para birimine karşı gücünü ölçen endeksin yaklaşık %58'i euro ağırlıklıdır. Güncel değeri [dolar endeksi (DXY) sayfamızda](/dolar-endeksi) takip edebilirsin; konunun mantığını [DXY nedir](/blog/dolar-endeksi-dxy-nedir) yazımız anlatıyor.
+1. **Faiz farkı:** Fed ile Avrupa Merkez Bankası (ECB) arasındaki fark. Yüksek faizli tarafın parası genelde güçlenir. Bkz. [ECB faiz kararı nedir](/blog/ecb-faiz-karari-nedir-etkisi).
+2. **Büyüme beklentisi:** Hangi ekonomi güçlü görünüyorsa sermaye oraya gider.
+3. **Risk iştahı:** Kriz dönemlerinde dolar "güvenli liman" olarak talep görür.
+4. **Doların genel gücü:** Dolar endeksinin yaklaşık %58'i euro ağırlıklı. Güncel değer [dolar endeksi sayfasında](/dolar-endeksi/), mantığı [DXY nedir](/blog/dolar-endeksi-dxy-nedir) yazısında.
 
-Bu faktörlerin hiçbiri önceden kesin tahmin edilemez. O yüzden geçmişte kazanan dövizi seçmek, gelecekte de kazandıracağı anlamına gelmez.
+Bunların hiçbiri önceden kesin bilinemez. Geçen yıl kazanan döviz bu yıl da kazandıracak diye bir kural yok.
 
-## Euro mu dolar mı: hangisi kime daha uygun?
+## Hangisi kime uygun?
 
-Getiri farkı tahmin edilemiyorsa, karar için daha sağlam bir ölçüt var: **paranı ileride ne için kullanacaksın?**
+Getiri farkı tahmin edilemiyorsa daha sağlam ölçüt şu: parayı ileride ne için kullanacaksın?
 
-| Durum | Doğal olarak uygun olan | Neden |
-|-------|------------------------|-------|
-| Avrupa'da tatil, eğitim, ev ya da harcama planı | Euro | Harcama euro ise euro tutmak kur riskini büyük ölçüde ortadan kaldırır |
-| Dolar bazlı borç, ithalat ya da ABD'de harcama | Dolar | Borç/harcama ile aynı para biriminde kalırsın |
-| Belirli bir harcama hedefi yok, sadece TL'den korunma | Euro + dolar sepeti | Parite dalgalanmasının etkisi yumuşar |
-| Kısa vadede (1 yıldan az) ihtiyaç duyulacak para | Dikkatli ol | Kısa vadede kurlar her iki yönde de sert oynayabilir |
+| Durum | Uygun olan | Neden |
+|-------|-----------|-------|
+| Avrupa'da tatil, eğitim ya da harcama planı | Euro | Harcama euro ise kur riski kalkar |
+| Dolar bazlı borç ya da ABD'de harcama | Dolar | Borçla aynı para biriminde kalırsın |
+| Hedef yok, yalnız TL'den korunma | Euro + dolar sepeti | Parite dalgalanması yumuşar |
+| 1 yıldan kısa sürede lazım olacak para | Dikkatli ol | Kısa vadede kur iki yönde de sert oynar |
 
-Türkiye'de birçok kişi dövizi "TL'den kaçış" için tutuyor. Bu amaçla, ikisinden birini seçmek yerine ikisini birlikte tutmak, parite riskini dağıtmanın basit bir yolu.
+## Yarı euro yarı dolar: döviz sepeti
 
-## Yarı euro yarı dolar: döviz sepeti nasıl çalışır?
+Sepet, birikimin bir kısmını euroda, bir kısmını dolarda tutmak demek. Yaygın örnek 0,5 dolar + 0,5 euro.
 
-Döviz sepeti, birikimin bir kısmını euroda bir kısmını dolarda tutmak demek. Yaygın kullanılan örnek, TCMB'nin de referans aldığı 0,5 dolar + 0,5 euro sepetidir.
+10 yıl önce 10.000 TL'yi yarı yarıya bölseydin bugün ≈ **147.510 TL** olurdu. Yalnız euro (≈ 148.480 TL) ile yalnız dolar (≈ 146.540 TL) arasında. 2026'da ise sepet ≈ 11.465 TL ederdi; yalnız dolardan az, yalnız eurodan çok.
 
-Tablodaki verilerle 10.000 TL'yi 10 yıl önce yarı yarıya bölseydin: 5.000 TL euro ≈ 76.300 TL, 5.000 TL dolar ≈ 72.400 TL, toplam ≈ **148.700 TL**. Bu, en iyi senaryonun (yalnız euro, 152.630 TL) biraz altında, en kötü senaryonun (yalnız dolar, 144.710 TL) biraz üstünde.
-
-Sepetin mantığı tam olarak bu:
-
-- **En iyi sonucu vermez**, ama en kötü sonucu da önler.
-- EUR/USD'nin hangi yöne gideceğini tahmin etme zorunluluğunu ortadan kaldırır.
-- TL bazındaki toplam getiriyi artırmaz; sadece iki döviz arasındaki dalgalanmayı dengeler.
-
-### Sepeti adım adım kurmak
-
-1. Dövizde tutmak istediğin toplam tutarı belirle (acil durum fonunu ayrı tut).
-2. Harcama hedefin varsa oranı ona göre ayarla (ör. Avrupa planı varsa euro ağırlığını artır).
-3. Alımları tek seferde değil, birkaç parçaya bölerek yap; böylece tek bir günün kuruna bağlı kalmazsın.
-4. Yılda bir oranlar çok kaydıysa (ör. %50/%50'den %60/%40'a) yeniden dengelemeyi düşün.
+Sepet en iyi sonucu vermez ama en kötüsünü de önler. Pariteyi tahmin etme zorunluluğunu kaldırır. TL bazındaki toplam getiriyi artırmaz.
 
 ## Döviz alırken gözden kaçan maliyetler
 
-Tablodaki getiriler "saf kur" getirisidir. Gerçek hayatta sonucu etkileyen birkaç kalem var:
+Tablodaki getiriler saf kur getirisidir. Gerçekte sonucu şunlar değiştirir:
 
-- **Alış-satış makası:** Bankalar dövizi satarken ve alırken farklı kur uygular. Sık al-sat yaparsan bu fark getirini belirgin şekilde eritebilir. Makas kurumdan kuruma ve dövizden dövize değişir; işlemden önce iki kuru da karşılaştır.
-- **Vadeli döviz faizi:** Döviz hesapları genelde çok düşük faiz verir; dolar ve euro faiz oranları da birbirinden farklıdır. Vadeli hesap seçeneklerini [döviz hesabı nedir](/blog/doviz-hesabi-nedir) yazımızda anlattık.
-- **Vergi ve masraflar:** Döviz alımında uygulanan vergi, hesap işletim ücretleri ve EFT/havale masrafları işlem öncesi kontrol edilmeli; güncel koşullar bankadan bankaya ve dönemden döneme değişir.
-- **Fırsat maliyeti:** Dövizde tutulan para TL mevduat ([mevduat faizi hesaplama](/mevduat-faizi-hesaplama) aracımızla kıyaslayabilirsin), altın veya borsa gibi alternatiflerin getirisinden vazgeçer. Varlıkları karşılaştırmak için [Altın, dolar, borsa karşılaştırma sayfamıza](/altin-dolar-borsa) ve [altın mı dolar mı](/blog/altin-mi-dolar-mi) yazımıza göz atabilirsin.
+- **Alış-satış makası:** Banka satarken ve alırken farklı kur uygular. Sık al-sat yaparsan makas getiriyi eritir.
+- **Vadeli döviz faizi:** Döviz hesapları düşük faiz verir. Ayrıntı: [döviz hesabı nedir](/blog/doviz-hesabi-nedir).
+- **Fırsat maliyeti:** Dövizdeki para TL mevduattan, altından ya da borsadan vazgeçer. Kıyas için [mevduat faizi hesaplama](/mevduat-faizi-hesaplama/), [altın, dolar, borsa karşılaştırma](/altin-dolar-borsa/) ve [altın mı dolar mı](/blog/altin-mi-dolar-mi).
 
 ## Özet
 
-- **10 yılda euro, 5 yılda ve 2026'da dolar önde:** Euro 10 yılda TL karşısında %1.436, dolar %1.386 kazandırdı; 2026'da ise dolar %18,0, euro %10,2.
-- **Getirinin neredeyse tamamı TL'nin değer kaybından geliyor;** euro ile dolar arasındaki fark bunun yanında küçük.
-- **Kazananı EUR/USD paritesi belirliyor** ve bu parite önceden güvenilir şekilde tahmin edilemiyor.
-- **Karar için en sağlam ölçüt, gelecekteki harcamanın para birimi;** hedef yoksa euro + dolar sepeti parite riskini dağıtır.
+- **2026'da dolar kazandı:** dolar %20,3, euro %9,0.
+- **3 ve 5 yılda da dolar, 10 yılda euro az farkla önde** (%1.384,8'e %1.365,4).
+- **Kazananı EUR/USD paritesi belirliyor** ve parite önceden bilinemiyor.
+- **Karar ölçütü harcamanın para birimi;** hedef yoksa sepet parite riskini dağıtır.
 
-> **Yasal uyarı:** Bu yazı yalnızca bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Geçmiş getiriler gelecekteki sonuçların göstergesi değildir. Kur verileri Yahoo Finance aylık kapanışlarından hesaplanmıştır ve banka alış-satış kurlarından farklı olabilir. Yatırım kararı vermeden önce kendi durumunu değerlendir ve gerekirse lisanslı bir yatırım danışmanına başvur.
+> **Yasal uyarı:** Bu yazı bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Geçmiş getiri geleceği göstermez. Kur verileri Yahoo Finance'tan hesaplanmıştır ve banka kurlarından farklı olabilir.

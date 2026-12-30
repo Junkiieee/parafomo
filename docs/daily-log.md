@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-30
+**Yenilenen yazı:** [Dolar mı Euro mu Daha Çok Kazandırır? 2026 ve 10 Yıllık](/blog/euro-mi-dolar-mi-10-yillik-getiri-karsilastirma)
+Neden: GSC "dolar mı euro mu daha çok kazandırır" 424 gösterim, sıra 7,2, 3 tık; yazı 27 Kasım kurlarını taşıyordu (shorts metni daha eski) → 30 Aralık data/*-getiri.json ile 2026 yıl sonu getirisi (dolar %20,3, euro %9,0), 3/5/10 yıl tabloları ve sepet örneği güncellendi; "1 yıl" satırı yıl başıyla aynı olduğu için birleştirildi.
+
 ## 2026-12-29
 **Yayınlanan yazı:** [Maaş Farkı Ne Zaman Yatacak? Ocak 2027 Emekli ve Memur](/blog/maas-farki-ne-zaman-yatacak-ocak-2027-emekli-memur)
 Neden: kuyruğun 📅 29 Aralık satırı; 2027 günü açıklanmadığından geçen yılın resmî günleri (4/c Ocak 23.01.2026 Bakan, Temmuz 24.07.2026 SGK, taban aylık farkı 04.02.2026 SGK) "geçen yıl" etiketiyle, kimin farkı olur/olmaz tablosu.
