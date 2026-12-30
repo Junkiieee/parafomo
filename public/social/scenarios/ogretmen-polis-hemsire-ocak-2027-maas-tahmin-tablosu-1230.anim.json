@@ -1,0 +1,251 @@
+{
+ "slug": "ogretmen-polis-hemsire-ocak-2027-maas-tahmin-tablosu-1230",
+ "title": "Öğretmen, polis, hemşire Ocak 2027'de ne alacak? Öğretmen 91.093 TL",
+ "description": "Kadrolu öğretmen, polis memuru, başkomiser ve hemşirenin Ocak 2027 tahmini net maaşları tek tabloda. Hepsine aynı tahmini zam oranı uygulanıyor: %9,42 (%5 toplu sözleşme × %4,21 enflasyon farkı). Kesin oran, Aralık enflasyonu Ocak başında açıklanınca belli olur. Ek ders, nöbet, fazla mesai ve bölge ödemesi kişiye göre değişir.\nKaynak: Temmuz 2026 memur maaş tabloları (İstiklal, Politikam, CNBC-e, Türkgün, Ekonomist, Diken); HMB memur katsayıları; TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/memur-zammi-hesaplama/",
+ "tags": [
+  "memur zammı 2027",
+  "öğretmen maaşı ocak 2027",
+  "polis maaşı 2027",
+  "hemşire maaşı 2027",
+  "memur maaş tablosu",
+  "ocak 2027 zam tahmini"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Öğretmen Ocak'ta tahminen doksan bir bin doksan üç lira alacak.",
+   "cap": "Öğretmen Ocak'ta tahminen 91.093 TL alacak."
+  },
+  {
+   "id": "s1",
+   "say": "Ama polis ve hemşire farklı rakam alacak.",
+   "cap": "Ama polis ve hemşire farklı rakam alacak."
+  },
+  {
+   "id": "s2",
+   "say": "Tabloda hepsine aynı oran var: yüzde dokuz virgül kırk iki.",
+   "cap": "Tabloda hepsine aynı oran var: %9,42."
+  },
+  {
+   "id": "s3",
+   "say": "Polis memuru yaklaşık yüz bir bin üç yüz otuz dokuz lira alır.",
+   "cap": "Polis memuru yaklaşık 101.339 TL alır."
+  },
+  {
+   "id": "s4",
+   "say": "Üniversite mezunu hemşire yaklaşık doksan iki bin sekiz yüz otuz dört lira.",
+   "cap": "Üniversite mezunu hemşire yaklaşık 92.834 TL."
+  },
+  {
+   "id": "s5",
+   "say": "Ek ders, nöbet ve mesai kişiye göre değişir.",
+   "cap": "Ek ders, nöbet ve mesai kişiye göre değişir."
+  },
+  {
+   "id": "s6",
+   "say": "Kesin oran Aralık enflasyonu açıklanınca, Ocak başında belli olur.",
+   "cap": "Kesin oran Aralık enflasyonu açıklanınca, Ocak başında belli olur."
+  },
+  {
+   "id": "s7",
+   "say": "Sen de kendi maaşını hesaplayıcıya gir.",
+   "cap": "Sen de kendi maaşını hesaplayıcıya gir."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "öğretmen",
+   "polis",
+   "hemşire",
+   "tahminen",
+   "aynı oran",
+   "Aralık enflasyonu",
+   "Ocak başında",
+   "ek ders",
+   "hesaplayıcıya"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "Öğretmen net maaşı, Ocak 2027 tahmini",
+     "on": "≈",
+     "deger": 91093,
+     "birim": "TL",
+     "alt": "Temmuz 2026: 83.254 TL",
+     "kelime": "tahminen",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; HMB katsayıları; tahmin",
+    "oyuncular": []
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "Polis ve hemşire",
+     "ne alacak?"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "saskin",
+      "x": 320,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "sol",
+      "olaylar": [
+       {
+        "kelime": "polis",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "k": "kadin",
+      "ifade": "endiseli",
+      "x": 760,
+      "y": 1000,
+      "olcek": 0.6,
+      "giris": "sag",
+      "olaylar": [
+       {
+        "kelime": "hemşire",
+        "ifade": "saskin",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "tablo": {
+     "baslik": "Net maaş tahmini (TL)",
+     "sutunlar": [
+      "Meslek",
+      "Tem. 2026",
+      "Oca. 2027"
+     ],
+     "satirlar": [
+      [
+       "Öğretmen (1/4)",
+       "83.254",
+       "91.093"
+      ],
+      [
+       "Polis memuru (8/1)",
+       "92.618",
+       "101.339"
+      ],
+      [
+       "Başkomiser (3/1)",
+       "101.242",
+       "110.775"
+      ],
+      [
+       "Hemşire (5/1)",
+       "84.845",
+       "92.834"
+      ]
+     ],
+     "not": "Hepsine tahmini %9,42 · aile yardımı dahil",
+     "kelime": "Tabloda"
+    },
+    "etiket": "Tahmin",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; HMB katsayıları; TÜİK TÜFE; toplu sözleşme %5"
+   },
+   {
+    "line": "s3",
+    "sayi": {
+     "deger": 101339,
+     "bas": 92618,
+     "birim": "₺",
+     "kelime": "yaklaşık",
+     "y": 520,
+     "not": "Polis memuru (8/1), Ocak 2027 tahmini",
+     "say": true
+    },
+    "etiket": "Polis",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; HMB katsayıları; tahmin"
+   },
+   {
+    "line": "s4",
+    "sayi": {
+     "deger": 92834,
+     "bas": 84845,
+     "birim": "₺",
+     "kelime": "yaklaşık",
+     "y": 520,
+     "not": "Hemşire, üniversite mezunu (5/1), Ocak 2027 tahmini",
+     "say": true
+    },
+    "etiket": "Hemşire",
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; HMB katsayıları; tahmin"
+   },
+   {
+    "line": "s5",
+    "baslik": [
+     "Tabloya dahil değil:",
+     "ek ders, nöbet, mesai"
+    ],
+    "etiket": "Kişiye göre",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "zarf",
+      "ifade": "normal",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "nöbet",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s6",
+    "baslik": [
+     "Kesin oran",
+     "Ocak başında belli olur"
+    ],
+    "etiket": "Aralık enflasyonu",
+    "kaynak": "Kaynak: TÜİK TÜFE; 2027 1. yarı toplu sözleşme %5"
+   },
+   {
+    "line": "s7",
+    "cevap": {
+     "ust": "Öğretmen, Ocak 2027 tahmini",
+     "on": "≈",
+     "deger": 91093,
+     "birim": "TL",
+     "alt": "Kendi maaşın: parafomo.com/memur-zammi-hesaplama/",
+     "kelime": "hesaplayıcıya",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Temmuz 2026 memur maaş tabloları; HMB katsayıları; tahmin",
+    "oyuncular": []
+   }
+  ]
+ },
+ "comment": "Senin unvanın ve derecen ne, Temmuz 2026 net maaşın tablodakine yakın mı? Kaynak: Temmuz 2026 memur maaş tabloları, HMB katsayıları, TÜİK TÜFE, 2027 1. yarı toplu sözleşme %5. Kendi hesabın: parafomo.com/memur-zammi-hesaplama/",
+ "link": "/memur-zammi-hesaplama/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}
