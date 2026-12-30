@@ -75,7 +75,7 @@ export const TUTARLAR: TutarGrubu[] = [
     { id: 'evde-bakim', ad: 'Evde bakım maaşı', href: '/evde-bakim-maasi/', ...katsayili(Math.round(10000 * K * 100) / 100) },
     { id: 'engelli-40', ad: 'Engelli aylığı (%40–69)', href: '/engelli-maasi/', ...aylik2022(B26.engelli, B.engelli) },
     { id: 'engelli-70', ad: 'Engelli aylığı (%70 ve üzeri)', href: '/engelli-maasi/', ...aylik2022(B26.agirEngelli, B.agirEngelli) },
-    { id: 'yas-65', ad: '65 yaş aylığı', href: '/engelli-maasi/#65-yas', ...aylik2022(sa.kanun.yasli, sa.kanun.yasli) },
+    { id: 'yas-65', ad: '65 yaş aylığı', href: '/65-yas-ayligi/', ...aylik2022(sa.kanun.yasli, sa.kanun.yasli) },
     { id: 'sed', ad: 'SED yardımı (1–8. sınıf)', href: '/sed-yardimi/', ...katsayili(Math.round(SED_TABAN * 0.75 * 100) / 100) },
     { id: 'dogum-1', ad: 'Doğum yardımı, ilk çocuk (bir kez)', href: '/dogum-yardimi/', ...dogum('ilk'), not: 'Tek ödeme' },
     { id: 'dogum-2', ad: 'Doğum yardımı, 2. çocuk (aylık)', href: '/dogum-yardimi/', ...dogum('ikinciAylik'), not: '5 yaşına kadar' },

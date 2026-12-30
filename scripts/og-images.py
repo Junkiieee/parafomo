@@ -162,6 +162,22 @@ def engelli_card():
             "sub": f"%40–69 engelli · şu an ₺{tl(aylik(k))} · %70+ ve 65 yaş aylığı da artar"}
 
 
+def yas65_card():
+    # /65-yas-ayligi: gösterge 4.387 (2022 s.K. md.1) × memur aylık katsayısı + %5 ek ödeme — engelli_card ile aynı kural
+    g = load("sosyal-aylik-2026.json")["kanun"]["yasli"]
+    k = load("emekli-memur.json")["memurKatsayi"]["aylikKatsayi"]
+    zam, kesin = memur_zam()
+    def aylik(kat):
+        base = round(g * kat + 1e-9, 2)
+        return base + round(base * 0.05 + 1e-9, 2)
+    tl = lambda x: f"{round(x):,}".replace(",", ".")
+    if not ocak_tahmini_gecerli():
+        return {"kicker": f"65 YAŞ AYLIĞI {tr_upper(_donem_adi())}", "stat": "₺" + tl(aylik(k)),
+                "sub": "yaşlılık maaşı · gelir şartı ve ödeme günü"}
+    return {"kicker": "65 YAŞ AYLIĞI OCAK 2027", "stat": ("₺" if kesin else "≈₺") + tl(aylik(k * (1 + zam))),
+            "sub": f"yaşlılık maaşı · şu an ₺{tl(aylik(k))} · gelir şartı, ödeme günü"}
+
+
 def memur_card():
     # src/data/zam2027.ts ile AYNI mantık: TS 2026-H2 %7, 2027-H1 %5; kalan aylar = son 3 ay ortalaması
     t = load("tufe-aylik.json")
@@ -500,6 +516,7 @@ CARDS = {
     "bedelli-askerlik-ucreti": bedelli_card,
     "kyk-burs-miktari": kyk_card,
     "engelli-maasi": engelli_card,
+    "65-yas-ayligi": yas65_card,
     "memur-zammi-hesaplama": memur_card,
     "enflasyon-farki-hesaplama": enflasyon_farki_card,
     "en-dusuk-emekli-maasi": emekli_memur_card("taban"),

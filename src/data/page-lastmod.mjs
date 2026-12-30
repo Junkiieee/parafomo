@@ -40,6 +40,7 @@ export const DATA_PAGES = {
   // 2026-12-04: H1 altındaki GuncellemeSatiri da bu tarihi gösterir → katsayı (emekli-memur) ve ASHB tutarları
   // (sosyal-aylik-2026) değişince de ilerlesin; ikisi de bu sayfaların rakamını doğrudan belirliyor.
   'engelli-maasi': ['tufe-aylik.json', 'asgari-ucret.json', 'sosyal-aylik-2026.json', 'emekli-memur.json'],
+  '65-yas-ayligi': ['tufe-aylik.json', 'asgari-ucret.json', 'sosyal-aylik-2026.json', 'emekli-memur.json'],
   'dogum-yardimi': YD,
   'evde-bakim-maasi': ['asgari-ucret.json', 'tufe-aylik.json', 'emekli-memur.json'],
   'veraset-ve-intikal-vergisi-hesaplama': YD,

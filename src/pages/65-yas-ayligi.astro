@@ -1,0 +1,340 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CevapKutusu from '../components/CevapKutusu.astro';
+import ZamAlarmi from '../components/ZamAlarmi.astro';
+import ZamAlarmiKisa from '../components/ZamAlarmiKisa.astro';
+import ZamHubLink from '../components/ZamHubLink.astro';
+import Newsletter from '../components/Newsletter.astro';
+import GuncellemeSatiri from '../components/GuncellemeSatiri.astro';
+import { ZAM_SEZONU } from '../data/zam-sezonu';
+import em from '../../data/emekli-memur.json';
+import au from '../../data/asgari-ucret.json';
+import sa from '../../data/sosyal-aylik-2026.json';
+import { PERIOD, memurProj, remaining, knownKeys, project, memurFrom } from '../data/zam2027';
+import { releaseOf } from '../data/tuik';
+
+// 65 yaş (yaşlılık) aylığı, 2022 sayılı Kanun md. 1. Sayfa 2026-12-30'da /engelli-maasi/#65-yas bölümünden ayrıldı:
+// talep haritası (2027-talep-haritasi.md) "65 yaş maaşı" + "yaşlılık maaşı" sorgularıyla hacmi 66 ölçtü (engellinin ~2/3'ü;
+// 4 Ara'daki 15 ölçümü yalnız "65 yaş aylığı"ydı). Hesap /engelli-maasi ile AYNI kural (orada ayrıntılı not):
+// aylık = Y(4.387 × K) + Y(%5 × Y(4.387 × K)), Y = kuruşa yarım-yukarı, tamsayı kuruşla. Rakam elle yazılmaz.
+const G = sa.kanun.yasli; // 4.387
+const EK = sa.ekOdeme.oran; // %5
+const K6 = (k: number) => Math.round(k * 1e6);
+const hesapla = (k6: number) => {
+  const taban = Math.floor((G * k6 + 5000) / 10000);
+  const ek = Math.floor((taban * EK + 50) / 100);
+  return { taban, ek, toplam: taban + ek };
+};
+
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const BULUNMA = ['’ta', '’ta', '’ta', '’da', '’ta', '’da', '’da', '’ta', '’de', '’de', '’da', '’ta'];
+const donemAd = (d: string) => (+d.slice(5, 7) <= 6 ? `Ocak–Haziran ${d.slice(0, 4)}` : `Temmuz–Aralık ${d.slice(0, 4)}`);
+const ayAd = (d: string) => `${AYLAR[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const tl2 = (k: number) => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tl0 = (k: number) => Math.round(k / 100).toLocaleString('tr-TR');
+const nf = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const odemeGun = (iso: string) => `${+iso.slice(8, 10)} ${AYLAR[+iso.slice(5, 7) - 1]}${BULUNMA[+iso.slice(5, 7) - 1]}`;
+
+// --- Dönem durumu (engelli-maasi ile aynı 4 mod) ---
+const R = sa.resmi;
+const kNow = em.memurKatsayi.aylikKatsayi;
+const resmiDonem = K6(kNow) === K6(R.katsayi);
+const zam = memurProj.zam;
+const mod: 'tahmin' | 'kesin-zam' | 'katsayi' | 'resmi' = !resmiDonem
+  ? 'katsayi'
+  : R.donem === '2026-07' ? (remaining === 0 ? 'kesin-zam' : 'tahmin') : 'resmi';
+const tahminModu = mod === 'tahmin' || mod === 'kesin-zam';
+const RESMI = Math.round(R.yasli * 100);
+const CUR = hesapla(K6(kNow));
+if (resmiDonem && CUR.toplam !== RESMI) console.warn(`[65-yas-ayligi] formül ${CUR.toplam} ≠ resmî ${RESMI} kuruş`);
+const PROJ = hesapla(Math.round(K6(kNow) * (1 + zam)));
+const ESKI = mod === 'resmi' ? Math.round(sa.onceki.yasli * 100) : RESMI;
+const eskiDonem = mod === 'resmi' ? sa.onceki.donem : R.donem;
+const yeniDonem = tahminModu ? '2027-01' : mod === 'katsayi' ? em.donem : R.donem;
+const YENI = tahminModu ? PROJ.toplam : mod === 'katsayi' ? CUR.toplam : RESMI;
+const yeniKesin = !tahminModu;
+const eskiAd = donemAd(eskiDonem);
+const yeniAy = ayAd(yeniDonem);
+const zamTxt = `%${nf(zam * 100)}`;
+const sonAy = knownKeys.length ? AYLAR[+knownKeys[knownKeys.length - 1].slice(5) - 1] : 'Temmuz';
+
+// Kesinleşen alt sınır: kalan ay(lar)da aylık enflasyon eksiye dönmezse (10 TL'ye aşağı yuvarlanır)
+const tabanZam = mod === 'tahmin' ? memurFrom(project(0)).zam : null;
+const ENAZ = tabanZam != null ? Math.floor(hesapla(Math.round(K6(kNow) * (1 + tabanZam))).toplam / 1000) * 1000 : 0;
+const KALAN = PERIOD.filter((k) => !knownKeys.includes(k));
+const kosul = remaining === 1
+  ? `${AYLAR[+KALAN[0].slice(5, 7) - 1]}${BULUNMA[+KALAN[0].slice(5, 7) - 1]} aylık enflasyon eksiye dönmezse`
+  : 'kalan aylarda aylık enflasyon eksiye dönmezse';
+const sonAciklama = (() => {
+  const r = releaseOf(PERIOD[PERIOD.length - 1]);
+  const t = `${+r.date.slice(8, 10)} ${AYLAR[+r.date.slice(5, 7) - 1]} ${r.date.slice(0, 4)}`;
+  return r.tahmini ? `TÜİK’in olağan takvimine göre ${t}` : `TÜİK takvimine göre ${t}`;
+})();
+
+// Gelir sınırı: kişi başı gelir < net asgari ücretin 1/3'ü (Kanun md. 1). 65 yaşta yalnız kendisi + eşi sayılır.
+const SINIR = Math.round((au.guncel.net / 3) * 100);
+const SINIR_YIL = au.guncel.yil;
+const yeniAU = au.yeni as { yil: number; net?: number | null; brut?: number | null } | null;
+const SINIR_YENI = yeniAU && yeniAU.net ? Math.round((yeniAU.net / 3) * 100) : null;
+const SINIR_ES = SINIR * 2; // evli çift: iki kişinin toplamı bu tutarın altında kalmalı
+
+const ASHB_EKIM = 'https://aile.gov.tr/haberler/ekim-ayi-yasli-ve-engelli-ayliklari-hesaplara-yatirilmaya-baslandi/';
+
+const tutarMetni =
+  mod === 'tahmin'
+    ? `65 yaş aylığı bugün ayda ${tl2(ESKI)} lira (${eskiAd}). Ocak 2027’de memur zammı kadar artar; tahmini ${zamTxt} zamla yaklaşık ${tl0(YENI)} liraya çıkar. ${kosul.charAt(0).toLocaleUpperCase('tr-TR') + kosul.slice(1)} en az ${tl0(ENAZ)} lira olur.`
+    : mod === 'kesin-zam'
+      ? `Ocak 2027 memur zammı ${zamTxt} olarak kesinleşti; 65 yaş aylığı ${tl2(ESKI)} liradan yaklaşık ${tl0(YENI)} liraya çıkıyor. Kuruşu kuruşuna tutar Ocak katsayı genelgesiyle belli olur.`
+      : `65 yaş aylığı ${yeniAy} itibarıyla ayda ${tl2(YENI)} lira (${eskiAd}: ${tl2(ESKI)} lira).`;
+
+const faq = [
+  {
+    q: mod === 'tahmin' ? '65 yaş aylığı Ocak 2027’de ne kadar olacak?' : `65 yaş aylığı ${yeniAy} ne kadar oldu?`,
+    a: mod === 'tahmin' ? `${tutarMetni} Kesin oran Aralık enflasyonu açıklanınca (${sonAciklama}) belli olur.` : tutarMetni,
+  },
+  {
+    q: '65 yaş aylığı ne zaman yatar?',
+    a: `Aylık her ay peşin ödenir; Aile ve Sosyal Hizmetler Bakanlığı ödemeleri ayın ilk günlerinde hesaplara yatırmaya başlar. Ocak 2026 ödemesi ${odemeGun(sa.odeme.ocak2026)}, Ağustos 2026 ödemesi ${odemeGun(sa.odeme.agustos2026)} başladı. Ocak’taki artış Şubat ödemesine yansır: 2026’da öyle oldu, Ocak 2027 artışının da Şubat 2027 ödemesiyle hesaba geçmesi beklenir.`,
+  },
+  {
+    q: '65 yaş aylığı almanın şartları nelerdir?',
+    a: `65 yaşını doldurmuş Türk vatandaşı olmak; sizin ve eşinizin gelirleri toplamından kişi başına düşen tutarın net asgari ücretin üçte birinden (${SINIR_YIL} için ${tl2(SINIR)} lira) az olması; herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak, zorunlu sigortalı bir işte çalışmamak ve nafaka bağlanmamış olmak. 65 yaşın hesabında doğum tarihine yapılan düzeltmeler dikkate alınmaz.`,
+  },
+  {
+    q: 'Yaşlılık maaşı ile 65 yaş aylığı aynı şey mi?',
+    a: 'Evet. Halk arasında yaşlılık maaşı, yaşlı aylığı ya da 65 yaş maaşı denen ödeme, 2022 sayılı Kanun’un 1. maddesine göre muhtaç 65 yaş üstü vatandaşlara bağlanan aylıktır. SGK’nın prim ödeyenlere bağladığı “yaşlılık aylığı” (emekli aylığı) ise ayrı bir şeydir; ikisi birlikte alınmaz.',
+  },
+  {
+    q: 'Emekli maaşı alan 65 yaş aylığı alabilir mi?',
+    a: 'Hayır. Herhangi bir sosyal güvenlik kurumundan gelir veya aylık alanlara 65 yaş aylığı bağlanmaz. Eşinizin emekli aylığı ise doğrudan engel değildir; gelir şartında sizin ve eşinizin toplam gelirine bakılır.',
+  },
+  {
+    q: '65 yaş aylığına nasıl başvurulur?',
+    a: 'İkamet ettiğiniz il veya ilçedeki Sosyal Yardımlaşma ve Dayanışma Vakfı’na ya da e-Devlet üzerinden başvurulur. Vakıf sosyal inceleme yapar; mal varlığı da değerlendirilir. Aylık, başvuruyu izleyen aybaşından itibaren başlar.',
+  },
+  {
+    q: '65 yaş aylığı alan biri engelli aylığına geçebilir mi?',
+    a: `Evet. Ağır engelli olduğunu (%70 ve üzeri) sağlık kurulu raporuyla belgelerse daha yüksek olan engelli aylığına geçirilir; iki aylık birlikte alınmaz. Tutarlar → engelli maaşı sayfası.`,
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Ana Sayfa', url: '/' },
+  { name: 'Hesaplama Araçları', url: '/hesaplama-araclari/' },
+  { name: '65 Yaş Aylığı', url: '/65-yas-ayligi/' },
+];
+const title =
+  mod === 'tahmin'
+    ? `65 Yaş Aylığı Ocak 2027: ≈ ${tl0(YENI)} TL Olacak (Yaşlılık Maaşı)`
+    : mod === 'kesin-zam'
+      ? `65 Yaş Aylığı Ocak 2027 Belli Oldu: ≈ ${tl0(YENI)} TL`
+      : `65 Yaş Aylığı ${yeniAy}: ${tl2(YENI)} TL (Yaşlılık Maaşı)`;
+const h1 = mod === 'tahmin' ? '65 Yaş Aylığı Ocak 2027: Ne Kadar Olacak?' : `65 Yaş Aylığı ${yeniAy}: Ne Kadar Oldu?`;
+const description = mod === 'tahmin'
+  ? `65 yaş (yaşlılık) aylığı bugün ${tl2(ESKI)} TL. Ocak 2027 tahmini ≈ ${tl0(YENI)} TL. Şartlar, gelir sınırı ve ödeme günü.`
+  : `65 yaş (yaşlılık) aylığı ${yeniAy}: ${yeniKesin ? tl2(YENI) : '≈ ' + tl0(YENI)} TL (önce ${tl2(ESKI)} TL). Şartlar, gelir sınırı, ödeme günü.`;
+
+const guncel = sa.dogrulama > em.dogrulandi ? sa.dogrulama : em.dogrulandi;
+const dataset = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: '65 yaş aylığı tutarı (2022 sayılı Kanun md. 1)',
+  description: `65 yaş aylığının ${eskiAd} resmî tutarı, gösterge ve katsayıya göre hesaplanışı ve ${yeniAy} tutarı.`,
+  url: 'https://parafomo.com/65-yas-ayligi/',
+  dateModified: guncel,
+  creator: { '@type': 'Organization', name: 'Parafomo', url: 'https://parafomo.com/' },
+  isBasedOn: [R.kaynak, sa.kanun.kaynak],
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+const updatedLabel = new Date(guncel + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title={title} description={description} faq={faq} breadcrumbs={breadcrumbs} image="/og/65-yas-ayligi.png">
+  <script type="application/ld+json" set:html={JSON.stringify(dataset)} />
+  <div class="calc-wrap">
+    <header class="calc-head">
+      <p class="eyebrow">Sosyal Yardım · 2022 Sayılı Kanun</p>
+      <h1>{h1}</h1>
+      <GuncellemeSatiri kaynak="Aile ve Sosyal Hizmetler Bakanlığı, TÜİK" />
+      <CevapKutusu tutarId="yas-65" odemeId="engelli" />
+      <p class="lede">{tutarMetni}</p>
+    </header>
+    <ZamAlarmiKisa />
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <span class="kpi-label">Bugün ({eskiAd})</span>
+        <span class="kpi-val">₺{tl2(tahminModu ? ESKI : YENI)}</span>
+        <span class="kpi-sub">{tahminModu ? 'Bakanlığın resmî tutarı' : `${yeniAy} itibarıyla`}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">{tahminModu ? `Ocak 2027 (${mod === 'tahmin' ? 'tahmini' : 'kesinleşen zamla'})` : 'Önceki dönem'}</span>
+        <span class="kpi-val">{tahminModu ? `≈ ₺${tl0(YENI)}` : `₺${tl2(ESKI)}`}</span>
+        <span class="kpi-sub">{tahminModu ? `zam ${zamTxt} · artış ≈ ₺${tl0(YENI - ESKI)}` : eskiAd}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Gelir sınırı (kişi başı, {SINIR_YIL})</span>
+        <span class="kpi-val">₺{tl2(SINIR)}</span>
+        <span class="kpi-sub">net asgari ücretin üçte biri</span>
+      </div>
+    </div>
+
+    <section class="prose-block" id="ne-zaman-yatar">
+      <h2>65 yaş aylığı ne zaman yatar?</h2>
+      <p>
+        Aylık her ay peşin ödenir. Aile ve Sosyal Hizmetler Bakanlığı ödemeyi ayın ilk günlerinde hesaplara yatırmaya
+        başlar: Ocak 2026 ödemesi {odemeGun(sa.odeme.ocak2026)}, Ağustos 2026 ödemesi {odemeGun(sa.odeme.agustos2026)} başladı.
+        Ocak artışı Şubat ödemesine yansır; 2026’da Ocak artışı Şubat’ta, Temmuz farkı Ağustos’ta hesaba geçti.
+        Bakanlığın <a href={ASHB_EKIM} rel="noopener">5 Ekim 2026 duyurusuna</a> göre Ekim’de 736.596 kişiye yaşlı aylığı ödendi.
+        Ayın günleri → <a href="/odeme-takvimi/">ödeme takvimi</a>.
+      </p>
+    </section>
+
+    <ZamAlarmi konu="65 yaş aylığı" />
+
+    <section class="table-block" id="gelir-sarti">
+      <h2>Gelir şartı: 65 yaş aylığını alabilir misiniz?</h2>
+      <p class="table-intro">
+        Sizin ve eşinizin aylık gelirleri toplanır, kişi sayısına (bekârsanız 1, evliyseniz 2) bölünür. Sonuç net asgari
+        ücretin üçte birinden, yani {SINIR_YIL} için <strong>₺{tl2(SINIR)}</strong> liradan az olmalı
+        {SINIR_YENI !== null && <> ({SINIR_YIL + 1} için ₺{tl2(SINIR_YENI)})</>}. Evli bir çiftte iki kişinin toplam geliri
+        ₺{tl2(SINIR_ES)} altında kalmalı. Çocukların geliri sayılmaz.
+      </p>
+      <div class="calc-grid">
+        <form class="calc-inputs" autocomplete="off" onsubmit="return false">
+          <label>
+            <span>Sizin ve eşinizin toplam aylık net geliri (₺)</span>
+            <input type="number" id="in-gelir" value="5000" min="0" step="500" inputmode="numeric" />
+          </label>
+          <label>
+            <span>Medeni durum</span>
+            <select id="in-es">
+              <option value="2">Evli</option>
+              <option value="1">Bekâr, dul veya boşanmış</option>
+            </select>
+          </label>
+          <p class="hint">Kira, faiz, eşin emekli aylığı gibi düzenli gelirlerin tamamını net olarak toplayın.</p>
+        </form>
+        <div class="calc-results" aria-live="polite">
+          <div class="result-main">
+            <span class="result-label">Kişi başı aylık gelir</span>
+            <span class="result-value" id="out-kb">—</span>
+          </div>
+          <p class="result-note" id="out-note"></p>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Ön kontroldür, karar yerine geçmez. Sosyal Yardımlaşma ve Dayanışma Vakfı sosyal inceleme yapar; mal varlığı da
+        değerlendirilir. Herhangi bir sosyal güvenlik kurumundan aylık alanlara, sigortalı çalışanlara ve nafaka bağlanmış
+        olanlara aylık bağlanmaz.
+      </p>
+    </section>
+
+    <section class="prose-block" id="sartlar">
+      <h2>65 yaş aylığı şartları ve başvuru</h2>
+      <ul>
+        <li>65 yaşını doldurmuş Türk vatandaşı olmak. Doğum tarihine yapılan düzeltmeler dikkate alınmaz.</li>
+        <li>Sizin ve eşinizin gelirinden kişi başına düşen tutarın ₺{tl2(SINIR)} altında olması ({SINIR_YIL}).</li>
+        <li>Herhangi bir sosyal güvenlik kurumundan gelir veya aylık almamak (SSK, Bağ-Kur, memur emekliliği dahil).</li>
+        <li>Zorunlu sigortalı bir işte çalışmamak, nafaka bağlanmamış olmak.</li>
+        <li>Başvuru: ikamet edilen il veya ilçedeki Sosyal Yardımlaşma ve Dayanışma Vakfı ya da e-Devlet. Aylık, başvuruyu izleyen aybaşından başlar.</li>
+      </ul>
+      <p>
+        Ağır engelli olduğunu (%70 ve üzeri) raporla belgeleyen kişi daha yüksek olan engelli aylığına geçirilir; iki aylık
+        birlikte alınmaz. Tutarlar → <a href="/engelli-maasi/">engelli maaşı</a>. Bakıma muhtaç bir yakınınız varsa ayrı
+        bir ödeme olan <a href="/evde-bakim-maasi/">evde bakım maaşına</a> bakın. Aylık her türlü vergiden muaftır.
+      </p>
+    </section>
+
+    <section class="table-block" id="nasil-hesaplanir">
+      <h2>65 yaş aylığı nasıl hesaplanır?</h2>
+      <p class="table-intro">
+        Kanun aylığı <strong>4.387 gösterge × memur aylık katsayısı</strong> olarak tanımlar; buna %{EK} ek ödeme eklenir.
+        Katsayı her Ocak ve Temmuz’da memur zammı oranında arttığı için aylık da aynı oranda artar.
+      </p>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead><tr><th>Dönem</th><th>Katsayı</th><th>4.387 × katsayı</th><th>%{EK} ek</th><th>Aylık</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>{resmiDonem ? donemAd(R.donem) : yeniAy}</td>
+              <td>{nf(kNow, 6)}</td>
+              <td>₺{tl2(CUR.taban)}</td>
+              <td>₺{tl2(CUR.ek)}</td>
+              <td><strong>₺{tl2(CUR.toplam)}</strong></td>
+            </tr>
+            {tahminModu && (
+              <tr>
+                <td>Ocak 2027 ({mod === 'tahmin' ? 'tahmini' : 'kesinleşen zamla'})</td>
+                <td>≈ {nf(kNow * (1 + zam), 6)}</td>
+                <td>≈ ₺{tl0(PROJ.taban)}</td>
+                <td>≈ ₺{tl0(PROJ.ek)}</td>
+                <td><strong>≈ ₺{tl0(PROJ.toplam)}</strong></td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {tahminModu && (
+        <p class="table-note">
+          {mod === 'tahmin'
+            ? `Ocak 2027 memur zammı Temmuz–${sonAy} enflasyonu ve kalan ${remaining} ay için varsayımla tahmini ${zamTxt}. Kesin oran ${sonAciklama} açıklanır; kuruşu kuruşuna tutar Hazine ve Maliye Bakanlığı’nın Ocak katsayı genelgesiyle hesaplanır.`
+            : `Zam oranı ${zamTxt} olarak kesinleşti; katsayı Ocak başında genelgeyle açıklanınca tutar kuruşa iner.`}
+          {' '}Ayrıntı → <a href="/memur-zammi-hesaplama/">memur zammı hesaplama</a>.
+        </p>
+      )}
+    </section>
+
+    <ZamHubLink giris="65 yaş aylığının yanında emekli, memur, engelli ve kira zamlarını da görmek için" />
+
+    <section class="sources">
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href={sa.kanun.kaynak} rel="noopener">2022 sayılı Kanun</a> md. 1 (gösterge 4.387 ve şartlar), md. 3 ve 6.</li>
+        <li><a href={sa.ekOdeme.kaynak} rel="noopener">5454 sayılı Kanun</a> md. 1 (%{EK} ek ödeme).</li>
+        <li><a href={sa.yonetmelik} rel="noopener">65 Yaşını Doldurmuş Muhtaç, Güçsüz ve Kimsesiz Türk Vatandaşları ile Engelli ve Muhtaç Türk Vatandaşlarına Aylık Bağlanması Hakkında Yönetmelik</a>.</li>
+        <li>
+          <a href={R.kaynak} rel="noopener">{R.kaynakAd}</a>: {donemAd(R.donem)} tutarı ve gelir sınırı. Ödeme duyuruları:
+          {' '}<a href={sa.odeme.ocak2026Kaynak} rel="noopener">Ocak 2026</a>, <a href={sa.odeme.agustos2026Kaynak} rel="noopener">Ağustos 2026</a>.
+          Son doğrulama: {updatedLabel}.
+        </li>
+      </ul>
+    </section>
+
+    <section class="faq-block">
+      <h2>Sıkça Sorulan Sorular</h2>
+      {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </section>
+
+    {!ZAM_SEZONU && <Newsletter />}
+  </div>
+
+  <script is:inline define:vars={{ SINIR }}>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const f2 = (k) => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      function update() {
+        const gelir = Math.max(0, +$('in-gelir').value || 0);
+        const kisi = +$('in-es').value;
+        const kb = Math.round((gelir * 100) / kisi);
+        const ok = kb < SINIR;
+        $('out-kb').textContent = '₺' + f2(kb);
+        const note = $('out-note');
+        note.textContent = ok
+          ? 'Kişi başı geliriniz sınırın altında: gelir şartını karşılıyor görünüyorsunuz. Diğer şartlara ve Vakfın incelemesine bakılır.'
+          : 'Kişi başı geliriniz sınırın ' + (kb === SINIR ? 'tam üzerinde' : '₺' + f2(kb - SINIR) + ' üzerinde') + '; bu durumda aylık bağlanmaz.';
+        note.classList.toggle('ok', ok);
+        note.classList.toggle('no', !ok);
+      }
+      ['in-gelir', 'in-es'].forEach((id) => { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
+      update();
+    })();
+  </script>
+
+  <style>
+    .result-note.no { color: var(--text); }
+    .rate-table td { font-variant-numeric: tabular-nums; }
+    .sources ul { margin: 0; padding-left: 1.1rem; }
+    .sources li { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.3rem; }
+  </style>
+</BaseLayout>

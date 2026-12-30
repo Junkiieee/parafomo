@@ -38,7 +38,8 @@ const metin = Astro.props.metin
     const API = 'https://api.parafomo.com/newsletter/subscribe';
     // KVKK (2026-12-24): engelli, bakım, SED, dul-yetim sayfasından kaydolanın e-postası o sayfanın adıyla saklanmaz (sağlık ve
     // aile durumu bilgisi sayılabilir). Kaynak genel tutar tablosu olur; e-postadaki dönüş bağlantısı da oraya gider.
-    const yol = /^\/(engelli-maasi|evde-bakim-maasi|sed-yardimi|dul-ve-yetim-maasi)\//.test(location.pathname) ? '/ne-kadar/' : location.pathname;
+    // 2026-12-30: 65 yaş aylığı (muhtaçlık şartlı yardım) da aynı kurala girdi.
+    const yol = /^\/(engelli-maasi|evde-bakim-maasi|sed-yardimi|dul-ve-yetim-maasi|65-yas-ayligi)\//.test(location.pathname) ? '/ne-kadar/' : location.pathname;
     const show = (text: string, ok: boolean) => { msg.textContent = text; msg.dataset.state = ok ? 'ok' : 'err'; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
