@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-29T08:53:32Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-30T08:55:10Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -34,11 +34,11 @@
 - konut-kredisi-faiz-oranlari-2026-son-1-yil — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `2027 tediye tarihleri` — gös 682, sıra 7.0
-- `dolar mı euro mu daha çok kazandırır` — gös 410, sıra 7.3
-- `2027 noter ücreti` — gös 250, sıra 7.4
-- `euro mu dolar mı daha çok kazandırır` — gös 185, sıra 7.6
+- `2027 tediye tarihleri` — gös 1050, sıra 6.3
+- `dolar mı euro mu daha çok kazandırır` — gös 424, sıra 7.2
+- `euro mu dolar mı daha çok kazandırır` — gös 188, sıra 7.6
 - `ocak 2027 kira artış oranı tahmini` — gös 127, sıra 7.7
 - `2027 kira artış oranı yüzde kaç` — gös 123, sıra 10.0
-- `2027 doğum parası ne kadar` — gös 114, sıra 6.9
+- `2027 ocak tediye tarihleri` — gös 116, sıra 7.2
+- `2027 doğum parası ne kadar` — gös 115, sıra 6.8
 - `2027 mesem maaşı ne kadar olacak` — gös 104, sıra 10.2
