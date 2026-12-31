@@ -1,6 +1,6 @@
 # ParaFOMO — Öğrenme Raporu
 
-> 2026-12-30T08:55:10Z · pencere: son 45 gün · asgari örnek: 4
+> 2026-12-31T08:53:34Z · pencere: son 45 gün · asgari örnek: 4
 
 ## Sinyal durumu
 
@@ -30,15 +30,15 @@
 - pce-gdp-kasim-2026-fed-ocak-dolar-altin — skor 30
 - abd-kasim-istihdam-verisi-4-aralik-2026-nfp-fed-altin — skor 30
 - agi-var-mi-asgari-gecim-indirimi-kalkti-mi — skor 15
+- maas-farki-ne-zaman-yatacak-ocak-2027-emekli-memur — skor 10
 - mevduat-faiz-oranlari-2026-son-1-yil — skor 10
-- konut-kredisi-faiz-oranlari-2026-son-1-yil — skor 5
 
 **🎯 Fırsat sorguları** (içerik/başlık iyileştir):
-- `2027 tediye tarihleri` — gös 1050, sıra 6.3
-- `dolar mı euro mu daha çok kazandırır` — gös 424, sıra 7.2
-- `euro mu dolar mı daha çok kazandırır` — gös 188, sıra 7.6
-- `ocak 2027 kira artış oranı tahmini` — gös 127, sıra 7.7
+- `2027 tediye tarihleri` — gös 1428, sıra 6.2
+- `dolar mı euro mu daha çok kazandırır` — gös 437, sıra 7.2
+- `euro mu dolar mı daha çok kazandırır` — gös 197, sıra 7.5
+- `2027 ocak tediye tarihleri` — gös 133, sıra 7.2
+- `ocak 2027 kira artış oranı tahmini` — gös 130, sıra 7.7
 - `2027 kira artış oranı yüzde kaç` — gös 123, sıra 10.0
-- `2027 ocak tediye tarihleri` — gös 116, sıra 7.2
-- `2027 doğum parası ne kadar` — gös 115, sıra 6.8
-- `2027 mesem maaşı ne kadar olacak` — gös 104, sıra 10.2
+- `2027 doğum parası ne kadar` — gös 116, sıra 6.8
+- `2027 ilave tediye tarihleri` — gös 114, sıra 7.8
