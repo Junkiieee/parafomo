@@ -77,7 +77,7 @@ Kapsam dışındaki stajda kanuni bir taban yok; ücret, varsa, sözleşmeye kal
 ## Vergi, sigorta ve izin
 
 - **Vergi yok:** aday çırak, çırak ve öğrencilere ödenen ücretler her türlü vergiden müstesna (md. 25).
-- **SGK primi ücretten düşülmez:** prim, asgari ücretin %50'si üzerinden Milli Eğitim Bakanlığı ya da üniversite bütçesinden ödenir. Bu, stajyerin bir işte çalışan gibi emeklilik primi biriktirdiği anlamına gelmez; kapsam iş kazası ve meslek hastalığıdır.
+- **SGK primi ücretten düşülmez:** prim, asgari ücretin %50'si üzerinden Milli Eğitim Bakanlığı ya da üniversite bütçesinden ödenir. Bu, stajyerin bir işte çalışan gibi emeklilik primi biriktirdiği anlamına gelmez; kapsam esas olarak iş kazası ve meslek hastalığıdır (aday çırak ve çırakta ayrıca hastalık sigortası).
 - **İzin:** işletmede mesleki eğitim gören öğrenciye tatil aylarında bir ay ücretli izin verilir (md. 26).
 
 Ödeme günü kanunda yazmıyor; işyeri ile yapılan sözleşmedeki gün geçerli. Diğer ödeme günleri [ödeme takvimimizde](/odeme-takvimi/).
