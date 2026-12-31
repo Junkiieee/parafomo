@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2026-12-31
+**Yayınlanan yazı:** [Stajyer Maaşı 2027 Ne Kadar? 10.956 TL ve Devlet Katkısı](/blog/stajyer-maasi-2027-ne-kadar-devlet-katkisi)
+Neden: kuyruğun 📅 31 Aralık satırı; 3308 sayılı Kanun md. 25 + geçici md. 12 mevzuat.gov.tr'den okundu (7599 s. K. 3 Ara 2026 uzatma yetkisini 15 yıla çıkardı), 2027 net asgari ücret 36.521,10 TL ile %30/%15 taban, 3.652,11 TL devlet katkısı, kapsam dışı stajlar.
+
 ## 2026-12-30
 **Yenilenen yazı:** [Dolar mı Euro mu Daha Çok Kazandırır? 2026 ve 10 Yıllık](/blog/euro-mi-dolar-mi-10-yillik-getiri-karsilastirma)
 Neden: GSC "dolar mı euro mu daha çok kazandırır" 424 gösterim, sıra 7,2, 3 tık; yazı 27 Kasım kurlarını taşıyordu (shorts metni daha eski) → 30 Aralık data/*-getiri.json ile 2026 yıl sonu getirisi (dolar %20,3, euro %9,0), 3/5/10 yıl tabloları ve sepet örneği güncellendi; "1 yıl" satırı yıl başıyla aynı olduğu için birleştirildi.
