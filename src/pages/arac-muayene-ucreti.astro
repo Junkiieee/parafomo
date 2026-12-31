@@ -61,11 +61,11 @@ const ceza27 = Math.floor(MUAYENESIZ_CEZA * carpan + 1e-9);
 const GECIKME_AYLAR = [1, 2, 3, 6, 12, 24];
 const gecikmeTablo = GECIKME_AYLAR.map((ay) => ({
   ay,
-  hafif: hafif.u26 * GECIKME * ay,
-  oto: oto.u26 * GECIKME * ay,
-  agir: agir.u26 * GECIKME * ay,
+  hafif: hafif.u27 * GECIKME * ay,
+  oto: oto.u27 * GECIKME * ay,
+  agir: agir.u27 * GECIKME * ay,
 }));
-const oto3 = oto.u26 * GECIKME * 3;
+const oto3 = oto.u27 * GECIKME * 3;
 const artis26 = (oto.u26 / oto.u25 - 1) * 100;
 const artis25 = (oto.u25 / oto.u24 - 1) * 100;
 
@@ -80,16 +80,16 @@ const ydCumle =
 
 const faq = [
   {
-    q: '2026 araç muayene ücreti ne kadar?',
-    a: `2026’da KDV dahil araç muayene ücreti otomobil, minibüs, kamyonet, arazi taşıtı, römork ve yarı römork için ${tlT(oto.u26)}; otobüs, kamyon, çekici ve tanker için ${tlT(agir.u26)}; motosiklet, motorlu bisiklet ve traktör için ${tlT(hafif.u26)}’dir. Benzinli, dizel ve LPG’li araçlarda zorunlu olan egzoz emisyon ölçümü için ayrıca ${tlT(EGZOZ)} ödenir; elektrikli ve hibrit araçlar, motosikletler ve traktörler egzoz ölçümünden muaftır. Muayene ve egzoz ölçümü istasyonda aynı gün yaptırılırsa benzinli bir otomobil için toplam ${tlT(oto.u26 + EGZOZ)} ödenir.`,
+    q: `${HEDEF} araç muayene ücreti ne kadar?`,
+    a: `1 Ocak ${HEDEF}’den itibaren KDV dahil araç muayene ücreti otomobil, minibüs, kamyonet, arazi taşıtı, römork ve yarı römork için ${approx}${tlT(oto.u27)}; otobüs, kamyon, çekici ve tanker için ${approx}${tlT(agir.u27)}; motosiklet, motorlu bisiklet ve traktör için ${approx}${tlT(hafif.u27)}’dir. Ücretler Karayolları Trafik Kanunu’nun 35. maddesi gereği 2026 tutarlarının yeniden değerleme oranı kadar artırılmasıyla bulunur. ${ydCumle} Lira altı kesir atılır, üzerine %20 KDV eklenir. Benzinli, dizel ve LPG’li araçlarda egzoz emisyon ölçümü ayrıca alınır (2026 tutarı ${tlT(EGZOZ)}). 15 Ağustos ${HEDEF}’den itibaren istasyonları TÜVTÜRK yerine TURKA işletecek; ücret kanuna göre belirlendiği için devir tek başına tarifeyi değiştirmez.`,
+  },
+  {
+    q: '2026 araç muayene ücreti ne kadardı?',
+    a: `2026’da (31 Aralık 2026’ya kadar) KDV dahil araç muayene ücreti otomobil, minibüs, kamyonet, arazi taşıtı, römork ve yarı römork için ${tlT(oto.u26)}; otobüs, kamyon, çekici ve tanker için ${tlT(agir.u26)}; motosiklet, motorlu bisiklet ve traktör için ${tlT(hafif.u26)} idi. Benzinli, dizel ve LPG’li araçlarda zorunlu olan egzoz emisyon ölçümü için ayrıca ${tlT(EGZOZ)} ödeniyordu; elektrikli ve hibrit araçlar, motosikletler ve traktörler egzoz ölçümünden muaftır.`,
   },
   {
     q: 'Araç muayene gecikme cezası nasıl hesaplanır?',
-    a: `Karayolları Trafik Kanunu’nun 35. maddesine göre muayene süresi geçen her ay için muayene ücreti %5 fazlasıyla tahsil edilir ve ay kesirleri tam ay sayılır: muayene bir gün bile gecikse bir aylık gecikme bedeli ödenir. Kanunda üst sınır yoktur. 2026’da otomobil grubu için aylık gecikme bedeli ${tlT(oto.u26 * GECIKME)}’dir; muayenesi 3 ay geciken bir otomobil ${tlT(oto.u26)} + ${tlT(oto3)} = ${tlT(oto.u26 + oto3)} öder (egzoz ölçümü hariç). Gecikme bedeli muayene günündeki ücret üzerinden hesaplanır ve tamamı Hazine’ye aktarılır.`,
-  },
-  {
-    q: `${HEDEF} araç muayene ücreti ne kadar olacak?`,
-    a: `Muayene ücretleri her yıl 1 Ocak’ta, bir önceki yılın Kasım ayında ilan edilen yeniden değerleme oranı kadar artar (KTK md. 35). ${ydCumle} Bu oranla ${HEDEF}’de otomobil grubunun muayene ücreti ${approx}${tlT(oto.u27)}, otobüs ve kamyon grubunun ${approx}${tlT(agir.u27)}, motosiklet ve traktör grubunun ${approx}${tlT(hafif.u27)} olur. ${tahminMi ? 'Bu bir tahmindir. ' : ''}15 Ağustos 2027’den itibaren istasyonları TÜVTÜRK yerine TURKA işletecek; ücret işleticiye göre değil kanuna göre belirlendiği için devir tek başına tarifeyi değiştirmez.`,
+    a: `Karayolları Trafik Kanunu’nun 35. maddesine göre muayene süresi geçen her ay için muayene ücreti %5 fazlasıyla tahsil edilir ve ay kesirleri tam ay sayılır: muayene bir gün bile gecikse bir aylık gecikme bedeli ödenir. Kanunda üst sınır yoktur. Gecikme bedeli muayene günündeki ücret üzerinden hesaplanır; ${HEDEF}’de otomobil grubu için aylık gecikme bedeli ${approx}${tlT(oto.u27 * GECIKME)}’dir. Muayenesi 3 ay geciken bir otomobil ${approx}${tlT(oto.u27)} + ${tlT(oto.u27 * GECIKME * 3)} = ${approx}${tlT(oto.u27 * (1 + GECIKME * 3))} öder (egzoz ölçümü hariç). Gecikme bedelinin tamamı Hazine’ye aktarılır.`,
   },
   {
     q: 'Muayenesiz araç kullanmanın cezası ne kadar?',
@@ -107,7 +107,7 @@ const faq = [
 
 const breadcrumbs = [
   { name: 'Ana Sayfa', url: '/' },
-  { name: 'Araç Muayene Ücreti 2026', url: '/arac-muayene-ucreti/' },
+  { name: `Araç Muayene Ücreti ${HEDEF}`, url: '/arac-muayene-ucreti/' },
 ];
 
 const dataset = {
@@ -127,8 +127,8 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
 ---
 
 <BaseLayout
-  title={`Araç Muayene Ücreti 2026: Gecikme Cezası ve ${HEDEF} Tahmini`}
-  description={`Araç muayene ücreti 2026: otomobil ${nf(oto.u26, 0)} TL, otobüs-kamyon ${nf(agir.u26, 0)} TL, motosiklet ${nf(hafif.u26, 0)} TL. Gecikme cezası (%5/ay), egzoz ücreti ve ${HEDEF} ${tahminMi ? 'tahmini' : 'ücretleri'}.`}
+  title={`Araç Muayene Ücreti ${HEDEF}: Otomobil ${approx}${nf(oto.u27, 0)} TL, Gecikme Cezası`}
+  description={`1 Ocak ${HEDEF}’den itibaren araç muayene ücreti: otomobil ${approx}${nf(oto.u27, 0)} TL, otobüs-kamyon ${approx}${nf(agir.u27, 0)} TL, motosiklet ${approx}${nf(hafif.u27, 0)} TL (KDV dahil, ${oranLabel}). Gecikme cezası %5/ay, egzoz ücreti, 2026 karşılaştırması.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
   image="/og/arac-muayene-ucreti.png"
@@ -137,19 +137,19 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Hesaplayıcı · Araç</p>
-      <h1>Araç Muayene Ücreti 2026 ve {HEDEF} Tahmini</h1>
+      <h1>Araç Muayene Ücreti {HEDEF} Ne Kadar?</h1>
       <p class="lede">
-        2026’da otomobil muayenesi <strong>{tl(oto.u26)}</strong> (KDV dahil). Araç grubunu ve muayenenin kaç ay
-        geciktiğini seçin; gecikme bedeli ve egzoz ölçümüyle birlikte ödeyeceğiniz tutarı ve
-        <strong>{HEDEF}’de muayenenin ne kadar olacağını</strong> görün.
+        1 Ocak {HEDEF}’den itibaren otomobil muayenesi <strong>{approx}{tl(oto.u27)}</strong> (KDV dahil; 2026’da
+        {tl(oto.u26)}). Ücret, kanun gereği yeniden değerleme oranı ({oranLabel}) kadar arttı. Araç grubunu ve
+        muayenenin kaç ay geciktiğini seçin; gecikme bedeli ve egzoz ölçümüyle birlikte ödeyeceğiniz toplamı görün.
       </p>
     </header>
 
     <div class="kpi-row">
       <div class="kpi">
-        <span class="kpi-label">Otomobil muayenesi 2026</span>
-        <span class="kpi-val">{tl(oto.u26)}</span>
-        <span class="kpi-sub">KDV dahil · egzoz ölçümü +{tl(EGZOZ)}</span>
+        <span class="kpi-label">Otomobil muayenesi {HEDEF}</span>
+        <span class="kpi-val">{approx}{tl(oto.u27)}</span>
+        <span class="kpi-sub">KDV dahil · 1 Ocak’tan itibaren · {oranLabel}</span>
       </div>
       <div class="kpi">
         <span class="kpi-label">Gecikme bedeli</span>
@@ -157,9 +157,9 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
         <span class="kpi-sub">ay kesri tam ay · kanunda üst sınır yok</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label">{HEDEF} otomobil ({est})</span>
-        <span class="kpi-val">{approx}{tl(oto.u27)}</span>
-        <span class="kpi-sub">yeniden değerleme {oranLabel}{tahminMi ? ` · kesinleşme ${sonrakiAd}` : durum === 'hesap' ? ' · tebliğ Kasım sonunda' : ' · Resmî Gazete'}</span>
+        <span class="kpi-label">2026 otomobil (eski tarife)</span>
+        <span class="kpi-val">{tl(oto.u26)}</span>
+        <span class="kpi-sub">KDV dahil · egzoz ölçümü +{tl(EGZOZ)}</span>
       </div>
     </div>
 
@@ -189,13 +189,13 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
 
       <div class="calc-results">
         <div class="result-main" aria-live="polite" aria-atomic="true">
-          <span class="result-label">2026’da ödeyeceğiniz toplam</span>
-          <span class="result-value" id="out-toplam">{tl(oto.u26 + EGZOZ)}</span>
+          <span class="result-label">{HEDEF}’de ödeyeceğiniz toplam</span>
+          <span class="result-value" id="out-toplam">{approx}{tl(oto.u27 + EGZOZ)}</span>
         </div>
         <div class="result-split">
           <div class="split-item">
-            <span class="split-label">Muayene ücreti (KDV dahil)</span>
-            <span class="split-val" id="out-ucret">{tl(oto.u26)}</span>
+            <span class="split-label">Muayene ücreti {HEDEF} (KDV dahil)</span>
+            <span class="split-val" id="out-ucret">{approx}{tl(oto.u27)}</span>
           </div>
           <div class="split-item">
             <span class="split-label" id="lbl-gecikme">Gecikme bedeli (zamanında)</span>
@@ -206,22 +206,23 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
             <span class="split-val" id="out-egzoz">{tl(EGZOZ)}</span>
           </div>
           <div class="split-item">
-            <span class="split-label" id="lbl-27">{HEDEF} {est} muayene ücreti</span>
-            <span class="split-val" id="out-27">{approx}{tl(oto.u27)}</span>
+            <span class="split-label" id="lbl-27">2026 tarifesiyle (karşılaştırma)</span>
+            <span class="split-val" id="out-27">{tl(oto.u26)}</span>
           </div>
         </div>
-        <p class="result-note">Gecikme bedeli yalnızca muayene ücreti üzerinden hesaplanır. {HEDEF} tutarına egzoz ücreti dahil değildir.</p>
+        <p class="result-note">Gecikme bedeli yalnızca muayene ücreti üzerinden hesaplanır. Egzoz ölçümünde 2026 tutarı ({tl(EGZOZ)}) kullanıldı; {HEDEF} tutarı açıklanınca güncellenir. Karşılaştırma satırına egzoz dahil değildir.</p>
       </div>
     </div>
 
     <p class="disclaimer">
       Bu araç bilgilendirme amaçlıdır. Kesin tutarı muayene istasyonu tahsil eder; kartla ödemede ödeme hizmeti
-      sağlayıcısı ayrıca hizmet bedeli ekler. {HEDEF} tutarları yeniden değerleme oranına göre {est} değerlerdir;
-      yeni tarife 1 Ocak {HEDEF}’de yürürlüğe girer. Son güncelleme: {updatedLabel}.
+      sağlayıcısı ayrıca hizmet bedeli ekler. {HEDEF} tutarları kanundaki kurala (KTK md. 35) ve ilan edilen yeniden
+      değerleme oranına göre {est} değerlerdir; yeni tarife 1 Ocak {HEDEF}’de yürürlüğe girer. 2026 tarifesi de aynı
+      kuralla hesaplanmış ve istasyon fiyatıyla birebir tutmuştu. Son güncelleme: 31 Aralık 2026.
     </p>
 
     <section class="table-block">
-      <h2>2026 araç muayene ücretleri ve {HEDEF} {estHead}</h2>
+      <h2>{HEDEF} araç muayene ücretleri (2026 ile karşılaştırma)</h2>
       <p class="table-intro">
         Ücretler Karayolları Trafik Kanunu’nun 35. maddesindeki üç araç grubuna göre alınır. Kanundaki tutar KDV
         hariçtir; istasyonda %20 KDV eklenmiş hâli ödenir.
@@ -248,7 +249,7 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
     </section>
 
     <section class="table-block">
-      <h2>Muayene gecikme cezası tablosu (2026)</h2>
+      <h2>Muayene gecikme cezası tablosu ({HEDEF})</h2>
       <p class="table-intro">
         Gecikme bedeli = muayene ücreti × %5 × geciken ay sayısı. Ödenecek toplam, muayene ücreti ile gecikme
         bedelinin (ve varsa egzoz ölçümünün) toplamıdır.
@@ -269,7 +270,7 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
         </table>
       </div>
       <p class="table-note">
-        Örnek: muayenesi 3 ay geciken otomobil {tl(oto.u26)} + {tl(oto3)} = <strong>{tl(oto.u26 + oto3)}</strong> öder
+        Örnek: {HEDEF}’de muayenesi 3 ay geciken otomobil {tl(oto.u27)} + {tl(oto3)} = <strong>{tl(oto.u27 + oto3)}</strong> öder
         (egzoz ölçümü hariç). Gecikme, muayenenin yapıldığı günkü ücret üzerinden hesaplanır.
       </p>
     </section>
@@ -298,7 +299,7 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
             </tr>
             <tr>
               <td>Yola elverişlilik muayenesi<span class="row-note">muayeneyle birlikte ücretin %25’i, tek başına %50’si</span></td>
-              <td>{tl(oto.u26 * 0.25)} / {tl(oto.u26 * 0.5)}<span class="row-note">otobüs-kamyon: {tl(agir.u26 * 0.25)} / {tl(agir.u26 * 0.5)}</span></td>
+              <td>{tl(oto.u27 * 0.25)} / {tl(oto.u27 * 0.5)}<span class="row-note">otobüs-kamyon: {tl(agir.u27 * 0.25)} / {tl(agir.u27 * 0.5)} ({HEDEF})</span></td>
             </tr>
           </tbody>
         </table>
@@ -340,7 +341,7 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
         tutarları TÜVTÜRK fiyat listesinden.
       </p>
 
-      <h2>{HEDEF}’de araç muayene ücreti ne olacak?</h2>
+      <h2>{HEDEF} araç muayene ücreti nasıl hesaplandı?</h2>
       <p>
         {HEDEF} ücretleri, 2026 ücretlerinin {HEDEF} yeniden değerleme oranı kadar artırılmasıyla bulunur.
         {ydCumle} Bu oranla otomobil muayenesi {approx}{tl(oto.u27)}, otobüs-kamyon grubu {approx}{tl(agir.u27)},
@@ -443,18 +444,19 @@ const CALC = rows.map((r) => ({ key: r.key, kh26: r.kh26, egzoz: r.egzoz }));
         ay = ay > 0 ? Math.min(ay, 240) : 0; // -0 ve negatif girişler 0 olur
         egz.disabled = !g.egzoz;
         egz.checked = g.egzoz ? egzTercih : false;
-        const ucret = dahil(g.kh26);
+        // 1 Ocak HEDEF'ten itibaren geçerli tarife = 2026 KDV hariç × (1 + oran), kesir atılır
+        const ucret = dahil(Math.floor(g.kh26 * CARPAN + 1e-9));
         const gecikme = ucret * 0.05 * ay;
         const egzoz = egz.checked ? EGZOZ : 0;
-        const ucret27 = dahil(Math.floor(g.kh26 * CARPAN + 1e-9));
-        const gec27 = ucret27 * 0.05 * ay;
-        $('out-toplam').textContent = tl(ucret + gecikme + egzoz);
-        $('out-ucret').textContent = tl(ucret);
+        const ucret26 = dahil(g.kh26);
+        const gec26 = ucret26 * 0.05 * ay;
+        $('out-toplam').textContent = ORAN_YAKLASIK + tl(ucret + gecikme + egzoz);
+        $('out-ucret').textContent = ORAN_YAKLASIK + tl(ucret);
         $('lbl-gecikme').textContent = ay > 0 ? 'Gecikme bedeli (' + ay + ' ay × %5)' : 'Gecikme bedeli (zamanında)';
         $('out-gecikme').textContent = tl(gecikme);
         $('out-egzoz').textContent = egz.checked ? tl(EGZOZ) : g.egzoz ? 'yapılmayacak' : 'muaf';
-        $('lbl-27').textContent = HEDEF + ' ' + EST + ' muayene ücreti' + (ay > 0 ? ' + ' + ay + ' ay gecikme' : '');
-        $('out-27').textContent = ORAN_YAKLASIK + tl(ucret27 + gec27);
+        $('lbl-27').textContent = '2026 tarifesiyle (karşılaştırma)' + (ay > 0 ? ' + ' + ay + ' ay gecikme' : '');
+        $('out-27').textContent = tl(ucret26 + gec26);
       }
       ['in-grup', 'in-ay'].forEach((id) => {
         $(id).addEventListener('input', update);

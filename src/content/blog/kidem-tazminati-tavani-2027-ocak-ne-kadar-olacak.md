@@ -1,17 +1,19 @@
 ---
-title: "Kıdem Tazminatı Tavanı 2027: Ocak'ta Ne Kadar Olacak?"
-description: "Kıdem tazminatı tavanı Ocak 2027'de ne kadar olacak? Güncel tavan 73.729,87 TL; Kasım enflasyonuyla tahmin ≈80.672 TL. Aralık senaryoları, örnek hesap, ayrılış tarihi."
+title: "Kıdem Tazminatı Tavanı 2027 Ne Kadar? Ocak İçin Tahmin ≈80.672 TL"
+description: "Kıdem tazminatı tavanı 2027: 1 Ocak'tan geçerli yeni tavan için tahmin ≈80.672 TL (bant 80.000–81.200 TL). Kesin tutar 4 Ocak enflasyonundan sonra katsayı genelgesiyle; 2026 tavanı 73.729,87 TL."
 pubDate: 2026-12-03
-updatedDate: 2026-12-09
+updatedDate: 2026-12-31
 category: "Kişisel Finans"
 tags: ["kıdem tazminatı tavanı", "kıdem tazminatı tavanı 2027", "kıdem tazminatı hesaplama", "memur zammı", "2027 zamları", "damga vergisi"]
 readingTime: 8
 featured: false
 faq:
-  - q: "Kıdem tazminatı tavanı şu an ne kadar?"
-    a: "1 Temmuz – 31 Aralık 2026 döneminde kıdem tazminatı tavanı 73.729,87 TL'dir. Brüt giydirilmiş ücretiniz bu tutardan yüksek olsa bile her kıdem yılı için en fazla 73.729,87 TL ödenir."
-  - q: "Kıdem tazminatı tavanı Ocak 2027'de ne kadar olacak?"
-    a: "Tavan memur maaş katsayılarındaki artışla yükselir. Temmuz–Kasım 2026 enflasyonu ve Aralık için aylık %1,84 varsayımıyla Ocak 2027 memur zammı yaklaşık %9,42, tavan da yaklaşık 80.672 TL olur. Aralık enflasyonu %1 ile %2,5 arasında gelirse tavan yaklaşık 80.000–81.200 TL bandında kalır. Kesin tutar Ocak 2027 başında Hazine ve Maliye Bakanlığı'nın katsayı genelgesiyle belli olur."
+  - q: "Kıdem tazminatı tavanı 2027'de ne kadar?"
+    a: "1 Ocak 2027'den geçerli tavan, Aralık enflasyonu 4 Ocak 2027'de açıklandıktan sonra Hazine ve Maliye Bakanlığı'nın katsayı genelgesiyle belli olur. Tahminimiz yaklaşık 80.672 TL; Aralık enflasyonu %1 ile %2,5 arasında gelirse 80.000–81.200 TL bandında kalır. Yeni tavan, genelge birkaç gün sonra yayımlansa da 1 Ocak'tan itibaren sona eren sözleşmelere uygulanır."
+  - q: "2026'daki kıdem tazminatı tavanı ne kadardı?"
+    a: "1 Temmuz – 31 Aralık 2026 döneminde kıdem tazminatı tavanı 73.729,87 TL'dir. Sözleşmesi 31 Aralık 2026 veya öncesinde sona erenlerde her kıdem yılı için en fazla bu tutar ödenir."
+  - q: "Kıdem tazminatı tavanı Ocak 2027'de neye göre artar?"
+    a: "Tavan memur maaş katsayılarındaki artışla yükselir. Temmuz–Kasım 2026 enflasyonu ve Aralık için aylık %1,84 varsayımıyla Ocak 2027 memur zammı yaklaşık %9,42, tavan da yaklaşık 80.672 TL olur. Bu bir tahmindir."
   - q: "Kıdem tazminatı hesaplanırken hangi tarihteki tavan esas alınır?"
     a: "İş sözleşmesinin sona erdiği (fesih) tarihte yürürlükte olan tavan esas alınır. 31 Aralık 2026'da sona eren bir sözleşmede 73.729,87 TL, 1 Ocak 2027 ve sonrasında sona erende yeni dönem tavanı uygulanır."
   - q: "Kıdem tazminatından vergi kesilir mi?"
@@ -20,7 +22,9 @@ faq:
     a: "Hayır. Kıdem tazminatı tavanı yalnızca kıdem tazminatı için geçerlidir. İhbar tazminatında tavan yoktur ama bu ödeme gelir vergisine ve damga vergisine tabidir."
 ---
 
-**Kıdem tazminatı tavanı 2027** sorusu, yılın son haftalarında hem işten ayrılmayı düşünenlerin hem de işverenlerin gündeminde. Şu an geçerli tavan **73.729,87 TL** (1 Temmuz – 31 Aralık 2026). Ocak 2027'de tavan, memur maaş katsayılarındaki artışla birlikte yükselecek; Kasım enflasyonu dahil verilerle tahminimiz **yaklaşık 80.672 TL** (9 Aralık 2026 güncellemesi). Bu yazıda tavanın nasıl belirlendiğini, Ocak 2027 için enflasyon senaryolarına göre olası tutarları, tavanın tazminatınızı nasıl etkilediğini ve ayrılış tarihinin neden önemli olduğunu tablolarla anlatıyoruz.
+**Kısa cevap:** 1 Ocak 2027'den geçerli kıdem tazminatı tavanı için tahminimiz **yaklaşık 80.672 TL** (bant 80.000–81.200 TL). Kesin tutar, Aralık enflasyonu **4 Ocak 2027**'de açıklandıktan sonra Hazine ve Maliye Bakanlığı'nın katsayı genelgesiyle belli olur. 2026'nın ikinci yarısındaki tavan **73.729,87 TL** idi (1 Temmuz – 31 Aralık 2026).
+
+Ocak 2027'de tavan, memur maaş katsayılarındaki artışla birlikte yükseliyor; tahmin Kasım enflasyonu dahil verilerle yapıldı (31 Aralık 2026 kontrolü). Bu yazıda tavanın nasıl belirlendiğini, Ocak 2027 için enflasyon senaryolarına göre olası tutarları, tavanın tazminatınızı nasıl etkilediğini ve ayrılış tarihinin neden önemli olduğunu tablolarla anlatıyoruz.
 
 > Kendi tutarınızı hemen görmek için: [Kıdem tazminatı hesaplama aracı](/kidem-tazminati-hesaplama) güncel tavanı ve Ocak 2027 tahminini otomatik uygular.
 

@@ -1,0 +1,235 @@
+{
+ "slug": "polis-maasi-ocak-2027-neden-kesin-degil",
+ "title": "Polis maaşı Ocak 2027'de neden kesin değil? Tahmin 101.339 TL",
+ "description": "Polis memuru (8/1) net görev aylığı Ocak 2027'de tahminen yaklaşık 101.339 TL olacak. Başkomiser (3/1) için tahmin yaklaşık 110.775 TL. Tutarlara çalışmayan eş ve iki çocuk için aile yardımı dahil. Kesin oran Aralık enflasyonu 4 Ocak 2027'de açıklanınca belli olur.\nKaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü), HMB memur katsayıları, TÜİK TÜFE, 2027 1. yarı toplu sözleşme %5\nKendi hesabını yap: parafomo.com/polis-maasi/",
+ "tags": [
+  "polis maaşı",
+  "polis maaşı 2027",
+  "polis zammı",
+  "memur zammı ocak 2027",
+  "başkomiser maaşı",
+  "memur maaş tahmini"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Polis maaşı Ocak'ta yaklaşık 101.339 lira.",
+   "cap": "Polis maaşı Ocak'ta yaklaşık 101.339 TL."
+  },
+  {
+   "id": "s1",
+   "say": "Bu henüz tahmin. Kesin oran 4 Ocak'ta belli olur.",
+   "cap": "Bu henüz tahmin. Kesin oran 4 Ocak'ta belli olur."
+  },
+  {
+   "id": "s2",
+   "say": "Toplu sözleşme yüzde 5. Enflasyon farkı yüzde 4,21. Toplam yüzde 9,42.",
+   "cap": "Toplu sözleşme %5. Enflasyon farkı %4,21. Toplam %9,42."
+  },
+  {
+   "id": "s3",
+   "say": "Temmuz'da eline 92.618 lira geçiyordu.",
+   "cap": "Temmuz'da eline 92.618 TL geçiyordu."
+  },
+  {
+   "id": "s4",
+   "say": "Başkomiserde tahmin yaklaşık 110.775 lira.",
+   "cap": "Başkomiserde tahmin yaklaşık 110.775 TL."
+  },
+  {
+   "id": "s5",
+   "say": "Eş ve iki çocuk yardımı dahil.",
+   "cap": "Eş ve iki çocuk yardımı dahil."
+  },
+  {
+   "id": "s6",
+   "say": "101.339 lirayı not al, 4 Ocak'ta karşılaştır.",
+   "cap": "101.339 TL'yi not al, 4 Ocak'ta karşılaştır."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "tahmin",
+   "4 Ocak'ta",
+   "Toplu sözleşme",
+   "Enflasyon farkı",
+   "Başkomiserde",
+   "çocuk yardımı",
+   "not al"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "Polis memuru net maaşı, Ocak 2027",
+     "on": "≈",
+     "deger": 101339,
+     "birim": "TL",
+     "alt": "Temmuz 2026: 92.618 TL",
+     "kelime": "101.339",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "zarf",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.55,
+      "giris": "zipla",
+      "olaylar": []
+     }
+    ],
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları, HMB katsayıları, tahmin"
+   },
+   {
+    "line": "s1",
+    "etiket": "Tahmin",
+    "baslik": [
+     "Kesin oran",
+     "Aralık enflasyonuyla"
+    ],
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "enflasyon",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1000,
+      "olcek": 0.7,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "Kesin",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "adimlar": {
+     "baslik": "Memur zammı tahmini: 3 adım",
+     "adimlar": [
+      {
+       "etiket": "Toplu sözleşme",
+       "islem": "2027 ilk yarı",
+       "sonuc": "%5",
+       "kelime": "Toplu"
+      },
+      {
+       "etiket": "Enflasyon farkı",
+       "islem": "%11,50 tahmin, %7 üstü",
+       "sonuc": "%4,21",
+       "kelime": "Enflasyon"
+      },
+      {
+       "etiket": "Toplam zam",
+       "islem": "%5 × %4,21 farkı",
+       "sonuc": "%9,42",
+       "kelime": "Toplam"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: 2027 1. yarı toplu sözleşme %5, TÜİK TÜFE, tahmin"
+   },
+   {
+    "line": "s3",
+    "cubuk": {
+     "a": {
+      "etiket": "Temmuz 2026",
+      "deger": 92618
+     },
+     "b": {
+      "etiket": "Ocak 2027 (tahmin)",
+      "deger": 101339
+     },
+     "birim": "TL",
+     "not": "Polis memuru (8/1), net görev aylığı"
+    },
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü)"
+   },
+   {
+    "line": "s4",
+    "baslik": [
+     "Başkomiser (3/1)",
+     "Ocak 2027"
+    ],
+    "sayi": {
+     "deger": 110775,
+     "bas": 101242,
+     "birim": "₺",
+     "kelime": "110.775",
+     "y": 520,
+     "not": "Tahmin, net görev aylığı",
+     "say": true
+    },
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları, HMB katsayıları, tahmin"
+   },
+   {
+    "line": "s5",
+    "liste": {
+     "sol": {
+      "baslik": "Dahil",
+      "kalemler": [
+       "Aile yardımı",
+       "Çalışmayan eş",
+       "İki çocuk"
+      ]
+     },
+     "sag": {
+      "baslik": "Kişiye göre",
+      "kalemler": [
+       "Fazla mesai",
+       "Bölge ödemesi",
+       "Vergi dilimi"
+      ]
+     },
+     "kelime": "Eş",
+     "y": 300
+    },
+    "kaynak": "Kaynak: Temmuz 2026 polis maaş tabloları varsayımı"
+   },
+   {
+    "line": "s6",
+    "cevap": {
+     "ust": "Polis memuru net maaşı, Ocak 2027",
+     "on": "≈",
+     "deger": 101339,
+     "birim": "TL",
+     "alt": "Kesin oran Ocak başında",
+     "kelime": "101.339",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "erkek",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.55,
+      "giris": "zipla",
+      "olaylar": []
+     }
+    ],
+    "kaynak": "Kaynak: HMB katsayıları, TÜİK TÜFE, tahmin"
+   }
+  ]
+ },
+ "comment": "Senin rütbende Ocak'ta beklediğin net maaş tahmine yakın çıkacak mı? Kaynak: Temmuz 2026 polis maaş tabloları (CNBC-e, Türkgün, Hesapkurdu, Sözcü), HMB katsayıları, TÜİK TÜFE. Rütbe rütbe tablo: parafomo.com/polis-maasi/",
+ "link": "/polis-maasi/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}
