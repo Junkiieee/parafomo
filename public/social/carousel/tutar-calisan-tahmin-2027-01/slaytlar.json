@@ -1,0 +1,76 @@
+{
+ "slug": "tutar-calisan-tahmin-2027-01",
+ "title": "Çalışan ve işsiz",
+ "caption": "Çalışan ve işsiz: Ocak 2027 tutarları\n\nAsgari ücret (net): ₺36.521,10\nMESEM maaşı (9–11. sınıf): ₺10.956\nMESEM maaşı (12. sınıf): ₺18.261\nKıdem tazminatı tavanı: ≈ ₺80.672\n\n≈ işaretli tutarlar tahmindir; kesin rakam Ocak başında açıklanır.\n\nBütün tutarlar ve kaynaklar: parafomo.com/ne-kadar\n\n#zam2027 #maaş #emeklimaaşı #memurmaaşı #asgariücret",
+ "slaytlar": [
+  {
+   "cevap": {
+    "ust": "Asgari ücret (net), Ocak 2027",
+    "metin": "₺36.521,10",
+    "alt": "yürürlükte",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "kadin",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydır, hepsi tek tabloda",
+   "line": "s0"
+  },
+  {
+   "tablo": {
+    "baslik": "Çalışan ve işsiz, Ocak 2027",
+    "sutunlar": [
+     "",
+     "Tutar"
+    ],
+    "satirlar": [
+     [
+      "Asgari ücret (net)",
+      "₺36.521,10"
+     ],
+     [
+      "MESEM maaşı (9–11. sınıf)",
+      "₺10.956"
+     ],
+     [
+      "MESEM maaşı (12. sınıf)",
+      "₺18.261"
+     ],
+     [
+      "Kıdem tazminatı tavanı",
+      "≈ ₺80.672"
+     ]
+    ],
+    "hemen": true,
+    "not": "≈ işaretliler tahmin; kesin rakam Aralık enflasyonuyla belli olur."
+   },
+   "kaynak": "Kaynak: Resmî Gazete, TÜİK, bakanlıklar",
+   "line": "s1"
+  },
+  {
+   "cevap": {
+    "ust": "Kendi tutarını ve gününü bul",
+    "metin": "parafomo.com",
+    "alt": "Ne kadar? 2027 tutarları",
+    "y": 330
+   },
+   "oyuncular": [
+    {
+     "k": "emekli",
+     "ifade": "mutlu",
+     "olcek": 0.58,
+     "x": 540,
+     "y": 1090
+    }
+   ],
+   "kaynak": "Kaydet, lazım olur",
+   "line": "s2"
+  }
+ ]
+}

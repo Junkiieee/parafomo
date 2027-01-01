@@ -150,13 +150,15 @@ def tutar_slaytlari(grup):
     """Bir grubun tutarları: kapak (en çok aranan tutar halkalı) + tablo + kapanış."""
     o = _ozet()
     g = next(x for x in o["tutarlar"] if x["id"] == grup)
-    st = [t for t in g["satirlar"] if t.get("yeni")] or g["satirlar"]
+    # 2027-01-01: yıl devrinden sonra yürürlüğe giren tutarların "yeni"si kalmıyor (bugun'e taşındı); yalnız "yeni"leri
+    # almak tabloyu tek satıra düşürüyordu → bütün satırlar (yaz() yeni varsa onu, yoksa bugünkü tutarı yazar).
+    st = g["satirlar"]
     ilk = next((t for t in st if (t.get("yeni") or t["bugun"]).startswith("₺")), st[0])
     yaz = lambda t: ("≈ " if t.get("durum") == "tahmin" else "") + (t.get("yeni") or t["bugun"])   # noqa: E731
     kesin = all(t.get("durum") != "tahmin" for t in st)
-    S = [{"cevap": {"ust": f"{ilk['ad']}, {o['yeniDonem']}", "metin": yaz(ilk), "alt": f"bugün {ilk['bugun']}"}, "oyuncular": [{"k": "emekli" if grup == "emekli" else "kadin", "ifade": "mutlu", "olcek": 0.58}],
+    S = [{"cevap": {"ust": f"{ilk['ad']}, {o['yeniDonem']}", "metin": yaz(ilk), "alt": f"bugün {ilk['bugun']}" if ilk.get("yeni") else "yürürlükte"}, "oyuncular": [{"k": "emekli" if grup == "emekli" else "kadin", "ifade": "mutlu", "olcek": 0.58}],
           "kaynak": "Kaydır, hepsi tek tabloda"}]
-    sat = [[t["ad"].replace("Engelli aylığı", "Engelli").replace(" (bir kez)", "").replace(" (aylık)", "").replace(" çocuk ve sonrası", " çocuk +"), yaz(t)] for t in st]
+    sat = [[t["ad"].replace("Engelli aylığı", "Engelli").replace(" (bir kez)", "").replace(" (aylık)", "").replace(" çocuk ve sonrası", " çocuk +").replace(" (yıl başına)", ""), yaz(t)] for t in st]
     for i in range(0, len(sat), 6):
         S.append({"tablo": {"baslik": f"{g['ad']}, {o['yeniDonem']}", "sutunlar": ["", "Tutar"], "satirlar": sat[i:i + 6], "hemen": True,
                             "not": "Kesinleşen tutarlar." if kesin else "≈ işaretliler tahmin; kesin rakam Aralık enflasyonuyla belli olur."}, "kaynak": "Kaynak: Resmî Gazete, TÜİK, bakanlıklar"})
