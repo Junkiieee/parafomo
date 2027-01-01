@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:15+00:00",
+  "updated": "2027-01-01T00:15+00:00",
   "source": "Halka arz fiyatı: halkarz.com · Güncel fiyat: Yahoo Finance (BIST)",
   "year": 2026,
   "count": 35,
@@ -538,16 +538,6 @@
       "return_pct": -30.5
     },
     {
-      "code": "ARFYE",
-      "company": "Arf Bio Yenilenebilir Enerji Üretim A.Ş.",
-      "link": "https://halkarz.com/arf-bio-yenilenebilir-enerji-uretim-a-s/",
-      "start": "2025-12-25",
-      "date_text": "25-26 Aralık 2025",
-      "ipo_price": 19.5,
-      "current_price": 13.35,
-      "return_pct": -31.5
-    },
-    {
       "code": "MASFN",
       "company": "Masfen Enerji A.Ş.",
       "link": "https://halkarz.com/masfen-enerji-a-s/",
@@ -628,16 +618,6 @@
       "return_pct": -45.2
     },
     {
-      "code": "VAKFA",
-      "company": "Vakıf Faktoring A.Ş.",
-      "link": "https://halkarz.com/vakif-faktoring-a-s/",
-      "start": "2025-11-12",
-      "date_text": "12-13-14 Kasım 2025",
-      "ipo_price": 14.2,
-      "current_price": 7.55,
-      "return_pct": -46.8
-    },
-    {
       "code": "GENKM",
       "company": "Gentaş Kimya San. ve Tic. Pazarlama A.Ş.",
       "link": "https://halkarz.com/gentas-kimya-san-ve-tic-pazarlama-a-s/",
@@ -676,16 +656,6 @@
       "ipo_price": 30.26,
       "current_price": 13.3,
       "return_pct": -56.0
-    },
-    {
-      "code": "PAHOL",
-      "company": "Pasifik Holding A.Ş.",
-      "link": "https://halkarz.com/pasifik-holding-a-s/",
-      "start": "2025-11-12",
-      "date_text": "12-13-14 Kasım 2025",
-      "ipo_price": 1.5,
-      "current_price": 0.65,
-      "return_pct": -56.7
     },
     {
       "code": "TKNKA",
@@ -746,16 +716,6 @@
       "ipo_price": 15.0,
       "current_price": 4.23,
       "return_pct": -71.8
-    },
-    {
-      "code": "ZERGY",
-      "company": "Zeray Gayrimenkul Yatırım Ortaklığı A.Ş.",
-      "link": "https://halkarz.com/zeray-gayrimenkul-yatirim-ortakligi-a-s/",
-      "start": "2025-12-10",
-      "date_text": "10-11-12 Aralık 2025",
-      "ipo_price": 13.0,
-      "current_price": 3.27,
-      "return_pct": -74.8
     }
   ]
 }
