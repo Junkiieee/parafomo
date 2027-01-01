@@ -1,65 +1,65 @@
 {
-  "updated": "2026-12-31T06:00+00:00",
+  "updated": "2027-01-01T06:00+00:00",
   "source": "Yahoo Finance (EURTRY=X ve USDTRY=X kur, aylık kapanış); EUR/USD = EURTRY ÷ USDTRY",
-  "eurtry_now": 55.0708,
-  "usdtry_now": 51.6931,
-  "eurusd_now": 1.0653,
+  "eurtry_now": 54.6412,
+  "usdtry_now": 51.8364,
+  "eurusd_now": 1.0541,
   "ytd": {
     "label": "Yıl başından beri",
-    "eurtry_then": 50.6006,
-    "eurtry_now": 55.0708,
-    "return_tl_pct": 8.8,
-    "usdtry_then": 42.952,
-    "usd_return_tl_pct": 20.4,
-    "eurusd_then": 1.1781,
-    "eurusd_change_pct": -9.6
+    "eurtry_then": 54.8583,
+    "eurtry_now": 54.6412,
+    "return_tl_pct": -0.4,
+    "usdtry_then": 51.7888,
+    "usd_return_tl_pct": 0.1,
+    "eurusd_then": 1.0593,
+    "eurusd_change_pct": -0.5
   },
   "periods": [
     {
       "label": "1 yıl",
       "eurtry_then": 50.6006,
-      "eurtry_now": 55.0708,
-      "return_tl_pct": 8.8,
+      "eurtry_now": 54.6412,
+      "return_tl_pct": 8.0,
       "usdtry_then": 42.952,
-      "usd_return_tl_pct": 20.4,
+      "usd_return_tl_pct": 20.7,
       "eurusd_then": 1.1781,
-      "eurusd_change_pct": -9.6,
+      "eurusd_change_pct": -10.5,
       "years": 1
     },
     {
       "label": "3 yıl",
       "eurtry_then": 32.7035,
-      "eurtry_now": 55.0708,
-      "return_tl_pct": 68.4,
+      "eurtry_now": 54.6412,
+      "return_tl_pct": 67.1,
       "usdtry_then": 29.5198,
-      "usd_return_tl_pct": 75.1,
+      "usd_return_tl_pct": 75.6,
       "eurusd_then": 1.1078,
-      "eurusd_change_pct": -3.8,
+      "eurusd_change_pct": -4.9,
       "years": 3
     },
     {
       "label": "5 yıl",
       "eurtry_then": 14.9931,
-      "eurtry_now": 55.0708,
-      "return_tl_pct": 267.3,
+      "eurtry_now": 54.6412,
+      "return_tl_pct": 264.4,
       "usdtry_then": 13.2905,
-      "usd_return_tl_pct": 288.9,
+      "usd_return_tl_pct": 290.0,
       "eurusd_then": 1.1281,
-      "eurusd_change_pct": -5.6,
+      "eurusd_change_pct": -6.6,
       "years": 5
     },
     {
       "label": "10 yıl",
       "eurtry_then": 3.715,
-      "eurtry_now": 55.0708,
-      "return_tl_pct": 1382.4,
+      "eurtry_now": 54.6412,
+      "return_tl_pct": 1370.8,
       "usdtry_then": 3.525,
-      "usd_return_tl_pct": 1366.5,
+      "usd_return_tl_pct": 1370.5,
       "eurusd_then": 1.0539,
-      "eurusd_change_pct": 1.1,
+      "eurusd_change_pct": 0.0,
       "years": 10
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 1382.4
+  "headline_return_tl_pct": 1370.8
 }

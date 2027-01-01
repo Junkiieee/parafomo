@@ -1,66 +1,60 @@
 {
-  "updated": "2026-12-31T06:00+00:00",
+  "updated": "2027-01-01T06:00+00:00",
   "source": "Yahoo Finance (GC=F ons altın, USDTRY=X kur); gram = ons/31.1035 × USDTRY",
-  "gram_tl_now": 5872.74,
-  "oz_usd_now": 3533.6,
+  "gram_tl_now": 5994.18,
+  "oz_usd_now": 3596.7,
   "ytd": {
     "label": "Yıl başından beri",
-    "gram_tl_then": 5994.79,
-    "gram_tl_now": 5872.74,
-    "return_tl_pct": -2.0,
-    "oz_usd_then": 4341.1,
-    "oz_usd_now": 3533.6,
-    "return_usd_pct": -18.6
+    "gram_tl_then": 5988.68,
+    "gram_tl_now": 5994.18,
+    "return_tl_pct": 0.1,
+    "oz_usd_then": 3596.7,
+    "oz_usd_now": 3596.7,
+    "return_usd_pct": 0.0
   },
   "periods": [
     {
       "label": "1 yıl",
       "years": 1,
       "gram_tl_then": 5994.79,
-      "gram_tl_now": 5872.74,
-      "return_tl_pct": -2.0,
+      "gram_tl_now": 5994.18,
+      "return_tl_pct": -0.0,
       "oz_usd_then": 4341.1,
-      "oz_usd_now": 3533.6,
-      "return_usd_pct": -18.6
+      "oz_usd_now": 3596.7,
+      "return_usd_pct": -17.1
     },
     {
       "label": "3 yıl",
       "years": 3,
       "gram_tl_then": 1966.31,
-      "gram_tl_now": 5872.74,
-      "return_tl_pct": 198.7,
+      "gram_tl_now": 5994.18,
+      "return_tl_pct": 204.8,
       "oz_usd_then": 2071.8,
-      "oz_usd_now": 3533.6,
-      "return_usd_pct": 70.6
+      "oz_usd_now": 3596.7,
+      "return_usd_pct": 73.6
     },
     {
       "label": "5 yıl",
       "years": 5,
       "gram_tl_then": 781.36,
-      "gram_tl_now": 5872.74,
-      "return_tl_pct": 651.6,
+      "gram_tl_now": 5994.18,
+      "return_tl_pct": 667.1,
       "oz_usd_then": 1828.6,
-      "oz_usd_now": 3533.6,
-      "return_usd_pct": 93.2
+      "oz_usd_now": 3596.7,
+      "return_usd_pct": 96.7
     },
     {
       "label": "10 yıl",
       "years": 10,
       "gram_tl_then": 130.33,
-      "gram_tl_now": 5872.74,
-      "return_tl_pct": 4406.0,
+      "gram_tl_now": 5994.18,
+      "return_tl_pct": 4499.2,
       "oz_usd_then": 1150.0,
-      "oz_usd_now": 3533.6,
-      "return_usd_pct": 207.3
+      "oz_usd_now": 3596.7,
+      "return_usd_pct": 212.8
     }
   ],
   "yearly": [
-    {
-      "year": 2016,
-      "gram_tl_end": 130.06,
-      "return_tl_pct": 30.7,
-      "return_usd_pct": 8.5
-    },
     {
       "year": 2017,
       "gram_tl_end": 158.62,
@@ -114,9 +108,15 @@
       "gram_tl_end": 5994.79,
       "return_tl_pct": 100.0,
       "return_usd_pct": 64.4
+    },
+    {
+      "year": 2026,
+      "gram_tl_end": 5988.68,
+      "return_tl_pct": -0.1,
+      "return_usd_pct": -17.1
     }
   ],
   "headline_years": 10,
-  "headline_return_tl_pct": 4406.0,
-  "headline_return_usd_pct": 207.3
+  "headline_return_tl_pct": 4499.2,
+  "headline_return_usd_pct": 212.8
 }

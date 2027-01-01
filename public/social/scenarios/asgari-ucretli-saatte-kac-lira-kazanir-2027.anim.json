@@ -1,0 +1,223 @@
+{
+ "slug": "asgari-ucretli-saatte-kac-lira-kazanir-2027",
+ "title": "Asgari ücretli saatte kaç lira kazanır? Cevap 162,32 TL",
+ "description": "2027'de net asgari ücret 36.521,10 TL. Aylık 225 çalışma saatine bölünce bir saatin 162,32 TL, bir dakikan yaklaşık 2,71 TL ediyor. 2026'da saat ücreti 124,78 TL'ydi.\nKaynak: Net asgari ücret Resmî Gazete; saat ücreti = aylık / 225 (Asgari Ücret Yönetmeliği, haftalık 45 saat).\nKendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "tags": [
+  "asgari ücret",
+  "asgari ücret saat ücreti",
+  "asgari ücret 2027",
+  "saatlik ücret hesaplama",
+  "net asgari ücret",
+  "dakikada ne kadar kazanıyorum"
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "say": "Asgari ücretlinin saati yüz altmış iki lira otuz iki kuruş.",
+   "cap": "Asgari ücretlinin saati 162,32 TL."
+  },
+  {
+   "id": "s1",
+   "say": "Ama bu rakam, ayda kaç saat çalıştığına bağlı.",
+   "cap": "Ama bu rakam, ayda kaç saat çalıştığına bağlı."
+  },
+  {
+   "id": "s2",
+   "say": "Yönetmelik ayı iki yüz yirmi beş saat sayıyor.",
+   "cap": "Yönetmelik ayı 225 saat sayıyor."
+  },
+  {
+   "id": "s3",
+   "say": "Aylık net maaşı buna böl, saatin çıkar.",
+   "cap": "Aylık net maaşı buna böl, saatin çıkar."
+  },
+  {
+   "id": "s4",
+   "say": "Geçen yıl saatin yüz yirmi dört lira yetmiş sekiz kuruştu.",
+   "cap": "Geçen yıl saatin 124,78 TL'ydi."
+  },
+  {
+   "id": "s5",
+   "say": "Bir dakikan yaklaşık iki lira yetmiş bir kuruş ediyor.",
+   "cap": "Bir dakikan yaklaşık 2,71 TL ediyor."
+  },
+  {
+   "id": "s8",
+   "say": "Kendi maaşını hesapla, bununla kıyasla.",
+   "cap": "Kendi maaşını hesapla, bununla kıyasla."
+  }
+ ],
+ "data": {
+  "vurgu": [
+   "saati",
+   "225",
+   "böl",
+   "dakikan",
+   "haftalık",
+   "hesapla",
+   "kıyasla"
+  ],
+  "scenes": [
+   {
+    "line": "s0",
+    "cevap": {
+     "ust": "Asgari ücret saat ücreti, 2027",
+     "deger": 162.32,
+     "birim": "TL",
+     "alt": "aylık net 36.521,10 TL",
+     "kelime": "yüz",
+     "y": 330
+    },
+    "kaynak": "Kaynak: Resmî Gazete; aylık net / 225 saat",
+    "oyuncular": []
+   },
+   {
+    "line": "s1",
+    "baslik": [
+     "Hesap neye bağlı?"
+    ],
+    "etiket": "Örnek",
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 950,
+      "olcek": 0.7,
+      "giris": "alt",
+      "olaylar": [
+       {
+        "kelime": "saat",
+        "ifade": "endiseli",
+        "eylem": "titre",
+        "deger": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": "s2",
+    "sayi": {
+     "deger": 225,
+     "kelime": "iki",
+     "y": 520,
+     "not": "haftada 45 saat yasal süre",
+     "say": true,
+     "bas": 0
+    },
+    "kaynak": "Kaynak: Asgari Ücret Yönetmeliği"
+   },
+   {
+    "line": "s3",
+    "adimlar": {
+     "baslik": "2027 saat ücreti: 3 adım",
+     "adimlar": [
+      {
+       "etiket": "Net asgari ücret",
+       "islem": "Ocak 2027, aylık",
+       "sonuc": "36.521,10 TL",
+       "kelime": "Aylık"
+      },
+      {
+       "etiket": "Aylık çalışma saati",
+       "islem": "Haftada 45 saat",
+       "sonuc": "225 saat",
+       "kelime": "maaşı"
+      },
+      {
+       "etiket": "Saat ücreti",
+       "islem": "36.521,10 ÷ 225",
+       "sonuc": "162,32 TL",
+       "kelime": "buna"
+      }
+     ],
+     "y": 300
+    },
+    "kaynak": "Kaynak: Resmî Gazete; Asgari Ücret Yönetmeliği"
+   },
+   {
+    "line": "s4",
+    "cubuk": {
+     "a": {
+      "etiket": "2026",
+      "deger": 124.78
+     },
+     "b": {
+      "etiket": "2027",
+      "deger": 162.32
+     },
+     "birim": "TL / saat",
+     "not": "aylık net / 225 saat"
+    },
+    "kaynak": "Kaynak: Resmî Gazete; aylık net / 225 saat"
+   },
+   {
+    "line": "s5",
+    "sayi": {
+     "deger": 2.71,
+     "birim": "₺",
+     "kelime": "dakikan",
+     "y": 500,
+     "not": "yaklaşık, dakikada (2027)",
+     "say": true
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "saskin",
+      "x": 540,
+      "y": 1050,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": [
+       {
+        "kelime": "yaklaşık",
+        "ifade": "saskin",
+        "eylem": "zipla",
+        "deger": 0.5
+       }
+      ]
+     }
+    ],
+    "kaynak": "Kaynak: Resmî Gazete; aylık net / 225 saat"
+   },
+   {
+    "line": "s8",
+    "cevap": {
+     "ust": "Asgari ücret saat ücreti, 2027",
+     "deger": 162.32,
+     "birim": "TL",
+     "alt": "kendi maaşınla kıyasla",
+     "kelime": "yüz",
+     "y": 330
+    },
+    "oyuncular": [
+     {
+      "id": "a",
+      "k": "kadin",
+      "ifade": "mutlu",
+      "x": 540,
+      "y": 1090,
+      "olcek": 0.55,
+      "giris": "yok",
+      "olaylar": []
+     }
+    ],
+    "kaynak": "Kaynak: Resmî Gazete; aylık net / 225 saat"
+   }
+  ]
+ },
+ "comment": "Sen kendi net maaşını 225'e böldüğünde saatin kaç lira çıkıyor? Kaynak: Resmî Gazete, saat ücreti = aylık net / 225 (Asgari Ücret Yönetmeliği). Kendi hesabını yap: parafomo.com/asgari-ucret-hesaplama/",
+ "link": "/asgari-ucret-hesaplama/",
+ "format": "cevap",
+ "style": "isometric",
+ "scene": "generic.js",
+ "short": true,
+ "engine": "hikaye",
+ "lead": 0.05,
+ "series": "Cevap",
+ "skin": "iso"
+}
