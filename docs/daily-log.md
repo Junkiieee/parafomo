@@ -1,5 +1,9 @@
 # Günlük Operasyon Günlüğü
 
+## 2027-01-01
+**Yayınlanan yazı:** [Aralık 2026 Enflasyon Beklentisi: 4 Ocak'ta Ne Açıklanacak?](/blog/aralik-2026-enflasyon-beklentisi-4-ocak)
+Neden: Cuma yenileme günü, ama TÜİK Aralık TÜFE'si 4 Ocak'ta (3 gün içinde) ve önizlemesi yoktu; `sonuc: tufe:2026-12`; anket %0,79 (TCMB PKA 11 Ara; Capital/AA, CNN Türk, Uzmanpara aynı) → emekli ≈%10,35, memur ≈%8,29, kira tavanı ≈%31,0–31,1.
+
 ## 2026-12-31
 **Yayınlanan yazı:** [Stajyer Maaşı 2027 Ne Kadar? 10.956 TL ve Devlet Katkısı](/blog/stajyer-maasi-2027-ne-kadar-devlet-katkisi)
 Neden: kuyruğun 📅 31 Aralık satırı; 3308 sayılı Kanun md. 25 + geçici md. 12 mevzuat.gov.tr'den okundu (7599 s. K. 3 Ara 2026 uzatma yetkisini 15 yıla çıkardı), 2027 net asgari ücret 36.521,10 TL ile %30/%15 taban, 3.652,11 TL devlet katkısı, kapsam dışı stajlar.
