@@ -1,24 +1,24 @@
 {
   "_aciklama": "Güncel altın fiyatları (Truncgil v3). Site günlük rebuild'de tazelenir; anlık/kesin işlem fiyatı değildir, göstergedir.",
   "_kaynak": "finans.truncgil.com v3",
-  "guncellenme": "2027-01-01T11:30:24+03:00",
-  "guncellemeEtiket": "01 January 2027, 11:30",
+  "guncellenme": "2027-01-01T13:30:05+03:00",
+  "guncellemeEtiket": "01 January 2027, 13:30",
   "kalemler": [
     {
       "key": "gram-altin",
       "label": "Gram Altın",
       "gram": 1.0,
       "ayar": "24 (995)",
-      "alis": 5960.14,
-      "satis": 5963.37
+      "alis": 5960.46,
+      "satis": 5964.01
     },
     {
       "key": "gram-has-altin",
       "label": "Has Altın (24 ayar)",
       "gram": 1.0,
       "ayar": "24 (999)",
-      "alis": 5930.34,
-      "satis": 5933.56
+      "alis": 5930.66,
+      "satis": 5934.19
     },
     {
       "key": "ceyrek-altin",
@@ -89,8 +89,8 @@
       "label": "Ons Altın (USD)",
       "gram": 31.1035,
       "ayar": "24",
-      "alis": 3576.48,
-      "satis": 3578.42
+      "alis": 3576.38,
+      "satis": 3578.51
     }
   ]
 }
