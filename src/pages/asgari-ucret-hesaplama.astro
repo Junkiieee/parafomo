@@ -52,7 +52,7 @@ const A = yeni ?? G;                                 // sayfada öne çıkan yı
 // Yeni sezon metinlerini yazınca METIN_YILI'nı o yıla çek.
 const METIN_YILI = 2026;
 const SEZON_METNI = ACIKLANDI || G.yil === METIN_YILI;
-if (!SEZON_METNI) {
+if (!SEZON_METNI && new Date().getMonth() >= 8) {   // Ocak–Ağustos yalın mod doğru durum; sezon metni Eylül'de
   console.warn(`[asgari-ucret-hesaplama] sezon metinleri ${METIN_YILI} için yazıldı, yürürlükteki yıl ${G.yil}: sayfa yalın modda — metinleri ${G.yil + 1} sezonuna göre güncelleyip METIN_YILI'nı ${G.yil} yap.`);
 }
 // Üç durum: ONCE = açıklama öncesi sezon ("Asgari Ücret 2027 Net Ne Kadar Olacak?" + senaryolar),

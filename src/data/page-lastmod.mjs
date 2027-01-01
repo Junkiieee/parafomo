@@ -54,7 +54,8 @@ export const DATA_PAGES = {
   'gss-primi-hesaplama': ['asgari-ucret.json'], 'otv-hesaplama': YD,
   'deger-artis-kazanci-hesaplama': ['yiufe-endeks.json', 'yeniden-degerleme.json'],
   'yeniden-degerleme-orani': YD, 'mtv-hesaplama': YD, 'pasaport-ehliyet-harci': YD, 'trafik-cezalari-hesaplama': YD,
-  'emlak-vergisi-hesaplama': YD, 'gelir-vergisi-hesaplama': YD, 'vergi-dilimi-hesaplama': YD,
+  'emlak-vergisi-hesaplama': YD, 'gelir-vergisi-hesaplama': [...YD, 'gelir-vergisi-tarife.json'],
+  'vergi-dilimi-hesaplama': [...YD, 'gelir-vergisi-tarife.json'], 'net-maas-hesaplama': ['gelir-vergisi-tarife.json', 'asgari-ucret.json'],
   'emekli-zammi-hesaplama': TUFE, 'memur-zammi-hesaplama': TUFE,
   // Taban/memur emeklisi tutarları emekli-memur.json'dan, Aralık TÜFE günü tuik-enflasyon-YYYY.json'dan (2026-12-04)
   'en-dusuk-emekli-maasi': ['tufe-aylik.json', 'emekli-memur.json', ...yillik('tuik-enflasyon')],

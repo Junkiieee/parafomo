@@ -9,12 +9,16 @@ import { tarifeYili, dilimSatirlari, metinYiliKontrol } from '../data/vergi';
 // sınırında ayrışır (1.500.000 vs 1.000.000). Hesap ve tablolar JSON'dan; SSS/giriş metinleri ve 2027 tahmini bölümü
 // 2026 için elle yazıldı → sayfa METIN_YILI'nın tarifesini kullanır (JSON'a 2027 eklense de metinle tutarlı kalır),
 // yürürlükteki tarife yılı farklıysa build uyarır, yıl devri bekçisi ⚑ yazar.
-// GÜNCELLEME: Ocak 2027'de tebliğle JSON'a 2027'yi ekle, metinleri 2027'ye göre yaz, METIN_YILI = 2027.
-const METIN_YILI = 2026;
+// 2027-01-01: metinler 2027'ye yazıldı (337 Seri No'lu GVK Genel Tebliği, RG 31.12.2026 5. mükerrer). "2026'dan ne
+// değişti" tablosu önceki yılı JSON'dan okur. GÜNCELLEME: Ocak 2028'de JSON'a 2028 + metinler + METIN_YILI = 2028.
+const METIN_YILI = 2027;
 metinYiliKontrol('vergi-dilimi-hesaplama', METIN_YILI);
 const TY = tarifeYili(METIN_YILI);
+const TY_ONCE = tarifeYili(METIN_YILI - 1);
 const UCRET: [number, number][] = TY.UCRET_DILIM;
 const DIGER: [number, number][] = TY.DIGER_DILIM;
+const UCRET_ONCE: [number, number][] = TY_ONCE.UCRET_DILIM;
+const DIGER_ONCE: [number, number][] = TY_ONCE.DIGER_DILIM;
 const SATIR_U = dilimSatirlari(TY.UCRET_JSON);
 const SATIR_D = dilimSatirlari(TY.DIGER_JSON);
 
@@ -40,50 +44,49 @@ const fmt0 = (n: number) =>
 const pct = (n: number) =>
   new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(n);
 
-// 2027 tahmini: dilimler her yıl yeniden değerleme oranıyla güncellenir, ancak 2026'da
-// tebliğ oranı (%25,49) yerine ilk dilimde ~%20 artış uygulandı (158.000 → 190.000).
-// Bu yüzden iki senaryo gösterilir; hiçbiri resmî değildir.
-const ydRate: number = (yd.tebligOrani ?? yd.onikiAyOrt) as number;
-const ydLabel = yd.tebligOrani
-  ? `tebliğle kesinleşen %${pct(yd.tebligOrani)}`
-  : yd.ekimVerisiGeldi
-    ? `hesaben kesinleşen %${pct(yd.onikiAyOrt)}`
-    : `şu anki tahmin %${pct(yd.onikiAyOrt)} (${yd.sonAy} itibarıyla)`;
-const LOW = 0.2;
-const round1k = (n: number) => Math.round(n / 1000) * 1000;
-const proj = UCRET.slice(0, 4).map(([top], i) => ({
-  i,
-  now: top,
-  yd: round1k(top * (1 + ydRate / 100)),
-  low: round1k(top * (1 + LOW)),
+const Y = METIN_YILI;
+const TARIFE_GUNCEL = '2027-01-01';   // tarife tebliği sayfaya işlendiği gün
+const ydLabel = yd.tebligOrani ? `%${pct(yd.tebligOrani)}` : `%${pct(yd.onikiAyOrt)}`;
+// Önceki yıla göre dilim sınırlarındaki artış (tablodaki "ne değişti" sütunu)
+const DEGISIM = UCRET.slice(0, 4).map(([top], i) => ({
+  oran: Math.round(UCRET[i][1] * 100),
+  once: UCRET_ONCE[i][0],
+  simdi: top,
+  artis: (top / UCRET_ONCE[i][0] - 1) * 100,
 }));
-const DIGER3 = DIGER[2][0]; // ücret dışı %27 diliminin üst sınırı (2026: 1.000.000)
+const DIGER3 = DIGER[2][0];            // ücret dışı %27 diliminin üst sınırı (2027: 1.270.000)
+const DIGER3_ONCE = DIGER_ONCE[2][0];
+const U1 = UCRET[0][0], U2 = UCRET[1][0], U3 = UCRET[2][0], U4 = UCRET[3][0];
 
-const SAMPLES = [150000, 300000, 600000, 1200000, 2500000, 6000000];
+const SAMPLES = [150000, 300000, 600000, 1200000, 2500000, 8000000];
 const DEFAULT_M = 600000;
 const d0 = gv(DEFAULT_M, UCRET);
+const d0Once = gv(DEFAULT_M, UCRET_ONCE);
 const D0_UST = (UCRET.find(([top]) => DEFAULT_M <= top) ?? UCRET[UCRET.length - 1])[0]; // varsayılan matrahın dilim sonu
+// Aylık matrah örneği: hangi ayda %20 dilimine geçilir
+const AYLIK_ORNEK = 30000;
+const GECIS_AYI = Math.floor(U1 / AYLIK_ORNEK) + 1;
 
 const faq = [
   {
-    q: '2026 gelir vergisi dilimleri nedir?',
-    a: `2026'da ücret gelirleri için: 190.000 ₺'ye kadar %15, 190.001–400.000 ₺ %20, 400.001–1.500.000 ₺ %27, 1.500.001–5.300.000 ₺ %35, 5.300.000 ₺ üzeri %40. Ücret dışı gelirlerde (kira, serbest meslek, ticari kazanç vb.) %27 dilimi 1.000.000 ₺'de biter. Kaynak: 332 Seri No'lu Gelir Vergisi Genel Tebliği.`,
+    q: `${Y} gelir vergisi dilimleri nedir?`,
+    a: `${Y}'de ücret gelirleri için: ${fmt0(U1)} ₺'ye kadar %15, ${fmt0(U1 + 1)}–${fmt0(U2)} ₺ %20, ${fmt0(U2 + 1)}–${fmt0(U3)} ₺ %27, ${fmt0(U3 + 1)}–${fmt0(U4)} ₺ %35, ${fmt0(U4)} ₺ üzeri %40. Ücret dışı gelirlerde (kira, serbest meslek, ticari kazanç vb.) %27 dilimi ${fmt0(DIGER3)} ₺'de biter. Kaynak: 337 Seri No'lu Gelir Vergisi Genel Tebliği (Resmî Gazete, 31 Aralık 2026).`,
+  },
+  {
+    q: `${Y} vergi dilimleri ne kadar arttı?`,
+    a: `Dilim sınırları ${Y - 1} yılına göre %${pct(DEGISIM[0].artis)} ile %${pct(DEGISIM[3].artis)} arasında arttı: ilk dilim ${fmt0(DEGISIM[0].once)} ₺'den ${fmt0(U1)} ₺'ye, ikinci dilim ${fmt0(DEGISIM[1].once)} ₺'den ${fmt0(U2)} ₺'ye çıktı. Ücret dışı gelirlerde %27 dilimi ${fmt0(DIGER3_ONCE)} ₺'den ${fmt0(DIGER3)} ₺'ye yükseldi. Oranlar (%15, %20, %27, %35, %40) değişmedi. ${Y - 1} için yeniden değerleme oranı ${ydLabel} idi.`,
   },
   {
     q: 'Vergi dilimine girmek ne demek?',
-    a: `Yıl başından beri biriken (kümülatif) vergi matrahınız bir dilim sınırını aştığında, yalnız sınırın ÜSTÜNDEKİ kısım yeni orandan vergilenir. Örneğin ücretlinin matrahı 190.000 ₺'yi geçince, 190.000 ₺'nin üstündeki her lira %20'den vergilenir; önceki kısmın vergisi değişmez. Bu yüzden "üst dilime geçince maaşım azalır" düşüncesi yanlıştır — yalnız aylık net, matrah arttıkça kademeli düşer.`,
+    a: `Yıl başından beri biriken (kümülatif) vergi matrahınız bir dilim sınırını aştığında, yalnız sınırın ÜSTÜNDEKİ kısım yeni orandan vergilenir. Örneğin ${Y}'de ücretlinin matrahı ${fmt0(U1)} ₺'yi geçince, ${fmt0(U1)} ₺'nin üstündeki her lira %20'den vergilenir; önceki kısmın vergisi değişmez. Bu yüzden "üst dilime geçince maaşım azalır" düşüncesi yanlıştır — yalnız aylık net, matrah arttıkça kademeli düşer.`,
   },
   {
     q: 'Vergi dilimi nasıl hesaplanır?',
-    a: `Yıllık matrahı dilimlere bölün, her parçayı kendi oranıyla çarpın ve toplayın. Örnek (ücret, ${fmt0(DEFAULT_M)} ₺ matrah): 190.000 × %15 + 210.000 × %20 + ${fmt0(DEFAULT_M - 400000)} × %27 = ${fmt(d0)} ₺. Efektif (ortalama) oran %${pct((d0 / DEFAULT_M) * 100)}. Ücretlilerde ayrıca asgari ücret kadar gelir vergisi istisnası düşülür.`,
-  },
-  {
-    q: '2027 vergi dilimleri ne olacak?',
-    a: `2027 dilimleri henüz açıklanmadı; Aralık 2026 sonunda tebliğle belli olur. Dilim tutarları kural olarak yeniden değerleme oranıyla artırılır (${ydLabel}), ama 2026'da ilk dilim yaklaşık %20 artırıldı (158.000 → 190.000 ₺). Bu iki varsayımla ilk dilim 2027'de yaklaşık ${fmt0(proj[0].low)}–${fmt0(proj[0].yd)} ₺ olabilir; bu bir tahmindir.`,
+    a: `Yıllık matrahı dilimlere bölün, her parçayı kendi oranıyla çarpın ve toplayın. Örnek (ücret, ${Y}, ${fmt0(DEFAULT_M)} ₺ matrah): ${fmt0(U1)} × %15 + ${fmt0(U2 - U1)} × %20 + ${fmt0(DEFAULT_M - U2)} × %27 = ${fmt(d0)} ₺. Efektif (ortalama) oran %${pct((d0 / DEFAULT_M) * 100)}. Aynı matrahın vergisi ${Y - 1} tarifesiyle ${fmt(d0Once)} ₺ idi. Ücretlilerde ayrıca asgari ücret kadar gelir vergisi istisnası düşülür.`,
   },
   {
     q: 'Ücretliler hangi ayda üst dilime geçer?',
-    a: `Aylık vergi matrahı (brüt − %15 SGK/işsizlik) 12 ile çarpılınca 190.000 ₺'yi aşıyorsa yıl içinde %20 dilimine geçersiniz. Örneğin aylık matrahı 25.000 ₺ olan çalışan 8. ayda (kümülatif 200.000 ₺) %20 dilimine girer. Ay ay net maaşınızı <a href="/net-maas-hesaplama/">net maaş hesaplama</a> aracıyla görebilirsiniz.`,
+    a: `Aylık vergi matrahı (brüt − %15 SGK/işsizlik) 12 ile çarpılınca ${fmt0(U1)} ₺'yi aşıyorsa yıl içinde %20 dilimine geçersiniz. Örneğin ${Y}'de aylık matrahı ${fmt0(AYLIK_ORNEK)} ₺ olan çalışan ${GECIS_AYI}. ayda (kümülatif ${fmt0(AYLIK_ORNEK * GECIS_AYI)} ₺) %20 dilimine girer. Ay ay net maaşınızı <a href="/net-maas-hesaplama/">net maaş hesaplama</a> aracıyla görebilirsiniz.`,
   },
 ];
 
@@ -95,21 +98,21 @@ const breadcrumbs = [
 const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: '2026 gelir vergisi tarifesi (ücret ve ücret dışı) ve 2027 dilim tahmini',
-  description: `GVK md.103 gelir vergisi dilimleri 2026 (332 Seri No'lu GVK Genel Tebliği) ve yeniden değerleme oranına göre 2027 tahmini senaryoları (${ydLabel}).`,
+  name: `${Y} gelir vergisi tarifesi (ücret ve ücret dışı)`,
+  description: `GVK md.103 gelir vergisi dilimleri ${Y} (337 Seri No'lu GVK Genel Tebliği, RG 31.12.2026) ve ${Y - 1} ile karşılaştırma.`,
   url: 'https://parafomo.com/vergi-dilimi-hesaplama/',
-  dateModified: yd.updated,
+  dateModified: TARIFE_GUNCEL,
   creator: { '@type': 'Organization', name: 'Parafomo', url: 'https://parafomo.com/' },
   isBasedOn: 'https://www.gib.gov.tr',
   license: 'https://creativecommons.org/licenses/by/4.0/',
 };
-const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const updatedLabel = new Date(TARIFE_GUNCEL + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout
   image="/og/vergi-dilimi-hesaplama.png"
-  title="Vergi Dilimi Hesaplama 2026: Gelir Vergisi Dilimleri ve 2027 Tahmini"
-  description="2026 gelir vergisi dilimleri: %15 (190.000 ₺'ye kadar), %20, %27, %35, %40. Matrahını gir; hangi dilimdesin, ne kadar vergi ödersin? 2027 dilim tahmini."
+  title={`${Y} Vergi Dilimleri Belli Oldu: İlk Dilim ${fmt0(U1)} ₺ · Vergi Dilimi Hesaplama`}
+  description={`${Y} gelir vergisi dilimleri (Resmî Gazete, 31 Aralık 2026): %15 ${fmt0(U1)} ₺'ye kadar, %20 ${fmt0(U2)} ₺'ye kadar, %27, %35, %40. Matrahını gir, vergini gör.`}
   faq={faq}
   breadcrumbs={breadcrumbs}
 >
@@ -117,10 +120,11 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
   <div class="calc-wrap">
     <header class="calc-head">
       <p class="eyebrow">Hesaplayıcı · Vergi</p>
-      <h1>Vergi Dilimi Hesaplama (2026)</h1>
+      <h1>{Y} Vergi Dilimleri ve Vergi Dilimi Hesaplama</h1>
       <p class="lede">
-        2026'da gelir vergisi <strong>%15'ten başlar, 190.000 ₺'yi aşan kısım %20</strong>'den
-        vergilenir. Yıllık matrahınızı girin; <strong>hangi dilimde olduğunuzu</strong>, toplam
+        {Y}'de gelir vergisi <strong>%15'ten başlar, {fmt0(U1)} ₺'yi aşan kısım %20</strong>'den
+        vergilenir ({Y - 1} yılında ilk dilim {fmt0(UCRET_ONCE[0][0])} ₺ idi). Dilimler 31 Aralık 2026 tarihli Resmî
+        Gazete'de yayımlandı. Yıllık matrahınızı girin; <strong>hangi dilimde olduğunuzu</strong>, toplam
         verginizi ve efektif oranınızı görün.
       </p>
     </header>
@@ -168,14 +172,14 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
     </div>
 
     <p class="disclaimer">
-      Bu araç yalnızca bilgilendirme amaçlıdır; vergi/mali tavsiye değildir. 2026 resmî gelir
-      vergisi tarifesi (GVK md.103, 332 Seri No'lu GVK Genel Tebliği) esas alınmıştır. İstisna,
+      Bu araç yalnızca bilgilendirme amaçlıdır; vergi/mali tavsiye değildir. {Y} resmî gelir
+      vergisi tarifesi (GVK md.103, 337 Seri No'lu GVK Genel Tebliği) esas alınmıştır. İstisna,
       indirim ve mahsuplar (asgari ücret istisnası, kira istisnası, götürü gider vb.) hesaba
       katılmaz. · Son güncelleme: {updatedLabel} · Kaynak: Gelir İdaresi Başkanlığı, Resmî Gazete.
     </p>
 
     <section class="table-block">
-      <h2>2026 gelir vergisi dilimleri</h2>
+      <h2>{Y} gelir vergisi dilimleri</h2>
       <table class="rate-table">
         <thead><tr><th>Oran</th><th>Ücret gelirleri</th><th>Ücret dışı gelirler</th></tr></thead>
         <tbody>
@@ -183,13 +187,13 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
         </tbody>
       </table>
       <p class="table-note">
-        Kaynak: 332 Seri No'lu Gelir Vergisi Genel Tebliği (Resmî Gazete, 31 Aralık 2025). Ücretli
+        Kaynak: 337 Seri No'lu Gelir Vergisi Genel Tebliği (Resmî Gazete, 31 Aralık 2026, 5. mükerrer). Ücretli
         ile ücret dışı tarife yalnız %27 diliminin üst sınırında ayrışır.
       </p>
     </section>
 
     <section class="table-block">
-      <h2>Örnek: matraha göre vergi ve efektif oran (ücret, 2026)</h2>
+      <h2>Örnek: matraha göre vergi ve efektif oran (ücret, {Y})</h2>
       <table class="rate-table">
         <thead><tr><th>Yıllık matrah</th><th>Gelir vergisi</th><th>Efektif oran</th></tr></thead>
         <tbody>
@@ -205,25 +209,24 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
     </section>
 
     <section class="table-block">
-      <h2>2027 vergi dilimleri ne olacak? (tahmin)</h2>
+      <h2>{Y} vergi dilimleri ne kadar arttı? ({Y - 1} ile karşılaştırma)</h2>
       <p class="table-intro">
         Dilim tutarları her yıl <a href="/yeniden-degerleme-orani/">yeniden değerleme oranı</a>
-        esas alınarak artırılır ({ydLabel}). Ancak Cumhurbaşkanı/Bakanlık farklı belirleyebilir:
-        2026'da ilk dilim yalnız ~%20 artırıldı (158.000 → 190.000 ₺). Resmî 2027 tarifesi Aralık
-        sonunda tebliğle açıklanır; aşağıdaki rakamlar <strong>resmî değildir</strong>.
+        esas alınarak artırılır ({Y - 1} için {ydLabel}); tebliğde tutarlar yuvarlandığı için artış dilimden
+        dilime biraz farklıdır. Oranlar değişmedi.
       </p>
       <table class="rate-table">
-        <thead><tr><th>Oran</th><th>2026 üst sınır (ücret)</th><th>2027 — ~%20 artışla</th><th>2027 — YD oranıyla</th></tr></thead>
+        <thead><tr><th>Oran</th><th>{Y - 1} üst sınır (ücret)</th><th>{Y} üst sınır (ücret)</th><th>Artış</th></tr></thead>
         <tbody>
-          {proj.map((p) => (
-            <tr><td>%{[15, 20, 27, 35][p.i]}</td><td>₺{fmt0(p.now)}</td><td>≈ ₺{fmt0(p.low)}</td><td>≈ ₺{fmt0(p.yd)}</td></tr>
+          {DEGISIM.map((p) => (
+            <tr><td>%{p.oran}</td><td>₺{fmt0(p.once)}</td><td>₺{fmt0(p.simdi)}</td><td>%{pct(p.artis)}</td></tr>
           ))}
-          <tr><td>%27 (ücret dışı)</td><td>₺{fmt0(DIGER3)}</td><td>≈ ₺{fmt0(round1k(DIGER3 * 1.2))}</td><td>≈ ₺{fmt0(round1k(DIGER3 * (1 + ydRate / 100)))}</td></tr>
+          <tr><td>%27 (ücret dışı)</td><td>₺{fmt0(DIGER3_ONCE)}</td><td>₺{fmt0(DIGER3)}</td><td>%{pct((DIGER3 / DIGER3_ONCE - 1) * 100)}</td></tr>
         </tbody>
       </table>
       <p class="table-note">
-        Tahminler en yakın 1.000 ₺'ye yuvarlandı. Yeniden değerleme oranı Ekim Yİ-ÜFE ile (3 Kasım)
-        hesaben kesinleşir; bu tablo otomatik güncellenir.
+        Kaynak: 332 ve 337 Seri No'lu Gelir Vergisi Genel Tebliğleri. {Y - 1} yılı gelirleri (ör. kira geliri) Mart
+        {Y}'de {Y - 1} tarifesiyle beyan edilir → <a href="/gelir-vergisi-hesaplama/">gelir vergisi hesaplama</a>.
       </p>
     </section>
 

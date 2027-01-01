@@ -59,6 +59,8 @@ const ydLabel = yd.tebligOrani
     ? `hesaben kesinleşen %${pct(yd.onikiAyOrt)}`
     : `şu anki tahmin %${pct(yd.onikiAyOrt)}, ${yd.sonAy} itibarıyla`;
 const istisna2027 = Math.floor((ISTISNA * (1 + ydRate / 100)) / 1000) * 1000;
+// 2027 resmî tutarı: 337 Seri No'lu GVK Genel Tebliği md. 3/2-b (RG 31.12.2026) — tahminle aynı çıktı.
+const ISTISNA_2027 = 74000;
 
 const KONUT_ORNEK = [60000, 120000, 240000, 360000, 600000];
 const DEFAULT_B = 240000;
@@ -83,8 +85,8 @@ const faq = [
     a: `İşyeri kirasında kiracı %20 stopaj keser. Yıllık brüt işyeri kirası 400.000 ₺’yi (2026, tarifenin 2. dilim tutarı) aşmıyorsa ve beyanı gereken başka geliriniz yoksa beyanname gerekmez; kesilen stopaj nihai vergidir. Aşıyorsa beyan edilir ve kesilen stopaj hesaplanan vergiden mahsup edilir.`,
   },
   {
-    q: '2027 konut kira istisnası ne kadar olacak?',
-    a: `İstisna tutarı her yıl yeniden değerleme oranıyla artırılır ve 1.000 ₺’yi aşmayan kesir atılır. ${ydLabel} yeniden değerleme oranıyla 2027 istisnası yaklaşık ${fmt0(istisna2027)} ₺ olur. Bu bir tahmindir; resmî tutar Aralık 2026 sonunda tebliğle açıklanır.`,
+    q: '2027 konut kira istisnası ne kadar?',
+    a: `2027’de elde edilecek konut kira gelirleri için istisna ${fmt0(ISTISNA_2027)} ₺ oldu (337 Seri No’lu GVK Genel Tebliği, Resmî Gazete 31 Aralık 2026). Bu tutar Mart 2028’de verilecek beyannamede uygulanır. Mart 2027’de verilecek beyannamede (2026 kiraları) istisna 58.000 ₺’dir.`,
   },
   {
     q: 'Götürü gider mi gerçek gider mi seçmeliyim?',
@@ -101,8 +103,8 @@ const breadcrumbs = [
 const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: '2026 gelir vergisi: ücret dışı tarife, konut kira istisnası ve 2027 istisna tahmini',
-  description: `GVK md.103 ücret dışı gelir tarifesi 2026, konut kira istisnası (2024-2026) ve yeniden değerleme oranına göre 2027 istisna tahmini (${ydLabel}).`,
+  name: '2026 gelir vergisi: ücret dışı tarife ve konut kira istisnası (2024-2027)',
+  description: `GVK md.103 ücret dışı gelir tarifesi 2026 (beyan Mart 2027) ve konut kira istisnası 2024-2027 (2027: ${ISTISNA_2027} TL, 337 Seri No'lu GVK Genel Tebliği).`,
   url: 'https://parafomo.com/gelir-vergisi-hesaplama/',
   dateModified: yd.updated,
   creator: { '@type': 'Organization', name: 'Parafomo', url: 'https://parafomo.com/' },
@@ -240,11 +242,11 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
     </section>
 
     <section class="table-block" id="istisna-2027">
-      <h2>2027 konut kira istisnası ne kadar olacak? (tahmin)</h2>
+      <h2>2027 konut kira istisnası ne kadar? {fmt0(ISTISNA_2027)} ₺</h2>
       <p class="table-intro">
         İstisna tutarı her yıl <a href="/yeniden-degerleme-orani/">yeniden değerleme oranıyla</a>
-        artırılır, 1.000 ₺’yi aşmayan kesir atılır. Geçmiş yıllar bu kurala birebir uyuyor; 2027 satırı
-        bu orana göre hesaplandı ({ydLabel}) ve <strong>resmî değildir</strong>.
+        artırılır, 1.000 ₺’yi aşmayan kesir atılır. 2027 tutarı 31 Aralık 2026 tarihli Resmî Gazete’de
+        <strong>{fmt0(ISTISNA_2027)} ₺</strong> olarak yayımlandı; 2027 kiraları Mart 2028’de beyan edilir.
       </p>
       <table class="rate-table">
         <thead><tr><th>Gelir yılı</th><th>Konut kira istisnası</th><th>Beyan dönemi</th></tr></thead>
@@ -252,12 +254,12 @@ const updatedLabel = new Date(yd.updated + 'T12:00:00').toLocaleDateString('tr-T
           {ISTISNA_GECMIS.map(([y, v]) => (
             <tr><td>{y}</td><td>₺{fmt0(v)}</td><td>Mart {y + 1}</td></tr>
           ))}
-          <tr><td>2027 (tahmin)</td><td>≈ ₺{fmt0(istisna2027)}</td><td>Mart 2028</td></tr>
+          <tr><td>2027</td><td>₺{fmt0(ISTISNA_2027)}</td><td>Mart 2028</td></tr>
         </tbody>
       </table>
       <p class="table-note">
-        Yeniden değerleme oranı Ekim Yİ-ÜFE ile (3 Kasım) hesaben kesinleşir; tahmin otomatik güncellenir.
-        Resmî 2027 tutarı Aralık sonunda Gelir Vergisi Genel Tebliği ile açıklanır.
+        Kaynak: 337 Seri No’lu Gelir Vergisi Genel Tebliği (Resmî Gazete, 31 Aralık 2026, 5. mükerrer). 2027 gelir
+        vergisi dilimleri → <a href="/vergi-dilimi-hesaplama/">2027 vergi dilimleri</a>.
       </p>
     </section>
 

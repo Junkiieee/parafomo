@@ -116,7 +116,16 @@ def kontrol(root, bugun):
         except (OSError, ValueError, KeyError, TypeError) as e:
             ekle("?", f"{dosya}: okunamadı ({type(e).__name__})")
             continue
-        if v > m:
+        # Asgari ücret: Ocak–Ağustos yalın mod DOĞRU durumdur (yürürlükteki yılın rakamları). METIN_YILI = v yapmak
+        # sayfayı "v+1 ne kadar olacak?" sezonuna sokar; bu yüzden sezon metni işi Eylül'de başlar.
+        if v > m and dosya.endswith("asgari-ucret-hesaplama.astro") and bugun.month < 9:
+            ekle("·", f"{dosya}: yalın modda ({v} rakamları) — doğru; {v + 1} sezon metinleri Eylül'de yazılır, METIN_YILI = {v}")
+        # Beyanname sayfaları (gelir vergisi, değer artışı) önceki yılın gelirini anlatır: Mart beyanı bitene dek
+        # METIN_YILI = v - 1 DOĞRU; metinler Nisan'da yeni yıla geçer.
+        elif (v - m == 1 and bugun.month < 4 and
+              (dosya.endswith("gelir-vergisi-hesaplama.astro") or dosya.endswith("deger-artis-kazanci-hesaplama.astro"))):
+            ekle("·", f"{dosya}: {m} gelirleri (Mart {v} beyanı) — doğru; metinler Nisan {v}'de {v} yılına geçer")
+        elif v > m:
             ekle("⚑", f"{dosya}: metinler {m} için yazıldı, {veri} [{yol}] = {v} → sayfa {m} verisiyle kaldı; "
                       f"yıl/dilim metinlerini {v} yılına göre yaz, METIN_YILI = {v} (build de uyarıyor)")
         else:

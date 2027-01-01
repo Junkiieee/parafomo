@@ -1,7 +1,13 @@
 {
  "_aciklama": "Gelir vergisi tarifesi (GVK md.103) — vergi-dilimi, gelir-vergisi, net-maas, deger-artis-kazanci sayfalarının TEK kaynağı (src/data/vergi.ts). Her yıl 31 Aralık'ta (mükerrer Resmî Gazete) Gelir Vergisi Genel Tebliği ile yenilenir: tarifeler'e yeni yılı EKLE (eskiyi silme) ve yil'i yeni yıla çek. Dilim: [üst sınır ₺ | null = son dilim, oran %]. ucret = ücret gelirleri; diger = ücret dışı (kira, serbest meslek, ticari kazanç, değer artışı). yil = yürürlükteki tarife (net maaş bunu kullanır). Metinleri bir yıl için elle yazılmış sayfalar (vergi dilimi, gelir vergisi, değer artışı: METIN_YILI) metinleri güncellenene dek KENDİ yıllarının tarifesiyle tutarlı kalır; build uyarır, sabah raporunda yıl devri bekçisi ⚑ yazar.",
- "yil": 2026,
+ "updated": "2027-01-01",
+ "yil": 2027,
  "tarifeler": {
+  "2027": {
+   "kaynak": "337 Seri No'lu Gelir Vergisi Genel Tebliği, RG 31.12.2026 (5. mükerrer, sayı 33477) md. 3/3 — birincil kaynaktan okundu, dilim vergileri (36.000 / 88.000 / 295.900 / 466.000 / 2.196.400 / 2.146.000) yeniden hesaplanıp tuttu 2027-01-01",
+   "ucret": [[240000, 15], [500000, 20], [1900000, 27], [6700000, 35], [null, 40]],
+   "diger": [[240000, 15], [500000, 20], [1270000, 27], [6700000, 35], [null, 40]]
+  },
   "2026": {
    "kaynak": "332 Seri No'lu Gelir Vergisi Genel Tebliği, RG 31.12.2025 (5. mükerrer) — Yöntem YMM, TÜRMOB, Alomaliye özetleriyle doğrulandı 2026-10-11",
    "ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]],
