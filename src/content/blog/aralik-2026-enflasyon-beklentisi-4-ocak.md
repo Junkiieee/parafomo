@@ -80,7 +80,7 @@ Ocak aylığının hangi gün yattığı ve zam farkının ne zaman ödendiği [
 Memur ve memur emeklisinin artışı iki parçadan oluşur (8. Dönem Toplu Sözleşme, Hakem Kurulu kararı, RG 27.08.2025):
 
 - **Toplu sözleşme zammı:** 2027'nin ilk yarısı için %5.
-- **Enflasyon farkı:** 2026'nın ikinci yarısındaki enflasyon %7'lik hedefi ne kadar aşarsa o kadar.
+- **Enflasyon farkı:** 2026'nın ikinci yarısındaki enflasyon aynı dönem için verilen %7'lik toplu sözleşme zammını ne kadar aşarsa o kadar.
 
 Aralık %0,79 gelirse fark 1,1035 / 1,07 = **≈%3,13** olur. Toplam zam 1,0313 × 1,05 = **≈%8,29**. Yeni katsayıları Hazine ve Maliye Bakanlığı genelgeyle yayımlar. Senaryoları [memur zammı hesaplama](/memur-zammi-hesaplama/) aracında deneyebilirsin.
 
