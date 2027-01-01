@@ -4,98 +4,90 @@
   "mevduat": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Faiz+Istatistikleri/Haftalik/Mevduat+Faiz+Oranlari/",
   "kredi": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Faiz+Istatistikleri/Haftalik/Kredi+Faiz+Oranlari/"
  },
- "updated": "2026-12-25",
- "hafta": "2026-12-18",
- "oncekiHafta": "2026-12-11",
+ "updated": "2027-01-01",
+ "hafta": "2026-12-25",
+ "oncekiHafta": "2026-12-18",
  "mevduat": {
   "ay1": {
    "etiket": "1 aya kadar",
-   "yillikBilesik": 43.59,
-   "basit": 36.76,
+   "yillikBilesik": 43.77,
+   "basit": 36.89,
    "basitGun": 32,
-   "degisim": 0.15,
+   "degisim": 0.18,
    "seri": "TP.TRY.MT01"
   },
   "ay3": {
    "etiket": "3 aya kadar",
-   "yillikBilesik": 44.97,
-   "basit": 38.93,
+   "yillikBilesik": 45.22,
+   "basit": 39.12,
    "basitGun": 92,
-   "degisim": 0.93,
+   "degisim": 0.25,
    "seri": "TP.TRY.MT02"
   },
   "ay6": {
    "etiket": "6 aya kadar",
-   "yillikBilesik": 44.81,
-   "basit": 40.64,
+   "yillikBilesik": 44.1,
+   "basit": 40.05,
    "basitGun": 181,
-   "degisim": 1.92,
+   "degisim": -0.69,
    "seri": "TP.TRY.MT03"
   },
   "yil1": {
    "etiket": "1 yıla kadar",
-   "yillikBilesik": 40.58,
-   "basit": 40.58,
+   "yillikBilesik": 40.56,
+   "basit": 40.56,
    "basitGun": 365,
-   "degisim": -0.46,
+   "degisim": -0.02,
    "seri": "TP.TRY.MT04"
   },
   "yil1plus": {
    "etiket": "1 yıl ve daha uzun",
-   "yillikBilesik": 41.0,
-   "basit": 41.0,
+   "yillikBilesik": 40.41,
+   "basit": 40.41,
    "basitGun": 365,
-   "degisim": 3.26,
+   "degisim": -0.59,
    "seri": "TP.TRY.MT05"
   },
   "toplam": {
    "etiket": "Toplam (tüm vadeler)",
-   "yillikBilesik": 44.07,
-   "basit": 38.25,
+   "yillikBilesik": 44.19,
+   "basit": 38.34,
    "basitGun": 92,
-   "degisim": 0.46,
+   "degisim": 0.12,
    "seri": "TP.TRY.MT06"
   }
  },
  "kredi": {
   "ihtiyac": {
    "etiket": "İhtiyaç kredisi",
-   "yillikBilesik": 60.06,
-   "aylik": 4.0,
-   "degisim": -0.98,
+   "yillikBilesik": 56.95,
+   "aylik": 3.83,
+   "degisim": -3.11,
    "seri": "TP.KTF10"
   },
   "tasit": {
    "etiket": "Taşıt kredisi",
-   "yillikBilesik": 44.79,
-   "aylik": 3.13,
-   "degisim": -0.63,
+   "yillikBilesik": 45.61,
+   "aylik": 3.18,
+   "degisim": 0.82,
    "seri": "TP.KTF11"
   },
   "konut": {
    "etiket": "Konut kredisi (sabit faizli)",
-   "yillikBilesik": 41.44,
-   "aylik": 2.93,
-   "degisim": 0.1,
+   "yillikBilesik": 41.6,
+   "aylik": 2.94,
+   "degisim": 0.16,
    "seri": "TP.KTF12"
   },
   "tuketici": {
    "etiket": "Tüketici kredisi (toplam)",
-   "yillikBilesik": 57.98,
-   "aylik": 3.88,
-   "degisim": -1.18,
+   "yillikBilesik": 55.63,
+   "aylik": 3.75,
+   "degisim": -2.35,
    "seri": "TP.KTFTUK"
   }
  },
  "seri": [
-  {
-   "hafta": "2025-12-26",
-   "mevduat3ay": 45.73,
-   "mevduat1ay": 45.24,
-   "ihtiyac": 46.37,
-   "konut": 36.57,
-   "tasit": 31.54
-  },
   {
    "hafta": "2026-01-02",
    "mevduat3ay": 46.09,
@@ -503,6 +495,14 @@
    "ihtiyac": 60.06,
    "konut": 41.44,
    "tasit": 44.79
+  },
+  {
+   "hafta": "2026-12-25",
+   "mevduat3ay": 45.22,
+   "mevduat1ay": 43.77,
+   "ihtiyac": 56.95,
+   "konut": 41.6,
+   "tasit": 45.61
   }
  ]
 }
