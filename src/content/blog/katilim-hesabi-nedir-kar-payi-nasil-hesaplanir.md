@@ -86,9 +86,9 @@ Aynı tutar ve vadede mevduatın ne kadar getireceğini karşılaştırmak ister
 
 Mevduatın kendi işleyişini ayrıntılı merak ediyorsan [vadeli mevduat rehberimize](/mevduat-faizi-hesaplama/) bakabilirsin.
 
-## Katılım hesabında stopaj: 2026 oranları
+## Katılım hesabında stopaj: 2027 oranları
 
-Katılma hesabı kâr payları, Gelir Vergisi Kanunu kapsamında TL mevduat faiziyle **aynı stopaj kademelerine** tabidir. 2026'da geçerli oranlar (31 Aralık 2026'ya kadar uzatılan Cumhurbaşkanı Kararlarıyla):
+Katılma hesabı kâr payları, Gelir Vergisi Kanunu kapsamında TL mevduat faiziyle **aynı stopaj kademelerine** tabidir. 2027'de geçerli oranlar (10041 sayılı Cumhurbaşkanı Kararı, Resmî Gazete 9 Temmuz 2025; bitiş tarihi yok):
 
 | Vade | Stopaj oranı (TL) |
 |---|---|

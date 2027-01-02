@@ -12,7 +12,7 @@ faq:
   - q: "100 bin TL'nin 3 aylık mevduat getirisi ne kadar?"
     a: "Güncel TCMB ortalamasıyla (basit ~%37,0) 100.000 TL'nin 92 günlük brüt getirisi yaklaşık 9.330 TL'dir. %17,5 stopaj düşüldüğünde net getiri yaklaşık 7.700 TL olur. Bankanın sunduğu oran sonucu değiştirir."
   - q: "Mevduat faizinden ne kadar stopaj kesilir?"
-    a: "11444 sayılı Cumhurbaşkanı Kararı'na göre TL mevduatta 6 aya kadar vadelerde %17,5, 1 yıla kadar vadelerde %15, 1 yıldan uzun vadelerde %10 stopaj uygulanır. Bu oranlar 31 Aralık 2026'ya kadar geçerlidir."
+    a: "10041 sayılı Cumhurbaşkanı Kararı'na (Resmî Gazete 9 Temmuz 2025) göre TL mevduatta 6 aya kadar vadelerde %17,5, 1 yıla kadar vadelerde %15, 1 yıldan uzun vadelerde %10 stopaj uygulanır. Kararda bitiş tarihi yok; oranlar 2027'de de geçerli."
   - q: "Mevduat faizi enflasyonu yeniyor mu?"
     a: "Kasım 2026 itibarıyla evet, ama marj daralıyor. 3 ay vadeli mevduatı stopaj sonrası yıl boyu çevirmenin yıllık getirisi yaklaşık %34,2; Ekim 2026 yıllık TÜFE ise %29,77. Bu, enflasyon üzerinde yaklaşık %3,4'lük bir reel getiriye denk gelir."
   - q: "Mevduat faizleri neden düşüyor?"
@@ -68,7 +68,7 @@ Politika faizinin mevduata nasıl geçtiğini [TCMB faiz kararı paranı nasıl 
 
 ## Stopaj sonrası net getiri: 100.000 TL ne kazandırır?
 
-Vadeli mevduatta faiz brüt yazılır, ama hesabına **stopaj kesildikten sonraki** tutar yatar. 11444 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 20 Haziran 2026) ile belirlenen ve 31 Aralık 2026'ya kadar geçerli oranlar:
+Vadeli mevduatta faiz brüt yazılır, ama hesabına **stopaj kesildikten sonraki** tutar yatar. 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 9 Temmuz 2025) ile belirlenen, bitiş tarihi olmayan ve 2027'de de geçerli oranlar:
 
 | Vade | Stopaj oranı |
 |---|---|

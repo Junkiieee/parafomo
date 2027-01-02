@@ -15,7 +15,7 @@ faq:
   - q: "Hisse senedi alım satımında vergi ne kadar?"
     a: "Borsa İstanbul'da (BIST) işlem gören hisse senetlerinin alım-satım kazancında bireysel yatırımcı için stopaj oranı %0'dır. Temettü (kâr payı) gelirinden ise %15 stopaj kesilir. Güncel oranlar için GİB ve aracı kurumunuzu kontrol edin."
   - q: "Devlet tahvili yatırımı vergi açısından avantajlı mı?"
-    a: "Evet. TL cinsinden devlet tahvili ve hazine bonosu faiz gelirinde bireysel yatırımcı için stopaj oranı %0'dır; 11444 sayılı Cumhurbaşkanı Kararı ile bu uygulama 31 Aralık 2026'ya kadar uzatıldı. TL mevduatta ise vadeye göre %17,5, %15 veya %10 stopaj kesilir."
+    a: "Evet. TL cinsinden devlet tahvili ve hazine bonosu faiz gelirinde bireysel yatırımcı için stopaj oranı %0'dır; 12187 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 31 Aralık 2026) ile bu uygulama 31 Aralık 2027'ye kadar uzatıldı. TL mevduatta ise vadeye göre %17,5, %15 veya %10 stopaj kesilir."
   - q: "Yatırım fonlarında vergi nasıl hesaplanır?"
     a: "Yatırım fonu kazançları için uygulanan stopaj oranı, fonun türüne (hisse ağırlıklı mı, sabit getirili mi) ve yatırımcı profiline göre değişir. Fondan çıkışta stopaj otomatik kesilir; ayrı beyan gerekmez. Güncel oranları aracı kurumunuzdan teyit edin."
 shorts:
@@ -76,7 +76,7 @@ Borsa İstanbul'da (BIST) işlem gören hisse senetleri, **bireysel yatırımcı
 
 ## Devlet İç Borçlanma Senetleri (DİBS): Rekabetçi Stopaj
 
-Bireysel yatırımcılar için TL cinsinden devlet tahvili ve hazine bonosu faiz gelirinde stopaj oranı **%0**'dır; 11444 sayılı Cumhurbaşkanı Kararı ile bu uygulama 31 Aralık 2026'ya kadar uzatıldı. TL mevduatta vadeye göre %17,5 / %15 / %10 kesildiği düşünülürse bu, belirgin bir avantajdır.
+Bireysel yatırımcılar için TL cinsinden devlet tahvili ve hazine bonosu faiz gelirinde stopaj oranı **%0**'dır; 12187 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 31 Aralık 2026) ile bu uygulama 31 Aralık 2027'ye kadar uzatıldı. TL mevduatta vadeye göre %17,5 / %15 / %10 kesildiği düşünülürse bu, belirgin bir avantajdır.
 
 Enflasyona endeksli tahviller (TÜFE'ye bağlı) ayrı bir vergi formülüne tabidir; bu araçların vergi matrahı hesaplaması daha karmaşık olduğundan dikkatli inceleme gerekir.
 

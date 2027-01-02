@@ -1,17 +1,17 @@
 ---
-title: "Stopaj Nedir? 2026 Stopaj Oranları: Mevduat, Fon, Hisse"
-description: "Stopaj nedir, 2026'da stopaj oranı ne kadar? Mevduat, yatırım fonu, hisse, temettü ve kira stopajı tek tabloda; kesinti örnekleri ve Resmî Gazete kaynakları."
+title: "Stopaj Nedir? 2027 Stopaj Oranları: Mevduat, Fon, Hisse"
+description: "Stopaj nedir, 2027'de stopaj oranı ne kadar? TL mevduatta %17,5 / %15 / %10 sürüyor. Fon, hisse, temettü ve kira stopajı tek tabloda; Resmî Gazete kaynaklarıyla."
 pubDate: 2026-10-15
-updatedDate: 2026-11-10
+updatedDate: 2027-01-02
 category: "Kişisel Finans"
-tags: ["stopaj nedir", "stopaj oranı 2026", "mevduat stopajı", "fon stopajı", "temettü stopajı", "vergi"]
+tags: ["stopaj nedir", "stopaj oranı 2027", "mevduat stopajı", "fon stopajı", "temettü stopajı", "vergi"]
 readingTime: 8
 featured: false
 faq:
   - q: "Stopaj nedir?"
     a: "Stopaj, bir gelir sana ödenmeden önce vergisinin kaynağında kesilmesidir. Banka mevduat faizinden, portföy şirketi fon kazancından, şirket temettüden vergiyi keser ve devlete öder; sen hesabına net tutarı alırsın."
-  - q: "2026'da mevduat stopaj oranı ne kadar?"
-    a: "TL mevduatta vadesiz ve 6 aya kadar vadede %17,5, 1 yıla kadar vadede %15, 1 yıldan uzun vadede %10 uygulanıyor. Bu oranlar 11444 sayılı Cumhurbaşkanı Kararı ile 31 Aralık 2026'ya kadar uzatıldı. Döviz mevduatında oran TL'den farklı belirlenir; güncel oranı bankanın vergilendirme tablosundan teyit et."
+  - q: "2027'de mevduat stopaj oranı ne kadar?"
+    a: "TL mevduatta vadesiz ve 6 aya kadar vadede %17,5, 1 yıla kadar vadede %15, 1 yıldan uzun vadede %10 uygulanıyor. Bu oranlar 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 9 Temmuz 2025) ile belirlendi ve bir bitiş tarihi yok; 2027'de de geçerli. Döviz mevduatında oran TL'den farklı belirlenir; güncel oranı bankanın vergilendirme tablosundan teyit et."
   - q: "Yatırım fonlarında stopaj oranı kaç?"
     a: "9 Temmuz 2025'ten sonra alınan para piyasası, borçlanma araçları, kıymetli maden, değişken, karma ve serbest fonların çoğunda oran %17,5'tir. TEFAS'ta işlem gören hisse senedi yoğun fonlarda stopaj %0'dır. Oranı fonu aldığın tarih belirler."
   - q: "Hisse senedi satış kârından stopaj kesilir mi?"
@@ -31,11 +31,11 @@ shorts_broll:
   - "person reading bank statement"
 ---
 
-**Stopaj nedir** sorusunun kısa cevabı: kazancının vergisi, para hesabına geçmeden önce kaynağında kesilir. Mevduat faizinde bankanın, fon satışında portföy şirketinin, temettüde şirketin yaptığı bu kesintiye stopaj (resmî adıyla *gelir vergisi tevkifatı*) denir. Bu yazıda 2026'da geçerli **stopaj oranlarını** araç araç, kaynak ve tarihleriyle tek tabloda topladık; kesintinin cebine etkisini de örnek hesaplarla gösterdik.
+**Stopaj nedir** sorusunun kısa cevabı: kazancının vergisi, para hesabına geçmeden önce kaynağında kesilir. Mevduat faizinde bankanın, fon satışında portföy şirketinin, temettüde şirketin yaptığı bu kesintiye stopaj (resmî adıyla *gelir vergisi tevkifatı*) denir. Bu yazıda 2027'de geçerli **stopaj oranlarını** araç araç, kaynak ve tarihleriyle tek tabloda topladık; kesintinin cebine etkisini de örnek hesaplarla gösterdik.
 
-> **31 Aralık 2026'da bitiyor:** TL mevduattaki %17,5 / %15 / %10 oranları, 11444 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 20 Haziran 2026, sayı 33286) ile **31 Aralık 2026'ya kadar** geçerli. 2027 için yeni karar Resmî Gazete'de yayımlandığı gün bu yazıyı ve [mevduat faizi hesaplayıcısını](/mevduat-faizi-hesaplama/#stopaj) güncelliyoruz.
+> **2027'de değişen var mı?** TL mevduattaki %17,5 / %15 / %10 oranları **değişmedi**. Bu oranlar 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 9 Temmuz 2025) ile konuldu ve bitiş tarihi yok. 31 Aralık 2026'da süresi dolan yalnız devlet tahvili ve hazine bonosundaki %0 stopajdı; 12187 sayılı kararla (Resmî Gazete 31 Aralık 2026) **31 Aralık 2027'ye** uzatıldı. Yeni bir karar çıkarsa bu yazıyı ve [mevduat faizi hesaplayıcısını](/mevduat-faizi-hesaplama/#stopaj) aynı gün güncelliyoruz.
 
-> **Not:** Oranlar 15 Ekim 2026 itibarıyla Resmî Gazete'de yayımlanan Cumhurbaşkanı Kararları ve bankaların resmî vergilendirme tablolarına göre derlenmiştir. Stopaj oranları kararla kısa sürede değişebilir; işlem öncesi bankandan teyit et.
+> **Not:** Oranlar 2 Ocak 2027 itibarıyla Resmî Gazete'de yayımlanan Cumhurbaşkanı Kararları ve bankaların resmî vergilendirme tablolarına göre derlenmiştir. Stopaj oranları kararla kısa sürede değişebilir; işlem öncesi bankandan teyit et.
 
 ## Stopaj nedir, nasıl işler?
 
@@ -50,17 +50,17 @@ Pratikte süreç şöyle işler:
 
 Önemli nokta: stopaj **anaparadan değil, yalnızca kazançtan** kesilir. 100.000 TL'lik mevduatın 3.000 TL faiz getirdiyse vergi sadece 3.000 TL üzerinden hesaplanır.
 
-## 2026 stopaj oranları tablosu
+## 2027 stopaj oranları tablosu
 
 Aşağıdaki tablo, bireysel (gerçek kişi) yatırımcı için en sık karşılaşılan araçları gösteriyor:
 
-| Araç / gelir | 2026 stopaj oranı | Dayanak / tarih |
+| Araç / gelir | 2027 stopaj oranı | Dayanak / tarih |
 |---|---|---|
-| TL mevduat — vadesiz ve 6 aya kadar | **%17,5** | 10041 s. CB Kararı (9 Tem 2025); 11444 s. Karar ile 31.12.2026'ya uzatıldı |
-| TL mevduat — 1 yıla kadar | **%15** | Aynı kararlar |
-| TL mevduat — 1 yıldan uzun | **%10** | Aynı kararlar |
+| TL mevduat — vadesiz ve 6 aya kadar | **%17,5** | 10041 s. CB Kararı (9 Tem 2025); bitiş tarihi yok |
+| TL mevduat — 1 yıla kadar | **%15** | 10041 s. CB Kararı (9 Tem 2025) |
+| TL mevduat — 1 yıldan uzun | **%10** | 2006/10731 s. BKK eki Karar |
 | Döviz (YP) mevduat | Farklı oran (bankadan teyit et) | Bankaların yayımladığı güncel stopaj tabloları |
-| Devlet tahvili, hazine bonosu, kamu kira sertifikası | **%0** | 11444 s. Karar ile 31.12.2026'ya kadar |
+| Devlet tahvili, hazine bonosu, kamu kira sertifikası | **%0** | 12187 s. CB Kararı ile 31.12.2027'ye kadar |
 | Para piyasası, borçlanma araçları, kıymetli maden fonları (9.7.2025 sonrası alım) | **%17,5** | 10041 s. CB Kararı |
 | Değişken, karma, eurobond, yabancı, serbest ve döviz fonları (9.7.2025 sonrası alım) | **%17,5** | 10041 s. CB Kararı |
 | Hisse senedi yoğun fon (TEFAS'ta işlem gören) | **%0** | GVK geçici 67; 11107 s. Karar değiştirmedi |
@@ -69,7 +69,7 @@ Aşağıdaki tablo, bireysel (gerçek kişi) yatırımcı için en sık karşıl
 | Temettü (kâr payı) | **%15** | GVK md. 94; Aralık 2024 CB Kararı |
 | İşyeri kirası (kiracı işletme ise) | **%20** | GVK md. 94 |
 
-Kaynaklar: Resmî Gazete 20.06.2026 tarih ve 33286 sayı (11444 s. Karar); Ziraat Bankası yatırım fonları vergilendirme tablosu (10041 ve 11107 s. Kararlar).
+Kaynaklar: Resmî Gazete 9.7.2025 tarih ve 32951 sayı (10041 s. Karar); Resmî Gazete 31.12.2026 tarih ve 33477 sayı (12187 s. Karar); Ziraat Bankası yatırım fonları vergilendirme tablosu (10041 ve 11107 s. Kararlar).
 
 ## Mevduat stopajı: vade uzadıkça vergi düşüyor
 
@@ -110,7 +110,7 @@ Ağustos 2025'te aldığın para piyasası fonunu sattığında 5.000 TL kazanç
 
 **Temettü:** Şirket kâr payı dağıttığında brüt tutardan **%15** stopaj keser. Örneğin brüt 1.000 TL temettünün 150 TL'si kesilir, hesabına 850 TL geçer. Temettü gelirinin toplamı yasal sınırı aşarsa ayrıca yıllık beyan gerekebilir.
 
-**Devlet tahvili ve hazine bonosu:** Bireysel yatırımcı için DİBS faiz gelirinde stopaj %0 olarak uygulanıyor ve 11444 sayılı kararla bu oran da 31 Aralık 2026'ya kadar uzatıldı. Tahvil ve bononun nasıl çalıştığını [tahvil rehberimizde](/blog/tahvil-nedir-devlet-tahvili-hazine-bonosu) bulabilirsin.
+**Devlet tahvili ve hazine bonosu:** Bireysel yatırımcı için DİBS faiz gelirinde stopaj %0 olarak uygulanıyor; 12187 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 31 Aralık 2026) bu oranı 1 Ocak 2027'den sonra alınan tahvil ve bonolar için 31 Aralık 2027'ye kadar uzattı. Tahvil ve bononun nasıl çalıştığını [tahvil rehberimizde](/blog/tahvil-nedir-devlet-tahvili-hazine-bonosu) bulabilirsin.
 
 ## Kira stopajı: kim keser, kim öder?
 
@@ -130,7 +130,7 @@ Vergi açısından avantajlı araçların daha geniş listesi için [vergi avant
 ## Özet
 
 - **Stopaj**, kazancın vergisinin kaynağında, ödeyen kurum tarafından kesilmesidir; anaparadan değil kazançtan alınır.
-- 2026'da TL mevduatta oranlar **%17,5 / %15 / %10** (vadeye göre); bu kademe 31 Aralık 2026'ya kadar uzatıldı. Döviz mevduatında oran farklıdır; bankandan teyit et.
+- 2027'de TL mevduatta oranlar **%17,5 / %15 / %10** (vadeye göre); 10041 sayılı kararla konulan bu kademenin bitiş tarihi yok. Döviz mevduatında oran farklıdır; bankandan teyit et.
 - Fonların çoğunda **%17,5** (9.7.2025 sonrası alım), TEFAS'taki hisse senedi yoğun fonlarda **%0**; oranı alış tarihi belirler.
 - BIST hisse kazancında **%0**, temettüde **%15**, işyeri kirasında **%20** stopaj uygulanır.
 

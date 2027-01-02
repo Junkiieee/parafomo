@@ -1,6 +1,6 @@
 {
-  "_aciklama": "Emekli maaş promosyonu — YALNIZ bankanın kendi resmi sayfasında yazan tutarlar. Dilimler: aylık 0-9.999 / 10.000-14.999 / 15.000-19.999 / 20.000+ TL. nakit = koşulsuz nakit promosyon (3 yıllık taahhüt karşılığı peşin); ek = koşullu ek ödüllerin dilim başına en yüksek toplamı (fatura talimatı, kart harcaması, ürün). null = o dilimde resmi sayfada tutar yok. Kampanya bitince ya da 30 günde bir health.py uyarır → bankanın sayfasını yeniden kontrol et, 'kontrol' tarihini güncelle. Resmi sayfada bulunamayan banka (2026-10-22: VakıfBank, İş Bankası nakit tutarı) YAZILMAZ. 2026-12-02: Yapı Kredi kampanyası (19.09.2025–30.11.2026) resmi sayfada bitmiş, yenisi yok → listeden çıkarıldı; yeni dönem yazılınca geri eklenir. 2026-12-20: 7 bankanın tutarları resmi sayfalarla yeniden karşılaştırıldı (değişiklik yok); ING, Garanti, Akbank, DenizBank kampanyaları 31.12.2026'da bitiyor → 1-2 Ocak'ta yeni dönem tutarlarını kontrol et. 2027-01-01: Garanti BBVA ve Akbank resmi sayfalarında 1-31 Ocak 2027 kampanyası (tutarlar aynı) → güncellendi. ING sayfası hâlâ '1-31 Aralık 2026' kampanyasını gösteriyor, yeni dönem yok → listeden çıkarıldı (Aralık tutarları: nakit 6.250/10.000/12.500/15.000, ek 10.000/12.500/15.500/17.000; yeni dönem yazılınca geri eklenir). DenizBank sayfası bağlantıyı reddetti → kontrol edilemedi.",
-  "kontrol": "2026-12-20",
+  "_aciklama": "Emekli maaş promosyonu — YALNIZ bankanın kendi resmi sayfasında yazan tutarlar. Dilimler: aylık 0-9.999 / 10.000-14.999 / 15.000-19.999 / 20.000+ TL. nakit = koşulsuz nakit promosyon (3 yıllık taahhüt karşılığı peşin); ek = koşullu ek ödüllerin dilim başına en yüksek toplamı (fatura talimatı, kart harcaması, ürün). null = o dilimde resmi sayfada tutar yok. Kampanya bitince ya da 30 günde bir health.py uyarır → bankanın sayfasını yeniden kontrol et, 'kontrol' tarihini güncelle. Resmi sayfada bulunamayan banka (2026-10-22: VakıfBank, İş Bankası nakit tutarı) YAZILMAZ. 2026-12-02: Yapı Kredi kampanyası (19.09.2025–30.11.2026) resmi sayfada bitmiş, yenisi yok → listeden çıkarıldı; yeni dönem yazılınca geri eklenir. 2026-12-20: 7 bankanın tutarları resmi sayfalarla yeniden karşılaştırıldı (değişiklik yok); ING, Garanti, Akbank, DenizBank kampanyaları 31.12.2026'da bitiyor → 1-2 Ocak'ta yeni dönem tutarlarını kontrol et. 2027-01-01: Garanti BBVA ve Akbank resmi sayfalarında 1-31 Ocak 2027 kampanyası (tutarlar aynı) → güncellendi. ING sayfası hâlâ '1-31 Aralık 2026' kampanyasını gösteriyor, yeni dönem yok → listeden çıkarıldı (Aralık tutarları: nakit 6.250/10.000/12.500/15.000, ek 10.000/12.500/15.500/17.000; yeni dönem yazılınca geri eklenir). DenizBank sayfası bağlantıyı reddetti → kontrol edilemedi. 2027-01-02: DenizBank sayfası yine bağlantıyı reddetti; kampanyası (11.06–31.12.2026) bitti, yeni dönem doğrulanamadı → listeden çıkarıldı (eski tutarlar: nakit 5.000/8.000/10.000/12.000, ek 15.000/16.000/17.000/18.000, url https://www.denizbank.com/kendim-icin/emekli-bankaciligi/ayricalik/emeklilere-tl-nakit-hediye; yeni dönem resmi sayfada görülünce geri eklenir). Kalan bankalar: QNB, Ziraat ve diğerleri süresiz ya da Ocak 2027 kampanyalı.",
+  "kontrol": "2027-01-02",
   "dilimler": ["0 – 9.999 ₺", "10.000 – 14.999 ₺", "15.000 – 19.999 ₺", "20.000 ₺ ve üzeri"],
   "dilimAlt": [0, 10000, 15000, 20000],
   "bankalar": [
@@ -14,7 +14,7 @@
       "maas": "aylık net maaş",
       "not": "Standart promosyon için ürün koşulu yok; birden fazla aylık toplanır.",
       "url": "https://www.qnb.com.tr/emekli-bankaciligi",
-      "kontrol": "2026-12-20"
+      "kontrol": "2027-01-02"
     },
     {
       "banka": "Garanti BBVA",
@@ -41,18 +41,6 @@
       "kontrol": "2027-01-01"
     },
     {
-      "banka": "DenizBank",
-      "tur": "özel",
-      "nakit": [5000, 8000, 10000, 12000],
-      "ek": [15000, 16000, 17000, 18000],
-      "baslangic": "2026-06-11",
-      "bitis": "2026-12-31",
-      "maas": "maaş tutarı",
-      "not": "Yeni hesap açanlar ve taahhüdü kampanya döneminde biten mevcut emekliler. Ek ödül: KMH (2.000), 2 fatura talimatı (5.000-8.000), her ay kredi kartı harcaması (8.000).",
-      "url": "https://www.denizbank.com/kendim-icin/emekli-bankaciligi/ayricalik/emeklilere-tl-nakit-hediye",
-      "kontrol": "2026-12-20"
-    },
-    {
       "banka": "Ziraat Bankası",
       "tur": "kamu",
       "nakit": [5000, 8000, 10000, 12000],
@@ -62,7 +50,7 @@
       "maas": "aracılık edilen tüm aylıkların 1 aylık toplamı",
       "not": "Ürün koşulu yok; haciz/nafaka kesintisi düşülür.",
       "url": "https://www.ziraatbank.com.tr/tr/bireysel/hizmetler/emekli-maas-odemeleri/emekli-maas-promosyon-odemesi",
-      "kontrol": "2026-12-20"
+      "kontrol": "2027-01-02"
     },
     {
       "banka": "Halkbank",
@@ -74,7 +62,7 @@
       "maas": "brüt maaş",
       "not": "10.000 ₺ altında yalnız SGK'dan ölüm aylığı alan hak sahiplerine başvuruyla 5.000 ₺. Ürün koşulu yok.",
       "url": "https://www.halkbank.com.tr/tr/bireysel/emekli-bankaciligi/size-ozel/emekli-promosyon-odemeleri",
-      "kontrol": "2026-12-20"
+      "kontrol": "2027-01-02"
     }
   ]
 }

@@ -17,7 +17,7 @@ faq:
   - q: "Tahvil nasıl satın alınır?"
     a: "Türkiye'de devlet tahvillerini banka şubeleri, internet bankacılığı veya aracı kurumlar üzerinden satın alabilirsin. Halka arzlarda Hazine ihalelerine bireysel katılım da mümkündür."
   - q: "Tahvilden elde edilen gelir vergiye tabi midir?"
-    a: "Devlet tahvili ve hazine bonosu (DİBS) faiz gelirinde gerçek kişiler için stopaj oranı %0'dır; 11444 sayılı Cumhurbaşkanı Kararı ile bu uygulama 31 Aralık 2026'ya kadar uzatıldı. Özel sektör tahvillerinde oran farklılık gösterebilir."
+    a: "Devlet tahvili ve hazine bonosu (DİBS) faiz gelirinde gerçek kişiler için stopaj oranı %0'dır; 12187 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 31 Aralık 2026) ile bu uygulama 31 Aralık 2027'ye kadar uzatıldı. Özel sektör tahvillerinde oran farklılık gösterebilir."
 shorts:
   - "Devlete borç verip düzenli gelir almak mümkün mü?"
   - "Tahvil tam olarak bu: devlete ya da büyük şirkete para veriyorsun, onlar da sana düzenli faiz ödüyor."
@@ -149,7 +149,7 @@ Devlet tahvillerini ikincil piyasada satmak mümkündür, fakat o günkü faiz o
 
 ### Vergi Durumu
 
-Devlet iç borçlanma senetlerinden (DİBS) bireysel yatırımcının elde ettiği faiz gelirinde stopaj oranı %0'dır ve 11444 sayılı Cumhurbaşkanı Kararı ile bu uygulama 31 Aralık 2026'ya kadar uzatıldı. TL mevduatta ise vadeye göre %17,5, %15 veya %10 stopaj kesildiğinden DİBS vergi açısından avantajlıdır. Tüm oranları [2026 stopaj oranları rehberimizde](/blog/stopaj-nedir-2026-stopaj-oranlari/) bulabilirsiniz. [Vergi avantajlı yatırım araçları](/blog/vergi-avantajli-yatirim-araclari/) yazımızda diğer vergi dostu seçenekleri karşılaştırdık.
+Devlet iç borçlanma senetlerinden (DİBS) bireysel yatırımcının elde ettiği faiz gelirinde stopaj oranı %0'dır ve 12187 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 31 Aralık 2026) ile bu uygulama 31 Aralık 2027'ye kadar uzatıldı. TL mevduatta ise vadeye göre %17,5, %15 veya %10 stopaj kesildiğinden DİBS vergi açısından avantajlıdır. Tüm oranları [2026 stopaj oranları rehberimizde](/blog/stopaj-nedir-2026-stopaj-oranlari/) bulabilirsiniz. [Vergi avantajlı yatırım araçları](/blog/vergi-avantajli-yatirim-araclari/) yazımızda diğer vergi dostu seçenekleri karşılaştırdık.
 
 ---
 

@@ -76,7 +76,7 @@ Kendi tutarını ve bankanın oranını girerek aynı hesabı [mevduat faizi hes
 
 32 günlük mevduatı yıl boyu yenilersen her vade sonunda faizin de anaparaya eklenir; buna **bileşik etki** denir. Bu yüzden kısa vadenin basit oranı düşük görünse de yıllık toplam getirisi uzun vadeye yaklaşabilir. Öte yandan kısa vadede her yenilemede o günün oranına razı olursun: faizler düşüyorsa kısa vade dezavantajlı, yükseliyorsa avantajlıdır. Bileşik etkiyi farklı senaryolarla görmek için [bileşik faiz hesaplama](/bilesik-faiz-hesaplama) aracını kullanabilirsin.
 
-Stopaj da tercihi etkiler: 6 aya kadar vadelerde %17,5, 1 yıla kadar %15, 1 yıldan uzun vadelerde %10 kesilir. Bu oranlar 11444 sayılı Cumhurbaşkanı Kararı ile **31 Aralık 2026'ya kadar** geçerli; ayrıntılar [stopaj rehberimizde](/blog/stopaj-nedir-2026-stopaj-oranlari).
+Stopaj da tercihi etkiler: 6 aya kadar vadelerde %17,5, 1 yıla kadar %15, 1 yıldan uzun vadelerde %10 kesilir. Bu oranlar 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 9 Temmuz 2025) ile belirlendi, bitiş tarihi yok ve **2027'de de geçerli**; ayrıntılar [stopaj rehberimizde](/blog/stopaj-nedir-2026-stopaj-oranlari).
 
 ## Vade bozulursa ne olur?
 
