@@ -1,15 +1,7 @@
 {
  "_aciklama": "Aylık kapanışlar: usd=USD/TRY, eur=EUR/TRY, gold/silver=gram TL, xu100=BIST 100, btc=Bitcoin TL. Kaynak: Yahoo Finance chart API.",
- "updated": "2026-12-02",
+ "updated": "2027-01-02",
  "months": [
-  {
-   "ay": "2011-12",
-   "usd": 1.9154,
-   "gold": 96.42,
-   "xu100": 512.67,
-   "silver": 1.72,
-   "eur": 2.4806
-  },
   {
    "ay": "2012-01",
    "usd": 1.7861,
@@ -1591,12 +1583,12 @@
   },
   {
    "ay": "2026-12",
-   "usd": 50.8465,
-   "gold": 5927.45,
-   "xu100": 11140.6,
-   "silver": 70.66,
-   "eur": 55.2719,
-   "btc": 3055518.75
+   "usd": 51.7888,
+   "gold": 5988.68,
+   "xu100": 11762.4,
+   "silver": 70.67,
+   "eur": 54.8583,
+   "btc": 2554388.66
   }
  ]
 }
